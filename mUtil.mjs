@@ -26,6 +26,7 @@
  */
 
 import moFs from 'fs'
+import moCrypto from 'crypto'
 
 const
   // contains the-versions of mHitp.js 
@@ -159,8 +160,52 @@ function fWriteJsonObject(sFilIn, oIn) {
   moFs.writeFileSync(sFilIn, s)
 }
 
+/**
+ * DOING: the-sha256 (hex) of a-file, as mWatch.mjs computes it
+ */
+function fHashFile(sFileIn) {
+  return moCrypto.createHash('sha256').update(moFs.readFileSync(sFileIn)).digest('hex')
+}
+
+/**
+ * DOING: the-files whose content changed since dirManager/oHash.json
+ *   (a-file NOT in oHash.json is changed)
+ * INPUT: aFileIn = ['dirCor/McshCor000001.last.html', ...], relative to the-worldview (cwd)
+ * OUTPUT: {aFileChanged: [...], oHash: {the-stored}, oHashNew: {file: new-hash of the-changed}}
+ */
+function fChangedFile(aFileIn) {
+  let
+    oHash = moFs.existsSync('dirManager/oHash.json')
+      ? JSON.parse(moFs.readFileSync('dirManager/oHash.json')) : {},
+    oHashNew = {},
+    aFileChanged = []
+
+  for (let n = 0; n < aFileIn.length; n++) {
+    let sHash = fHashFile(aFileIn[n])
+    if (sHash !== oHash[aFileIn[n]]) {
+      aFileChanged.push(aFileIn[n])
+      oHashNew[aFileIn[n]] = sHash
+    }
+  }
+  return {aFileChanged, oHash, oHashNew}
+}
+
+/**
+ * DOING: writes dirManager/oHash.json with sorted keys (the-format of mWatch.mjs)
+ */
+function fWriteHash(oHashIn) {
+  let oHashOrdered = {}
+  Object.keys(oHashIn).sort().forEach(function (sKey) {
+    oHashOrdered[sKey] = oHashIn[sKey]
+  })
+  fWriteJsonObject('dirManager/oHash.json', oHashOrdered)
+}
+
 export {
   fAArrayIncludes, fAArrayRemoveDupl, fAArraySort,
+  fChangedFile,
   fDateYMD, fDateYMD2,
+  fHashFile,
+  fWriteHash,
   fWriteJsonArray, fWriteJsonObject
 }

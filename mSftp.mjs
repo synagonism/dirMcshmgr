@@ -211,6 +211,8 @@ async function fSftp (sPassword) {
   } else {
     console.log('FAILED (' + aFailed.length + '):', aFailed)
   }
+  // true: ALL the-files uploaded
+  return !sErrorConn && aFailed.length === 0
 }
 
 export {oSftp, fSftp, fAskHidden, fAuthSftp, fFileKeySftp, fAgentSftp, fExistsAgent}

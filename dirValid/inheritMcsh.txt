@@ -1,10 +1,10 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  INHERITANCE SYNC — APPLIED: C:\dirNodews\dirMcsh (file McshCor000002)
+  INHERITANCE SYNC — APPLIED: C:\dirNodews\dirMcsh (file McshLag000003)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  258 files · 29996 sections · 5402 specifics under a-numbered generic · 4257 of their attributes · 1399 match a-numbered generic-attribute
-  titles changed: 87
-  name:: paragraphs changed: 31
-  NN_last names changed: 17
+  258 files · 29994 sections · 5396 specifics under a-numbered generic · 4258 of their attributes · 1400 match a-numbered generic-attribute
+  titles changed: 0
+  name:: paragraphs changed: 1
+  NN_last names changed: 2
   Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;
         a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.
 
@@ -13,109 +13,19 @@ SUMMARY
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
   INH-OWNNONUM      0  an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
-  INH-LAST          0  a-generic without (or with an-old) name Mmn'NN_last: NN the-last number its specifics continue from (--fix writes it)
+  INH-LAST          0  a-generic without (or with an-old) name Fmmn'NN_last: NN the-last number its specifics continue from (--fix writes it)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   INH-EMPTY         0  an-inherited attribute that says nothing new (no info, no link): delete?
   INH-GENDUP        0  a-numbered generic gives the-same NN_ to two attributes: renumber
-  INH-LOCAL         3  an-attribute in 3+ specifics, not in the-generic: lift it up?
+  INH-LOCAL         2  an-attribute in 3+ specifics, not in the-generic: lift it up?
   INH-REFBROKEN     0  a-text-reference name!@File#id whose file or id does NOT exist
   INH-GNTRTEXT      0  a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
   INH-TITLENAME     0  a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
   INH-TITLEHAND     0  a-numbered attribute whose title-name needs a-hand
 
-=== ORDER-FIXED (3) — attribute-sections moved into NN order
-  McshCor000002:5690  "McsHtml.Sfi|HtmlMgr {2010}"  49 39 → 39 49
-  McshCor000002:5520  "Mcs.Xml_{1997-2010}"  49 39 → 39 49
-  McshCor000002:20  "overview of Mcs"  01 29 09 30 31 32 33 34 35 36 37 38 39 11 20 40 → 01 09 11 20 29 30 31 32 33 34 35 36 37 38 39 40
+=== ORDER-FIXED (0) — attribute-sections moved into NN order
 
-=== APPLIED (87) — NN_ written into the-h-title
-  McshCor000002:5790  "manager of McsWiki"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5790  "29_manager of McsWiki"  → 39_  ← Mcs'39_manager@McshCor000002#idMcsm
-  McshCor000002:5771  "manager of McsCrxToc"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5771  "29_manager of McsCrxToc"  → 39_  ← Mcs'39_manager@McshCor000002#idMcsm
-  McshCor000002:5748  "manager of McsSfi"  → 30_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5748  "30_manager of McsSfi"  → 39_  ← Mcs'39_manager@McshCor000002#idMcsm
-  McshCor000002:5714  "Sfi of McsSfi"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5714  "29_Sfi of McsSfi"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:5639  "manager of McsAAj"  → 30_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5639  "30_manager of McsAAj"  → 39_  ← Mcs'39_manager@McshCor000002#idMcsm
-  McshCor000002:5549  "DTD of McsAAj"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5549  "29_DTD of McsAAj"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:5514  "Fv_Hitp_Mcs of Fv_Mcs"  → 30_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5514  "30_Fv_Hitp_Mcs of Fv_Mcs"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:5509  "manager of Fv_Mcs"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5509  "29_manager of Fv_Mcs"  → 39_  ← Mcs'39_manager@McshCor000002#idMcsm
-  McshCor000002:5479  "manager of McsPaper"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:5479  "29_manager of McsPaper"  → 39_  ← Mcs'39_manager@McshCor000002#idMcsm
-  McshCor000002:4855  "notation of Mcs"  → 40_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4686  "notation of McsnameMain"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4686  "29_notation of McsnameMain"  → 40_  ← Mcsname'40_name-notation@McshCor000002#idMcsattNamcvn
-  McshCor000002:4558  "Attrbase of Mcsmmn"  → 30_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4558  "30_Attrbase of Mcsmmn"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:4558  "49_Attrbase of Mcsmmn"  → 52_  ← Mcsname'51_WHOLE@McshCor000002#idMcsattNamwhl
-  McshCor000002:4558  "52_Attrbase of Mcsmmn"  → 53_  ← Mcsname'52_WHOLE@McshCor000002#idMcsattNamwhl
-  McshCor000002:4534  "derived-name of Mcsmmn"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4534  "29_derived-name of Mcsmmn"  → 30_  ← Mcsname'30_derived-name@McshCor000002#idMcsattNamdrvd
-  McshCor000002:4534  "30_derived-name of Mcsmmn"  → 49_  ← Mcsname'49_derived-name@McshCor000002#idMcsattNamdrvd
-  McshCor000002:4534  "49_derived-name of Mcsmmn"  → 50_  ← Mcsname'50_derived-name@McshCor000002#idMcsattNamdrvd
-  McshCor000002:4372  "WHOLE of Mcsname"  → 32_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4372  "32_WHOLE of Mcsname"  → 51_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:4372  "51_WHOLE of Mcsname"  → 52_  ← Mcsattr'49_relation@McshCor000002#idMcsattrln
-  McshCor000002:4358  "original-name of Mcsname"  → 31_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4358  "31_original-name of Mcsname"  → 50_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:4358  "50_original-name of Mcsname"  → 51_  ← Mcsattr'49_relation@McshCor000002#idMcsattrln
-  McshCor000002:4321  "derived-name of Mcsname"  → 30_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:4321  "30_derived-name of Mcsname"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:4321  "49_derived-name of Mcsname"  → 50_  ← Mcsattr'49_relation@McshCor000002#idMcsattrln
-  McshCor000002:3804  "name-notation of Mcsname"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:3804  "29_name-notation of Mcsname"  → 40_  ← Mcs'40_notation@McshCor000002#idMcsnttn
-  McshCor000002:3658  "Mcs-worldview of McsmgrPaper"  → 16_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:3658  "16_Mcs-worldview of McsmgrPaper"  → 18_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:3653  "Mcs of McsmgrPaper"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:3653  "15_Mcs of McsmgrPaper"  → 17_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:3607  "Mcs of FvMcsmgr"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:3607  "15_Mcs of FvMcsmgr"  → 17_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:3019  "structure of McsmgrAAj"  → 19_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:3019  "19_structure of McsmgrAAj"  → 21_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2992  "base of McsmgrAAj"  → 18_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2992  "18_base of McsmgrAAj"  → 20_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2980  "worldview of McsmgrAAj"  → 17_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2980  "17_worldview of McsmgrAAj"  → 19_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2957  "view of McsmgrAAj"  → 16_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2957  "16_view of McsmgrAAj"  → 18_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2952  "Mcs of McsmgrAAj"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2952  "15_Mcs of McsmgrAAj"  → 17_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2912  "Mcs of HtmlMgr"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2912  "15_Mcs of HtmlMgr"  → 17_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2878  "Mcs of McsmgrCrxToc"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2878  "15_Mcs of McsmgrCrxToc"  → 17_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2849  "Mcs of McsmgrWiki"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2849  "15_Mcs of McsmgrWiki"  → 17_  ← Mcsmgr'16_user@McshCor000002#idMcsmatt013
-  McshCor000002:2223  "user of Mcsmgr"  → 16_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2204  "info of Mcsmgr"  → 15_  ← techInfo'14_investment@McshTchInf000002#idTchInfivmt
-  McshCor000002:2116  "manager of Mcs"  → 39_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:2097  "language of Mcs"  → 38_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:2085  "logo-relation of Mcs"  → 37_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:2073  "semu-relation of Mcs"  → 36_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:2046  "mind-relation of Mcs"  → 35_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:2013  "base-view of Mcs"  → 34_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1981  "manager of Mcswv"  → 24_  ← model'03_archetype@McshCor000012#idMdlatt001 (joined as 22_)
-  McshCor000002:1964  "dirMcs of Mcswv"  → 23_  ← model'03_archetype@McshCor000012#idMdlatt001 (joined as 22_)
-  McshCor000002:1911  "world-view of Mcs"  → 33_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1884  "dir-view of Mcs"  → 32_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1796  "view of Mcs"  → 31_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1726  "text of Mcs"  → 30_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1518  "title of Mcs"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1347  "generic-chain of McsattGeneric"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:1347  "29_generic-chain of McsattGeneric"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:1347  "49_generic-chain of McsattGeneric"  → 50_  ← Mcsattr'49_relation@McshCor000002#idMcsattrln
-  McshCor000002:644  "24_relation of McsattPart"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:644  "29_relation of McsattPart"  → 49_  ← Mcsattr'49_relation@McshCor000002#idMcsattrln
-  McshCor000002:327  "complement-of-att of McsattDivision"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:327  "29_complement-of-att of McsattDivision"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
-  McshCor000002:327  "49_complement-of-att of McsattDivision"  → 50_  ← Mcsattr'49_relation@McshCor000002#idMcsattrln
-  McshCor000002:148  "relation of Mcsattr"  → 29_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 28_)
-  McshCor000002:148  "29_relation of Mcsattr"  → 49_  ← modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019 (joined as 48_)
+=== APPLIED (0) — NN_ written into the-h-title
 
 === INH-NONUM (0) — matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
 
@@ -125,7 +35,7 @@ SUMMARY
 
 === INH-OWNNUM (0) — an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
 
-=== INH-LAST (0) — a-generic without (or with an-old) name Mmn'NN_last: NN the-last number its specifics continue from (--fix writes it)
+=== INH-LAST (0) — a-generic without (or with an-old) name Fmmn'NN_last: NN the-last number its specifics continue from (--fix writes it)
 
 === INH-OWNNONUM (0) — an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
 
@@ -133,39 +43,8 @@ SUMMARY
 
 === INH-GNTRTEXT (0) — a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
 
-=== TITLENAME-APPLIED (32) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
-  McshCor000002:5718  "49_Sfi of McsSfi"  added McsSfi'49_Sfi
-  McshCor000002:5553  "49_DTD of McsAAj"  added McsAAj'49_DTD
-  McshCor000002:4855  "40_notation of Mcs"  added Mcs'40_notation!⇒Mcsnotation; Mcsnotation !=Mcs'40_notation (was !=notation-of-Mcs); Mcs'40_notation, Mcsnotation moved first
-  McshCor000002:4209  "21_structure of McsmgrAAj"  added McsmgrAAj'21_structure!⇒McsmgrAAjsrtr; McsmgrAAjsrtr !=McsmgrAAj'21_structure (was !=structure-of-McsmgrAAj); McsmgrAAj'21_structure, McsmgrAAjsrtr moved first
-  McshCor000002:4182  "20_base of McsmgrAAj"  added McsmgrAAj'20_base
-  McshCor000002:4170  "19_worldview of McsmgrAAj"  added McsmgrAAj'19_worldview
-  McshCor000002:4147  "18_view of McsmgrAAj"  added McsmgrAAj'18_view
-  McshCor000002:3413  "16_user of Mcsmgr"  added Mcsmgr'16_user
-  McshCor000002:3394  "15_info of Mcsmgr"  added Mcsmgr'15_info
-  McshCor000002:3306  "39_manager of Mcs"  added Mcs'39_manager!⇒Mcsmgr; Mcsmgr !=Mcs'39_manager (was !=Mcs-manager); Mcs'39_manager, Mcsmgr moved first
-  McshCor000002:3287  "38_language of Mcs"  added Mcs'38_language!⇒Mcslago; Mcslago !=Mcs'38_language (was !=Mcs'language); Mcs'38_language, Mcslago moved first
-  McshCor000002:3275  "37_logo-relation of Mcs"  added Mcs'37_logo_relation
-  McshCor000002:3263  "36_semu-relation of Mcs"  added Mcs'36_semu_relation
-  McshCor000002:3236  "35_mind-relation of Mcs"  added Mcs'35_mind_relation
-  McshCor000002:3203  "34_base-view of Mcs"  added Mcs'34_base_view!⇒Mcsbase; Mcsbase !=Mcs'34_base_view (was !=base-of-Mcs); Mcs'34_base_view, Mcsbase moved first
-  McshCor000002:3171  "24_manager of Mcswv"  added Mcswv'24_manager (link target)
-  McshCor000002:3154  "23_dirMcs of Mcswv"  added Mcswv'23_dirMcs
-  McshCor000002:3101  "33_world-view of Mcs"  added Mcs'33_world_view!⇒Mcswv; Mcswv !=Mcs'33_world_view (was !=worldview-of-Mcs); Mcs'33_world_view, Mcswv moved first
-  McshCor000002:3074  "32_dir-view of Mcs"  added Mcs'32_dir_view!⇒Mcsdir; Mcsdir !=Mcs'32_dir_view (was !=directory-view-of-Mcs); Mcs'32_dir_view, Mcsdir moved first
-  McshCor000002:2986  "31_view of Mcs"  added Mcs'31_view!⇒Mcsview; Mcsview !=Mcs'31_view (was !=Mcs-view); Mcs'31_view, Mcsview moved first
-  McshCor000002:2916  "30_text of Mcs"  added Mcs'30_text!⇒Mcs_text; Mcs_text !=Mcs'30_text
-  McshCor000002:2842  "29_title of Mcs"  added Mcs'29_title!⇒Mcstitle; Mcstitle !=Mcs'29_title (was !=title-of-Mcs); Mcs'29_title, Mcstitle moved first
-  McshCor000002:2545  "53_Attrbase of Mcsmmn"  added Mcsmmn'53_Attrbase!⇒Mcsmmnbase; Mcsmmnbase !=Mcsmmn'53_Attrbase (was !=Attrbase-of--Mcs-main-mind-name); Mcsmmn'53_Attrbase, Mcsmmnbase moved first
-  McshCor000002:2521  "50_derived-name of Mcsmmn"  added Mcsmmn'50_derived_name!⇒McsmmnDerived; McsmmnDerived !=Mcsmmn'50_derived_name (was !=derived-name--of--Mcs-main-name); Mcsmmn'50_derived_name, McsmmnDerived moved first
-  McshCor000002:2359  "52_WHOLE of Mcsname"  added Mcsname'52_WHOLE; added Mcsname'WHOLE
-  McshCor000002:2345  "51_original-name of Mcsname"  added Mcsname'51_original_name!⇒Mcs_original_name; Mcs_original_name !=Mcsname'51_original_name (was !=original-name--of-Mcs-name); Mcsname'51_original_name, Mcs_original_name moved first
-  McshCor000002:2308  "50_derived-name of Mcsname"  added Mcsname'50_derived_name!⇒Mcs_derived_name; Mcs_derived_name !=Mcsname'50_derived_name (was !=derived-name--of--Mcs-name); Mcsname'50_derived_name, Mcs_derived_name moved first
-  McshCor000002:1791  "40_name-notation of Mcsname"  added Mcsname'40_name_notation!⇒Mcsnotn; Mcsnotn !=Mcsname'40_name_notation (was !=name-notation--of-Mcs); Mcsname'40_name_notation, Mcsnotn moved first
-  McshCor000002:1347  "50_generic-chain of McsattGeneric"  added McsattGeneric'50_generic_chain!⇒Mcsgnch; Mcsgnch !=McsattGeneric'50_generic_chain (was !=generic-chain--Mcsattr); McsattGeneric'50_generic_chain, Mcsgnch moved first
-  McshCor000002:644  "49_relation of McsattPart"  renamed McsattPart'24_relation → McsattPart'49_relation
-  McshCor000002:327  "50_complement-of-att of McsattDivision"  added McsattDivision'50_complement_of_att!⇒Mcs_complement; Mcs_complement !=McsattDivision'50_complement_of_att
-  McshCor000002:148  "49_relation of Mcsattr"  added Mcsattr'49_relation!⇒RltnMcsThenAttribute; RltnMcsThenAttribute !=Mcsattr'49_relation
+=== TITLENAME-APPLIED (1) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
+  McshLag000003:652  "01_attribute of Mindcnpt"  Mindcnptattr !=Mindcnpt'01_attribute (was !=attribute-of-Mindconcept); Mindcnpt'01_attribute, Mindcnptattr moved first
 
 === INH-TITLEHAND (0) — a-numbered attribute whose title-name needs a-hand
 
@@ -173,10 +52,9 @@ SUMMARY
 
 === INH-GENDUP (0) — a-numbered generic gives the-same NN_ to two attributes: renumber
 
-=== INH-LOCAL (3) — an-attribute in 3+ specifics, not in the-generic: lift it up?
-  doing of techInfo@McshTchInf000002  ×5  McshCor000002:3476 McshTchInf000003:681 McshTchInf000004:68 McshTchInf000007:457 McshTch000005:131
-  evoluting of techInfo@McshTchInf000002  ×5  McshCor000002:3956 McshTchInf000002:1061 McshTchInf000003:767 McshTchInf000004:81 McshTch000005:144
-  doing of Mcsmgr@McshCor000002  ×3  McshCor000002:4400 McshTchInf000008:3101 McshTchInf000009:4702
+=== INH-LOCAL (2) — an-attribute in 3+ specifics, not in the-generic: lift it up?
+  info-resource of model@McshCor000012  ×3  McshCor000012:862 McshCor000012:1444 McshLag000003:939
+  doing of info@McshLag000003  ×3  McshLag000003:374 McshStnlaw000002:1058 McshTchPrgm000002:250
 
 === INFO (401) — how many specifics refine each numbered generic-attribute
     115  ChmcElry'02_atom@McshNtr000007#idChmElratt003
@@ -195,7 +73,7 @@ SUMMARY
      17  societyOgsm'29_language@McshStn000007#idSoctOgsmatt009
      17  society'40_economic_view@McshStn000009#idSocHumnatt007
      16  AgntBkcn'30_blockchain@McshTchInf000016#idDbcdat (joined as 29_)
-     13  entity'01_attribute@McshCor000003#idEntatt
+     14  entity'01_attribute@McshCor000003#idEntatt
      12  food'20_evaluation@McshHlth000013#idFoodHmneval
      11  doing'03_argument@McshCor000004#idDngatt001
      11  Hbsyst'04_organ@McshHlth000002#idSysOgnHmnatt001
@@ -215,6 +93,7 @@ SUMMARY
       6  Mcs'39_manager@McshCor000002#idMcsm
       6  system'08_structure@McshCor000011#idSyssrtr
       6  system'05_node@McshCor000011#idSyspart
+      6  modelSyst'06_structure@McshCor000012#idMdl034srtr
       6  Hnmdlago'07_implementor@McshLag000007#idLHnmdiplr
       6  Cmprlago'04_input@McshTchInf000005#idLCmpript
       6  Cmprlago'05_output@McshTchInf000005#idLCmpropt
@@ -225,7 +104,6 @@ SUMMARY
       6  AgntBkcn'17_evaluation@McshTchInf000016#idDbceval
       5  FctgBraining'03_argument@McshCor000018#idBrngHmnFctarg
       5  FctgEmoting'12_emotion@McshCor000018#idBrngHmnFct004emn
-      5  modelSyst'06_structure@McshCor000012#idMdl034srtr
       5  BodyHumn_product'08_structure@McshOgm000005#idSysMolsHmn004srtr
       5  Prgmlago'15_tool@McshTchInf000006#idLPrgmtool
       5  AgntBkcn'26_statistics@McshTchInf000016#idDbcstat
@@ -318,7 +196,6 @@ SUMMARY
       2  medication'21_indication@McshHlth000014#idMedHmnatt002
       2  Bioinfo'03_archetype@McshNtr000011#idInfBiorfrt
       2  modelSyst'09_mapping_unit@McshCor000012#idMdl034att009
-      2  infoBrain'03_referent@McshLag000003#idInfHmnBrnatt001
       2  Ogsmlago'04_input@McshLag000005#idLOgsminpt
       2  Ogsmlago'05_output@McshLag000005#idLOgsmotpt
       2  Ogsmlago'06_method@McshLag000005#idLOgsmgrmr
@@ -380,7 +257,6 @@ SUMMARY
       1  Mcsattr'49_relation@McshCor000002#idMcsattrln
       1  Mcs'40_notation@McshCor000002#idMcsnttn
       1  Mcsname'40_name-notation@McshCor000002#idMcsattNamcvn
-      1  Mcsname'50_derived-name@McshCor000002#idMcsattNamdrvd
       1  worldview'13_implementor@McshLag000003#idWldvatt001 (joined as 14_)
       1  Dongargt'05_syntax@McshCor000004#idDngstx
       1  BodyNoargt'03_valence@McshCor000003#idEntBodyNvlc
@@ -472,6 +348,8 @@ SUMMARY
       1  Bioinfo'15_medium@McshNtr000011#idInfBioatt004
       1  info'03_referent@McshLag000003#idInfHmnatt001
       1  modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019
+      1  Braininfo'03_referent@McshLag000003#idInfHmnBrnatt001
+      1  preconcept'03_referent@McshLag000003#idInfHmnBrn001Pcptrft
       1  RltnMapping'04_input@McshCor000005#idRlnMpgarch
       1  RltnMapping'05_output@McshCor000005#idRlnMpgmdl
       1  RltnMapping'07_implementor@McshCor000005#idRlnMpgiplr

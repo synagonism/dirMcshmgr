@@ -4,18 +4,6 @@ A-generic is what the-validator reads in a-generic-tree:: (MvrwGstr01/02): a-lin
 Per circle: every concept of it, file:line of its generic-tree::, and its generics inside the-circle.
 
 === TWO — X generic of Y and Y generic of X (4)
-  circle 1
-    McshTchInf000010:907  "Jssut.OBJECT_PM.NO"  has generic: "Jsgnalgo'SEMANTIC-UNIT of Jsgnlago"
-    McshTchInf000010:597  "Jsgnalgo'SEMANTIC-UNIT of Jsgnlago"  has generic: "Jssut.OBJECT_PM.NO"
-  circle 2
-    McshTchInf000010:3337  "Jsn.prototype"  has generic: "Jssut.number (Jsn)"
-    McshTchInf000010:3394  "Jssut.number (Jsn)"  has generic: "Jsn.prototype"
-  circle 3
-    McshTchInf000010:3770  "Jsr.prototype"  has generic: "Jssut.regexp (Jsr)"
-    McshTchInf000010:3843  "Jssut.regexp (Jsr)"  has generic: "Jsr.prototype"
-  circle 4
-    McshHlth000011:2283  "DissHbsystCirculatory.blood"  has generic: "DissHbsystCirculatory.hemophilia"
-    McshHlth000011:2815  "DissHbsystCirculatory.hemophilia"  has generic: "DissHbsystCirculatory.blood"
 
 === LONGER — X → Y → … → X (1)
   circle 1
@@ -27,8 +15,8 @@ Per circle: every concept of it, file:line of its generic-tree::, and its generi
 
 === SELF — X generic of X (3)
   circle 1
-    McshTchInf000012:1551  "Jsndm.CommonJS (Jsndmc)"  has generic: "Jsndm.CommonJS (Jsndmc)"
+      "Jsndm.CommonJS (Jsndmc)"  has generic: "Jsndm.CommonJS (Jsndmc)"
   circle 2
-    McshNtr000007:455  "Mcsh.ChmcElry!=chemical.elementary"  has generic: "Mcsh.ChmcElry!=chemical.elementary"
+      "Mcsh.ChmcElry!=chemical.elementary"  has generic: "Mcsh.ChmcElry!=chemical.elementary"
   circle 3
-    McshHlth000002:3308  "Hborgan.adrenal"  has generic: "Hborgan.adrenal"
+      "Hborgan.adrenal"  has generic: "Hborgan.adrenal"

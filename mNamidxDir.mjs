@@ -24,8 +24,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  *
- * DOING: indexes the-.last.html files of one input-directory (non-recursive)
- *   and uploads changed-files
+ * DOING: indexes the-CHANGED .last.html files of one input-directory (non-recursive)
+ *   and uploads changed-files.
+ *   CHANGED: its sha256 differs from dirManager/oHash.json, which we update after a-successful upload.
  * INPUT: directory
  * OUTPUT:
  * RUN from worldview: node ../dirMcshmgr/mNamidxDir.mjs <dirCor>
@@ -36,10 +37,12 @@ import moFs from 'fs'
 import moPath from 'path'
 import {fNamidx} from './mNamidx.mjs'
 import {fSftp} from './mSftp.mjs'
+import {fChangedFile, fWriteHash} from './mUtil.mjs'
 
 const
   // contains the-versions of mNamidxDir.mjs
   aVersion = [
+    'mNamidxDir.mjs.0-3-0.2026-11-29: only changed files (dirManager/oHash.json)',
     'mNamidxDir.mjs.0-2-0.2026-11-03: ssh-key, no password prompt',
     'mNamidxDir.mjs.0-1-0.2026-10-04: creation'
   ]
@@ -72,7 +75,24 @@ if (aFilename.length === 0) {
   process.exit()
 }
 
-console.log(aFilename.length + ' files to index in: ' + sDir)
+// ONLY the-changed files: same content gives same names, nothing to index or upload
+let {aFileChanged, oHash, oHashNew} = fChangedFile(aFilename)
 
-// fSftp authenticates with the-ssh-key, or asks the-password when there is none
-fNamidx(aFilename, fSftp)
+console.log(aFileChanged.length + ' changed of ' + aFilename.length + ' files in: ' + sDir)
+if (aFileChanged.length === 0) {
+  console.log('NO changed file, exit')
+  process.exit()
+}
+console.log(aFileChanged)
+
+// fSftp authenticates with the-ssh-key, or asks the-password when there is none.
+// we store the-new hashes ONLY after a-successful upload, so a-failed run retries them.
+async function fSftpHash() {
+  if (await fSftp()) {
+    fWriteHash(Object.assign(oHash, oHashNew))
+  } else {
+    console.log('upload FAILED: dirManager/oHash.json NOT updated, re-run the-task')
+  }
+}
+
+fNamidx(aFileChanged, fSftpHash)
