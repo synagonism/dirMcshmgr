@@ -1,14 +1,8 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  createMcsh --code MvrwMain11_line --all dry-run: C:/dirNodews/dirMcsh
+  createMcsh --code MvrwGstr04_vicious_circle --file McshHlth000011 dry-run: C:/dirNodews/dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  4 files to write · MvrwMain11_line: 7 issues · 7 fixed · 0 skipped
+  0 files to write · MvrwGstr04_vicious_circle: 2 issues · 0 fixed · no automatic fix · 0 skipped
   nothing written: add --fix to write
 
-=== MAIN (7) — 
-  McshCor000002:2083  McsnotnExtrainfo: first "Mcsnotn.(!⇒McsnotnExtrainfo", second "McsnotnExtrainfo!=Mcsnotn.("
-  McshCor000002:2099  McsnotnPos: first "Mcsnotn.(!⇒McsnotnPos", second "McsnotnPos!=Mcsnotn.("
-  McshCor000002:2117  McsnotnMainMind: first "Mcsnotn.(!⇒McsnotnMainMind", second "McsnotnMainMind!=Mcsnotn.("
-  McshCor000002:2165  McsnotnTranslation: first "Mcsnotn.(!⇒McsnotnTranslation", second "McsnotnTranslation!=Mcsnotn.("
-  McshCor000010:33  quanto: first "ActgMeasuring'04_abstract_measure!⇒quanto", second "quanto!=ActgMeasuring'04_abstract_measure"
-  McshStn000030:554  Nada: first "national-academy-of-digital-abilites@govgr!⇒Nada", second "Nada!=national-academy-of-digital-abilites@govgr"
-  McshTchInf000009:3661  Mhvmchar: first "character-menu--of-Mcshvm!⇒Mhvmchar", second "Mhvmchar!=character-menu--of-Mcshvm"
+=== NOFIX (1) — no automatic fix for this rule: it needs you
+  McshHlth000011  MvrwGstr04_vicious_circle (2): which generic of the-circle is wrong is a-choice: remove it from the-generic-tree:: by hand

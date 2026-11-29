@@ -1,0 +1,34 @@
+GENERIC VICIOUS-CIRCLES — X generic of Y and Y generic of X — Mcsh worldview C:/dirNodews/dirMcsh — 2026-11-29
+3703 concepts with a-generic-tree:: · 4 circles of 2 · 1 longer circles · 3 concepts generic of themselves
+A-generic is what the-validator reads in a-generic-tree:: (MvrwGstr01/02): a-link, a-name!@file#id, an-X:generic name.
+Per circle: every concept of it, file:line of its generic-tree::, and its generics inside the-circle.
+
+=== TWO — X generic of Y and Y generic of X (4)
+  circle 1
+    McshTchInf000010:907  "Jssut.OBJECT_PM.NO"  has generic: "Jsgnalgo'SEMANTIC-UNIT of Jsgnlago"
+    McshTchInf000010:597  "Jsgnalgo'SEMANTIC-UNIT of Jsgnlago"  has generic: "Jssut.OBJECT_PM.NO"
+  circle 2
+    McshTchInf000010:3337  "Jsn.prototype"  has generic: "Jssut.number (Jsn)"
+    McshTchInf000010:3394  "Jssut.number (Jsn)"  has generic: "Jsn.prototype"
+  circle 3
+    McshTchInf000010:3770  "Jsr.prototype"  has generic: "Jssut.regexp (Jsr)"
+    McshTchInf000010:3843  "Jssut.regexp (Jsr)"  has generic: "Jsr.prototype"
+  circle 4
+    McshHlth000011:2283  "DissHbsystCirculatory.blood"  has generic: "DissHbsystCirculatory.hemophilia"
+    McshHlth000011:2815  "DissHbsystCirculatory.hemophilia"  has generic: "DissHbsystCirculatory.blood"
+
+=== LONGER — X → Y → … → X (1)
+  circle 1
+    McshTchInf000010:2528  "Jssut.function (Jsf)"  has generic: "most_generic_object_ of Jsapi(Object.prototype)"
+    McshTchInf000010:2708  "Jsf.CONSTRUCTOR"  has generic: "Jsbrsut.FUNCTION (Jsbrf)"
+    McshTchInf000010:4554  "most_generic_object_ of Jsapi(Object.prototype)"  has generic: "Jssut.object (Jso)"
+    McshTchInf000010:3621  "Jssut.object (Jso)"  has generic: "most_generic_object_ of Jsapi(Object.prototype)", "Jsf.CONSTRUCTOR"
+    McshTchInf000011:395  "Jsbrsut.FUNCTION (Jsbrf)"  has generic: "Jssut.function (Jsf)"
+
+=== SELF — X generic of X (3)
+  circle 1
+    McshTchInf000012:1551  "Jsndm.CommonJS (Jsndmc)"  has generic: "Jsndm.CommonJS (Jsndmc)"
+  circle 2
+    McshNtr000007:455  "Mcsh.ChmcElry!=chemical.elementary"  has generic: "Mcsh.ChmcElry!=chemical.elementary"
+  circle 3
+    McshHlth000002:3308  "Hborgan.adrenal"  has generic: "Hborgan.adrenal"

@@ -122,6 +122,7 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-48-0.2026-11-29: --code MvrwGstr04_vicious_circle: NOFIX, a-choice by hand',
     'createMcsh.mjs.0-47-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr); reads the-new messages of structuralMcsh 0-86-0',
     'createMcsh.mjs.0-46-0.2026-11-28: the-!@ items are-written "G.S!@File.last.html#id" (was "!@File#id"); an-item already there in either form is-not added',
     'createMcsh.mjs.0-45-0.2026-11-19: --auto (validate-file fix) runs the-MvrwGstr03 fix too, and it passes --fix-num to inheritMcsh: WRONGNUM, OWNNUM renumbered',
@@ -1327,6 +1328,7 @@ const ooFixCode = {
   MvrwSect02_description_empty: { sKind: 'none', sWhy: 'an-empty description:: needs its text: write it by hand' },
   MvrwGstr01_gnsp_then_spgn: { sKind: 'gstr01', sWhy: 'which generic-chain the-specific belongs to is a-choice: add it to its generic-tree:: by hand' },
   MvrwGstr02_spgn_then_gnsp: { sKind: 'gstr02', sWhy: 'its generic is not a-generic-tree:: name (X:generic) or not found: add it by hand' },
+  MvrwGstr04_vicious_circle: { sKind: 'none', sWhy: 'which generic of the-circle is wrong is a-choice: remove it from the-generic-tree:: by hand' },
   MvrwGstr03_inherited_attr: { sKind: 'inherit', sWhy: 'left by hand: own numbering, NN taken, a-title that is NOT a-name, no name::' }
 };
 

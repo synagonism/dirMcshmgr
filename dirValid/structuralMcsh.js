@@ -78,6 +78,8 @@
  *  MvrwGstr03_inherited_attr inherited-attributes are numbered-attributes; own attributes are numbered
  *             AFTER the-last number of the-inherited-attr-chain; a-chain-attribute can change its name
  *             but not its number; the-title "NN_x of M" is the-descriptive-name "M'NN_x" (inheritMcsh.mjs)
+ *  MvrwGstr04_vicious_circle a-concept is its own generic through its generic-trees: X generic of Y and
+ *             Y generic of X, X → Y → … → X, or X generic of X (a-generic as MvrwGstr01/02 read it)
  *
  *  MvrwMisc01_date  dates not in {YYYY-MM-DD} format
  */
@@ -88,6 +90,8 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-88-0.2026-11-29: MvrwGstr04_vicious_circle: a-concept is NOT its own generic through its generic-trees',
+    'structuralMcsh.js.0-87-0.2026-11-29: fGstrIndex exported (the-report of generic vicious-circles)',
     'structuralMcsh.js.0-86-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
     'structuralMcsh.js.0-85-0.2026-11-29: sNameMainFrml → sNameMainMindFrml (parser 0-8-0)',
     'structuralMcsh.js.0-84-0.2026-11-28: an-item link "name!@File.last.html#id" (written form) is-read as "name!@File#id"',
@@ -209,6 +213,7 @@ const aCodeMcsh = [
   'MvrwGstr01_gnsp_then_spgn',
   'MvrwGstr02_spgn_then_gnsp',
   'MvrwGstr03_inherited_attr',
+  'MvrwGstr04_vicious_circle',
   'MvrwId01_char',
   'MvrwId02_suffix_dong',
   'MvrwId04_suffix_eval',
@@ -1573,6 +1578,91 @@ function fCheckInheritAttr(aoCnptFile, sPathDir) {
     .map(oI => fIssue('WARN', 'MvrwGstr03_inherited_attr', oI.sNameShort + '.last.html', null, oI.sMessage, oI.nLine));
 }
 
+// 🔶 [MvrwGstr04_vicious_circle] vicious_circle: the-generics of a-concept (its generic-tree::, as
+//   MvrwGstr01/02 read it: a-link, a-name!@file#id, an-X:generic name) never lead back to it:
+//   NOT X generic of Y and Y generic of X, NOT X → Y → … → X, NOT X generic of X.
+//   Every concept of a-circle is-reported, on the-line of its generic-tree::, with the-circle from it.
+//   It sees the-circles inside the-files it checks (a-whole worldview run sees them all).
+function fCheckGstrCircle(aoCnptFile) {
+  const aoIssue = [];
+  const { ooFile, fKey, fGntr, fGenerics } = fGstrIndex(aoCnptFile);
+  // the-concepts with a-generic-tree:: and their generics
+  const oMapGeneric = new Map();
+  for (const [sFile, oF] of Object.entries(ooFile)) {
+    for (const [sId, oP] of Object.entries(oF.ooPara)) {
+      if (oP.sNameTitle !== 'generic-tree') continue;
+      const sB = sId.replace(/gntr$/, '');
+      const sKey = oF.ooSect[sB] ? fKey(sFile, sB) : fKey(sFile, sId);
+      if (sKey && !oMapGeneric.has(sKey)) oMapGeneric.set(sKey, [...(fGenerics(sKey)?.oSetKey ?? [])]);
+    }
+  }
+  // the-circles: the-strongly-connected components (Tarjan, without recursion) of 2+ concepts, or X generic of X
+  const oMapIndex = new Map(), oMapLow = new Map(), oSetOnStack = new Set(), aStack = [], aaComp = [];
+  let nIndex = 0;
+  for (const sStart of oMapGeneric.keys()) {
+    if (oMapIndex.has(sStart)) continue;
+    const aoWork = [{ sV: sStart, nNext: 0 }];
+    oMapIndex.set(sStart, nIndex); oMapLow.set(sStart, nIndex++); aStack.push(sStart); oSetOnStack.add(sStart);
+    while (aoWork.length) {
+      const oTop = aoWork[aoWork.length - 1];
+      const aG = oMapGeneric.get(oTop.sV) ?? [];
+      if (oTop.nNext < aG.length) {
+        const sW = aG[oTop.nNext++];
+        if (!oMapIndex.has(sW)) {
+          oMapIndex.set(sW, nIndex); oMapLow.set(sW, nIndex++); aStack.push(sW); oSetOnStack.add(sW);
+          aoWork.push({ sV: sW, nNext: 0 });
+        } else if (oSetOnStack.has(sW)) oMapLow.set(oTop.sV, Math.min(oMapLow.get(oTop.sV), oMapIndex.get(sW)));
+        continue;
+      }
+      aoWork.pop();
+      if (aoWork.length) {
+        const sParent = aoWork[aoWork.length - 1].sV;
+        oMapLow.set(sParent, Math.min(oMapLow.get(sParent), oMapLow.get(oTop.sV)));
+      }
+      if (oMapLow.get(oTop.sV) !== oMapIndex.get(oTop.sV)) continue;
+      const aComp = [];
+      let sW;
+      do { sW = aStack.pop(); oSetOnStack.delete(sW); aComp.push(sW); } while (sW !== oTop.sV);
+      if (aComp.length > 1 || aG.includes(oTop.sV)) aaComp.push(aComp);
+    }
+  }
+  // a-concept's title
+  const fTitle = sKey => {
+    const [sFile, sId] = sKey.split('#');
+    const oF = ooFile[sFile];
+    const sTitle = sId ? (oF?.ooSect[sId]?.sNameTitle ?? sId) : (oF?.oCnptFile.sNameTitle ?? sFile);
+    return fStripTags(String(sTitle)).replace(/\s+/g, ' ').trim();
+  };
+  for (const aComp of aaComp) {
+    const oSetComp = new Set(aComp);
+    for (const sKey of aComp) {
+      // the-shortest way back to sKey through its generics inside the-circle
+      const oMapFrom = new Map([[sKey, null]]);
+      let aLevel = [sKey], sLast = null;
+      while (aLevel.length && !sLast) {
+        const aNext = [];
+        for (const sV of aLevel) for (const sG of oMapGeneric.get(sV) ?? []) {
+          if (!oSetComp.has(sG)) continue;
+          if (sG === sKey) { sLast = sV; break; }
+          if (!oMapFrom.has(sG)) { oMapFrom.set(sG, sV); aNext.push(sG); }
+        }
+        aLevel = aNext;
+      }
+      const aWay = [];
+      for (let sV = sLast; sV !== null && sV !== undefined; sV = oMapFrom.get(sV)) aWay.unshift(sV);
+      const [sFile, sId] = sKey.split('#');
+      const oF = ooFile[sFile];
+      const oG = fGntr(sKey);
+      const nLine = oG ? oF.oCnptFile.oMapIdLine.get(oG.oP.sNameId) ?? null : null;
+      const sWay = [...aWay, sKey].map(sK => `"${fTitle(sK)}"`).join(' → ');
+      aoIssue.push(fIssue('WARN', 'MvrwGstr04_vicious_circle', oF.oCnptFile.sNameFile, sId ? oF.ooSect[sId] ?? null : null,
+        `vicious_circle: "${fTitle(sKey)}" is a-generic of itself through its generic-trees: ${sWay} ` +
+        `(the-arrow: "has generic")`, nLine));
+    }
+  }
+  return aoIssue;
+}
+
 function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
   const aoAll = [];
   // bQuietIn: no progress-lines, for reportMcsh.mjs which prints its own report
@@ -1602,6 +1692,7 @@ function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
     { aCode: ['MvrwGstr01_gnsp_then_spgn'], sLabel: '   MvrwGstr01_gnsp_then_spgn gnsp_then_spgn... ', fCheck: () => fCheckGstrSpecificGeneric(aoCnptFile) },
     { aCode: ['MvrwGstr02_spgn_then_gnsp'], sLabel: '   MvrwGstr02_spgn_then_gnsp spgn_then_gnsp... ', fCheck: () => fCheckGstrGenericSpecific(aoCnptFile) },
     { aCode: ['MvrwGstr03_inherited_attr'], sLabel: '   MvrwGstr03_inherited_attr inherited_attr... ', fCheck: () => fCheckInheritAttr(aoCnptFile, sPathDir) },
+    { aCode: ['MvrwGstr04_vicious_circle'], sLabel: '   MvrwGstr04_vicious_circle vicious_circle... ', fCheck: () => fCheckGstrCircle(aoCnptFile) },
     { aCode: ['MvrwMain01_Attrbase'], sLabel: '   MvrwMain01_Attrbase Main-names Attrbase... ', fCheck: () => fCheckMainNameAttrbaseBegin(aoCnptFile) },
     { aCode: ['MvrwMain02_evolg'], sLabel: '   MvrwMain02_evolg Main-names evolg_evoluting... ', fCheck: () => fCheckMainNameEvolg(aoCnptFile) },
     { aCode: ['MvrwMain03_eval'], sLabel: '   MvrwMain03_eval Main-names evaln_evaluation, evalg_evaluating... ', fCheck: () => fCheckMainNameEvalg(aoCnptFile) },
@@ -1630,5 +1721,6 @@ export {
   fCodeFull,      // validatorMcsh, reportMcsh, createMcsh: --code MvrwId13 = MvrwId13_suffix_srtr
   aCodeMcsh,      // reportMcsh.mjs lists them
   fFormalMvrwName01,   // createMcsh.mjs fixes MvrwName01_formal with it
-  fBuildMapName   // dupMcsh.mjs reports the-duplicate-names from this map
+  fBuildMapName,  // dupMcsh.mjs reports the-duplicate-names from this map
+  fGstrIndex      // the-generic-tree index of the-worldview (MvrwGstr01/02), for reports: vicious circles
 }
