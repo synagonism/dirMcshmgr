@@ -214,7 +214,7 @@ function fActivate(context) {
       } else if (oTrig.sWord === 'attributeChain' || oTrig.sWord === 'attribute') {
         // X'attributeChain (and the-head of generic-tree::): own + inherited per generic up to entity;
         // X'attribute (and X'NN_last of name::): the-numbered ones 01, 02, .., then the-others
-        const aBody = omRelInsert.fAttrChain(sRoot, oTrig.sMmn, oTrig.sWord === 'attribute', fPageText);
+        const aBody = omRelInsert.fAttrChain(sRoot, oTrig.sFmmn, oTrig.sWord === 'attribute', fPageText);
         aLine = ['---'].concat(aBody.length ? aBody : ['* ?? (no finding)']).map(s => sIndent + '<br>' + s);
       } else if (sGeneric) {
         // '* X:generic,' is a-generic: insert the-generics of its generic-tree;
@@ -640,7 +640,8 @@ function fCreateProvider(context) {
         oEdit = { s: oPara.nAt, e: oPara.nAt, text: oPara.sInsert };
       } else if (msg.op === 'tree') {
         // the-automatic place in the-clicked line's concept (omModel.fBuildTree)
-        const oTree = omModel.fBuildTree(sText, nOff, msg.sKind, fDateToday(), true);
+        const oTree = omModel.fBuildTree(sText, nOff, msg.sKind, fDateToday(), true,
+          path.basename(oActiveDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
         if (oTree.sWhy) { fStatus(oTree.sWhy); return 'none'; }
         if (oTree.nAtExist != null) {
           const sIdExist = (sText.slice(oTree.nAtExist).match(/id="([^"]+)"/) || [])[1];
@@ -1173,7 +1174,7 @@ function fBuildShell(webview, url) {
               </div>
               <div class="clsItem clsHasSub">sect<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
-                  <div class="clsItem" title="the GENERIC-SPECIFIC-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeGenSpe">tree-gen-spe<span class="clsKbd">CA+P T G</span></div>
+                  <div class="clsItem" title="the GENERIC-SPECIFIC-TREE section of the clicked line's concept, at its place; a specific Gen.spe: its whole Gen in its generic-tree, before ...entity:generic" data-cmd="cmdInsertTreeGenSpe">tree-gen-spe<span class="clsKbd">CA+P T G</span></div>
                   <div class="clsItem" title="the WHOLE-PART-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeWholePart">tree-whole-part<span class="clsKbd">CA+P T W</span></div>
                   <div class="clsItem" title="the PARENT-CHILD-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeParentChild">tree-parent-child<span class="clsKbd">CA+P T P</span></div>
                   <div class="clsItem" title="the DOING section of the clicked line's concept: after its info-resource, before its evoluting" data-cmd="cmdInsertDoing">doing<span class="clsKbd">CA+P T D</span></div>
@@ -1196,7 +1197,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem" title="the numbered attribute gets another number, the others shift, its specifics follow" data-cmd="cmdInhRenumber">renumber<span class="clsKbd">CA+P I N R</span></div>
               <div class="clsItem" title="the own attributes of the concept get their numbers after the chain" data-cmd="cmdInhNumberOwn">number-own<span class="clsKbd">CA+P I N W</span></div>
               <div class="clsItem" title="the inherited attributes of the concept get the numbers of their generic" data-cmd="cmdInhNumberGen">number-from-generic<span class="clsKbd">CA+P I N F</span></div>
-              <div class="clsItem" title="the name Mmn'NN_last of the concept" data-cmd="cmdInhLast">last-update<span class="clsKbd">CA+P I N L</span></div>
+              <div class="clsItem" title="the name Fmmn'NN_last of the concept" data-cmd="cmdInhLast">last-update<span class="clsKbd">CA+P I N L</span></div>
               <div class="clsItem" title="the numbers of the concept without duplicates or gaps, its names as its titles, its sections in number order, its NN_last (the specifics follow)" data-cmd="cmdInhReorder">reorder<span class="clsKbd">CA+P I N O</span></div>
               <div class="clsSep"></div>
               <div class="clsItem" title="the attribute is copied to a generic as NN_x of G; this one is numbered NN_" data-cmd="cmdInhGeneralize">generalize<span class="clsKbd">CA+P I D G</span></div>
@@ -1975,7 +1976,8 @@ async function fInsertTree(sKindIn) {
   if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
   const oDoc = oEd.document;
   const nOffLine = oDoc.offsetAt(new vscode.Position(oEd.selection.active.line, 0));
-  const oTree = omModel.fBuildTree(oDoc.getText(), nOffLine, sKindIn, fDateToday(), false);
+  const oTree = omModel.fBuildTree(oDoc.getText(), nOffLine, sKindIn, fDateToday(), false,
+    path.basename(oDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
   if (oTree.sWhy) return vscode.window.setStatusBarMessage('Mcs: ' + oTree.sWhy, 6000);
   const fGo = (nIn) => {
     const oPos = oDoc.positionAt(nIn);
@@ -2203,7 +2205,7 @@ const ooInhOp = {
  * DOING: edit/inheritance/… on the-section at nOffIn of oDocIn (the-cursor of a-source tab, the-clicked line
  *   of the-visual editor), by dirValid/inheritEdit.mjs (it reads the-whole worldview):
  *   - number: renumber (the-number asked: a-move), number-own, number-generic (from the-generic), last
- *     (Mmn'NN_last), reorder: the-specifics follow a-moved number;
+ *     (Fmmn'NN_last), reorder: the-specifics follow a-moved number;
  *   - do: generalize (copy to a-generic), specialize (an-inherited attribute chosen, written here),
  *     delete-empty, rename (the-word asked: here and in the-specifics);
  *   - go: go-generic, go-specific, show (list-inherited): a-choice goes to it.

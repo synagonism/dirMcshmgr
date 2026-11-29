@@ -93,7 +93,7 @@
  *   a-space | hyphen gets "_" in place (X'a-b → X'a_b); an-old spelling "X'a-b!⇒X'a_b" and a-doubled
  *   line are deleted. It SKIPS a-main-name (a "!⇒" target): --mainname renames those.
  *
- *   --code MvrwMain11_line: the-Mmn M goes on the-first line of its name::: "M," | "D!⇒M," then "M!=D,"
+ *   --code MvrwMain11_line: the-Fmmn M goes on the-first line of its name::: "M," | "D!⇒M," then "M!=D,"
  *   ("D!⇒M," is written when missing); the-other lines keep their order.
  *
  *   --name: the-fix of MvrwSect03_name_miss: a-section without name:: gets a-name::-para with
@@ -122,6 +122,7 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-47-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr); reads the-new messages of structuralMcsh 0-86-0',
     'createMcsh.mjs.0-46-0.2026-11-28: the-!@ items are-written "G.S!@File.last.html#id" (was "!@File#id"); an-item already there in either form is-not added',
     'createMcsh.mjs.0-45-0.2026-11-19: --auto (validate-file fix) runs the-MvrwGstr03 fix too, and it passes --fix-num to inheritMcsh: WRONGNUM, OWNNUM renumbered',
     'createMcsh.mjs.0-44-0.2026-11-18: link fixes parse the-other files for their ids only; --auto also runs the-rule fixes of MvrwId01..12, Hvre05/06, MvrwMain01..07, MvrwName01, MvrwSect04, MvrwMisc01, MvrwMain11 (steps code:<rule>)',
@@ -1763,7 +1764,7 @@ function fPlanAttrbase(sRawIn, sNameShortIn, aoIssueIn) {
  *   a) title "X'y" (X any, y without ".")       → "y of M" (an-attribute)
  *   b) title "X.y", X a-name of M ("X!⇒M,")     → "M.y" (a-specific); "X.EVOLUTING" → "evoluting of M"
  *   c) title "x of X", X a-name of M             → "x of M"
- *   then its formal name M'x | M.y goes first in its name:: (a-pointer "!⇒Mmn" when the-section has a-main-name;
+ *   then its formal name M'x | M.y goes first in its name:: (a-pointer "!⇒Fmmn" when the-section has a-main-name;
  *   a-new name:: right after the-heading when it has none). The-"(…)" "{…}" "<a" tail of a-title is kept.
  *   SKIPPED, a-decision by hand: a-title "of X" with X another concept (the-section may belong elsewhere),
  *   an-attribute name M'x where the-title says specific M.x (or the-reverse), other title forms.
@@ -1830,7 +1831,7 @@ function fPlanAttribute(sRawIn, sNameShortIn, aoIssueIn) {
 }
 
 /**
- * DOING: MvrwMain11_line: the-Mmn M goes on the-FIRST line of its name::-para:
+ * DOING: MvrwMain11_line: the-Fmmn M goes on the-FIRST line of its name::-para:
  *   a) "M," (no descriptive-name): its line moves first;
  *   b) "M!=D,": the-line "D!⇒M," moves first (it is written when missing) and the-M line second.
  *   The-other lines keep their order. SKIPPED: a-message not understood, a-line not found.
@@ -1843,50 +1844,50 @@ function fPlanMainLine(sRawIn, sNameShortIn, aoIssueIn) {
   const oSetPara = new Set();
   for (const oIssue of aoIssueIn) {
     const sLoc = `${sNameShortIn}:${oIssue.nLine ?? '?'}`;
-    const aMsg = /^line: the-Mmn "(.+?)" is NOT on the-first name-line \(now: .*\): the-first name-line is "(.+?)"(?:, the-second "(.+?)")?$/.exec(oIssue.sMessage ?? '');
+    const aMsg = /^line: the-Fmmn "(.+?)" is NOT on the-first name-line \(now: .*\): the-first name-line is "(.+?)"(?:, the-second "(.+?)")?$/.exec(oIssue.sMessage ?? '');
     if (!aMsg) { aoNote.push(`SKIP   ${sLoc}  MvrwMain11_line: message not understood`); continue; }
-    const [, sMmn, sFirst, sSecond] = aMsg;
+    const [, sFmmn, sFirst, sSecond] = aMsg;
     const nL = (oIssue.nLine ?? 0) - 1;
     // the-name-lines of its para
     let nOpen = nL; while (nOpen > 0 && !/name::/.test(aLine[nOpen])) nOpen--;
     let nClose = nL; while (nClose < aLine.length - 1 && !aLine[nClose].includes('</p>')) nClose++;
-    if (nL < 0 || !/name::/.test(aLine[nOpen] ?? '') || oSetPara.has(nOpen)) { aoNote.push(`SKIP   ${sLoc}  ${sMmn}: its name::-para not found`); continue; }
+    if (nL < 0 || !/name::/.test(aLine[nOpen] ?? '') || oSetPara.has(nOpen)) { aoNote.push(`SKIP   ${sLoc}  ${sFmmn}: its name::-para not found`); continue; }
     const aoName = [];
     for (let nN = nOpen; nN <= nClose; nN++) {
       const aM = rLineName.exec(aLine[nN].replace(/^.*?name::/, ''));
       if (aM) aoName.push({ nN, sIndent: aM[1], sLago: aM[2], sBody: aM[3].trim() });
     }
-    if (!aoName.length) { aoNote.push(`SKIP   ${sLoc}  ${sMmn}: no name-line`); continue; }
+    if (!aoName.length) { aoNote.push(`SKIP   ${sLoc}  ${sFmmn}: no name-line`); continue; }
     const nFirst = aoName[0].nN;
-    if (nFirst === nOpen) { aoNote.push(`SKIP   ${sLoc}  ${sMmn}: a-name-line on the-name:: line itself: by hand`); continue; }
+    if (nFirst === nOpen) { aoNote.push(`SKIP   ${sLoc}  ${sFmmn}: a-name-line on the-name:: line itself: by hand`); continue; }
     // the-M line: its body is M, or starts "M!" without "!⇒"
-    const fIsMmn = o => o.sBody.split('!')[0].trim() === sMmn && !/!⇒/.test(o.sBody);
-    const oMmn = aoName.find(fIsMmn);
-    if (!oMmn) { aoNote.push(`SKIP   ${sLoc}  ${sMmn}: its line not found`); continue; }
+    const fIsFmmn = o => o.sBody.split('!')[0].trim() === sFmmn && !/!⇒/.test(o.sBody);
+    const oFmmn = aoName.find(fIsFmmn);
+    if (!oFmmn) { aoNote.push(`SKIP   ${sLoc}  ${sFmmn}: its line not found`); continue; }
     const aMove = [];   // the-new first lines, as text
-    const oSetDel = new Set([oMmn.nN]);
+    const oSetDel = new Set([oFmmn.nN]);
     if (!sSecond) {
-      aMove.push(aLine[oMmn.nN]);
+      aMove.push(aLine[oFmmn.nN]);
     } else {
-      const sCr = /\r$/.test(aLine[oMmn.nN]) ? '\r' : '';
+      const sCr = /\r$/.test(aLine[oFmmn.nN]) ? '\r' : '';
       // a-formal D (X'y, X.y …) as a-name gets "_" for space | hyphen (MvrwName01_formal), in "M!=D" too
-      const sDesc = sFirst.slice(0, -('!⇒' + sMmn).length);
+      const sDesc = sFirst.slice(0, -('!⇒' + sFmmn).length);
       const sDescNew = /['.:;\/]/.test(sDesc.replace(/\{[^}]*\}|\([^)]*\)/g, '')) ? fFormalMvrwName01(sDesc) : sDesc;
       // its line "D!⇒M" (or "D," that gets "!⇒M"), else a-new one
-      const oDesc = aoName.find(o => o.sBody === `${sDescNew}!⇒${sMmn}`)
-        ?? aoName.find(o => o.sBody === sDescNew && o !== oMmn);
+      const oDesc = aoName.find(o => o.sBody === `${sDescNew}!⇒${sFmmn}`)
+        ?? aoName.find(o => o.sBody === sDescNew && o !== oFmmn);
       if (oDesc) {
-        aMove.push(oDesc.sBody === sDescNew ? aLine[oDesc.nN].replace(`.${sDescNew},`, () => `.${sDescNew}!⇒${sMmn},`) : aLine[oDesc.nN]);
+        aMove.push(oDesc.sBody === sDescNew ? aLine[oDesc.nN].replace(`.${sDescNew},`, () => `.${sDescNew}!⇒${sFmmn},`) : aLine[oDesc.nN]);
         oSetDel.add(oDesc.nN);
-      } else aMove.push(`${aoName[0].sIndent}<br>* ${oMmn.sLago}.${sDescNew}!⇒${sMmn},${sCr}`);
-      aMove.push(aLine[oMmn.nN].replace(`!=${sDesc}`, () => `!=${sDescNew}`));
+      } else aMove.push(`${aoName[0].sIndent}<br>* ${oFmmn.sLago}.${sDescNew}!⇒${sFmmn},${sCr}`);
+      aMove.push(aLine[oFmmn.nN].replace(`!=${sDesc}`, () => `!=${sDescNew}`));
     }
     const nLast = Math.max(...oSetDel);
     const aBlock = [];
     for (let nN = nFirst; nN <= nLast; nN++) if (!oSetDel.has(nN)) aBlock.push(aLine[nN]);
     aoEdit.push({ nAt: nFirst, nDel: nLast - nFirst + 1, aIns: [...aMove, ...aBlock] });
     oSetPara.add(nOpen);
-    aoNote.push(`MAIN   ${sNameShortIn}:${nFirst + 1}  ${sMmn}: first "${sFirst}"${sSecond ? `, second "${sSecond}"` : ''}`);
+    aoNote.push(`MAIN   ${sNameShortIn}:${nFirst + 1}  ${sFmmn}: first "${sFirst}"${sSecond ? `, second "${sSecond}"` : ''}`);
   }
   return { aoEdit, aoNote, sRawNew: fApplyEdit(aLine, aoEdit) };
 }
@@ -2468,7 +2469,7 @@ async function fMain() {
       for (const [sKey, sLoc] of oMapMainFirst) {
         const [sLago, sMain] = sKey.split('|');
         const sMainNew = sMain.replace(/-/g, '_');
-        // an-Mmn starts with an-English letter | digit: όγδοος-η-ο is NOT όγδοος_η_ο, by hand
+        // an-Fmmn starts with an-English letter | digit: όγδοος-η-ο is NOT όγδοος_η_ο, by hand
         if (!/^[A-Za-z0-9]/.test(sMainNew)) {
           aLineOut.push(`SKIP   ${sLoc}  Mcsh${sLago}.${sMain}: not an-English main-name, give an-English one or none, by hand`);
           oCount.SKIP = (oCount.SKIP ?? 0) + 1;

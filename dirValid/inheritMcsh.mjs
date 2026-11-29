@@ -38,7 +38,7 @@
  * OUTPUT: the-report in dirValid/inheritMcsh.txt, overwritten on every run;
  *   with --fix it writes the-NN_ of INH-NONUM into the-h-titles, when the-NN is free.
  * RUN:
- *   node dirValid/inheritMcsh.mjs <sNameDir> [--fix] [--delete-empty] [--fix-order] [--fix-name] [--fix-last] [--fix-num] [--sub Mmn] [--chain Mmn] [--file McshDir000000] [--local 3]
+ *   node dirValid/inheritMcsh.mjs <sNameDir> [--fix] [--delete-empty] [--fix-order] [--fix-name] [--fix-last] [--fix-num] [--sub Fmmn] [--chain Fmmn] [--file McshDir000000] [--local 3]
  */
 
 import moFs from 'fs'
@@ -51,6 +51,7 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-27-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
     'inheritMcsh.mjs.0-26-0.2026-11-28: a-text-reference is-read "!@File.last.html#id" (written form) and "!@File#id" (short)',
     'inheritMcsh.mjs.0-25-2.2026-11-26: a-link-stub has as attr-keys the-names Whole\'word of its target (Hnmdlogo\'user at Hnmdimpler: 22_implementor IS the-inherited user); INH-LAST: an-attribute with its own attributes is a-generic too',
     'inheritMcsh.mjs.0-25-1.2026-11-26: INH-EMPTY: NOT an-attribute of a-join with another number than its generic\'s (it says its number)',
@@ -687,8 +688,8 @@ function fCheck(aoFileIn, nLocalMinIn) {
       }
     }
   }
-  // INH-LAST: a-generic has the-name "Mmn'NN_last": NN the-last number of its chain and of its own
-  //   attributes, so its specifics number their own attributes from NN+1 (a-search of "Mmn'" shows it)
+  // INH-LAST: a-generic has the-name "Fmmn'NN_last": NN the-last number of its chain and of its own
+  //   attributes, so its specifics number their own attributes from NN+1 (a-search of "Fmmn'" shows it)
   const oSetGen = new Set();
   for (const oNode of aoNodeAll) for (const oGen of oNode.aoGeneric) oSetGen.add(oGen);
   for (const oGen of oSetGen) {
@@ -1223,7 +1224,7 @@ function fApplyTitleName(aoPlanIn) {
 }
 
 /**
- * DOING: INH-LAST: it writes the-name "Mmn'NN_last," as the-last English name of a-generic's name::
+ * DOING: INH-LAST: it writes the-name "Fmmn'NN_last," as the-last English name of a-generic's name::
  *   (an-old "X'NN_last" line is deleted). A-generic without name:: is skipped.
  * OUTPUT: the-number of paragraphs changed.
  */
@@ -1278,21 +1279,21 @@ function fMain() {
     console.log('inheritMcsh.mjs - it checks the-inheritance of attributes from generic to specific concepts');
     console.log('  ' + aVersion[0]);
     console.log('');
-    console.log('USAGE: node dirValid/inheritMcsh.mjs <sNameDir> [--fix] [--delete-empty] [--fix-order] [--fix-name] [--fix-last] [--fix-num] [--sub Mmn] [--chain Mmn] [--file McshDir000000] [--local 3]');
+    console.log('USAGE: node dirValid/inheritMcsh.mjs <sNameDir> [--fix] [--delete-empty] [--fix-order] [--fix-name] [--fix-last] [--fix-num] [--sub Fmmn] [--chain Fmmn] [--file McshDir000000] [--local 3]');
     console.log('  sNameDir     the-path of the-dirMcsh-worldview');
     console.log('  --fix        writes the-NN_ of INH-NONUM into the-h-titles, when the-NN is free');
     console.log('  --delete-empty  deletes the-INH-EMPTY sections: NOT linked, English names only');
     console.log('  --fix-order  puts the-attribute-sections of INH-ORDER specifics in NN order');
     console.log("  --fix-name   writes the-title X'NN_attr of a-numbered attribute as its name (INH-TITLENAME)");
-    console.log("  --fix-last   writes only the-name Mmn'NN_last of every generic (INH-LAST); --fix writes it too");
+    console.log("  --fix-last   writes only the-name Fmmn'NN_last of every generic (INH-LAST); --fix writes it too");
     console.log('  --fix-nonum  numbers ONLY INH-NONUM: an-inherited attribute gets the-NN_ of its generic');
     console.log('  --fix-num    renumbers INH-WRONGNUM (the-number of the-chain) and INH-OWNNUM (after the-chain)');
-    console.log('  --sub Mmn    report and fix ONLY concept Mmn, its specifics down the-tree and their attributes');
-    console.log('  --concept Mmn  report and fix ONLY concept Mmn and its attributes; with --fix-num an-attribute');
+    console.log('  --sub Fmmn    report and fix ONLY concept Fmmn, its specifics down the-tree and their attributes');
+    console.log('  --concept Fmmn  report and fix ONLY concept Fmmn and its attributes; with --fix-num an-attribute');
     console.log('               that had the-old number of a-renumbered one follows it (anywhere)');
     console.log('  --file       report (and fix) one file only, given as McshDir000000');
     console.log('  --local      the-min count of specifics for INH-LOCAL (default 3)');
-    console.log('  --chain Mmn  ONLY the-inheritance-chain of a-concept, per generic per number (Hmmdlago,');
+    console.log('  --chain Fmmn  ONLY the-inheritance-chain of a-concept, per generic per number (Hmmdlago,');
     console.log('               RltnMapping or McshCor000005#idX), into dirValid/inheritChain.txt; NO fix');
     console.log('  --url        the-base of its links (default http://localhost/dirMcsh/)');
     console.log('  OUTPUT: dirValid/inheritMcsh.txt, overwritten on every run');
@@ -1313,7 +1314,7 @@ function fMain() {
   const bFixNonum = aArg.includes('--fix-nonum');
   const nIdxSub = aArg.indexOf('--sub');
   const aSub = nIdxSub !== -1 ? String(aArg[nIdxSub + 1] ?? '').split(',').map(sS => sS.trim()).filter(Boolean) : [];
-  // --concept Mmn: as --sub, WITHOUT its specifics
+  // --concept Fmmn: as --sub, WITHOUT its specifics
   const nIdxConcept = aArg.indexOf('--concept');
   if (nIdxConcept !== -1) aSub.push(...String(aArg[nIdxConcept + 1] ?? '').split(',').map(sS => sS.trim()).filter(Boolean));
   const bSubTree = nIdxSub !== -1;
@@ -1401,7 +1402,7 @@ function fMain() {
     aoOrdered.push(...aoDone);
     ({ aoFileRead: aoFile, oResult } = fReadCheck());
   }
-  // --fix: the-name Mmn'NN_last of every generic, after the-numbers are final
+  // --fix: the-name Fmmn'NN_last of every generic, after the-numbers are final
   let nLastChanged = 0;
   if ((bFix || bFixLast || bFixNum) &&oResult.ooIssue['INH-LAST'].length) {
     nLastChanged = fApplyLast(aoFile, oResult.ooIssue['INH-LAST']);
@@ -1453,7 +1454,7 @@ function fMain() {
     'INH-WRONGNUM': 'its NN_ differs from the-generic-attribute (own numbering? by hand)',
     'INH-OWNNUM': 'an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain',
     'INH-OWNNONUM': 'an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)',
-    'INH-LAST': "a-generic without (or with an-old) name Mmn'NN_last: NN the-last number its specifics continue from (--fix writes it)",
+    'INH-LAST': "a-generic without (or with an-old) name Fmmn'NN_last: NN the-last number its specifics continue from (--fix writes it)",
     'INH-ORDER': 'the-attributes of a-specific are not in the-NN order of its generic',
     'INH-EMPTY': 'an-inherited attribute that says nothing new (no info, no link): delete?',
     'INH-GENDUP': 'a-numbered generic gives the-same NN_ to two attributes: renumber',

@@ -2,7 +2,7 @@
   "name": "mcsh-visual",
   "displayName": "Mcsh-visual-manager",
   "description": "Visual-editor for dirMcsh Mcs*/Hitp*.last.html files. Renders the live local-server page, lets you edit the whole page, and on Save re-serializes the WHOLE document to the canonical 2/4-space Mcsh format.",
-  "version": "0.23.6",
+  "version": "0.24.0",
   "date": "2026-11-28",
   "publisher": "synagonism",
   "private": true,
@@ -71,7 +71,7 @@
       },
       {
         "command": "mcshv.insertTreeGenSpe",
-        "title": "insert-sect-tree-gen-spe: before the cursor line, the GENERIC-SPECIFIC-TREE section of its concept",
+        "title": "insert-sect-tree-gen-spe: before the cursor line, the GENERIC-SPECIFIC-TREE section of its concept (a specific Gen.spe: its whole Gen in its generic-tree, before ...entity:generic)",
         "category": "Mcs"
       },
       {
@@ -141,7 +141,7 @@
       },
       {
         "command": "mcshv.inhLast",
-        "title": "inheritance-last-update: the name Mmn'NN_last of the concept",
+        "title": "inheritance-last-update: the name Fmmn'NN_last of the concept",
         "category": "Mcs"
       },
       {

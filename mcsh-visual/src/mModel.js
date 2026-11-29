@@ -349,11 +349,14 @@ function fFindMainName(sOwnIn) {
  *   Its place: bAutoIn false = the-start of the-line of nOffIn (a-source tab, before the-cursor line);
  *   true (the-visual editor) = among the-concept's sub-sections: parent-child, whole-part, gen-spe, in this
  *   order, before the-first specific "N.y" (N a-name of the-concept), else before its </section>.
- * INPUT: sKindIn: 'gs' | 'wp' | 'pc'; sDateIn: YYYY-MM-DD.
+ *   gen-spe of a-specific "Gen.spe" inside its whole Gen (system.sequence in system), with sCodeIn: the-whole
+ *   is in its generic-tree::, before "...entity:generic": "* DESCR!@CODE.last.html#ID," (DESCR its
+ *   descriptive-main-name, as edit/insert/concept/generic writes it).
+ * INPUT: sKindIn: 'gs' | 'wp' | 'pc'; sDateIn: YYYY-MM-DD; sCodeIn: the-file code McshCor000011 ('' = no whole line).
  * OUTPUT: { nAt, sInsert, nCursor (in sInsert: the-end of the-first "<br>===" line) }
  *   | { nAtExist: the-offset of the-existing tree section } | { sWhy }.
  */
-function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn) {
+function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn, sCodeIn = '') {
   const oKind = ooTreeKind[sKindIn];
   const oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
   if (!oCnpt) return { sWhy: 'no concept section (with name::) here' };
@@ -417,10 +420,25 @@ function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn) {
     `    <br>* McshEngl.${sMain}'${oKind.sName},`,
     `    <a class="clsHide" href="#${sS}nam"></a></p>`
   ];
+  // a-specific "Gen.spe" inside its whole Gen: the-whole is its generic (the-file concept for a-top-level one)
+  const aGenFirst = [];
+  const sTitleCnpt = ((oCnpt.sOwn.match(/<h[1-6]\b[^>]*>([^\n<]*)/) || [])[1] || '').trim();
+  const aGenSpe = sKindIn === 'gs' && sCodeIn && !/ of /.test(sTitleCnpt) && sTitleCnpt.match(/^([^\s.]+)\.\S/);
+  if (aGenSpe) {
+    let oWhole = fFindSectConceptAt(sTextIn, oCnpt.nOpen);
+    const nOv = sTextIn.indexOf('<section id="idOverview"');
+    if (!oWhole && nOv >= 0 && sX !== 'idOverview') oWhole = fFindSectConceptAt(sTextIn, sTextIn.indexOf('>', nOv) + 1);
+    const oNameWhole = oWhole ? fFindMainName(oWhole.sOwn) : null;
+    if (oNameWhole && (oNameWhole.sMain === aGenSpe[1] || oNameWhole.oSetName.has(aGenSpe[1]))) {
+      const { sDescr } = fFindNameOfConcept(sTextIn, oWhole.sId);
+      if (sDescr) aGenFirst.push(`* ${sDescr}!@${sCodeIn}.last.html#${oWhole.sId},`);
+    }
+  }
   for (const oPara of oKind.aoPara) {
     aLine.push(`  <p id="${sX}${oPara.sId}">${oPara.sLabel}::`,
       `    <br>* McshEngl.${sMain}${oPara.sFirst},`,
       '    <br>===',
+      ...(oPara.sId === 'gntr' ? aGenFirst : []).map((sR) => `    <br>${sR}`),
       ...oPara.aRest.map((sR) => `    <br>${sR}`),
       `    <a class="clsHide" href="#${sX}${oPara.sId}"></a></p>`);
   }

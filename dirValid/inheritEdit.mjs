@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-6-2.2026-11-29: Mmn → Fmmn in comments',
     'inheritEdit.mjs.0-6-1.2026-11-26: the-concept of an-attribute with its own attributes is itself (Hnmdlogo, NOT its whole Hnmdlago)',
     'inheritEdit.mjs.0-6-0.2026-11-26: reorder: the-numbers the-same or with gaps → consecutive; a-name with another number than its title → renamed; then the-order and NN_last',
     'inheritEdit.mjs.0-5-0.2026-11-26: renumber in a-join: ALL its numbers are its own (inherited too); an-inherited attribute it does NOT write in the-shift is written (specialize) at its new number',
@@ -561,7 +562,7 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
 /**
  * DOING: a-join (a-concept whose generic-tree:: joins 2+ numbered generics) writes every attribute it
  *   inherits with ANOTHER number than its generic's (model'05_mapping_method → 13_mapping_method of modelSyst),
- *   that it does NOT write yet: specialize each; then its Mmn'NN_last.
+ *   that it does NOT write yet: specialize each; then its Fmmn'NN_last.
  */
 function fSpecializeJoin(sRootIn, oW, oNodeIn, bWriteIn) {
   const oC = fFindConcept(oNodeIn);

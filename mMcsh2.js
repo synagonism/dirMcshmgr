@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-22-0.2026-11-29: Mmn → Fmmn (formal main-mind-name) in names and comments',
     'mMcsh2.js.27-21-0.2026-11-28: !@ references are-written "!@McshCor000002.last.html#idX" (was "!@McshCor000002#idX"); both are-read',
     'mMcsh2.js.27-20-1.2026-11-27: no idSearch',
     'mMcsh2.js.27-20-0.2026-11-22: 3rd info-page tab "Ask" - an-English question returns the-worldview concepts it is about (mAsk.js, first-form name-finding, no LLM)',
@@ -763,7 +764,7 @@ let fContainersInsert = function () {
     if (sTag === 'INPUT' || sTag === 'TEXTAREA') return
     // '...entity:generic' of a-generic-tree: NO search, insert the-generic-chain up to entity
     if (await fGntrChainInsert()) return
-    // '<Mmn>.specific' / '<Mmn>_Sptr' of a-specific-tree: NO search, insert direct-specifics
+    // '<Fmmn>.specific' / '<Fmmn>_Sptr' of a-specific-tree: NO search, insert direct-specifics
     if (await fSptrInsert()) return
 
     // '!@'-concept-reference: set by fExpandSelectionRight when the clicked word
@@ -1602,13 +1603,13 @@ let fContainersInsert = function () {
 
   /**
    * created: {2026-10-30}
-   * DOING: on double-click on a-relation-trigger line '* <Mmn><mark><word>,'
+   * DOING: on double-click on a-relation-trigger line '* <Fmmn><mark><word>,'
    *   (a-legacy 'McshEngl.' prefix is-optional), finds the-concept's DIRECT-related
    *   concepts and inserts them right under the-trigger-line, below a-'---', as
-   *   '* <Mmn><mark><child>!@file#id,' lines (page-only). Triggers:
-   *   '<Mmn>.specific' (.), "<Mmn>'attribute" ('), '<Mmn>:generic' (:),
-   *   '<Mmn>/part' (/), '<Mmn>//whole' (//), '<Mmn>;child' (;), '<Mmn>;;parent' (;;)
-   *   find from the-English name-index. "<Mmn>'attributeChain" lists the-own attributes
+   *   '* <Fmmn><mark><child>!@file#id,' lines (page-only). Triggers:
+   *   '<Fmmn>.specific' (.), "<Fmmn>'attribute" ('), '<Fmmn>:generic' (:),
+   *   '<Fmmn>/part' (/), '<Fmmn>//whole' (//), '<Fmmn>;child' (;), '<Fmmn>;;parent' (;;)
+   *   find from the-English name-index. "<Fmmn>'attributeChain" lists the-own attributes
    *   and, per generic up to entity, the-inherited ones (fAttrChain); the-head "McshEngl.X:generic"
    *   of generic-tree:: does the-same. "X'NN_last" of name:: gives "X'attribute". Attribute-opposites (open/openNo) that point
    *   the-same concept are-both kept.
@@ -1627,7 +1628,7 @@ let fContainersInsert = function () {
       sTxt = oNode.textContent,
       fEscMark = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
       aoRel = [
-        // BEFORE 'attribute': '<Mmn>'attributeChain' lists own + inherited attributes
+        // BEFORE 'attribute': '<Fmmn>'attributeChain' lists own + inherited attributes
         { sWord: 'attributeChain', sMark: "'" },
         { sWord: 'specific', sMark: '.' },
         { sWord: 'attribute', sMark: "'", bHoldOpp: true }, // opposites (open/openNo) kept
@@ -1637,20 +1638,20 @@ let fContainersInsert = function () {
         { sWord: 'parent', sMark: ';;' },
         { sWord: 'child', sMark: ';' }
       ]
-    let sMmn = '', sMark = '.', sWord = 'specific', bHoldOpp = false, aM = null
-    // a-trigger-line is '* <Mmn><mark><word>,' (a-legacy 'McshEngl.' prefix is-optional)
+    let sFmmn = '', sMark = '.', sWord = 'specific', bHoldOpp = false, aM = null
+    // a-trigger-line is '* <Fmmn><mark><word>,' (a-legacy 'McshEngl.' prefix is-optional)
     for (let n = 0; n < aoRel.length; n++) {
       // a-trailing '!' is excluded: '<word>!@<ref>' is a-reference-line (preview), not a-trigger
       aM = sTxt.match(new RegExp('\\*\\s*(?:McshEngl\\.)?(.+?)' + fEscMark(aoRel[n].sMark) + aoRel[n].sWord + '(?=[,\\s]|$)'))
-      if (aM) { sMmn = aM[1]; sMark = aoRel[n].sMark; sWord = aoRel[n].sWord; bHoldOpp = !!aoRel[n].bHoldOpp; break }
+      if (aM) { sFmmn = aM[1]; sMark = aoRel[n].sMark; sWord = aoRel[n].sWord; bHoldOpp = !!aoRel[n].bHoldOpp; break }
     }
     // "* McshEngl.X'NN_last," (name:: of a-generic) and the-head "* McshEngl.X:generic," of a-generic-tree::
     //   are triggers too (X'attribute, X'attributeChain): every section-concept has them, NOT an-attribute:: para
     const aLast = sTxt.match(/\*\s*(?:McshEngl\.)?(.+?)'\d{2}_last(?=[,\s]|$)/)
     // X'NN_last gives X'attribute (numbered own + inherited, then the-others); the-head gives X'attributeChain
-    if (aLast) { sMmn = aLast[1]; sMark = "'"; sWord = 'attribute'; bHoldOpp = true }
+    if (aLast) { sFmmn = aLast[1]; sMark = "'"; sWord = 'attribute'; bHoldOpp = true }
     else if (sWord === 'generic' && /\*\s*McshEngl\./.test(sTxt) && oP.id.endsWith('gntr')) sWord = 'attributeChain'
-    if (!sMmn) return false
+    if (!sFmmn) return false
     const
       // '* X:generic,' is a-generic: insert the-generics of ITS generic-tree;
       // the-head 'McshEngl.X:generic' lists the-generics of its OWN generic-tree (fGenericOwn)
@@ -1660,7 +1661,7 @@ let fContainersInsert = function () {
     if (oNext && oNext.classList.contains('clsSptrList')) { oSel.removeAllRanges(); oNext.remove(); return true }
     let aGeneric = []
     if (bGeneric) {
-      const sUrlName = await fNameUrl(sMmn.replace(/^\.\.\./, '') + ':generic')
+      const sUrlName = await fNameUrl(sFmmn.replace(/^\.\.\./, '') + ':generic')
       const oGntr = sUrlName ? await fGntrOfUrl(sUrlName) : null
       if (!oGntr) return false // unknown name: the-caller searches it
       // list ITS direct-generics in '!@' format (preview-able / go-to), like the-head does
@@ -1669,19 +1670,19 @@ let fContainersInsert = function () {
     oSel.removeAllRanges()
 
     // the-direct-related concepts from the-English name-index: names
-    // '<Mmn><mark><child>' for the-given relation-marker (sMarkIn: '.' specific,
+    // '<Fmmn><mark><child>' for the-given relation-marker (sMarkIn: '.' specific,
     // "'" attribute, ':' generic, '/' part, '//' whole, ';' child, ';;' parent),
     // ONE level only. sWordIn is the-trigger keyword on the-line (such as 'specific'),
     // skipped in results. bHoldOppIn: keep a-positive and a-'No'-negated value per
     // target-concept, so an X/XNo pair (open/openNo) survives while same-concept aliases collapse.
     // bKeepNumIn: keep the-leading NN_ of the-child (attributeChain shows the-numbers)
-    async function fSpecNamidx(sMmnIn, sMarkIn, sWordIn, bHoldOppIn, bKeepNumIn) {
+    async function fSpecNamidx(sFmmnIn, sMarkIn, sWordIn, bHoldOppIn, bKeepNumIn) {
       const
         fEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-        sPrefix = sMmnIn + sMarkIn,
+        sPrefix = sFmmnIn + sMarkIn,
         sMarkChar = sMarkIn[0] // primary char; a-repeat of it is the-nested variant (/ vs //, ; vs ;;)
       let aaNu = []
-      try { aaNu = await fSearchName(fEsc(sMmnIn) + fEsc(sMarkIn), 'lagEngl') } catch (oErr) { console.warn(oErr) }
+      try { aaNu = await fSearchName(fEsc(sFmmnIn) + fEsc(sMarkIn), 'lagEngl') } catch (oErr) { console.warn(oErr) }
       const
         // other relation-markers: a-child starting with one belongs to another relation
         rSep = new RegExp('^[' + ".'/:;@".replace(sMarkChar, '') + ']'),
@@ -1702,7 +1703,7 @@ let fContainersInsert = function () {
           sStem = sFile.slice(sFile.lastIndexOf('/') + 1).replace(/\.last\.html$/, ''),
           // the-!@ reference as written: 'McshCor000002.last.html#idX'
           sRef = sStem + '.last.html' + sHash
-        // full relation-name '<Mmn><mark><child>' (only a-leading NNN_ ordering-number removed)
+        // full relation-name '<Fmmn><mark><child>' (only a-leading NNN_ ordering-number removed)
         const sClean = sPrefix + (bKeepNumIn ? sChild : sChild.replace(/^\d+_/, ''))
         // a-parenthetical in the-child names the-opposite, such as 'conceptNo' with opposite
         // 'logo' written 'conceptNo' then '(logo)'; keep that opposite visible in the-list
@@ -1754,7 +1755,7 @@ let fContainersInsert = function () {
     }
     /**
      * created: {2026-11-16}
-     * DOING: the-lines of '<Mmn>'attributeChain': per generic up ALL its generic-chains (every
+     * DOING: the-lines of '<Fmmn>'attributeChain': per generic up ALL its generic-chains (every
      *   '===' group of each generic-tree, breadth-first, entity last), the-NUMBERED direct
      *   attributes it ADDS.
      *   - the-own attributes are-not shown (they are on the-page), but they override;
@@ -1765,7 +1766,7 @@ let fContainersInsert = function () {
      *     that does-not really match, is visible);
      *   - X'y.z (a-specific of an-attribute) and unnumbered attributes are-not listed.
      */
-    async function fAttrChain(sMmnIn, bFlatIn) {
+    async function fAttrChain(sFmmnIn, bFlatIn) {
       const
         aoLevel = [],          // { sHead, aoAttr: [{ sInformal, sRef, nNum, oBy }] }
         oMapNum = new Map()    // nNum -> the-attribute of the-concept or a-nearer generic that gives it
@@ -1798,10 +1799,10 @@ let fContainersInsert = function () {
       }
 
       // the-own numbers override, NOT shown
-      fAddLevel('', await fAttrOf(sMmnIn))
+      fAddLevel('', await fAttrOf(sFmmnIn))
       // the-generic-chain, as fGntrChainInsert walks it
       const
-        sUrlName = await fNameUrl(sMmnIn + ':generic'),
+        sUrlName = await fNameUrl(sFmmnIn + ':generic'),
         oStart = sUrlName ? await fGntrOfUrl(sUrlName) : null,
         aTail = []           // a-'??' line that ends the-chain
       // the-first generic line of EVERY '===' group of a-generic-tree (a-concept with several
@@ -1826,7 +1827,7 @@ let fContainersInsert = function () {
         }
       }
 
-      if (!oStart) aTail.push('* ?? (no generic-tree for ' + sMmnIn + ')')
+      if (!oStart) aTail.push('* ?? (no generic-tree for ' + sFmmnIn + ')')
       else {
         // breadth-first over ALL the-generics (every '===' group), so nearer levels come first and
         //   win the-numbers; a-generic reached twice is shown once; entity is shown LAST
@@ -1854,13 +1855,13 @@ let fContainersInsert = function () {
         }
       }
 
-      // bFlatIn (Mmn'attribute): ONE list of the-numbered attributes, own and inherited, 01, 02, ..
+      // bFlatIn (Fmmn'attribute): ONE list of the-numbered attributes, own and inherited, 01, 02, ..
       //   (per number the-nearer wins); then the-other own attributes, alphabetical
       if (bFlatIn) {
         const
           aoNum = [...oMapNum.values()].sort((oA, oB) => oA.nNum - oB.nNum),
           oSetRefNum = new Set(aoNum.map(oA => oA.sRef)),
-          aoOther = (await fSpecNamidx(sMmnIn, "'", 'attribute', true))
+          aoOther = (await fSpecNamidx(sFmmnIn, "'", 'attribute', true))
             .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last)$/.test(oA.sInformal))
             .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)),
           fLine = oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','
@@ -1881,12 +1882,12 @@ let fContainersInsert = function () {
       return aOut.concat(aTail, ['==='])
     }
 
-    if (sWord === 'attributeChain') aGeneric = await fAttrChain(sMmn)
-    // Mmn'attribute: the-numbered ones (own + inherited) 01, 02, .., then the-others
-    if (sWord === 'attribute') aGeneric = await fAttrChain(sMmn, true)
+    if (sWord === 'attributeChain') aGeneric = await fAttrChain(sFmmn)
+    // Fmmn'attribute: the-numbered ones (own + inherited) 01, 02, .., then the-others
+    if (sWord === 'attribute') aGeneric = await fAttrChain(sFmmn, true)
     if (sWord === 'generic' && !bGeneric) aGeneric = await fGenericOwn(oP)
     const aoSpec = (bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute') ? [] :
-      await fSpecNamidx(sMmn, sMark, sWord, bHoldOpp)
+      await fSpecNamidx(sFmmn, sMark, sWord, bHoldOpp)
     aoSpec.sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)) // alphabetical
     // build the-findings-list and insert it right under THIS trigger-line, below a-'---'
     const oSpan = document.createElement('span')

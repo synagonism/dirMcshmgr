@@ -30,6 +30,8 @@ import * as omMcsh from '../mMcsh2.js'
 const
   // contains the-versions of mConcept.js 
   aVersion = [
+    'mConcept.js.0-7-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
+    'mConcept.js.0-6-0.2026-11-29: sNameMainFrml → sNameMainMindFrml',
     'mConcept.js.0-5-0.2026-11-07: sNameMainFrml is the-Mmn (main-mind-name): the-first name with its own line that a-"!⇒" points to, ONE per concept, any McsLago (fFindMmn)',
     'mConcept.js.0-4-0.2026-10-01: sNameMainFrml on cnpt, div-para indentation',
     'mConcept.js.0-3-0.2026-08-23: Claude review',
@@ -70,7 +72,7 @@ let oFileIdRelaCnpt = {}; //{'dirTchInf/McshTchInf000010.last.html#idLjstol': {}
  *   sNameIdAbso,    // http://localhost/dirMcsh/dirCor/McshCor000015.last.html
  *   sNameIdRela,    // dirCor/McshCor000015.last.html
  *   sNameTitle,     // text from <title> (name part only)
- *   sNameMainFrml,    // the-Mmn (main-mind-name), any McsLago, '' when none
+ *   sNameMainMindFrml,    // the-Fmmn (main-mind-name), any McsLago, '' when none
  *   sVersion,       // e.g. "McsCor000015.1-4-0.2026-03-30"
  *   sCreation,      // {2026-08-17}
  *   aoRaw_sect,     // raw-section objects.
@@ -91,7 +93,7 @@ async function fReadFileMcsh(sNameIdRela) {
   let sOverview = '';
   let sFileRaw = '';
   let oNameLago = {};
-  let sNameMainFrml = '';
+  let sNameMainMindFrml = '';
   oFileIdRelaCnpt = {};
 
   try {
@@ -168,7 +170,7 @@ async function fReadFileMcsh(sNameIdRela) {
       if (sParaName !== null) {
         // Name entries — from the name:: para only
         oNameLago = fReadMcsLago_names(sParaName);
-        sNameMainFrml = fFindMmn(oNameLago);
+        sNameMainMindFrml = fFindFmmn(oNameLago);
       } else console.log("error: no name-para");
 
       continue;
@@ -188,7 +190,7 @@ async function fReadFileMcsh(sNameIdRela) {
     sNameFile: oPath.basename(sNameIdRela),
     sNameDir: oPath.basename(oPath.dirname(sNameIdRela)),
     sNameTitle,
-    sNameMainFrml,
+    sNameMainMindFrml,
     sVersion,
     sError: null,
     oNameLago,
@@ -409,13 +411,13 @@ function fFindSect_overview(sRawSect) {
  * DOING: find the-McsLago-names: " <br>* McshEngl.McshExml'att001-attribute, {2026-04-23}"
  * INPUT: the-text of a-Mcsh_para, one name per line.
  * OUTPUT: an object of lagoName-objects
- *   { oLagoEngl: {sNameMainFrml, sNameMainIfml, aoName, aNoun, aCase, aAdje, aAdve, aVerb, aConj} }
+ *   { oLagoEngl: {sNameMainMindFrml, sNameMainIfml, aoName, aNoun, aCase, aAdje, aAdve, aVerb, aConj} }
  *   aoName holds every name-line, duplicates kept, each one with its
  *   sNameFull: the-whole-line to the-comma, "young!~adjeEngl:animal".
  */
 function fReadMcsLago_names(sTextIn) {
   // ── 1. read the-name-lines ────────────────────────────────────────────────
-  const aoName = []; // { sLago, sName, sNameMainFrml, sNameTransl, sPos } in document order
+  const aoName = []; // { sLago, sName, sNameMainMindFrml, sNameTransl, sPos } in document order
   for (const sLine of String(sTextIn ?? '').split('\n')) {
     // a-name-line: " <br>* McshEngl.name!-inflection!~PoS!=translation, {2026-04-23}"
     const aNameMatch = sLine.match(rNameLine);
@@ -427,19 +429,19 @@ function fReadMcsLago_names(sTextIn) {
     if (sName === '' || fIsName_id(sName)) continue;
 
     // !-notations: "!⇒main-name", "!=translation", "!~PoS", "!-inflection|!extra-info"
-    let sNameMainFrml = '', sNameTransl = '', sPos = '';
+    let sNameMainMindFrml = '', sNameTransl = '', sPos = '';
     const rNotation = /!(⇒|=|~)?([^!]*)/g;
     let aNotationMatch;
     while ((aNotationMatch = rNotation.exec(sRest)) !== null) {
       const sMark  = aNotationMatch[1] ?? '';
       const sValue = aNotationMatch[2].trim();
-      if      (sMark === '⇒' && !sNameMainFrml) sNameMainFrml   = sValue;
+      if      (sMark === '⇒' && !sNameMainMindFrml) sNameMainMindFrml   = sValue;
       else if (sMark === '=' && !sNameTransl)  sNameTransl  = sValue;
       else if (sMark === '~' && !sPos)         sPos         = sValue;
     }
     // sNameFull is the-whole-line to the-comma: "young!~adjeEngl:animal".
     // Mcsh07 keys the-duplicates on IT, so name-notations do-not collide.
-    aoName.push({ sLago, sName, sNameFull: sRest, sNameMainFrml, sNameTransl, sPos });
+    aoName.push({ sLago, sName, sNameFull: sRest, sNameMainMindFrml, sNameTransl, sPos });
   }
 
   // ── 2. group the-names per McsLago and per PoS ────────────────────────────
@@ -453,20 +455,20 @@ function fReadMcsLago_names(sTextIn) {
     if (!aPos.includes(oName.sName)) aPos.push(oName.sName);
   }
 
-  // ── 3. find the-Mmn (main-mind-name), ONE per concept ─────────────────────
-  // a-concept can-have many main-names (the-"!⇒" targets); its Mmn is the-first of them,
+  // ── 3. find the-Fmmn (main-mind-name), ONE per concept ─────────────────────
+  // a-concept can-have many main-names (the-"!⇒" targets); its Fmmn is the-first of them,
   // written on its own line, in any McsLago:
-  //   1) "informal-Mmn!⇒Mmn" and "Mmn!=informal-Mmn"
-  //   2) "Mmn,"               and "name!⇒Mmn"
-  // many concepts have no Mmn: no line points to a-name with its own line.
-  // The-Mmn goes to the-McsLago of its line; the-other McsLago have sNameMainFrml ''.
-  const oSetTarget = new Set(aoName.map(o => o.sNameMainFrml).filter(Boolean));
-  const oMmn = aoName.find(o => !o.sNameMainFrml && oSetTarget.has(o.sName));
-  if (oMmn && oLagoname['oLago' + oMmn.sLago]) {
-    const oLago = oLagoname['oLago' + oMmn.sLago];
-    oLago.sNameMainFrml = oMmn.sName;
-    // informal-Mmn: the-text after '!=' of the-Mmn line (pattern 1)
-    oLago.sNameMainIfml = oMmn.sNameTransl && !oMmn.sPos && !fIsName_id(oMmn.sNameTransl) ? oMmn.sNameTransl : '';
+  //   1) "informal-Fmmn!⇒Fmmn" and "Fmmn!=informal-Fmmn"
+  //   2) "Fmmn,"               and "name!⇒Fmmn"
+  // many concepts have no Fmmn: no line points to a-name with its own line.
+  // The-Fmmn goes to the-McsLago of its line; the-other McsLago have sNameMainMindFrml ''.
+  const oSetTarget = new Set(aoName.map(o => o.sNameMainMindFrml).filter(Boolean));
+  const oFmmn = aoName.find(o => !o.sNameMainMindFrml && oSetTarget.has(o.sName));
+  if (oFmmn && oLagoname['oLago' + oFmmn.sLago]) {
+    const oLago = oLagoname['oLago' + oFmmn.sLago];
+    oLago.sNameMainMindFrml = oFmmn.sName;
+    // informal-Fmmn: the-text after '!=' of the-Fmmn line (pattern 1)
+    oLago.sNameMainIfml = oFmmn.sNameTransl && !oFmmn.sPos && !fIsName_id(oFmmn.sNameTransl) ? oFmmn.sNameTransl : '';
   }
 
   return oLagoname;
@@ -477,10 +479,10 @@ function fReadMcsLago_names(sTextIn) {
  */
 function fNewLago_name() {
   return {
-    sNameMainFrml: '',
+    sNameMainMindFrml: '',
     sNameMainIfml: '',
     // every name-line of this McsLago in document-order, duplicates kept:
-    // [{sLago, sName, sNameFull, sNameMainFrml, sNameTransl, sPos}]
+    // [{sLago, sName, sNameFull, sNameMainMindFrml, sNameTransl, sPos}]
     aoName: [],
     aNoun: [], aCase: [], aAdje: [], aAdve: [], aVerb: [], aConj: []
   };
@@ -511,10 +513,10 @@ function fIsName_id(sNameIn) {
 
 /**
  * INPUT: the-oNameLago of a-concept (fReadMcsLago_names).
- * OUTPUT: the-Mmn (main-mind-name) of the-concept, in whatever McsLago it is, '' when none.
+ * OUTPUT: the-Fmmn (main-mind-name) of the-concept, in whatever McsLago it is, '' when none.
  */
-function fFindMmn(oNameLagoIn) {
-  return Object.values(oNameLagoIn ?? {}).find(oLago => oLago.sNameMainFrml)?.sNameMainFrml ?? '';
+function fFindFmmn(oNameLagoIn) {
+  return Object.values(oNameLagoIn ?? {}).find(oLago => oLago.sNameMainMindFrml)?.sNameMainMindFrml ?? '';
 }
 
 /**
@@ -527,7 +529,7 @@ function fFindMmn(oNameLagoIn) {
  *   sNameIdAbso,    // http://localhost/dirMcsh/dirCor/McshCor000015.last.html#idSection
  *   sNameIdRela,    // dirCor/McshCor000015.last.html#idSection
  *   sNameTitle,     // text from <h?>title::
- *   sNameMainFrml,    // the-Mmn (main-mind-name), any McsLago, '' when none
+ *   sNameMainMindFrml,    // the-Fmmn (main-mind-name), any McsLago, '' when none
  *   oNameLago,      // {oNameEngl, oNameZhon, ...}
  *   sCreation,      // from × Mcsh-creation:
  *   sOverview,      // h, p, div direct children
@@ -551,7 +553,7 @@ function fReadMcshRaw_sect({ sNameId, sRawHtml, nDepth, sIdWhole_elmt }) {
   const sNameIdRela = sFileNameRela + '#' + sNameId;
   console.log(sNameIdRela)
   let oNameLago = {};
-  let sNameMainFrml = '';
+  let sNameMainMindFrml = '';
 
   // All direct-child Mcsh-para
   const aoTitlePara = fParseOverview(sOverview, sNameId);
@@ -561,7 +563,7 @@ function fReadMcshRaw_sect({ sNameId, sRawHtml, nDepth, sIdWhole_elmt }) {
   if (sParaName !== null) {
     // Name entries — from the name:: para only
     oNameLago = fReadMcsLago_names(sParaName);
-    sNameMainFrml = fFindMmn(oNameLago);
+    sNameMainMindFrml = fFindFmmn(oNameLago);
   } else console.log("error: no name-para");
 
   // if aNames.length > 0, this is a sect-cnpt
@@ -572,7 +574,7 @@ function fReadMcshRaw_sect({ sNameId, sRawHtml, nDepth, sIdWhole_elmt }) {
       sNameIdAbso,
       sNameIdRela,
       sNameTitle,
-      sNameMainFrml,
+      sNameMainMindFrml,
       oNameLago,
       nHeadingLevel,
       nDepth,
@@ -644,7 +646,7 @@ function fParseOverview(sOverviewIn, sNameId) {
  *   sNameIdAbso,    // http://localhost/dirMcsh/dirCor/McshCor000015.last.html#idPara
  *   sNameIdRela,    // dirCor/McshCor000015.last.html#idPara
  *   sNameTitle,     // text from <p>title::
- *   sNameMainFrml,    // the-Mmn (main-mind-name), any McsLago, '' when none
+ *   sNameMainMindFrml,    // the-Fmmn (main-mind-name), any McsLago, '' when none
  *   oNameLago,     // contains oNameEngl, oNameZhon, ...
  *   sCreation,      // from × Mcsh-creation:
  *   sPara,          // p element 
@@ -668,7 +670,7 @@ function fReadParaP(sPHtmlIn, sIdWhole_elmtIn) {
 
   // Name entries — parse regardless of sNameTitle, so para-concepts can be detected
   const oNameLago = fReadMcsLago_names(sPHtmlIn);
-  const sNameMainFrml = fFindMmn(oNameLago);
+  const sNameMainMindFrml = fFindFmmn(oNameLago);
 
   // A para-concept: has an id AND has McsLago-names AND is NOT a name::-para
   // (name::-para belong to the sect-cnpt, not a separate concept)
@@ -684,7 +686,7 @@ function fReadParaP(sPHtmlIn, sIdWhole_elmtIn) {
       sNameIdAbso,
       sNameIdRela,
       sNameTitle,
-      sNameMainFrml,
+      sNameMainMindFrml,
       oNameLago,
       sPara,
       sIdWhole_elmt: sIdWhole_elmtIn
@@ -708,7 +710,7 @@ function fReadParaP(sPHtmlIn, sIdWhole_elmtIn) {
  *   sNameIdAbso,    // http://localhost/dirMcsh/dirCor/McshCor000015.last.html#idPara
  *   sNameIdRela,    // dirCor/McshCor000015.last.html#idPara
  *   sNameTitle,     // text from <p>title::
- *   sNameMainFrml,    // the-Mmn (main-mind-name), any McsLago, '' when none
+ *   sNameMainMindFrml,    // the-Fmmn (main-mind-name), any McsLago, '' when none
  *   sCreation,      // from × Mcsh-creation:
  *   sPara_overview, // div element
  *   oNameLago,     // contains oNameEngl, oNameZhon, ...
@@ -732,7 +734,7 @@ function fReadParaDiv(sDivHtmlIn, sIdWhole_elmtIn) {
 
   // Name entries — parse regardless of sNameTitle, so para-concepts can be detected
   const oNameLago = fReadMcsLago_names(sDivHtmlIn);
-  const sNameMainFrml = fFindMmn(oNameLago);
+  const sNameMainMindFrml = fFindFmmn(oNameLago);
 
   // A para-concept: has an id AND has McsLago-names AND is NOT a name::-para
   // (name::-para belong to the sect-cnpt, not a separate concept)
@@ -748,7 +750,7 @@ function fReadParaDiv(sDivHtmlIn, sIdWhole_elmtIn) {
       sNameIdAbso,
       sNameIdRela,
       sNameTitle,
-      sNameMainFrml,
+      sNameMainMindFrml,
       oNameLago,
       sPara,
       sIdWhole_elmt: sIdWhole_elmtIn
@@ -782,5 +784,5 @@ export {
   fIsRelation,
   fReadFileMcsh,
   fReadMcsLago_names,
-  fFindMmn,
+  fFindFmmn,
 }

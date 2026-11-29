@@ -15,7 +15,7 @@ const path = require('path');
 const fEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const aoRel = [
-  // BEFORE 'attribute': '<Mmn>'attributeChain' lists own + inherited attributes
+  // BEFORE 'attribute': '<Fmmn>'attributeChain' lists own + inherited attributes
   { sWord: 'attributeChain', sMark: "'" },
   { sWord: 'specific', sMark: '.' },
   { sWord: 'attribute', sMark: "'", bHoldOpp: true }, // opposites (open/openNo) kept
@@ -31,17 +31,17 @@ const aoRel = [
  *   "X'NN_last" (name::) gives X'attribute; the-head "McshEngl.X:generic" of a-generic-tree::
  *   (sParaIdIn ends with 'gntr') gives X'attributeChain.
  * INPUT: sLineIn: "    <br>* Mcs'attribute,", sParaIdIn: the-id of its paragraph ('' unknown)
- * OUTPUT: { sMmn, sMark, sWord, bHoldOpp } or null
+ * OUTPUT: { sFmmn, sMark, sWord, bHoldOpp } or null
  */
 function fTrigger(sLineIn, sParaIdIn = '') {
   const aLast = sLineIn.match(/^\s*(?:<br>)?\s*\*\s*(?:McshEngl\.)?(.+?)'\d{2}_last(?=[,\s]|$)/);
-  if (aLast) return { sMmn: aLast[1], sMark: "'", sWord: 'attribute', bHoldOpp: true };
+  if (aLast) return { sFmmn: aLast[1], sMark: "'", sWord: 'attribute', bHoldOpp: true };
   for (const oRel of aoRel) {
     const aM = sLineIn.match(new RegExp('^\\s*(?:<br>)?\\s*\\*\\s*(?:McshEngl\\.)?(.+?)' + fEsc(oRel.sMark) + oRel.sWord + '(?=[,!\\s]|$)'));
     if (!aM) continue;
     const bHead = oRel.sWord === 'generic' && /^\s*(?:<br>)?\s*\*\s*McshEngl\./.test(sLineIn) && sParaIdIn.endsWith('gntr');
-    if (bHead) return { sMmn: aM[1], sMark: "'", sWord: 'attributeChain', bHoldOpp: false };
-    return { sMmn: aM[1], sMark: oRel.sMark, sWord: oRel.sWord, bHoldOpp: !!oRel.bHoldOpp };
+    if (bHead) return { sFmmn: aM[1], sMark: "'", sWord: 'attributeChain', bHoldOpp: false };
+    return { sFmmn: aM[1], sMark: oRel.sMark, sWord: oRel.sWord, bHoldOpp: !!oRel.bHoldOpp };
   }
   return null;
 }
@@ -266,7 +266,7 @@ function fGntrChain(sRootIn, sStemIn, aLineIn, nLineIn, fTextIn) {
 }
 
 /**
- * DOING: the-lines of "<Mmn>'attributeChain" (bFlatIn false) or of "<Mmn>'attribute" (bFlatIn true):
+ * DOING: the-lines of "<Fmmn>'attributeChain" (bFlatIn false) or of "<Fmmn>'attribute" (bFlatIn true):
  *   Node port of fAttrChain of mMcsh2.js. Per generic up ALL its generic-chains (every '==='
  *   group, breadth-first, entity last), the-NUMBERED direct attributes it ADDS:
  *   - the-own attributes are-not shown, but they override;
@@ -275,10 +275,10 @@ function fGntrChain(sRootIn, sStemIn, aLineIn, nLineIn, fTextIn) {
  *   - X'y.z (a-specific of an-attribute), unnumbered attributes and X'NN_last are-not listed.
  *   bFlatIn: ONE list of the-numbered attributes, own and inherited, 01, 02, .. (nearer wins),
  *   then the-other own attributes, alphabetical.
- * INPUT: sRootIn: worldview-root, sMmnIn: 'Mindview', fTextIn: path -> text of a-page
+ * INPUT: sRootIn: worldview-root, sFmmnIn: 'Mindview', fTextIn: path -> text of a-page
  * OUTPUT: array of lines without indent and <br> (under a-'---' the-caller writes)
  */
-function fAttrChain(sRootIn, sMmnIn, bFlatIn, fTextIn) {
+function fAttrChain(sRootIn, sFmmnIn, bFlatIn, fTextIn) {
   const
     { fPageText, fGntrOfRef, fGntrOfLine } = fGntrFinder(sRootIn, fTextIn),
     aoLevel = [],          // { sHead, aoAttr: [{ sInformal, sRef, sChild, nNum, oBy }] }
@@ -287,7 +287,7 @@ function fAttrChain(sRootIn, sMmnIn, bFlatIn, fTextIn) {
   // the-numbered direct attributes of a-name, sorted by number
   function fAttrOf(sNameIn) {
     const sPrefix = sNameIn + "'";
-    return fFindRelated(sRootIn, { sMmn: sNameIn, sMark: "'", sWord: 'attribute', bHoldOpp: true }, true)
+    return fFindRelated(sRootIn, { sFmmn: sNameIn, sMark: "'", sWord: 'attribute', bHoldOpp: true }, true)
       .map(function (oA) {
         // the-number NN_; NOT attNNN_ (entity'att001_id): that mirrors the-id, it is-not an-order
         const sChild = oA.sInformal.slice(sPrefix.length), aN = sChild.match(/^(\d+)_/);
@@ -338,9 +338,9 @@ function fAttrChain(sRootIn, sMmnIn, bFlatIn, fTextIn) {
   };
 
   // the-own numbers override, NOT shown
-  fAddLevel('', fAttrOf(sMmnIn));
-  const oStart = fGntrOfName(sMmnIn + ':generic');
-  if (!oStart) aTail.push('* ?? (no generic-tree for ' + sMmnIn + ')');
+  fAddLevel('', fAttrOf(sFmmnIn));
+  const oStart = fGntrOfName(sFmmnIn + ':generic');
+  if (!oStart) aTail.push('* ?? (no generic-tree for ' + sFmmnIn + ')');
   else {
     // breadth-first over ALL the-generics, so nearer levels come first and win the-numbers;
     //   a-generic reached twice is shown once; entity is shown LAST
@@ -371,7 +371,7 @@ function fAttrChain(sRootIn, sMmnIn, bFlatIn, fTextIn) {
     const
       aoNum = [...oMapNum.values()].sort((oA, oB) => oA.nNum - oB.nNum),
       oSetRefNum = new Set(aoNum.map(oA => oA.sRef)),
-      aoOther = fFindRelated(sRootIn, { sMmn: sMmnIn, sMark: "'", sWord: 'attribute', bHoldOpp: true })
+      aoOther = fFindRelated(sRootIn, { sFmmn: sFmmnIn, sMark: "'", sWord: 'attribute', bHoldOpp: true })
         .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last)$/.test(oA.sInformal));
     return aoNum.map(fLine).concat(aTail, aoOther.map(fLine));
   }
@@ -469,19 +469,19 @@ function fSearchName(sRootIn, sNameIn, sLagIn) {
 }
 
 /**
- * DOING: it finds the-names '<Mmn><mark><child>' of a-relation, ONE level only
+ * DOING: it finds the-names '<Fmmn><mark><child>' of a-relation, ONE level only
  * INPUT: sRootIn: worldview-root, oTrigIn: output of fTrigger,
  *   bKeepNumIn: keep the-leading NN_ of the-child (attributeChain shows the-numbers)
  * OUTPUT: array of { sInformal, sRef }, alphabetical
  */
 function fFindRelated(sRootIn, oTrigIn, bKeepNumIn = false) {
   const
-    sPrefix = oTrigIn.sMmn + oTrigIn.sMark,
+    sPrefix = oTrigIn.sFmmn + oTrigIn.sMark,
     sMarkChar = oTrigIn.sMark[0], // primary char; a-repeat of it is the-nested variant (/ vs //, ; vs ;;)
     // other relation-markers: a-child starting with one belongs to another relation
     rSep = new RegExp('^[' + ".'/:;@".replace(sMarkChar, '') + ']'),
     oByKey = new Map(); // sKey -> { sInformal, sRef, bOpp }: one entry per target-concept
-  fSearchName(sRootIn, fEsc(oTrigIn.sMmn) + fEsc(oTrigIn.sMark), 'lagEngl').forEach(function (aNu) {
+  fSearchName(sRootIn, fEsc(oTrigIn.sFmmn) + fEsc(oTrigIn.sMark), 'lagEngl').forEach(function (aNu) {
     const sName = aNu[0], sUrl = aNu[1];
     if (!sName.startsWith(sPrefix)) return;
     let sChild = sName.slice(sPrefix.length);
