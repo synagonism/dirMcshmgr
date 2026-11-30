@@ -51,6 +51,7 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-29-0.2026-11-30: INH-HYPHEN --fix-hyphen: "_" NOT "-" in numbered titles; INH-LASTINH --fix-lastinh: "22_mind_name (last_inherited) of X" on the-refined last inherited attribute, else a-link-stub to it before the-first own (NOT an-attribute); INH-JOINOWN: a-join with own numbers below the-last inherited gets none; attr-keys: "-" = "_"',
     'inheritMcsh.mjs.0-28-0.2026-11-30: attribute numbers NN_ of 2 or 3 digits (SoctAlgo 100_+): the-2-digit regexes re-prefixed titles 103_102_x; numbers compared as numbers (order, slots); a-join numbers its inherited attributes after the-last inherited one, not after the-own (98..102)',
     'inheritMcsh.mjs.0-27-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
     'inheritMcsh.mjs.0-26-0.2026-11-28: a-text-reference is-read "!@File.last.html#id" (written form) and "!@File#id" (short)',
@@ -101,6 +102,8 @@ const
   // a-new name or a-note N in a-title "x (N) of M": the-attribute is "x of M" (a-space before "(";
   //   "03_doctype (1|2_letters)" too; glued "03_doctype_(1|2_letters)" is NOT one)
   rNewNameTitle = /\s+\([^\s()]+\)/g,
+  // the-marker of the-last inherited attribute in a-title: "22_mind_name (last_inherited) of X"
+  rLastInh = /\s\(last_inherited\)/,
   // a-heading of a-section, first in its own html
   rHeading = /<h([1-6])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/,
   // a-paragraph with its id
@@ -149,7 +152,9 @@ function fNormAttr(sAttrIn) {
     .replace(/^\d{2,3}_/, '')
     .replace(/^att\d+-?/, '')
     .replace(/-\d+$/, '')
-    .replace(/,$/, '');
+    .replace(/,$/, '')
+    // a-numbered title has "_" (INH-HYPHEN): "relation-to-logo" IS "relation_to_logo"
+    .replace(/-/g, '_');
 }
 
 /**
@@ -218,6 +223,10 @@ function fReadFile(sPathIn) {
     const aAttr = sTitle.replace(rNewNameTitle, "").match(rTitleAttr);
     const { aName, sMain, bMainTarget } = fReadNameEngl(ooPara.name ?? '');
     const bTree = /^[A-Z-]*TREE\b/.test(sTitle);
+    // the-marker of the-last inherited attribute "22_mind_name (last_inherited) of X": on the-attribute
+    //   itself when X refines it, else a-link-stub to it, that is NOT an-attribute of X (INH-LASTINH)
+    const bLastInh = rLastInh.test(sTitle);
+    const bLastInhStub = bLastInh && bLinkStub;
     const oNode = {
       sNameShort,
       sId: oRaw.sNameId,
@@ -230,7 +239,10 @@ function fReadFile(sPathIn) {
       // the-href of a-link-stub "06_input of M (link)": its names are at that target
       sHrefStub: bLinkStub ? ((sHeadHtml.match(/href="([^"]+)"/) ?? [])[1] ?? null) : null,
       bTree,
-      bAttr: !!aAttr && !/^overview$/i.test(aAttr[2]),
+      bLastInh,
+      bLastInhStub,
+      nLevel: aHead ? Number(aHead[1]) : 0,
+      bAttr: !!aAttr && !/^overview$/i.test(aAttr[2]) && !bLastInhStub,
       sNum: aAttr ? (aAttr[1] ?? null) : null,
       sAttrWord: aAttr ? aAttr[2] : null,
       bSpecific: !aAttr && /\./.test(sTitle),
@@ -577,8 +589,48 @@ function fCheck(aoFileIn, nLocalMinIn) {
     return sDsn.trim() === '';
   }
 
+  // INH-LASTINH of a-concept: null when its marker is right, else the-plan to make it right:
+  //   { oAttr: the-concept, sLabel, oSpec (its attribute that gets the-marker in its title) |
+  //     { sTitle, sHref, oBefore, nLevel } (the-link-stub before oBefore), aoDel (markers to remove) }
+  function fCheckLastInh(oNodeIn, oSpaceLastIn, aoOwnNumIn) {
+    const sNumL = oSpaceLastIn.sNum;
+    const aoMark = oNodeIn.aoChild.filter(oC => oC.bLastInh);
+    // a-join keeps its own numbers: an-own number BELOW the-last inherited (Hnmdsemuverb 15_valence, last 30)
+    //   has NO place for a-marker: INH-JOINOWN, its old markers removed
+    const aoBelow = aoOwnNumIn.filter(oA => Number(oA.sNum) <= Number(sNumL));
+    if (aoBelow.length) {
+      ooIssue['INH-JOINOWN'].push({ oAttr: oNodeIn,
+        sLabel: `own ${aoBelow.map(oA => oA.sNum + '_').join(' ')} ≤ last inherited ${fLabelSpace(oSpaceLastIn)}` });
+      return aoMark.length ? { oAttr: oNodeIn, sLabel: 'join with own numbers below the-last inherited: remove (last_inherited)', aoDel: aoMark } : null;
+    }
+    const oSpec = oNodeIn.aoChild.find(oC => oC.bAttr && !oC.bTree && oC.sNum === sNumL && !aoOwnNumIn.includes(oC));
+    const sWhat = `${sNumL}_${fFormalMvrwName01(oSpaceLastIn.oGenAttr.sAttrWord.trim())}`;
+    if (oSpec) {
+      if (aoMark.length === 1 && aoMark[0] === oSpec) return null;
+      return { oAttr: oNodeIn, sLabel: `"${oSpec.sTitle}" gets (last_inherited)`, oSpec,
+        aoDel: aoMark.filter(oM => oM !== oSpec) };
+    }
+    const oBefore = aoOwnNumIn.slice().sort((oA, oB) => oA.nStart - oB.nStart)[0];
+    const aOf = oBefore.sTitle.replace(rNewNameTitle, '').match(rTitleAttr);
+    const sTitle = `${sWhat} (last_inherited) of ${aOf[3].trim()}`;
+    const oGA = oSpaceLastIn.oGenAttr;
+    const sHref = oGA.sNameShort === oNodeIn.sNameShort ? `#${oGA.sId}`
+      : `../${oDirByFile[oGA.sNameShort]}/${oGA.sNameShort}.last.html#${oGA.sId}`;
+    const oStub = { sTitle, sHref, oBefore, nLevel: oBefore.nLevel };
+    if (aoMark.length === 1 && aoMark[0].bLastInhStub && aoMark[0].sTitle === sTitle && aoMark[0].sHrefStub === sHref &&
+      aoMark[0].nStart < oBefore.nStart &&
+      !oNodeIn.aoChild.some(oC => oC.bAttr && oC.nStart > aoMark[0].nStart && oC.nStart < oBefore.nStart)) return null;
+    return { oAttr: oNodeIn, sLabel: `${aoMark.length ? 'renew' : 'add'} "${sTitle}" before "${oBefore.sTitle}"`,
+      oStub, aoDel: aoMark };
+  }
+
   const ooIssue = { 'INH-NONUM': [], 'INH-WRONGNUM': [], 'INH-OWNNUM': [], 'INH-OWNNONUM': [], 'INH-LAST': [], 'INH-ORDER': [], 'INH-EMPTY': [], 'INH-GENDUP': [], 'INH-LOCAL': [], 'INH-REFBROKEN': [],
-    'INH-GNTRTEXT': aoGntrText };
+    'INH-GNTRTEXT': aoGntrText, 'INH-HYPHEN': [], 'INH-LASTINH': [], 'INH-JOINOWN': [] };
+  // the-dir of a-file, for the-href of a-marker: McshLag000003 → dirLag
+  const oDirByFile = {};
+  for (const oFile of aoFileIn) oDirByFile[oFile.sNameShort] = moPath.basename(moPath.dirname(oFile.sPath ?? ''));
+  // the-concepts whose marker is checked: a-marker elsewhere is deleted
+  const oSetLastInhDone = new Set();
   const oCountLocal = {};   // sKeyGen|attr → { oGen, sAttr, aoAttr }
   const oCountRefine = {};  // sKeyGenAttr → { label, nCount }
   let nSpecific = 0, nAttrSpec = 0, nMatch = 0;
@@ -684,6 +736,14 @@ function fCheck(aoFileIn, nLocalMinIn) {
       ooIssue['INH-OWNNONUM'].push({ oAttr, sNumNew: String(++nNumOwnNext).padStart(2, '0'), sNumLast: String(nNumLast).padStart(2, '0'),
         sLabel: oSpaceLast ? fLabelSpace(oSpaceLast) : '' });
     }
+    // INH-LASTINH: a-concept with own numbered attributes shows in its TOC where the-inherited end:
+    //   "22_mind_name (last_inherited) of X" on its attribute that refines the-last inherited one, else
+    //   a-link-stub to that generic-attribute, right before the-first own attribute
+    if (aoOwnNum.length && oSpaceLast && !bOwnNumbering) {
+      oSetLastInhDone.add(oNode);
+      const oIssue = fCheckLastInh(oNode, oSpaceLast, aoOwnNum);
+      if (oIssue) ooIssue['INH-LASTINH'].push(oIssue);
+    }
     for (let nI = 1; nI < aoOrder.length; nI++) {
       if (Number(aoOrder[nI].sNum) < Number(aoOrder[nI - 1].sNum)) {
         ooIssue['INH-ORDER'].push({ oAttr: oNode, aoOrder,
@@ -691,6 +751,17 @@ function fCheck(aoFileIn, nLocalMinIn) {
         break;
       }
     }
+  }
+  // INH-LASTINH: a-marker in a-concept that needs none (no own numbered attributes now)
+  for (const oNode of aoNodeAll) {
+    if (oSetLastInhDone.has(oNode)) continue;
+    const aoMark = oNode.aoChild.filter(oC => oC.bLastInh);
+    if (aoMark.length) ooIssue['INH-LASTINH'].push({ oAttr: oNode, sLabel: 'NO own numbered attributes: remove (last_inherited)', aoDel: aoMark });
+  }
+  // INH-HYPHEN: a-numbered attribute has "_" in its title, NOT "-": 26_relation_to_logo
+  for (const oNode of aoNodeAll) {
+    if (!oNode.bAttr || !oNode.sNum || oNode.bTree || !oNode.sAttrWord.includes('-')) continue;
+    ooIssue['INH-HYPHEN'].push({ oAttr: oNode, sLabel: `${oNode.sNum}_${oNode.sAttrWord.replace(/-/g, '_')}` });
   }
   // INH-LAST: a-generic has the-name "Fmmn'NN_last": NN the-last number of its chain and of its own
   //   attributes, so its specifics number their own attributes from NN+1 (a-search of "Fmmn'" shows it)
@@ -977,6 +1048,92 @@ function fApplyFix(aoFileIn, aoIssueIn) {
       const rHead = new RegExp(`(<h[1-6]\\b[^>]*\\bid="${sIdHead}"[^>]*>)(\\d{2,3}_)?`);
       const sTextNew = sText.replace(rHead, `$1${oIssue.sNumNew}_`);
       if (sTextNew !== sText) { sText = sTextNew; nChanged++; oIssue.bApplied = true; }
+    }
+    if (sText !== oFile.sText) moFs.writeFileSync(oFile.sPath, sText);
+  }
+  return nChanged;
+}
+
+/**
+ * DOING: INH-HYPHEN: "_" for "-" in the-word of a-numbered title: 26_relation-to-logo → 26_relation_to_logo
+ *   (the-word only: NOT "(mind-info)", NOT "of X")
+ * OUTPUT: the-number of titles changed.
+ */
+function fApplyHyphen(aoFileIn, aoIssueIn) {
+  const ooIssueFile = {};
+  for (const oIssue of aoIssueIn) (ooIssueFile[oIssue.oAttr.sNameShort] ??= []).push(oIssue);
+  let nChanged = 0;
+  for (const oFile of aoFileIn) {
+    const aoIssueFile = ooIssueFile[oFile.sNameShort];
+    if (!aoIssueFile) continue;
+    let sText = oFile.sText;
+    for (const oIssue of aoIssueFile) {
+      const sIdHead = oIssue.oAttr.sIdHead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const rHead = new RegExp(`(<h[1-6]\\b[^>]*\\bid="${sIdHead}"[^>]*>\\s*\\d{2,3}_)([^<(]*?)(?=\\s+\\(|\\s+of\\s)`);
+      const sTextNew = sText.replace(rHead, (s0, sPre, sWord) => sPre + sWord.replace(/-/g, '_'));
+      if (sTextNew !== sText) { sText = sTextNew; nChanged++; oIssue.bApplied = true; }
+    }
+    if (sText !== oFile.sText) moFs.writeFileSync(oFile.sPath, sText);
+  }
+  return nChanged;
+}
+
+/**
+ * DOING: INH-LASTINH: it removes the-old markers "(last_inherited)" and writes the-new one: in the-title
+ *   of the-attribute that refines the-last inherited, else a-link-stub section before the-first own:
+ *     <section id="idXLsti">
+ *     <h4 id="idXLstiH4">22_mind_name (last_inherited) of X (<a class="clsPreview" href="…">link</a>)
+ *       </h4>
+ *     </section>
+ * OUTPUT: the-number of concepts changed.
+ */
+function fApplyLastInh(aoFileIn, aoIssueIn) {
+  const ooIssueFile = {};
+  for (const oIssue of aoIssueIn) (ooIssueFile[oIssue.oAttr.sNameShort] ??= []).push(oIssue);
+  let nChanged = 0;
+  const fEscId = sIn => sIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const oFile of aoFileIn) {
+    const aoIssueFile = ooIssueFile[oFile.sNameShort];
+    if (!aoIssueFile) continue;
+    let sText = oFile.sText;
+    // 1. the-positional edits, from the-end: a-stub deleted, a-stub inserted
+    const aoEdit = [];
+    const aTitleEdit = [];   // [sIdHead, bAdd]
+    for (const oIssue of aoIssueFile) {
+      for (const oM of oIssue.aoDel) {
+        if (oM.bLastInhStub) {
+          // its whole lines and the-empty line after it
+          const nFrom = sText.lastIndexOf('\n', oM.nStart) + 1;
+          let nTo = oM.nEnd;
+          const aAfter = sText.slice(nTo).match(/^[ \t]*\r?\n(?:[ \t]*\r?\n)?/);
+          if (aAfter) nTo += aAfter[0].length;
+          aoEdit.push({ nFrom, nTo, sNew: '' });
+        } else aTitleEdit.push([oM.sIdHead, false]);
+      }
+      if (oIssue.oSpec) aTitleEdit.push([oIssue.oSpec.sIdHead, true]);
+      if (oIssue.oStub) {
+        const { sTitle, sHref, oBefore, nLevel } = oIssue.oStub;
+        let sId = oIssue.oAttr.sId + 'Lsti';
+        for (let nI = 2; oFile.oSetId.has(sId) && !oIssue.aoDel.some(oM => oM.sId === sId); nI++) sId = oIssue.oAttr.sId + 'Lsti' + nI;
+        const sIndent = (sText.slice(0, oBefore.nStart).match(/([ \t]*)$/) ?? ['', ''])[1];
+        const sStub = `<section id="${sId}">\n${sIndent}<h${nLevel} id="${sId}H${nLevel}">${sTitle} ` +
+          `(<a class="clsPreview" href="${sHref}">link</a>)\n${sIndent}  </h${nLevel}>\n${sIndent}</section>\n\n${sIndent}`;
+        aoEdit.push({ nFrom: oBefore.nStart, nTo: oBefore.nStart, sNew: sStub });
+      }
+      oIssue.bApplied = true;
+      nChanged++;
+    }
+    for (const oE of aoEdit.sort((oA, oB) => oB.nFrom - oA.nFrom || oB.nTo - oA.nTo)) {
+      sText = sText.slice(0, oE.nFrom) + oE.sNew + sText.slice(oE.nTo);
+    }
+    // 2. the-titles, by their id
+    for (const [sIdHead, bAdd] of aTitleEdit) {
+      const rHead = new RegExp(`(<h([1-6])\\b[^>]*\\bid="${fEscId(sIdHead)}"[^>]*>)([\\s\\S]*?)(</h\\2>)`);
+      sText = sText.replace(rHead, (s0, sOpen, sL, sInner, sClose) => {
+        let sIn = sInner.replace(/\s\(last_inherited\)/g, '');
+        if (bAdd) sIn = sIn.replace(/^(\s*\d{2,3}_[^\s(<]+)/, '$1 (last_inherited)');
+        return sOpen + sIn + sClose;
+      });
     }
     if (sText !== oFile.sText) moFs.writeFileSync(oFile.sPath, sText);
   }
@@ -1291,6 +1448,8 @@ function fMain() {
     console.log("  --fix-name   writes the-title X'NN_attr of a-numbered attribute as its name (INH-TITLENAME)");
     console.log("  --fix-last   writes only the-name Fmmn'NN_last of every generic (INH-LAST); --fix writes it too");
     console.log('  --fix-nonum  numbers ONLY INH-NONUM: an-inherited attribute gets the-NN_ of its generic');
+    console.log('  --fix-hyphen "_" for "-" in the-word of numbered titles (INH-HYPHEN); --fix does it too');
+    console.log('  --fix-lastinh  the-marker "22_mind_name (last_inherited) of X" before the-own attributes (INH-LASTINH); --fix too');
     console.log('  --fix-num    renumbers INH-WRONGNUM (the-number of the-chain) and INH-OWNNUM (after the-chain)');
     console.log('  --sub Fmmn    report and fix ONLY concept Fmmn, its specifics down the-tree and their attributes');
     console.log('  --concept Fmmn  report and fix ONLY concept Fmmn and its attributes; with --fix-num an-attribute');
@@ -1308,6 +1467,9 @@ function fMain() {
   const bFixOrder = aArg.includes('--fix-order');
   const bFixName = aArg.includes('--fix-name');
   const bFixLast = aArg.includes('--fix-last');
+  // --fix-hyphen: "_" for "-" in numbered titles (INH-HYPHEN); --fix-lastinh: the-markers (INH-LASTINH); --fix does both
+  const bFixHyphen = bFix || aArg.includes('--fix-hyphen');
+  const bFixLastInh = bFix || aArg.includes('--fix-lastinh');
   const nIdxFile = aArg.indexOf('--file');
   const sNameFileOnly = nIdxFile !== -1 ? fFindNameShort(aArg[nIdxFile + 1] ?? '') : '';
   const nIdxLocal = aArg.indexOf('--local');
@@ -1406,6 +1568,12 @@ function fMain() {
     aoOrdered.push(...aoDone);
     ({ aoFileRead: aoFile, oResult } = fReadCheck());
   }
+  // --fix-hyphen: the-titles 26_relation_to_logo, before the-names and markers are checked
+  let nHyphen = 0;
+  if (bFixHyphen && oResult.ooIssue['INH-HYPHEN'].length) {
+    nHyphen = fApplyHyphen(aoFile, oResult.ooIssue['INH-HYPHEN']);
+    if (nHyphen) ({ aoFileRead: aoFile, oResult } = fReadCheck());
+  }
   // --fix: the-name Fmmn'NN_last of every generic, after the-numbers are final
   let nLastChanged = 0;
   if ((bFix || bFixLast || bFixNum) &&oResult.ooIssue['INH-LAST'].length) {
@@ -1428,6 +1596,12 @@ function fMain() {
     nTitleName = fApplyTitleName(aoTitleName);
     ({ aoFileRead: aoFile, oResult } = fReadCheck());
   }
+  // --fix-lastinh: the-markers "22_mind_name (last_inherited) of X", last: the-numbers and titles are final
+  let nLastInh = 0;
+  if (bFixLastInh && oResult.ooIssue['INH-LASTINH'].length) {
+    nLastInh = fApplyLastInh(aoFile, oResult.ooIssue['INH-LASTINH']);
+    if (nLastInh) ({ aoFileRead: aoFile, oResult } = fReadCheck());
+  }
   const { ooIssue, oCountRefine, nSpecific, nAttrSpec, nMatch, nNode } = oResult;
   ooIssue['INH-TITLENAME'] = bFixName ? [] : aoTitleName.map(oPlan => ({ oAttr: oPlan.oNode, oPlan }));
   ooIssue['INH-TITLEHAND'] = aoTitleHand.map(oHand => ({ oAttr: oHand.oNode, sLabel: oHand.sWhy }));
@@ -1440,7 +1614,7 @@ function fMain() {
     oA.oAttr.sNameShort.localeCompare(oB.oAttr.sNameShort) || oB.oAttr.nLine - oA.oAttr.nLine);
 
   fOut('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  fOut(`  INHERITANCE SYNC${bFix || bDelete || bFixOrder || bFixName || bFixLast || bFixNum || bFixNonum ? ' — APPLIED' : ' — dry run'}: ${sNameDir}` +
+  fOut(`  INHERITANCE SYNC${bFix || bDelete || bFixOrder || bFixName || bFixLast || bFixNum || bFixNonum || bFixHyphen || bFixLastInh ? ' — APPLIED' : ' — dry run'}: ${sNameDir}` +
     (sNameFileOnly ? ` (file ${sNameFileOnly})` : '') + (aSub.length ? ` (sub ${aSub.join(',')}: ${oSetSub.size} concepts)` : ''));
   fOut('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
   fOut(`  ${aoFile.length} files · ${nNode} sections · ${nSpecific} specifics under a-numbered generic · ` +
@@ -1448,6 +1622,8 @@ function fMain() {
   if (bFix || bFixNum || bFixNonum) fOut(`  titles changed: ${nChanged}`);
   if (bFixName) fOut(`  name:: paragraphs changed: ${nTitleName}`);
   if (bFix || bFixLast) fOut(`  NN_last names changed: ${nLastChanged}`);
+  if (bFixHyphen) fOut(`  titles with "-" → "_": ${nHyphen}`);
+  if (bFixLastInh) fOut(`  (last_inherited) markers changed: ${nLastInh}`);
   aStubLine.forEach(fOut);
   fOut('  Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;');
   fOut('        a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.');
@@ -1466,7 +1642,10 @@ function fMain() {
     'INH-GNTRTEXT': 'a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept',
     'INH-TITLENAME': "a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)",
     'INH-TITLEHAND': 'a-numbered attribute whose title-name needs a-hand',
-    'INH-LOCAL': `an-attribute in ${nLocalMin}+ specifics, not in the-generic: lift it up?`
+    'INH-LOCAL': `an-attribute in ${nLocalMin}+ specifics, not in the-generic: lift it up?`,
+    'INH-HYPHEN': 'a-numbered attribute with "-" in its title: "_" (26_relation_to_logo) (--fix-hyphen, --fix)',
+    'INH-LASTINH': 'a-concept with own numbered attributes without the-marker "NN_attr (last_inherited) of X" (--fix-lastinh, --fix)',
+    'INH-JOINOWN': 'a-join with own numbers below its last inherited number: NO (last_inherited) marker; renumber by hand'
   };
   for (const sCode of Object.keys(ooIssue)) {
     fOut(`  ${sCode.padEnd(13)} ${String(ooIssue[sCode].length).padStart(5)}  ${ooDesc[sCode]}`);
@@ -1533,6 +1712,13 @@ function fMain() {
     fOut(`  ${oIssue.oAttr.sNameShort}:${oIssue.oAttr.nLine}  "${oIssue.oAttr.sTitle}"  order: ${oIssue.sLabel}`);
   }
   fOut('');
+  for (const sCode of ['INH-HYPHEN', 'INH-LASTINH', 'INH-JOINOWN']) {
+    fOut(`=== ${sCode} (${ooIssue[sCode].length}) — ${ooDesc[sCode]}`);
+    for (const oIssue of fSortIssue(ooIssue[sCode])) {
+      fOut(`  ${oIssue.oAttr.sNameShort}:${oIssue.oAttr.nLine}  "${oIssue.oAttr.sTitle}"  ${oIssue.sLabel}`);
+    }
+    fOut('');
+  }
   fOut(`=== INH-GNTRTEXT (${ooIssue['INH-GNTRTEXT'].length}) — ${ooDesc['INH-GNTRTEXT']}`);
   for (const oIssue of fSortIssue(ooIssue['INH-GNTRTEXT'])) {
     fOut(`  ${oIssue.oAttr.sNameShort}:${oIssue.oAttr.nLine}  #${oIssue.oAttr.sId}  ${oIssue.sLabel}`);
@@ -1626,6 +1812,10 @@ function fFindInheritAttrRead(aPathIn) {
   for (const oI of ooIssue['INH-OWNNONUM']) fPush(oI.oAttr,
     `inherited_attr: own attribute "${oI.oAttr.sTitle}" has no number: it gets ${oI.sNumNew}_, AFTER the-last number ${oI.sNumLast}_ of its inherited-attr-chain` +
     (oI.sLabel ? ` (${oI.sLabel})` : '') + ' (inheritMcsh --fix)');
+  for (const oI of ooIssue['INH-HYPHEN']) fPush(oI.oAttr,
+    `inherited_attr: the-numbered title "${oI.oAttr.sTitle}" has "-": write "_" (${oI.sLabel}) (inheritMcsh --fix-hyphen)`);
+  for (const oI of ooIssue['INH-LASTINH']) fPush(oI.oAttr,
+    `inherited_attr: concept "${oI.oAttr.sTitle}": ${oI.sLabel} (inheritMcsh --fix-lastinh)`);
   for (const oP of aoPlan) fPush(oP.oNode,
     `inherited_attr: the-title of "${oP.oNode.sTitle}" is NOT its descriptive-name (inheritMcsh --fix-name: ${oP.aChange.join('; ')})`);
   for (const oH of aoHand) fPush(oH.oNode,
@@ -1634,7 +1824,7 @@ function fFindInheritAttrRead(aPathIn) {
 }
 
 // fFindInheritAttr for structuralMcsh.js; the-rest for inheritEdit.mjs (edit/inheritance of mcsh-visual)
-export { fFindInheritAttr, fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, fApplyLast, fDeleteEmpty,
+export { fFindInheritAttr, fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, fApplyLast, fDeleteEmpty, fApplyHyphen, fApplyLastInh,
   fCheckTitleName, fApplyTitleName, fFindBlock, fNormAttr };
 
 // run as a-program only, NOT when imported by structuralMcsh.js
