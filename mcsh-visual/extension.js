@@ -801,9 +801,10 @@ function fCreateProvider(context) {
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs inheritance: the visual shows no editable file'); break; }
             const sTextInh = oActiveDoc.getText();
             let nOffInh = msg.id ? omModel.fCoreStart(sTextInh, msg) : null;
-            if (nOffInh == null && sHashVisual) {
-              const nAtHash = sTextInh.indexOf(`id="${sHashVisual}"`);
-              if (nAtHash >= 0) nOffInh = nAtHash + 1;
+            // no clicked line: the-#id of the-URL bar; an-address ending .last.html (no #id) = the-file concept, idOverview
+            if (nOffInh == null) {
+              const nAtHash = sTextInh.indexOf(`id="${sHashVisual || 'idOverview'}"`);
+              if (nAtHash >= 0) nOffInh = sTextInh.indexOf('>', nAtHash) + 1;
             }
             if (nOffInh == null) { vscode.window.showWarningMessage('Mcs inheritance: click a line of the concept first (or open it by #id)'); break; }
             try { await fRunInherit(msg.sOp, oActiveDoc, nOffInh, true); }
@@ -814,9 +815,10 @@ function fCreateProvider(context) {
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs insert-generic: the visual shows no editable file'); break; }
             const sTextGen = oActiveDoc.getText();
             let nOffGen = msg.id ? omModel.fCoreStart(sTextGen, msg) : null;
-            if (nOffGen == null && sHashVisual) {
-              const nAtHash = sTextGen.indexOf(`id="${sHashVisual}"`);
-              if (nAtHash >= 0) nOffGen = nAtHash + 1;
+            // no clicked line: the-#id of the-URL bar; an-address ending .last.html (no #id) = the-file concept, idOverview
+            if (nOffGen == null) {
+              const nAtHash = sTextGen.indexOf(`id="${sHashVisual || 'idOverview'}"`);
+              if (nAtHash >= 0) nOffGen = sTextGen.indexOf('>', nAtHash) + 1;
             }
             if (nOffGen == null) { vscode.window.showWarningMessage('Mcs insert-generic: click a line of the concept first'); break; }
             try {
@@ -838,8 +840,9 @@ function fCreateProvider(context) {
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs insert-attribute: the visual shows no editable file'); break; }
             const sTextAttr = oActiveDoc.getText();
             let nOffAttr = msg.id ? omModel.fCoreStart(sTextAttr, msg) : null;
-            if (nOffAttr == null && sHashVisual) {
-              const nAtHash = sTextAttr.indexOf(`id="${sHashVisual}"`);
+            // no clicked line: the-#id of the-URL bar; an-address ending .last.html (no #id) = the-file concept, idOverview
+            if (nOffAttr == null) {
+              const nAtHash = sTextAttr.indexOf(`id="${sHashVisual || 'idOverview'}"`);
               if (nAtHash >= 0) nOffAttr = sTextAttr.indexOf('>', nAtHash) + 1;
             }
             if (nOffAttr == null) { vscode.window.showWarningMessage('Mcs insert-attribute: click a line of the concept first'); break; }

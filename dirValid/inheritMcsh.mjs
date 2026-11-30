@@ -51,6 +51,7 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-28-0.2026-11-30: attribute numbers NN_ of 2 or 3 digits (SoctAlgo 100_+): the-2-digit regexes re-prefixed titles 103_102_x; numbers compared as numbers (order, slots); a-join numbers its inherited attributes after the-last inherited one, not after the-own (98..102)',
     'inheritMcsh.mjs.0-27-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
     'inheritMcsh.mjs.0-26-0.2026-11-28: a-text-reference is-read "!@File.last.html#id" (written form) and "!@File#id" (short)',
     'inheritMcsh.mjs.0-25-2.2026-11-26: a-link-stub has as attr-keys the-names Whole\'word of its target (Hnmdlogo\'user at Hnmdimpler: 22_implementor IS the-inherited user); INH-LAST: an-attribute with its own attributes is a-generic too',
@@ -92,7 +93,7 @@ const
   // the-dir of this script: inheritMcsh.txt is written next to IT
   sDirScript = moPath.dirname(fileURLToPath(import.meta.url)),
   // an-attribute-title: "02_cause of DssInfectious"
-  rTitleAttr = /^(?:(\d{2})_)?(.+?) of (\S.*)$/,
+  rTitleAttr = /^(?:(\d{2,3})_)?(.+?) of (\S.*)$/,
   // the-attributes that get NO number: the-end-sections and MISC-ATTRIBUTE
   rAttrNoNum = /^(info[-_ ]?resource|doing|evoluting|misc([-_ ]?attribute)?)$/i,
   // the-sections whose attributes inside get NO number either
@@ -145,7 +146,7 @@ function fFindFile_all(sNameDirIn) {
  */
 function fNormAttr(sAttrIn) {
   return sAttrIn.toLowerCase().trim()
-    .replace(/^\d{2}_/, '')
+    .replace(/^\d{2,3}_/, '')
     .replace(/^att\d+-?/, '')
     .replace(/-\d+$/, '')
     .replace(/,$/, '');
@@ -255,7 +256,7 @@ function fReadFile(sPathIn) {
       oNode.oSetAttrKey.add(fNormAttr(oNode.sAttrWord));
       for (const sName of aName) {
         // the-marker "X'NN_last" is NOT an-attribute-name: every generic has one (key "last")
-        if (/'\d{2}_last$/.test(sName)) continue;
+        if (/'\d{2,3}_last$/.test(sName)) continue;
         const nQ = sName.lastIndexOf("'");
         if (nQ > 0) oNode.oSetAttrKey.add(fNormAttr(sName.slice(nQ + 1)));
       }
@@ -338,7 +339,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     if (!oNodeT) continue;
     const sPre = oNode.oWholeNode.sMain + "'";
     for (const sName of oNodeT.aName) {
-      if (!sName.startsWith(sPre) || /'\d{2}_last$/.test(sName)) continue;
+      if (!sName.startsWith(sPre) || /'\d{2,3}_last$/.test(sName)) continue;
       const sKey = fNormAttr(sName.slice(sPre.length));
       if (sKey) oNode.oSetAttrKey.add(sKey);
     }
@@ -539,10 +540,13 @@ function fCheck(aoFileIn, nLocalMinIn) {
       oSetUsed.add(oE.sNum);
       aoOut[nI] = { ...oE, sNumGen: oE.sNum, bJoin: true };
     });
-    // 3. the-next numbers after the-last
-    let nNext = Math.max(0, ...[...oSetUsed].map(Number));
+    // 3. the-next numbers after the-last INHERITED one: the-own unmatched numbers (98_prerequisite) do NOT
+    //   push them up (material'13_weight was 103_ after own 98..102), they are only skipped
+    let nNext = Math.max(0, ...aoOut.filter(Boolean).map(oO => Number(oO.sNum)));
     aoUnion.forEach((oE, nI) => {
-      if (!aoOut[nI]) aoOut[nI] = { ...oE, sNum: String(++nNext).padStart(2, '0'), sNumGen: oE.sNum, bJoin: true };
+      if (aoOut[nI]) return;
+      do nNext++; while (oSetUsed.has(String(nNext).padStart(2, '0')));
+      aoOut[nI] = { ...oE, sNum: String(nNext).padStart(2, '0'), sNumGen: oE.sNum, bJoin: true };
     });
     const aoSpace = aoOut.sort((oA, oB) => Number(oA.sNum) - Number(oB.sNum));
     aoSpace.bJoin = true;
@@ -681,7 +685,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
         sLabel: oSpaceLast ? fLabelSpace(oSpaceLast) : '' });
     }
     for (let nI = 1; nI < aoOrder.length; nI++) {
-      if (aoOrder[nI].sNum < aoOrder[nI - 1].sNum) {
+      if (Number(aoOrder[nI].sNum) < Number(aoOrder[nI - 1].sNum)) {
         ooIssue['INH-ORDER'].push({ oAttr: oNode, aoOrder,
           sLabel: aoOrder.map(oO => oO.sNum).join(' ') });
         break;
@@ -699,7 +703,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     const nOwnMax = Math.max(0, ...oGen.aoChild.filter(oC => oC.bAttr && oC.sNum && !oC.bTree).map(oC => Number(oC.sNum)));
     const nChainMax = Math.max(0, ...fFindNumSpace(oGen).map(oS => Number(oS.sNum)));
     const nLast = Math.max(nOwnMax, nChainMax);
-    const aLastNow = oGen.aName.filter(sName => /'\d{2}_last$/.test(sName));
+    const aLastNow = oGen.aName.filter(sName => /'\d{2,3}_last$/.test(sName));
     const sLastNew = nLast ? `${oGen.sMain}'${String(nLast).padStart(2, '0')}_last` : '';
     if (aLastNow.length === (sLastNew ? 1 : 0) && (!sLastNew || aLastNow[0] === sLastNew)) continue;
     ooIssue['INH-LAST'].push({ oAttr: oGen, sLastNew, aLastNow });
@@ -784,13 +788,13 @@ function fChainReport(aoFileIn, oResultIn, sChainIn, sNameDirIn, sUrlBaseIn) {
     for (const [nLevel, oLevel] of aoLevel.slice(nFirst).entries()) {
       aLine.push(`=== ${fName(oLevel)}:`);
       const aoAttr = oLevel.aoChild.filter(oC => oC.bAttr && !oC.bTree);
-      const aoNum = aoAttr.filter(oA => oA.sNum).sort((oA, oB) => oA.sNum.localeCompare(oB.sNum));
+      const aoNum = aoAttr.filter(oA => oA.sNum).sort((oA, oB) => Number(oA.sNum) - Number(oB.sNum));
       const aOut = [];
       const aoAdd = [];
       for (const oA of aoNum) {
         const sOver = oNumBy[oA.sNum] ?? fKeyNear(oA);
         // a-chain attribute can change its name, NOT its number
-        const sNumOver = (sOver ?? '').match(/'(\d{2})_/)?.[1];
+        const sNumOver = (sOver ?? '').match(/'(\d{2,3})_/)?.[1];
         aOut.push(`  ${sOver ? '~ ' : ''}[${fTitleName(oA)}](${fUrl(oA)})${sOver ? `  overrides ${sOver}` : ''}` +
           (sNumOver && sNumOver !== oA.sNum ? `  ✗ number must be ${sNumOver}_` : ''));
         aoAdd.push(oA);
@@ -912,7 +916,7 @@ function fApplyOrder(aoFileIn, aoIssueIn) {
     // from the-end, so the-positions before stay valid
     let sTextNew = sText;
     for (const oJob of aoJob.sort((oA, oB) => oB.nMin - oA.nMin)) {
-      const aoSorted = oJob.aoSlot.slice().sort((oA, oB) => oA.sNum.localeCompare(oB.sNum));
+      const aoSorted = oJob.aoSlot.slice().sort((oA, oB) => Number(oA.sNum) - Number(oB.sNum));
       for (let nI = oJob.aoSlot.length - 1; nI >= 0; nI--) {
         const oSlot = oJob.aoSlot[nI];
         const oFill = aoSorted[nI];
@@ -970,7 +974,7 @@ function fApplyFix(aoFileIn, aoIssueIn) {
     let sText = oFile.sText;
     for (const oIssue of aoIssueFile) {
       const sIdHead = oIssue.oAttr.sIdHead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const rHead = new RegExp(`(<h[1-6]\\b[^>]*\\bid="${sIdHead}"[^>]*>)(\\d{2}_)?`);
+      const rHead = new RegExp(`(<h[1-6]\\b[^>]*\\bid="${sIdHead}"[^>]*>)(\\d{2,3}_)?`);
       const sTextNew = sText.replace(rHead, `$1${oIssue.sNumNew}_`);
       if (sTextNew !== sText) { sText = sTextNew; nChanged++; oIssue.bApplied = true; }
     }
@@ -1021,7 +1025,7 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
       ({ sRaw: aL[0], sBody: aL[1], sBase: aL[1].split('!')[0].split('~')[0].trim() }));
     if (!fLinesT().some(oL => oL.sBase === sTnIn)) {
       // an-old number of the-same word is renamed: M'08_input → M'06_input
-      const rOld = new RegExp(`^${fEsc(sOfIn)}'\\d{2}_${fEsc(sWordIn)}$`);
+      const rOld = new RegExp(`^${fEsc(sOfIn)}'\\d{2,3}_${fEsc(sWordIn)}$`);
       const oOld = fLinesT().find(oL => rOld.test(fFormalMvrwName01(oL.sBase)));
       if (oOld) {
         sPara = sPara.replace(oOld.sRaw, oOld.sRaw.replace(`McshEngl.${oOld.sBase}`, `McshEngl.${sTnIn}`));
@@ -1072,7 +1076,7 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
         ({ sRaw: aL[0], sBody: aL[1], sBase: aL[1].split('!')[0].split('~')[0].trim() }));
       // 1. an-old number or spelling: relation'06_valence → relation'02_valence;
       //    when relation'02_valence is already a-line, the-old line is deleted
-      const rOld = new RegExp(`^${fEsc(sOfF)}'(\\d{2})_${fEsc(sWordF)}$`);
+      const rOld = new RegExp(`^${fEsc(sOfF)}'(\\d{2,3})_${fEsc(sWordF)}$`);
       for (const oL of fLines()) {
         if (oL.sBase === sTn || !rOld.test(fFormal(oL.sBase))) continue;
         const bHave = fLines().some(oL2 => oL2.sBase === sTn);
@@ -1090,12 +1094,12 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
       }
       // 1b. an-old number of ANOTHER word: Ogsmlago'04_grammarOrgm (title 09_grammar) → Ogsmlago'grammarOrgm;
       //     when Ogsmlago'grammarOrgm is already a-line, the-old line is deleted
-      const rOldOther = new RegExp(`^${fEsc(sOfF)}'(\\d{2})_(.+)$`);
+      const rOldOther = new RegExp(`^${fEsc(sOfF)}'(\\d{2,3})_(.+)$`);
       let bHandOld = false;
       for (const oL of fLines()) {
         const aOld = oL.sBase.match(rOldOther);
         // NOT a-double number: title "01_05_skill of recipe" has the-names recipe'05_skill, foodCooked'01_00_recipe
-        if (!aOld || aOld[1] === oNode.sNum || oL.sBase === sTn || oL.sBase === sPlain || /^\d{2}_/.test(aOld[2])) continue;
+        if (!aOld || aOld[1] === oNode.sNum || oL.sBase === sTn || oL.sBase === sPlain || /^\d{2,3}_/.test(aOld[2])) continue;
         const sNoNum = `${sOfF}'${aOld[2]}`;
         if (fLines().some(oL2 => oL2.sBase === sNoNum)) {
           const nAt = sPara.indexOf(oL.sRaw);
@@ -1247,7 +1251,7 @@ function fApplyLast(aoFileIn, aoIssueIn) {
       if (!aPara) { oIssue.sSkip = 'no name:: paragraph'; continue; }
       // an-old "X'NN_last" line goes (with any !⇒.. suffix); the-right one stays where the-author put it
       let bKeep = false;
-      let sPara = aPara[0].replace(/\r?\n[ \t]*<br>\*\s*McshEngl\.([^\n,!]*'\d{2}_last)[,!][^\n]*/g, (sLine, sName) => {
+      let sPara = aPara[0].replace(/\r?\n[ \t]*<br>\*\s*McshEngl\.([^\n,!]*'\d{2,3}_last)[,!][^\n]*/g, (sLine, sName) => {
         if (sName === oIssue.sLastNew && !bKeep) { bKeep = true; return sLine; }
         return '';
       });
