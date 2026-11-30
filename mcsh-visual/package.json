@@ -2,7 +2,7 @@
   "name": "mcsh-visual",
   "displayName": "Mcsh-visual-manager",
   "description": "Visual-editor for dirMcsh Mcs*/Hitp*.last.html files. Renders the live local-server page, lets you edit the whole page, and on Save re-serializes the WHOLE document to the canonical 2/4-space Mcsh format.",
-  "version": "0.24.0",
+  "version": "0.24.2",
   "date": "2026-11-28",
   "publisher": "synagonism",
   "private": true,
@@ -87,6 +87,26 @@
       {
         "command": "mcshv.insertDoing",
         "title": "insert-sect-doing: the DOING section of the cursor's concept, after its info-resource, before its evoluting",
+        "category": "Mcs"
+      },
+      {
+        "command": "mcshv.insertAudio",
+        "title": "insert-element-audio: an audio element (span clsAudio, button, audio src) after the cursor line; the cursor before .mp3",
+        "category": "Mcs"
+      },
+      {
+        "command": "mcshv.insertLineBreak",
+        "title": "insert-line-break: a new line <br> after the cursor line",
+        "category": "Mcs"
+      },
+      {
+        "command": "mcshv.insertLineKeyValue",
+        "title": "insert-line-key-value: a new line <br>× after the cursor line",
+        "category": "Mcs"
+      },
+      {
+        "command": "mcshv.insertLineSentence",
+        "title": "insert-line-sentence: a new line <br>· after the cursor line",
         "category": "Mcs"
       },
       {

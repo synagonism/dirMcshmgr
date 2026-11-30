@@ -341,6 +341,10 @@ function fActivate(context) {
     vscode.commands.registerCommand('mcshv.insertTreeWholePart', () => fInsertTree('wp')),
     vscode.commands.registerCommand('mcshv.insertTreeParentChild', () => fInsertTree('pc')),
     vscode.commands.registerCommand('mcshv.insertDoing', fInsertDoing),
+    vscode.commands.registerCommand('mcshv.insertLineBreak', () => fInsertLine('')),
+    vscode.commands.registerCommand('mcshv.insertAudio', fInsertAudio),
+    vscode.commands.registerCommand('mcshv.insertLineKeyValue', () => fInsertLine('× ')),
+    vscode.commands.registerCommand('mcshv.insertLineSentence', () => fInsertLine('· ')),
     vscode.commands.registerCommand('mcshv.insertAttribute', fInsertAttrSource),
     vscode.commands.registerCommand('mcshv.insertGeneric', () => fInsertGenSpeSource('gen')),
     vscode.commands.registerCommand('mcshv.insertSpecific', () => fInsertGenSpeSource('spe')),
@@ -627,7 +631,10 @@ function fCreateProvider(context) {
       if (nOff == null) return false;
       let oEdit = null;
       if (msg.op === 'lineAfter') {
-        const r = omModel.fBuildLineAfter(sText, nOff, msg.placeholder);
+        const r = omModel.fBuildLineAfter(sText, nOff, msg.placeholder, msg.sMark);
+        if (r) oEdit = { s: r.insertAt, e: r.insertAt, text: r.text };
+      } else if (msg.op === 'audio') {
+        const r = omModel.fBuildAudioAfter(sText, nOff);
         if (r) oEdit = { s: r.insertAt, e: r.insertAt, text: r.text };
       } else if (msg.op === 'lineDelete') {
         const r = omModel.fBuildLineDelete(sText, nOff);
@@ -1167,17 +1174,29 @@ function fBuildShell(webview, url) {
                   <div class="clsItem" title="a child (asked: McshX#idY) of the clicked line's concept: in its child-tree, or × child of a para-concept" data-cmd="cmdInsertChild">child<span class="clsKbd">CA+P C C</span></div>
                 </div>
               </div>
-              <div class="clsItem clsHasSub">para<span class="clsCaret">&#9656;</span>
-                <div class="clsSubmenu">
-                  <div class="clsItem" title="before the para of the clicked line: the description:: and name:: of its section" data-cmd="cmdInsertParaDsnNam">description-and-name<span class="clsKbd">CA+P P P</span></div>
-                </div>
-              </div>
               <div class="clsItem clsHasSub">sect<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
                   <div class="clsItem" title="the GENERIC-SPECIFIC-TREE section of the clicked line's concept, at its place; a specific Gen.spe: its whole Gen in its generic-tree, before ...entity:generic" data-cmd="cmdInsertTreeGenSpe">tree-gen-spe<span class="clsKbd">CA+P T G</span></div>
                   <div class="clsItem" title="the WHOLE-PART-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeWholePart">tree-whole-part<span class="clsKbd">CA+P T W</span></div>
                   <div class="clsItem" title="the PARENT-CHILD-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeParentChild">tree-parent-child<span class="clsKbd">CA+P T P</span></div>
                   <div class="clsItem" title="the DOING section of the clicked line's concept: after its info-resource, before its evoluting" data-cmd="cmdInsertDoing">doing<span class="clsKbd">CA+P T D</span></div>
+                </div>
+              </div>
+              <div class="clsItem clsHasSub">para<span class="clsCaret">&#9656;</span>
+                <div class="clsSubmenu">
+                  <div class="clsItem" title="before the para of the clicked line: the description:: and name:: of its section" data-cmd="cmdInsertParaDsnNam">description-and-name<span class="clsKbd">CA+P P P</span></div>
+                </div>
+              </div>
+              <div class="clsItem clsHasSub">element<span class="clsCaret">&#9656;</span>
+                <div class="clsSubmenu">
+                  <div class="clsItem" title="an audio element (span clsAudio, button, audio src) after the clicked line; the source cursor before .mp3" data-cmd="cmdInsertAudio">audio<span class="clsKbd">CA+P E A</span></div>
+                </div>
+              </div>
+              <div class="clsItem clsHasSub">line<span class="clsCaret">&#9656;</span>
+                <div class="clsSubmenu">
+                  <div class="clsItem" title="a new line &lt;br&gt; after the clicked line" data-cmd="cmdInsertLineBreak">break<span class="clsKbd">CA+L B</span></div>
+                  <div class="clsItem" title="a new line &lt;br&gt;× (key-value) after the clicked line" data-cmd="cmdInsertLineKeyValue">key-value<span class="clsKbd">CA+L K</span></div>
+                  <div class="clsItem" title="a new line &lt;br&gt;· (sentence) after the clicked line" data-cmd="cmdInsertLineSentence">sentence<span class="clsKbd">CA+L S</span></div>
                 </div>
               </div>
               <div class="clsItem clsHasSub">character<span class="clsCaret">&#9656;</span>
@@ -1211,7 +1230,6 @@ function fBuildShell(webview, url) {
               <div class="clsItem" title="the attributes the concept inherits, and which it writes" data-cmd="cmdInhShow">list-inherited<span class="clsKbd">CA+P I G L</span></div>
             </div>
           </div>
-          <div class="clsItem" data-cmd="cmdAddLine">add line</div>
           <div class="clsItem" data-cmd="cmdRemoveLine">remove line</div>
         </div>
       </div>
@@ -1990,6 +2008,48 @@ async function fInsertTree(sKindIn) {
   }
   const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oDoc.positionAt(oTree.nAt), oTree.sInsert));
   if (bOk) fGo(oTree.nAt + oTree.nCursor);
+}
+
+/**
+ * DOING: edit/insert/element/audio (Ctrl+Alt+P E A) in a-source tab: AFTER the-cursor line, at its indentation
+ *   (a-"<br>" line's, else 4 spaces): <span class="clsAudio"> <button class="clsAudioBtn">🗣</button>
+ *   <audio src=".mp3"></audio> </span>, one per line; the-cursor before ".mp3".
+ */
+async function fInsertAudio() {
+  const oEd = vscode.window.activeTextEditor;
+  if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
+  const oDoc = oEd.document;
+  const oLine = oDoc.lineAt(oEd.selection.active.line);
+  const aIndent = oLine.text.match(/^([ \t]*)</);
+  const sIndent = aIndent ? aIndent[1] : '    ';
+  const sEol = oDoc.eol === vscode.EndOfLine.CRLF ? '\r\n' : '\n';
+  const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oLine.range.end, omModel.aAudioLine.map((sL) => sEol + sIndent + sL).join('')));
+  if (!bOk) return;
+  const nAudio = omModel.aAudioLine.findIndex((sL) => sL.startsWith(omModel.sAudioCursor));
+  const oPos = new vscode.Position(oLine.lineNumber + 1 + nAudio, sIndent.length + omModel.sAudioCursor.length);
+  oEd.selection = new vscode.Selection(oPos, oPos);
+  oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+}
+
+/**
+ * DOING: edit/insert/line/break | key-value | sentence (Ctrl+Alt+L B | K | S) in a-source tab: a-new line AFTER
+ *   the-cursor line: "<br>" | "<br>× " | "<br>· ", with the-indentation of a-"<br>" cursor line (else 4 spaces);
+ *   the-cursor at its end.
+ * INPUT: sMarkIn: '' | '× ' | '· '.
+ */
+async function fInsertLine(sMarkIn) {
+  const oEd = vscode.window.activeTextEditor;
+  if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
+  const oDoc = oEd.document;
+  const oLine = oDoc.lineAt(oEd.selection.active.line);
+  const aIndent = oLine.text.match(/^([ \t]*)<br/);
+  const sNew = (aIndent ? aIndent[1] : '    ') + '<br>' + sMarkIn;
+  const sEol = oDoc.eol === vscode.EndOfLine.CRLF ? '\r\n' : '\n';
+  const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oLine.range.end, sEol + sNew));
+  if (!bOk) return;
+  const oPos = new vscode.Position(oLine.lineNumber + 1, sNew.length);
+  oEd.selection = new vscode.Selection(oPos, oPos);
+  oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
 }
 
 /**

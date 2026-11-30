@@ -63,19 +63,6 @@
   "args": {"snippet": "⟨${TM_SELECTED_TEXT}⟩"},
   "when": "editorTextFocus && editorHasSelection"
 },
-// c p b:: Char hitP insert line Break
-{
-  "key": "ctrl+alt+c p b", 
-  "command": "runCommands",
-  "args": {
-    "commands": [
-      "cursorHome",
-      "cursorHome",
-      { "command": "type", "args": { "text": "    <br>" } },
-      "cursorDown"
-    ]
-  }
-},
 // c p e:: Char hitP name Equal: !=
 {
   "key": "ctrl+alt+c p e",  
@@ -83,38 +70,12 @@
   "args": {"text": "!="},
   "when": "editorTextFocus"
 },
-// c p k:: Char hitP Key-value-info: <br>×
-{
-  "key": "ctrl+alt+c p k", 
-  "command": "runCommands",
-  "args": {
-    "commands": [
-      "cursorUp",
-      "cursorLineEnd",
-      "editor.action.insertLineAfter",
-      { "command": "type", "args": {"text": "<br>× "} }
-    ]
-  }
-},
 // c p m ⭢ c c:: Char hitP name Main: !⇒
 {
   "key": "ctrl+alt+c c",  
   "command": "type",
   "args": {"text": "!⇒"},
   "when": "editorTextFocus"
-},
-// c s:: Char hitp Sentence: <br>·
-{
-  "key": "ctrl+alt+c s", 
-  "command": "runCommands",
-  "args": {
-    "commands": [
-      "cursorUp",
-      "cursorLineEnd",
-      "editor.action.insertLineAfter",
-      { "command": "type", "args": {"text": "<br>· "} }
-    ]
-  }
 },
 
 // D::
@@ -257,6 +218,25 @@
   "when": "editorTextFocus && editorHasSelection"
 },
 
+// (L)INE
+// l b :: Line Break: a new line <br> after the cursor line
+{
+  "key": "ctrl+alt+l b",
+  "command": "mcshv.insertLineBreak",
+  "when": "editorTextFocus"
+},
+// l k :: Line Key-value: a new line <br>× after the cursor line
+{
+  "key": "ctrl+alt+l k",
+  "command": "mcshv.insertLineKeyValue",
+  "when": "editorTextFocus"
+},
+// l s :: Line Sentence: a new line <br>· after the cursor line
+{
+  "key": "ctrl+alt+l s",
+  "command": "mcshv.insertLineSentence",
+  "when": "editorTextFocus"
+},
 
 // MACRO 
 // m c:: Macro Copy recording
@@ -358,32 +338,10 @@
   "when": "editorTextFocus"
 },
 // HITP ELEMENT
-// p e a:: hitP Element Audio
+// p e a:: hitP Element Audio (mcsh-visual: after the cursor line; the cursor before .mp3)
 {
-  "key": "ctrl+alt+p e a", 
-  "command": "runCommands",
-  "args": {
-    "commands": [
-      "cursorUp",
-      "cursorLineEnd",
-      "editor.action.insertLineAfter",
-      "cursorHomeSelect",
-      {"command": "type", "args": {"text": "    <span class=\"clsAudio\">"}},
-      "editor.action.insertLineAfter",
-      {"command": "type", "args": {"text": "  <button class=\"clsAudioBtn\">🗣</button>"}},
-      "editor.action.insertLineAfter",
-      {"command": "type", "args": {"text": "<audio src=\"dirLagFile/dirPhoneme/.mp3\"></audio>"}},
-      "editor.action.insertLineAfter",
-      "deleteLeft",
-      {"command": "type", "args": {"text": "</span>"}},
-      "cursorUp",
-      "cursorLineEnd",
-      "cursorWordLeft",
-      "cursorWordLeft",
-      "cursorWordLeft",
-      "cursorLeft"
-    ]
-  },
+  "key": "ctrl+alt+p e a",
+  "command": "mcshv.insertAudio",
   "when": "editorTextFocus"
 },
 // HITP FORMAT
@@ -1411,7 +1369,7 @@
   "command": "mcshv.inhNumberGen",
   "when": "editorTextFocus"
 },
-// p i n l :: hitP Inheritance Number Last: the-name Fmmn'NN_last of the-concept
+// p i n l :: hitP Inheritance Number Last: the-name Mmn'NN_last of the-concept
 {
   "key": "ctrl+alt+p i n l",
   "command": "mcshv.inhLast",

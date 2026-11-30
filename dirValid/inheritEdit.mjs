@@ -35,6 +35,7 @@ const
   aVersion = [
     'inheritEdit.mjs.0-6-2.2026-11-29: Mmn → Fmmn in comments',
     'inheritEdit.mjs.0-6-1.2026-11-26: the-concept of an-attribute with its own attributes is itself (Hnmdlogo, NOT its whole Hnmdlago)',
+    'inheritEdit.mjs.0-7-0.2026-11-30: specialize-join says WHY a-concept is not a-join: its written generics, and one already in the-chain of another (preconcept: system in Braininfo)',
     'inheritEdit.mjs.0-6-0.2026-11-26: reorder: the-numbers the-same or with gaps → consecutive; a-name with another number than its title → renamed; then the-order and NN_last',
     'inheritEdit.mjs.0-5-0.2026-11-26: renumber in a-join: ALL its numbers are its own (inherited too); an-inherited attribute it does NOT write in the-shift is written (specialize) at its new number',
     'inheritEdit.mjs.0-4-0.2026-11-26: specialize-join: every renumbered attribute of a-join it does NOT write, written (specialize), then its Mmn\'NN_last',
@@ -569,7 +570,15 @@ function fSpecializeJoin(sRootIn, oW, oNodeIn, bWriteIn) {
   const sName = oC.sMain || oC.sTitle;
   if (!oC.sMain) return { bOk: false, sWhy: `"${oC.sTitle}" has no main-name` };
   const aoSpace = oW.oRes.fFindNumSpace(oC);
-  if (!aoSpace.bJoin) return { bOk: false, sWhy: `${sName} is not a join (its generic-tree:: has fewer than 2 numbered generics)` };
+  if (!aoSpace.bJoin) {
+    // why NOT a-join: the-written generics, and those already in the-chain of another one (redundant)
+    const fN = oG => oG.sMain || oG.sTitle;
+    const aoTree = (oC.aoGenTree ?? []).filter(oG => oC.aoGeneric.includes(oG) && !oG.bTree);
+    const aRedundant = aoTree.filter(oG => aoTree.some(oH => oH !== oG && oW.oRes.fFindChain(oH).includes(oG)))
+      .map(oG => `${fN(oG)} is already in the chain of ${fN(aoTree.find(oH => oH !== oG && oW.oRes.fFindChain(oH).includes(oG)))}`);
+    return { bOk: false, sWhy: `${sName} is not a join: its generic-tree:: names ${aoTree.length} generic(s) ` +
+      `(${aoTree.map(fN).join(', ') || 'none'})` + (aRedundant.length ? `; ${aRedundant.join('; ')}, so it inherits as a chain` : ', fewer than 2 with numbers') };
+  }
   const fWritten = oE => oC.aoChild.some(oA => oA.bAttr && !oA.bTree && oW.oRes.fMatchAttr(oA, [oE]));
   const aoTodo = aoSpace.filter(oE => oE.sNum !== oE.sNumGen && !fWritten(oE));
   if (!aoTodo.length) return { bOk: false, sWhy: `${sName} writes every renumbered attribute of its join` };

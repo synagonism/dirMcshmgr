@@ -1,10 +1,7 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  INHERITANCE SYNC — APPLIED: C:\dirNodews\dirMcsh (file McshLag000003)
+  INHERITANCE SYNC — dry run: C:/dirNodews/dirMcsh (sub preconcept: 1 concepts)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  258 files · 29994 sections · 5396 specifics under a-numbered generic · 4258 of their attributes · 1400 match a-numbered generic-attribute
-  titles changed: 0
-  name:: paragraphs changed: 1
-  NN_last names changed: 2
+  258 files · 29994 sections · 5394 specifics under a-numbered generic · 4259 of their attributes · 1401 match a-numbered generic-attribute
   Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;
         a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.
 
@@ -17,15 +14,11 @@ SUMMARY
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   INH-EMPTY         0  an-inherited attribute that says nothing new (no info, no link): delete?
   INH-GENDUP        0  a-numbered generic gives the-same NN_ to two attributes: renumber
-  INH-LOCAL         2  an-attribute in 3+ specifics, not in the-generic: lift it up?
+  INH-LOCAL         0  an-attribute in 3+ specifics, not in the-generic: lift it up?
   INH-REFBROKEN     0  a-text-reference name!@File#id whose file or id does NOT exist
   INH-GNTRTEXT      0  a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
   INH-TITLENAME     0  a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
   INH-TITLEHAND     0  a-numbered attribute whose title-name needs a-hand
-
-=== ORDER-FIXED (0) — attribute-sections moved into NN order
-
-=== APPLIED (0) — NN_ written into the-h-title
 
 === INH-NONUM (0) — matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
 
@@ -43,8 +36,7 @@ SUMMARY
 
 === INH-GNTRTEXT (0) — a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
 
-=== TITLENAME-APPLIED (1) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
-  McshLag000003:652  "01_attribute of Mindcnpt"  Mindcnptattr !=Mindcnpt'01_attribute (was !=attribute-of-Mindconcept); Mindcnpt'01_attribute, Mindcnptattr moved first
+=== INH-TITLENAME (0) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
 
 === INH-TITLEHAND (0) — a-numbered attribute whose title-name needs a-hand
 
@@ -52,11 +44,9 @@ SUMMARY
 
 === INH-GENDUP (0) — a-numbered generic gives the-same NN_ to two attributes: renumber
 
-=== INH-LOCAL (2) — an-attribute in 3+ specifics, not in the-generic: lift it up?
-  info-resource of model@McshCor000012  ×3  McshCor000012:862 McshCor000012:1444 McshLag000003:939
-  doing of info@McshLag000003  ×3  McshLag000003:374 McshStnlaw000002:1058 McshTchPrgm000002:250
+=== INH-LOCAL (0) — an-attribute in 3+ specifics, not in the-generic: lift it up?
 
-=== INFO (401) — how many specifics refine each numbered generic-attribute
+=== INFO (402) — how many specifics refine each numbered generic-attribute
     115  ChmcElry'02_atom@McshNtr000007#idChmElratt003
      60  disease'04_therapy@McshHlth000011#idDssHmn004F
      50  disease'01_symptom@McshHlth000011#idDssHmn001F
@@ -347,6 +337,7 @@ SUMMARY
       1  worldview'09_mapping_unit@McshLag000003#idWldvatt003
       1  Bioinfo'15_medium@McshNtr000011#idInfBioatt004
       1  info'03_referent@McshLag000003#idInfHmnatt001
+      1  BiobraininfoInsd'20_language@McshLag000002#idInfBrnBiolag
       1  modelSyst'10_mapping_unit_system@McshCor000012#idMdl034att019
       1  Braininfo'03_referent@McshLag000003#idInfHmnBrnatt001
       1  preconcept'03_referent@McshLag000003#idInfHmnBrn001Pcptrft

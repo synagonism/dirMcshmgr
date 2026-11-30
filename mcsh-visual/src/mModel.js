@@ -175,14 +175,35 @@ function fInferSeparator(text, ctx) {
   return m ? '\n' + m[1] : '\n    ';
 }
 
-/** Insert a new `<br>` marker-line after the line at `offset`. */
-function fBuildLineAfter(text, offset, placeholder) {
+/**
+ * Insert a new `<br>` marker-line after the line at `offset`.
+ * sMarkIn (edit/insert/line/…): '' a-break "<br>", '×' a-key-value "<br>× …", '·' a-sentence "<br>· …";
+ *   none: the-marker of the-line at offset (else '·').
+ */
+function fBuildLineAfter(text, offset, placeholder, sMarkIn) {
   const oCtx = fGetLineContext(text, offset);
   if (!oCtx) return null;
   const sSep = fInferSeparator(text, oCtx);
-  const sMarker = oCtx.marker || '·';
+  if (sMarkIn === '') return { insertAt: oCtx.coreE, text: `${sSep}<br>` };
+  const sMarker = sMarkIn || oCtx.marker || '·';
   const sBody = placeholder == null ? 'new-line' : placeholder;
   return { insertAt: oCtx.coreE, text: `${sSep}<br>${sMarker} ${sBody}` };
+}
+
+// edit/insert/element/audio: its lines; the-cursor goes before ".mp3"
+const aAudioLine = ['<span class="clsAudio">', '<button class="clsAudioBtn">🗣</button>', '<audio src=".mp3"></audio>', '</span>'];
+const sAudioCursor = '<audio src="';
+
+/**
+ * edit/insert/element/audio (Ctrl+Alt+P E A) in the-visual: the-audio element after the-line at `offset`,
+ *   at the-indentation of its block: { insertAt, text, nCursor (in text: before ".mp3") } | null.
+ */
+function fBuildAudioAfter(text, offset) {
+  const oCtx = fGetLineContext(text, offset);
+  if (!oCtx) return null;
+  const sSep = fInferSeparator(text, oCtx);
+  const sText = aAudioLine.map((sL) => sSep + sL).join('');
+  return { insertAt: oCtx.coreE, text: sText, nCursor: sText.indexOf(sAudioCursor) + sAudioCursor.length };
 }
 
 /** Delete the `<br>` marker-line at `offset` (never the first/header line). */
@@ -910,7 +931,7 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
 
 module.exports = {
   fCollectCoresById, fCollectIds, fLocate, fEscapeText,
-  fGetLineContext, fBuildLineAfter, fBuildLineDelete, fCoreStart,
+  fGetLineContext, fBuildLineAfter, fBuildLineDelete, fCoreStart, fBuildAudioAfter, aAudioLine, sAudioCursor,
   fFlattenCores, fCoreAtOffset, fFindSectConcept, fParseNameFirst,
   fBuildParaDsnNam, fBuildTree, fBuildDoing, fFindSectIdAt,
   fFindParaConceptAt, fFindNameOfConcept, fBuildGenSpe, fBuildAttr,
