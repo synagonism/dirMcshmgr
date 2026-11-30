@@ -967,72 +967,10 @@
   },
   "when": "editorTextFocus"
 },
-// p p g :: hitP insert Paragraph Generic
+// p p g :: hitP insert Paragraph Generic (mcsh-visual: after the cursor's para, the generic-tree:: of its concept)
 {
-  "key": "ctrl+alt+p p g", 
-  "command": "runCommands",
-  "args": {
-    "commands": [
-      "cursorUp",
-      "cursorEnd",
-      "editor.action.insertLineAfter",
-      "deleteLeft",
-      { "command": "type", "args": { "text": "<p id=\"ididid" } },
-      { "command": "editor.actions.findWithArgs",
-        "args": { 
-          "searchString": "<section", "isRegex": false, "matchWholeWord": false,
-          "isCaseSensitive": false, "findInSelection": false
-         }
-      },
-      { "command": "editor.action.previousMatchFindAction" },
-      { "command": "closeFindWidget" },
-      { "command": "cursorRight" },
-      { "command": "cursorWordEndRight" },
-      { "command": "cursorWordEndRight" },
-      { "command": "cursorWordEndRightSelect" },
-      { "command": "editor.action.clipboardCopyAction", "await": "clipboard" },
-      { "command": "cursorRight" },
-      { "command": "editor.actions.findWithArgs",
-        "args": {
-          "searchString": "ididid", "isRegex": false, "matchWholeWord": false,
-          "isCaseSensitive": false, "findInSelection": false
-         }
-      },
-      { "command": "editor.action.nextMatchFindAction" },
-      { "command": "closeFindWidget" },
-      { "command": "editor.action.clipboardPasteAction", "await": "document selection" },
-      { "command": "type", "args": { "text": "gntr\">generic-tree::" }},
-      { "command": "type", "args": { "text": "\n<br>* McshEngl.mainmain:generic," } },
-      { "command": "type", "args": { "text": "\n<br>===\n<br>* ...entity:generic,\n<a class=\"clsHide\" href=\"#" } },
-      { "command": "editor.action.clipboardPasteAction", "await": "document selection" },
-      { "command": "type", "args": { "text": "gntr\"></a></p>" } },
-      // copy mainname: text after previous "!⇒" to line end
-      { "command": "editor.actions.findWithArgs",
-        "args": {
-          "searchString": "!⇒", "isRegex": false, "matchWholeWord": false,
-          "isCaseSensitive": false, "findInSelection": false
-         }
-      },
-      { "command": "editor.action.previousMatchFindAction" },
-      { "command": "closeFindWidget" },
-      { "command": "cursorRight" },
-      { "command": "cursorEndSelect" },
-      { "command": "editor.action.clipboardCopyAction", "await": "clipboard" },
-      { "command": "cursorRight" },
-      { "command": "editor.actions.findWithArgs",
-        "args": {
-          "searchString": "mainmain", "isRegex": false, "matchWholeWord": false,
-          "isCaseSensitive": false, "findInSelection": false
-         }
-      },
-      { "command": "editor.action.nextMatchFindAction" },
-      { "command": "closeFindWidget" },
-      { "command": "editor.action.clipboardPasteAction", "await": "document selection" },
-      { "command": "deleteLeft" },
-      { "command": "cursorDown" },
-      { "command": "cursorEnd" }
-    ]
-  },
+  "key": "ctrl+alt+p p g",
+  "command": "mcshv.insertParaGeneric",
   "when": "editorTextFocus"
 },
 // p p n :: hitP insert Paragraph Name

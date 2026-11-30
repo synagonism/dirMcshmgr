@@ -442,19 +442,8 @@ function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn, sCodeIn = '') {
     `    <a class="clsHide" href="#${sS}nam"></a></p>`
   ];
   // a-specific "Gen.spe" inside its whole Gen: the-whole is its generic (the-file concept for a-top-level one)
-  const aGenFirst = [];
-  const sTitleCnpt = ((oCnpt.sOwn.match(/<h[1-6]\b[^>]*>([^\n<]*)/) || [])[1] || '').trim();
-  const aGenSpe = sKindIn === 'gs' && sCodeIn && !/ of /.test(sTitleCnpt) && sTitleCnpt.match(/^([^\s.]+)\.\S/);
-  if (aGenSpe) {
-    let oWhole = fFindSectConceptAt(sTextIn, oCnpt.nOpen);
-    const nOv = sTextIn.indexOf('<section id="idOverview"');
-    if (!oWhole && nOv >= 0 && sX !== 'idOverview') oWhole = fFindSectConceptAt(sTextIn, sTextIn.indexOf('>', nOv) + 1);
-    const oNameWhole = oWhole ? fFindMainName(oWhole.sOwn) : null;
-    if (oNameWhole && (oNameWhole.sMain === aGenSpe[1] || oNameWhole.oSetName.has(aGenSpe[1]))) {
-      const { sDescr } = fFindNameOfConcept(sTextIn, oWhole.sId);
-      if (sDescr) aGenFirst.push(`* ${sDescr}!@${sCodeIn}.last.html#${oWhole.sId},`);
-    }
-  }
+  const sGenWhole = sKindIn === 'gs' ? fFindWholeGenLine(sTextIn, oCnpt, sCodeIn) : '';
+  const aGenFirst = sGenWhole ? [sGenWhole] : [];
   for (const oPara of oKind.aoPara) {
     aLine.push(`  <p id="${sX}${oPara.sId}">${oPara.sLabel}::`,
       `    <br>* McshEngl.${sMain}${oPara.sFirst},`,
@@ -470,6 +459,64 @@ function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn, sCodeIn = '') {
   const sInsert = bAutoIn && nAt !== fLineStart(oCnpt.nClose) ? sBody + '\n' : sBlank + sBody;
   const nEq = sInsert.indexOf('<br>===');
   return { nAt, sInsert, nCursor: nEq + '<br>==='.length };
+}
+
+/**
+ * OUTPUT: for a-concept oCnptIn titled "Gen.spe" (no " of ") inside its whole Gen (a-name of the-enclosing
+ *   concept; a-top-level section: the-file concept): the-generic-tree line of the-whole
+ *   "* DESCR!@CODE.last.html#ID," (DESCR its descriptive-main-name); else (or no sCodeIn) ''.
+ */
+function fFindWholeGenLine(sTextIn, oCnptIn, sCodeIn) {
+  if (!sCodeIn) return '';
+  const sTitle = ((oCnptIn.sOwn.match(/<h[1-6]\b[^>]*>([^\n<]*)/) || [])[1] || '').trim();
+  const aGenSpe = !/ of /.test(sTitle) && sTitle.match(/^([^\s.]+)\.\S/);
+  if (!aGenSpe) return '';
+  let oWhole = fFindSectConceptAt(sTextIn, oCnptIn.nOpen);
+  const nOv = sTextIn.indexOf('<section id="idOverview"');
+  if (!oWhole && nOv >= 0 && oCnptIn.sId !== 'idOverview') oWhole = fFindSectConceptAt(sTextIn, sTextIn.indexOf('>', nOv) + 1);
+  const oNameWhole = oWhole ? fFindMainName(oWhole.sOwn) : null;
+  if (!oNameWhole || (oNameWhole.sMain !== aGenSpe[1] && !oNameWhole.oSetName.has(aGenSpe[1]))) return '';
+  const { sDescr } = fFindNameOfConcept(sTextIn, oWhole.sId);
+  return sDescr ? `* ${sDescr}!@${sCodeIn}.last.html#${oWhole.sId},` : '';
+}
+
+/**
+ * DOING: edit/insert/para/generic (Ctrl+Alt+P P G): a-generic-tree:: para of the-concept at nOffIn, AFTER the-para
+ *   that holds nOffIn:
+ *     <p id="Xgntr">generic-tree:: <br>* McshEngl.Fmmn:generic, <br>=== [the-whole of a-"Gen.spe"] <br>* ...entity:generic,
+ *   X the-concept id, Fmmn its main-name.
+ * OUTPUT: { nAt, sInsert, nCursor (in sInsert: the-end of its "<br>===" line) } | { nAtExist } | { sWhy }.
+ */
+function fBuildParaGeneric(sTextIn, nOffIn, sCodeIn) {
+  const fLineEnd = (nIn) => { const nE = sTextIn.indexOf('\n', nIn); return nE < 0 ? sTextIn.length : nE + 1; };
+  // the-para of nOffIn: the-last "<p" before it that closes after it
+  let nP = sTextIn.lastIndexOf('<p', nOffIn), nParaEnd = -1;
+  while (nP >= 0) {
+    if (/^<p\b/.test(sTextIn.slice(nP, nP + 3))) {
+      nParaEnd = fFindParaEnd(sTextIn, nP, 'p');
+      break;
+    }
+    nP = sTextIn.lastIndexOf('<p', nP - 1);
+  }
+  if (nP < 0 || nParaEnd < nOffIn || sTextIn.slice(nP, nOffIn).includes('<section')) return { sWhy: 'the cursor is not in a para' };
+  const oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
+  if (!oCnpt) return { sWhy: 'no concept section (with name::) here' };
+  const { sMain } = fFindMainName(oCnpt.sOwn);
+  if (!sMain) return { sWhy: `#${oCnpt.sId} has no main-name (x!⇒Fmmn): add it first` };
+  const sId = oCnpt.sId + 'gntr';
+  const nExist = sTextIn.indexOf(`<p id="${sId}"`);
+  if (nExist >= 0) return { nAtExist: nExist };
+  const sWhole = fFindWholeGenLine(sTextIn, oCnpt, sCodeIn);
+  const aLine = [
+    `  <p id="${sId}">generic-tree::`,
+    `    <br>* McshEngl.${sMain}:generic,`,
+    '    <br>===',
+    ...(sWhole ? [`    <br>${sWhole}`] : []),
+    '    <br>* ...entity:generic,',
+    `    <a class="clsHide" href="#${sId}"></a></p>`];
+  const sInsert = aLine.join('\n') + '\n';
+  const nCursor = sInsert.indexOf('<br>===') + '<br>==='.length;
+  return { nAt: fLineEnd(nParaEnd - 1), sInsert, nCursor };
 }
 
 /** OUTPUT: the-id of the-innermost section open at nOffIn, or ''. */
@@ -933,6 +980,6 @@ module.exports = {
   fCollectCoresById, fCollectIds, fLocate, fEscapeText,
   fGetLineContext, fBuildLineAfter, fBuildLineDelete, fCoreStart, fBuildAudioAfter, aAudioLine, sAudioCursor,
   fFlattenCores, fCoreAtOffset, fFindSectConcept, fParseNameFirst,
-  fBuildParaDsnNam, fBuildTree, fBuildDoing, fFindSectIdAt,
+  fBuildParaDsnNam, fBuildParaGeneric, fBuildTree, fBuildDoing, fFindSectIdAt,
   fFindParaConceptAt, fFindNameOfConcept, fBuildGenSpe, fBuildAttr,
 };

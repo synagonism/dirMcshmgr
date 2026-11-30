@@ -324,6 +324,7 @@ function fActivate(context) {
   // Ctrl+Alt+V F F from a-source tab or the-visual's chrome: the-same as Valid → Validate-current.
   context.subscriptions.push(
     vscode.commands.registerCommand('mcshv.insertParaDsnNam', fInsertParaDsnNam),
+    vscode.commands.registerCommand('mcshv.insertParaGeneric', fInsertParaGeneric),
     vscode.commands.registerCommand('mcshv.inhRenumber', () => fRunInheritSource('renumber')),
     vscode.commands.registerCommand('mcshv.inhNumberOwn', () => fRunInheritSource('number-own')),
     vscode.commands.registerCommand('mcshv.inhNumberGen', () => fRunInheritSource('number-generic')),
@@ -645,6 +646,16 @@ function fCreateProvider(context) {
         const oPara = omModel.fBuildParaDsnNam(sText, sText.lastIndexOf('\n', nP) + 1, fDateToday());
         if (!oPara) { fStatus('no section above the clicked line'); return 'none'; }
         oEdit = { s: oPara.nAt, e: oPara.nAt, text: oPara.sInsert };
+      } else if (msg.op === 'paraGeneric') {
+        // after the-para of the-clicked line (omModel.fBuildParaGeneric)
+        const oGen = omModel.fBuildParaGeneric(sText, nOff, path.basename(oActiveDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
+        if (oGen.sWhy) { fStatus(oGen.sWhy); return 'none'; }
+        if (oGen.nAtExist != null) {
+          fStatus('the generic-tree:: para exists');
+          fToChrome({ type: 'gotoId', id: (sText.slice(oGen.nAtExist).match(/id="([^"]+)"/) || [])[1] });
+          return 'none';
+        }
+        oEdit = { s: oGen.nAt, e: oGen.nAt, text: oGen.sInsert };
       } else if (msg.op === 'tree') {
         // the-automatic place in the-clicked line's concept (omModel.fBuildTree)
         const oTree = omModel.fBuildTree(sText, nOff, msg.sKind, fDateToday(), true,
@@ -1185,6 +1196,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem clsHasSub">para<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
                   <div class="clsItem" title="before the para of the clicked line: the description:: and name:: of its section" data-cmd="cmdInsertParaDsnNam">description-and-name<span class="clsKbd">CA+P P P</span></div>
+                  <div class="clsItem" title="after the para of the clicked line: the generic-tree:: para of its concept (Fmmn:generic, ...entity:generic)" data-cmd="cmdInsertParaGeneric">generic<span class="clsKbd">CA+P P G</span></div>
                 </div>
               </div>
               <div class="clsItem clsHasSub">element<span class="clsCaret">&#9656;</span>
@@ -1979,6 +1991,31 @@ async function fInsertParaDsnNam() {
   const oPos = oDoc.positionAt(oPara.nAt + oPara.nCursor);
   oEd.selection = new vscode.Selection(oPos, oPos);
   oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+}
+
+/**
+ * DOING: edit/insert/para/generic (Ctrl+Alt+P P G) in a-source tab: AFTER the-para of the-cursor, the-generic-tree::
+ *   para of its concept (omModel.fBuildParaGeneric); the-cursor at the-end of its "<br>===" line.
+ *   It exists: the-cursor goes to it.
+ */
+async function fInsertParaGeneric() {
+  const oEd = vscode.window.activeTextEditor;
+  if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
+  const oDoc = oEd.document;
+  const oGen = omModel.fBuildParaGeneric(oDoc.getText(), oDoc.offsetAt(oEd.selection.active),
+    path.basename(oDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
+  if (oGen.sWhy) return vscode.window.setStatusBarMessage('Mcs: ' + oGen.sWhy, 6000);
+  const fGo = (nIn) => {
+    const oPos = oDoc.positionAt(nIn);
+    oEd.selection = new vscode.Selection(oPos, oPos);
+    oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+  };
+  if (oGen.nAtExist != null) {
+    vscode.window.setStatusBarMessage('Mcs: the generic-tree:: para exists', 4000);
+    return fGo(oGen.nAtExist);
+  }
+  const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oDoc.positionAt(oGen.nAt), oGen.sInsert));
+  if (bOk) fGo(oGen.nAt + oGen.nCursor);
 }
 
 /**

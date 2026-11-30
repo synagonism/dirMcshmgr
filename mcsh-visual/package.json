@@ -2,7 +2,7 @@
   "name": "mcsh-visual",
   "displayName": "Mcsh-visual-manager",
   "description": "Visual-editor for dirMcsh Mcs*/Hitp*.last.html files. Renders the live local-server page, lets you edit the whole page, and on Save re-serializes the WHOLE document to the canonical 2/4-space Mcsh format.",
-  "version": "0.24.2",
+  "version": "0.24.3",
   "date": "2026-11-28",
   "publisher": "synagonism",
   "private": true,
@@ -67,6 +67,11 @@
       {
         "command": "mcshv.insertParaDsnNam",
         "title": "insert-para-description-and-name: before the cursor line, the description:: and name:: of its section",
+        "category": "Mcs"
+      },
+      {
+        "command": "mcshv.insertParaGeneric",
+        "title": "insert-para-generic: after the cursor's para, the generic-tree:: para of its concept (Fmmn:generic, ...entity:generic)",
         "category": "Mcs"
       },
       {
