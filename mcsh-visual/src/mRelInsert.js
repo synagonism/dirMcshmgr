@@ -67,6 +67,21 @@ function fRefOfLine(sLineIn) {
 }
 
 /**
+ * DOING: it finds the-href of the-link '<a … href="X" …>…</a>' under the-cursor
+ * INPUT: sLineIn: '    <br>[<a class="clsPreview" href="../dirHmn/McshHmn000003.last.html#idOverview">Humn1959Sinagu</a>.{2026-10-08}]',
+ *   nCharIn: the-0-based column of the-cursor
+ * OUTPUT: '../dirHmn/McshHmn000003.last.html#idOverview' | '#idX' | 'https://…' or null (no link there)
+ */
+function fLinkAt(sLineIn, nCharIn) {
+  const rLink = /<a\b[^>]*?\bhref\s*=\s*(["'])(.*?)\1[^>]*>.*?<\/a\s*>/gi;
+  let aM;
+  while ((aM = rLink.exec(sLineIn)) !== null) {
+    if (nCharIn >= aM.index && nCharIn <= aM.index + aM[0].length) return aM[2];
+  }
+  return null;
+}
+
+/**
  * DOING: it finds the-name on a-generic of a-generic-tree: '* X:generic,' or '* ...X:generic,'.
  *   Only the-head '* McshEngl.X:generic,' lists generics, so it returns null for it.
  * OUTPUT: 'X:generic' or null
@@ -524,4 +539,4 @@ function fFormatLines(aoIn, sIndentIn) {
   return ['---'].concat(aBody).map(s => sIndentIn + '<br>' + s);
 }
 
-module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fFindRelated, fFormatLines };
+module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fFindRelated, fFormatLines };

@@ -181,6 +181,13 @@ function fActivate(context) {
       if (sPath) setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 300);
       return;
     }
+    // a-link '<a href="../dirX/McshX.last.html#idY">' under the-cursor goes to its concept, like '!@'
+    const sHref = omRelInsert.fLinkAt(oLine.text, oSel.start.character);
+    if (sHref) {
+      const { sPath, nLine } = fResolveHref(sHref, oDoc.uri.fsPath, oDoc.getText());
+      if (sPath) setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 300);
+      return;
+    }
     // the-paragraph: the-head 'McshEngl.X:generic' of a-generic-tree:: gives X'attributeChain
     const sParaId = omRelInsert.fParaIdAt(oDoc.getText().split(/\r?\n/), oLine.lineNumber);
     const oTrig = omRelInsert.fTrigger(oLine.text, sParaId);
@@ -1016,6 +1023,38 @@ function fResolveFileIdValid(sInputIn, sRootIn) {
   if (sPath && fs.existsSync(sPath)) return { sFile: sPath, sId };
   return { sFile: fSearchByCode(sRootIn, sRaw) || '', sId };
 }
+/**
+ * DOING: it resolves the-href of a-link in a-.last.html source to its concept:
+ *   "#idX" (this file), "../dirHmn/McshHmn000003.last.html#idOverview", "McshCor000002.last.html".
+ *   A-url (https:, mailto:, …), a-non-.last.html file or a-missing file → no target.
+ * INPUT: sHrefIn, sFileCurIn: the-absolute path of the-source, sTextCurIn: its (maybe unsaved) text
+ * OUTPUT: { sPath, nLine }: sPath '' when no target, nLine the-1-based line of id="X" (0 none)
+ */
+function fResolveHref(sHrefIn, sFileCurIn, sTextCurIn) {
+  const oNone = { sPath: '', nLine: 0 };
+  const sHref = String(sHrefIn ?? '').trim();
+  if (!sHref || /^[a-z][a-z0-9+.-]*:/i.test(sHref)) {
+    if (sHref) vscode.window.setStatusBarMessage('Mcsh: “' + sHref + '” is not a worldview concept.', 4000);
+    return oNone;
+  }
+  const nHash = sHref.indexOf('#');
+  let sFileRel = nHash >= 0 ? sHref.slice(0, nHash) : sHref;
+  let sId = nHash >= 0 ? sHref.slice(nHash + 1) : '';
+  try { sFileRel = decodeURIComponent(sFileRel); sId = decodeURIComponent(sId); } catch (oErr) { /* keep it raw */ }
+  const sPath = sFileRel ? path.resolve(path.dirname(sFileCurIn), sFileRel.split('?')[0]) : sFileCurIn;
+  if (!/\.last\.html$/i.test(sPath) || !fs.existsSync(sPath)) {
+    vscode.window.showWarningMessage('Mcsh: the link “' + sHref + '” is not a worldview file.');
+    return oNone;
+  }
+  if (!sId) return { sPath, nLine: 0 };
+  let sText = sPath.toLowerCase() === sFileCurIn.toLowerCase() ? sTextCurIn : '';
+  if (!sText) { try { sText = fs.readFileSync(sPath, 'utf8'); } catch (oErr) { /* unreadable → no line */ } }
+  const rId = new RegExp('\\bid=["\']' + sId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\']');
+  const aM = rId.exec(sText);
+  if (!aM) vscode.window.showWarningMessage('Mcsh: id “' + sId + '” not found in ' + path.basename(sPath) + '.');
+  return { sPath, nLine: aM ? sText.slice(0, aM.index).split('\n').length : 0 };
+}
+
 function fResolveFileValid(sInputIn, sRootIn) {
   return fResolveFileIdValid(sInputIn, sRootIn).sFile;
 }
@@ -1195,7 +1234,7 @@ function fBuildShell(webview, url) {
               </div>
               <div class="clsItem clsHasSub">para<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
-                  <div class="clsItem" title="before the para of the clicked line: the description:: and name:: of its section" data-cmd="cmdInsertParaDsnNam">description-and-name<span class="clsKbd">CA+P P P</span></div>
+                  <div class="clsItem" title="before the para of the clicked line: the description:: and name:: of its section" data-cmd="cmdInsertParaDsnNam">description-name<span class="clsKbd">CA+P P P</span></div>
                   <div class="clsItem" title="after the para of the clicked line: the generic-tree:: para of its concept (Fmmn:generic, ...entity:generic)" data-cmd="cmdInsertParaGeneric">generic<span class="clsKbd">CA+P P G</span></div>
                 </div>
               </div>
