@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-24-0.2026-12-01: dblclick on X\'NN_last_inherited lists ONLY the-inherited attributes; on X\'NN_last_own (and the-old X\'NN_last) all, own + inherited, then the-others',
     'mMcsh2.js.27-23-0.2026-12-01: dblclick on X\'NN_last (X\'attribute) lists the-number-space as inheritMcsh: a-join shows ALL it inherits, renumbered "21 ← model\'03_archetype" (fSpaceOf, fAttrFlat)',
     'mMcsh2.js.27-22-0.2026-11-29: Mmn → Fmmn (formal main-mind-name) in names and comments',
     'mMcsh2.js.27-21-0.2026-11-28: !@ references are-written "!@McshCor000002.last.html#idX" (was "!@McshCor000002#idX"); both are-read',
@@ -1648,9 +1649,10 @@ let fContainersInsert = function () {
     }
     // "* McshEngl.X'NN_last," (name:: of a-generic) and the-head "* McshEngl.X:generic," of a-generic-tree::
     //   are triggers too (X'attribute, X'attributeChain): every section-concept has them, NOT an-attribute:: para
-    const aLast = sTxt.match(/\*\s*(?:McshEngl\.)?(.+?)'\d{2}_last(?=[,\s]|$)/)
-    // X'NN_last gives X'attribute (numbered own + inherited, then the-others); the-head gives X'attributeChain
-    if (aLast) { sFmmn = aLast[1]; sMark = "'"; sWord = 'attribute'; bHoldOpp = true }
+    const aLast = sTxt.match(/\*\s*(?:McshEngl\.)?(.+?)'\d{2,3}_last(_inherited|_own)?(?=[,\s]|$)/)
+    // X'NN_last_own (and the-old X'NN_last) gives X'attribute (numbered own + inherited, then the-others);
+    //   X'NN_last_inherited gives ONLY the-inherited ones; the-head gives X'attributeChain
+    if (aLast) { sFmmn = aLast[1]; sMark = "'"; sWord = aLast[2] === '_inherited' ? 'attributeInherited' : 'attribute'; bHoldOpp = true }
     else if (sWord === 'generic' && /\*\s*McshEngl\./.test(sTxt) && oP.id.endsWith('gntr')) sWord = 'attributeChain'
     if (!sFmmn) return false
     const
@@ -1782,7 +1784,7 @@ let fContainersInsert = function () {
           })
           // X'y.z is a-specific of the-attribute X'y, NOT a-direct attribute; only numbered ones inherit
           // X'NN_last is the-marker of the-last number, NOT an-attribute: it neither overrides nor inherits
-          .filter(oA => oA.sChild.indexOf('.') < 0 && !isNaN(oA.nNum) && !/^\d+_last$/.test(oA.sChild))
+          .filter(oA => oA.sChild.indexOf('.') < 0 && !isNaN(oA.nNum) && !/^\d+_last(_inherited|_own)?$/.test(oA.sChild))
           .sort((oA, oB) => oA.nNum - oB.nNum || oA.sInformal.localeCompare(oB.sInformal))
       }
       // a-level shows the-numbers it adds, and its attributes a-nearer level overrides (oBy);
@@ -1904,7 +1906,7 @@ let fContainersInsert = function () {
         if (nR >= 0) sChild = sChild.slice(0, nR)
         sChild = sChild.trim()
         // X'y.z is a-specific of an-attribute; X'NN_last is the-marker of the-last number
-        if (!sChild || /[.'\/:;@]/.test(sChild) || /^\d+_last$/.test(sChild)) return
+        if (!sChild || /[.'\/:;@]/.test(sChild) || /^\d+_last(_inherited|_own)?$/.test(sChild)) return
         const
           sHash = sUrl.indexOf('#') >= 0 ? sUrl.slice(sUrl.indexOf('#')) : '',
           sFile = sUrl.split('#')[0],
@@ -2063,30 +2065,37 @@ let fContainersInsert = function () {
       return aoSpace
     }
     // Fmmn'attribute: the-numbered ones 01, 02, .. (own, else inherited by the-number-space; one a-join
-    //   renumbers shows "NN ← G'MM_x"), then the-other own attributes, alphabetical
-    async function fAttrFlat(sFmmnIn) {
+    //   renumbers shows "NN ← G'MM_x"), then the-other own attributes, alphabetical.
+    //   bInhOnlyIn (Fmmn'NN_last_inherited): ONLY the-inherited ones, as its generics give them
+    async function fAttrFlat(sFmmnIn, bInhOnlyIn) {
       const sUrl = await fNameUrl(sFmmnIn + ':generic')
+      const fNum = n => String(n).padStart(2, '0')
+      const fLineSpace = oA => '* ' + (!oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ','
+      const aoSpace = sUrl ? await fSpaceOf(sFmmnIn) : []
+      if (bInhOnlyIn) {
+        return aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace)
+          .concat(sUrl ? (aoSpace.length ? [] : ['* (nothing inherited)']) : ['* ?? (no generic-tree for ' + sFmmnIn + ')'])
+      }
       const aoOwn = await fAttrKeyOf(sFmmnIn), oSetKeyOwn = new Set(), oSetNumOwn = new Set(aoOwn.map(oA => oA.nNum))
       aoOwn.forEach(oA => oA.oSetKey.forEach(sK => oSetKeyOwn.add(sK)))
-      const aoSpace = sUrl ? await fSpaceOf(sFmmnIn) : []
       const aoNum = aoOwn.map(oA => Object.assign({}, oA, { bOwn: true }))
         .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !fKeyHit(oE.oSetKey, oSetKeyOwn)))
         .sort((oA, oB) => oA.nNum - oB.nNum)
       const oSetRefNum = new Set(aoNum.map(oA => oA.sRef))
       const aoOther = (await fSpecNamidx(sFmmnIn, "'", 'attribute', true))
-        .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last)$/.test(oA.sInformal))
+        .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last|last_inherited|last_own)$/.test(oA.sInformal))
         .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal))
-      const fNum = n => String(n).padStart(2, '0')
-      return aoNum.map(oA => '* ' + (!oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ',')
+      return aoNum.map(fLineSpace)
         .concat(sUrl ? [] : ['* ?? (no generic-tree for ' + sFmmnIn + ')'], aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
     }
 
     if (sWord === 'attributeChain') aGeneric = await fAttrChain(sFmmn)
-    // Fmmn'attribute: the-numbered ones (own + inherited, by the-number-space of inheritMcsh) 01, 02, ..,
-    //   then the-others
+    // Fmmn'NN_last_own: the-numbered ones (own + inherited, by the-number-space of inheritMcsh) 01, 02, ..,
+    //   then the-others; Fmmn'NN_last_inherited: only the-inherited
     if (sWord === 'attribute') aGeneric = await fAttrFlat(sFmmn)
+    if (sWord === 'attributeInherited') aGeneric = await fAttrFlat(sFmmn, true)
     if (sWord === 'generic' && !bGeneric) aGeneric = await fGenericOwn(oP)
-    const aoSpec = (bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute') ? [] :
+    const aoSpec = (bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited') ? [] :
       await fSpecNamidx(sFmmn, sMark, sWord, bHoldOpp)
     aoSpec.sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)) // alphabetical
     // build the-findings-list and insert it right under THIS trigger-line, below a-'---'

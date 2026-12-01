@@ -1,1 +1,19 @@
-inheritance-chain: NO concept named "Mcsview"
+inheritance-chain of relation (McshCor000005:20 #idOverview)
+  [relation](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idOverview)
+  chain: entity → bodyNo → relation
+=== entity:
+  [entity'01_attribute](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntatt)
+  [entity'02_expression](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntexrn)
+  .. [entity'info_resource](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntirsc)
+  .. [entity'DOING](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntdong)
+  .. [entity'evoluting](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntevog)
+=== bodyNo:
+  ~ [bodyNo'02_expression](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntBodyNexrn)  overrides entity'02_expression
+  [bodyNo'03_argument](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntBodyNarg)
+=== relation:
+  ~ [relation'02_expression](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnexrn)  overrides bodyNo'02_expression
+  ~ [relation'03_argument](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnarg)  overrides bodyNo'03_argument
+  .. [relation'info_resource](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnirsc)
+  .. [relation'evoluting](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnevog)
+  last: 03_
+
