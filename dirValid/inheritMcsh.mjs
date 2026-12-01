@@ -51,6 +51,7 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-30-0.2026-12-01: INH-LAST: a-concept with numbered attributes and NO specifics gets Fmmn\'NN_last too (Hnmdssmdview\'11_last)',
     'inheritMcsh.mjs.0-29-0.2026-11-30: INH-HYPHEN --fix-hyphen: "_" NOT "-" in numbered titles; INH-LASTINH --fix-lastinh: "22_mind_name (last_inherited) of X" on the-refined last inherited attribute, else a-link-stub to it before the-first own (NOT an-attribute); INH-JOINOWN: a-join with own numbers below the-last inherited gets none; attr-keys: "-" = "_"',
     'inheritMcsh.mjs.0-28-0.2026-11-30: attribute numbers NN_ of 2 or 3 digits (SoctAlgo 100_+): the-2-digit regexes re-prefixed titles 103_102_x; numbers compared as numbers (order, slots); a-join numbers its inherited attributes after the-last inherited one, not after the-own (98..102)',
     'inheritMcsh.mjs.0-27-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
@@ -764,9 +765,12 @@ function fCheck(aoFileIn, nLocalMinIn) {
     ooIssue['INH-HYPHEN'].push({ oAttr: oNode, sLabel: `${oNode.sNum}_${oNode.sAttrWord.replace(/-/g, '_')}` });
   }
   // INH-LAST: a-generic has the-name "Fmmn'NN_last": NN the-last number of its chain and of its own
-  //   attributes, so its specifics number their own attributes from NN+1 (a-search of "Fmmn'" shows it)
+  //   attributes, so its specifics number their own attributes from NN+1 (a-search of "Fmmn'" shows it);
+  //   a-concept with numbered attributes and NO specifics has it too (Hnmdssmdview'11_last): its
+  //   double-click lists its attributes, and a-future specific continues from it
   const oSetGen = new Set();
   for (const oNode of aoNodeAll) for (const oGen of oNode.aoGeneric) oSetGen.add(oGen);
+  for (const oNode of aoNodeAll) if (oNode.aoChild.some(oC => oC.bAttr && oC.sNum && !oC.bTree)) oSetGen.add(oNode);
   for (const oGen of oSetGen) {
     // an-attribute with its own attributes is a-concept too (05_output of Hnmdlago = Hnmdlogo)
     const bAttrOnly = oGen.bAttr && !oGen.aoChild.some(oC => oC.bAttr && !oC.bTree);
@@ -1634,7 +1638,7 @@ function fMain() {
     'INH-WRONGNUM': 'its NN_ differs from the-generic-attribute (own numbering? by hand)',
     'INH-OWNNUM': 'an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain',
     'INH-OWNNONUM': 'an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)',
-    'INH-LAST': "a-generic without (or with an-old) name Fmmn'NN_last: NN the-last number its specifics continue from (--fix writes it)",
+    'INH-LAST': "a-generic or a-concept with numbered attributes without (or with an-old) name Fmmn'NN_last: NN the-last number its specifics continue from (--fix writes it)",
     'INH-ORDER': 'the-attributes of a-specific are not in the-NN order of its generic',
     'INH-EMPTY': 'an-inherited attribute that says nothing new (no info, no link): delete?',
     'INH-GENDUP': 'a-numbered generic gives the-same NN_ to two attributes: renumber',
@@ -1806,7 +1810,7 @@ function fFindInheritAttrRead(aPathIn) {
   for (const oI of ooIssue['INH-GENDUP']) fPush(oI.oAttr,
     `inherited_attr: "${oI.oAttr.sTitle}" has the-same number as another attribute: ${oI.sLabel}; renumber by hand`);
   for (const oI of ooIssue['INH-LAST']) fPush(oI.oAttr,
-    `inherited_attr: generic "${oI.oAttr.sTitle}" ` + (oI.sLastNew
+    `inherited_attr: concept "${oI.oAttr.sTitle}" ` + (oI.sLastNew
       ? `has NOT the-name "${oI.sLastNew}" (its specifics number their own attributes after it)`
       : `has an-old name "${oI.aLastNow.join(', ')}": no numbers`) + ' (inheritMcsh --fix)');
   for (const oI of ooIssue['INH-OWNNONUM']) fPush(oI.oAttr,

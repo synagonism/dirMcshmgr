@@ -1,40 +1,43 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  createMcsh --auto --file McshLag000003 --fix: C:\dirNodews\dirMcsh
+  createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  1 files written · dupname 1 · MvrwGstr03_inherited_attr 10 · 0 skipped
+  0 files written · MvrwGstr03_inherited_attr 11 · 0 skipped
   written, no backup: see git diff
 
-=== DUPNAME (1) — a-name-line written twice in ONE para: the-line without date | info deleted (MvreName01_duplicate_line)
-  McshLag000003:665  McshEngl.human-mind-concept!⇒Mindcnpt
+=== OUTSIDE (1) — 
+  McshLag000007  2 edit(s) outside #idLHnmdipt1 NOT written
 
-=== NOISSUE (22) — the-rule has no issue in the-file
-  McshLag000003  MvrwId01_char: nothing to fix
-  McshLag000003  MvrwId02_suffix_dong: nothing to fix
-  McshLag000003  MvrwId04_suffix_eval: nothing to fix
-  McshLag000003  MvrwId05_suffix_evog: nothing to fix
-  McshLag000003  MvrwId06_suffix_irsc: nothing to fix
-  McshLag000003  MvrwId07_suffix_pntr: nothing to fix
-  McshLag000003  MvrwId08_suffix_chtr: nothing to fix
-  McshLag000003  MvrwId09_suffix_wltr: nothing to fix
-  McshLag000003  MvrwId10_suffix_prtr: nothing to fix
-  McshLag000003  MvrwId11_suffix_gntr: nothing to fix
-  McshLag000003  MvrwId12_suffix_sptr: nothing to fix
-  McshLag000003  Hvre05: nothing to fix
-  McshLag000003  MvrwMain01_Attrbase: nothing to fix
-  McshLag000003  MvrwMain02_evolg: nothing to fix
-  McshLag000003  MvrwMain03_eval: nothing to fix
-  McshLag000003  MvrwMain04_doing: nothing to fix
-  McshLag000003  MvrwMain05_infrsc: nothing to fix
-  McshLag000003  MvrwMain06_srtr: nothing to fix
-  McshLag000003  MvrwMain07_Attrbase_line: nothing to fix
-  McshLag000003  MvrwName01_formal: nothing to fix
-  McshLag000003  MvrwSect04_name_empty: nothing to fix
-  McshLag000003  MvrwMisc01_date: nothing to fix
+=== NOISSUE (24) — the-rule has no issue in the-file
+  McshLag000007  MvrwId01_char: nothing to fix
+  McshLag000007  MvrwId02_suffix_dong: nothing to fix
+  McshLag000007  MvrwId04_suffix_eval: nothing to fix
+  McshLag000007  MvrwId05_suffix_evog: nothing to fix
+  McshLag000007  MvrwId06_suffix_irsc: nothing to fix
+  McshLag000007  MvrwId07_suffix_pntr: nothing to fix
+  McshLag000007  MvrwId08_suffix_chtr: nothing to fix
+  McshLag000007  MvrwId09_suffix_wltr: nothing to fix
+  McshLag000007  MvrwId10_suffix_prtr: nothing to fix
+  McshLag000007  MvrwId11_suffix_gntr: nothing to fix
+  McshLag000007  MvrwId12_suffix_sptr: nothing to fix
+  McshLag000007  Hvre05: nothing to fix
+  McshLag000007  MvrwMain01_Attrbase: nothing to fix
+  McshLag000007  MvrwMain02_evolg: nothing to fix
+  McshLag000007  MvrwMain03_eval: nothing to fix
+  McshLag000007  MvrwMain04_doing: nothing to fix
+  McshLag000007  MvrwMain05_infrsc: nothing to fix
+  McshLag000007  MvrwMain06_srtr: nothing to fix
+  McshLag000007  MvrwMain07_Attrbase_line: nothing to fix
+  McshLag000007  MvrwName01_formal: nothing to fix
+  McshLag000007  MvrwSect04_name_empty: nothing to fix
+  McshLag000007  MvrwMisc01_date: nothing to fix
+  McshLag000007  MvrwGstr03_inherited_attr: nothing to fix
+  McshLag000007  MvrwMain11_line: nothing to fix
 
-=== INHERIT (10) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 1
-  name:: paragraphs changed: 1
-  NN_last names changed: 6
+=== INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
+  titles changed: 0
+  name:: paragraphs changed: 0
+  NN_last names changed: 0
+  (last_inherited) markers changed: 0
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
@@ -42,9 +45,3 @@
   INH-LAST          0  a-generic without (or with an-old) name Fmmn'NN_last: NN the-last number its specifics continue from (--fix writes it)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   written: see dirValid/inheritMcsh.txt
-
-=== NOFIX (1) — no automatic fix for this rule: it needs you
-  McshLag000003  MvrwGstr03_inherited_attr (1): left by hand: own numbering, NN taken, a-title that is NOT a-name, no name::
-
-=== OUTSIDE (1) — 
-  McshLag000003  1 edit(s) outside #idInfHmnBrn001Mcpt NOT written

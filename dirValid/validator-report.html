@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Report 16:53:54</title>
+<title>Report 15:24:47</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
   h1 { font-size: 1.4rem; }
@@ -21,8 +21,8 @@
 </head>
 <body>
 <h1>Hitp|Mcsh Consistency Report</h1>
-<p>Generated: 11/30/2026, 4:53:54 PM</p>
-<pre class="log">📄 Single-file mode: McshStn000005.last.html
+<p>Generated: 12/1/2026, 3:24:47 PM</p>
+<pre class="log">📄 Single-file mode: McshCor000002.last.html
 🔍 Running Hitp checks...
    Hvre01    Duplicate ids... 0 issues
    Hvre02/Hvre03/Hvre04 Missing ids... 0 issues
@@ -36,7 +36,7 @@
 
 🔍 Running Mcsh checks (1 Mcsh files)...
    MvreFile01_overview    File-Mcsh (idOverview)... 0 issues
-   MvreName01_duplicate_line    Duplicate names (every McsLago)... 0 issues
+   MvreName01_duplicate_line    Duplicate names (every McsLago)... 1 issues
    MvreName02_comma    Name-line comma... 0 issues
    MvreMain01_Fmmn Main-names Fmmn_char... 0 issues
    MvrwSect01_description_miss/MvrwSect02_description_empty Section descriptions... 0 issues
@@ -56,7 +56,7 @@
    MvrwId13_suffix_srtr  Ids srtr_structure_suffix... 0 issues
    MvrwGstr01_gnsp_then_spgn gnsp_then_spgn... 0 issues
    MvrwGstr02_spgn_then_gnsp spgn_then_gnsp... 0 issues
-   MvrwGstr03_inherited_attr inherited_attr... 2 issues
+   MvrwGstr03_inherited_attr inherited_attr... 0 issues
    MvrwGstr04_vicious_circle vicious_circle... 0 issues
    MvrwMain01_Attrbase Main-names Attrbase... 0 issues
    MvrwMain02_evolg Main-names evolg_evoluting... 0 issues
@@ -65,14 +65,14 @@
    MvrwMain05_infrsc Main-names infrsc_info_resource... 0 issues
    MvrwMain06_srtr Main-names srtr_structure... 0 issues
    MvrwMain07_Attrbase_line Main-names attrbase_line... 0 issues
-   MvrwMain08_need Main-names fmmn_attr... 0 issues
+   MvrwMain08_need Main-names fmmn_attr... 1 issues
    MvrwMain09_human Main-names human_main... 0 issues
-   MvrwMain10_attribute Main-names attribute... 0 issues
-   MvrwMain11_line Main-names line... 0 issues
+   MvrwMain10_attribute Main-names attribute... 20 issues
+   MvrwMain11_line Main-names line... 4 issues
    MvrwName01_formal Names formal... 0 issues</pre>
 <div class="summary">
-  <span style="color:#c00">🔴 0 errors</span>
-  <span style="color:#c60">🔶 2 warnings</span>
+  <span style="color:#c00">🔴 1 errors</span>
+  <span style="color:#c60">🔶 25 warnings</span>
   <span style="color:#069">🔵 0 info</span>
 </div>
 <input type="text" id="filter" placeholder="Filter by file or message..." oninput="filterRows(this.value)">
@@ -81,19 +81,187 @@
     <tr><th>Level</th><th>Code</th><th>File:line</th><th>Message</th><th>Concept</th></tr>
   </thead>
   <tbody id="tbody">
-    <tr class="wrn">
-        <td>🔶WARN</td>
-        <td>MvrwGstr03_inherited_attr</td>
-        <td>McshStn000005:20</td>
-        <td>inherited_attr: generic "overview of groupOgsm" has NOT the-name "groupOgsm'59_last" (its specifics number their own attributes after it) (inheritMcsh --fix)</td>
+    <tr class="err">
+        <td>🔴ERROR</td>
+        <td>MvreName01_duplicate_line</td>
+        <td>McshCor000002:2186</td>
+        <td>Duplicate name-line "McshEngl.Mcsnotn.!@Id!⇒McsnotnId" appears 2 times in McshCor000002.last.html#idMcsattNamcvnId</td>
         <td></td>
       </tr>
 <tr class="wrn">
         <td>🔶WARN</td>
-        <td>MvrwGstr03_inherited_attr</td>
-        <td>McshStn000005:316</td>
-        <td>inherited_attr: generic "groupOgsm.human" has NOT the-name "group'60_last" (its specifics number their own attributes after it) (inheritMcsh --fix)</td>
-        <td></td>
+        <td>MvrwMain08_need</td>
+        <td>McshCor000002:3531</td>
+        <td>fmmn_attr: concept "16_user of Mcsmgr" has 2 attribute-section(s) ("user.author of Mcsmgr", "user.reader of Mcsmgr") but no Fmmn: write "descriptive!⇒Fmmn" "Fmmn!=descriptive"</td>
+        <td>16_user of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2120</td>
+        <td>attribute: "Mcsnotn._extra_info" (idMcsattNamcvnExmn) of "Mcsnotn": no name "McshEngl.Mcsnotn._extra_info"</td>
+        <td>Mcsnotn.(!)_extra_info</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2138</td>
+        <td>attribute: "Mcsnotn._PoS" (idMcsattNamcvnTild) of "Mcsnotn": no name "McshEngl.Mcsnotn._PoS"</td>
+        <td>Mcsnotn.(!~)_PoS</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2155</td>
+        <td>attribute: "Mcsnotn._main_mind_name" (idMcsattNamcvnExnar) of "Mcsnotn": no name "McshEngl.Mcsnotn._main_mind_name"</td>
+        <td>Mcsnotn.(!&amp;#8658;)_main_mind_name</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2172</td>
+        <td>attribute: "Mcsnotn._non_english_main" (idMcsattNamcvnMainne) of "Mcsnotn": no name "McshEngl.Mcsnotn._non_english_main"</td>
+        <td>Mcsnotn.(!⇨)_non_english_main</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2186</td>
+        <td>attribute: "Mcsnotn.!@Id" (idMcsattNamcvnId) of "Mcsnotn": no name "McshEngl.Mcsnotn.!@Id"</td>
+        <td>Mcsnotn.!@Id</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2204</td>
+        <td>attribute: "Mcsnotn._translation" (idMcsattNamcvnExneq) of "Mcsnotn": no name "McshEngl.Mcsnotn._translation"</td>
+        <td>Mcsnotn.(!=)_translation</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2220</td>
+        <td>attribute: "Mcsnotn.@&amp;#32;other-worldview" (idMcsattNamcvnOrwv) of "Mcsnotn": no name "McshEngl.Mcsnotn.@&amp;#32;other_worldview"</td>
+        <td>Mcsnotn.@&amp;#32;other-worldview</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:1966</td>
+        <td>attribute: "Mcsnotn.attribute.part" (idMcsattNamcvnAttPrt) of "McsnotnAttr": title is not "x of McsnotnAttr" (attribute), "McsnotnAttr.x" (specific), or "McsnotnAttr//x" "McsnotnAttr/x" "McsnotnAttr;;x" "McsnotnAttr;x" (whole, part, parent, child)</td>
+        <td>Mcsnotn.attribute.part(/)</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:1984</td>
+        <td>attribute: "Mcsnotn.attribute.whole" (idMcsattNamcvnAttWhl) of "McsnotnAttr": title is not "x of McsnotnAttr" (attribute), "McsnotnAttr.x" (specific), or "McsnotnAttr//x" "McsnotnAttr/x" "McsnotnAttr;;x" "McsnotnAttr;x" (whole, part, parent, child)</td>
+        <td>Mcsnotn.attribute.whole(//)</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2002</td>
+        <td>attribute: "Mcsnotn.attribute.specific" (idMcsattNamcvnAttstr) of "McsnotnAttr": title is not "x of McsnotnAttr" (attribute), "McsnotnAttr.x" (specific), or "McsnotnAttr//x" "McsnotnAttr/x" "McsnotnAttr;;x" "McsnotnAttr;x" (whole, part, parent, child)</td>
+        <td>Mcsnotn.attribute.specific(.)</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:2022</td>
+        <td>attribute: "Mcsnotn.attribute.generic" (idMcsattNamcvnAttGnc) of "McsnotnAttr": title is not "x of McsnotnAttr" (attribute), "McsnotnAttr.x" (specific), or "McsnotnAttr//x" "McsnotnAttr/x" "McsnotnAttr;;x" "McsnotnAttr;x" (whole, part, parent, child)</td>
+        <td>Mcsnotn.attribute.generic(:)</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3729</td>
+        <td>attribute: "validating.part of Mcsmgr" (idMcsmatt015) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.part"</td>
+        <td>validating.part of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3743</td>
+        <td>attribute: "validating.whole of Mcsmgr" (idMcsmatt016) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.whole"</td>
+        <td>validating.whole of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3757</td>
+        <td>attribute: "validating.generic of Mcsmgr" (idMcsmatt017) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.generic"</td>
+        <td>validating.generic of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3774</td>
+        <td>attribute: "validating.specific of Mcsmgr" (idMcsmatt018) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.specific"</td>
+        <td>validating.specific of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3791</td>
+        <td>attribute: "validating.sibling of Mcsmgr" (idMcsmatt019) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.sibling"</td>
+        <td>validating.sibling of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3812</td>
+        <td>attribute: "validating.complement of Mcsmgr" (idMcsmatt020) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.complement"</td>
+        <td>validating.complement of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3827</td>
+        <td>attribute: "validating.definition of Mcsmgr" (idMcsmatt021) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.definition"</td>
+        <td>validating.definition of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:3840</td>
+        <td>attribute: "validating.relation of Mcsmgr" (idMcsmatt022) of "Mcsmgr_validating": title ends "of Mcsmgr", not "of Mcsmgr_validating"; no name "McshEngl.Mcsmgr_validating'validating.relation"</td>
+        <td>validating.relation of Mcsmgr</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain10_attribute</td>
+        <td>McshCor000002:5217</td>
+        <td>attribute: "Mcs'searching'TODO" (idMcssrcgtd) of "Mcs_searching": title is not "x of Mcs_searching" (attribute), "Mcs_searching.x" (specific), or "Mcs_searching//x" "Mcs_searching/x" "Mcs_searching;;x" "Mcs_searching;x" (whole, part, parent, child)</td>
+        <td>Mcs'searching'TODO</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain11_line</td>
+        <td>McshCor000002:2130</td>
+        <td>line: the-Fmmn "McsnotnExtrainfo" is NOT on the-first name-line (now: "Mcsnotn.(!)_extra_info!⇒McsnotnExtrainfo"): the-first name-line is "Mcsnotn.(!⇒McsnotnExtrainfo", the-second "McsnotnExtrainfo!=Mcsnotn.("</td>
+        <td>Mcsnotn.(!)_extra_info</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain11_line</td>
+        <td>McshCor000002:2146</td>
+        <td>line: the-Fmmn "McsnotnPos" is NOT on the-first name-line (now: "Mcsnotn.(!~)PoS!⇒McsnotnPos"): the-first name-line is "Mcsnotn.(!⇒McsnotnPos", the-second "McsnotnPos!=Mcsnotn.("</td>
+        <td>Mcsnotn.(!~)_PoS</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain11_line</td>
+        <td>McshCor000002:2164</td>
+        <td>line: the-Fmmn "McsnotnMainMind" is NOT on the-first name-line (now: "Mcsnotn.(!&amp;#8658;)_main_mind_name!⇒McsnotnMainMind"): the-first name-line is "Mcsnotn.(!⇒McsnotnMainMind", the-second "McsnotnMainMind!=Mcsnotn.("</td>
+        <td>Mcsnotn.(!&amp;#8658;)_main_mind_name</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwMain11_line</td>
+        <td>McshCor000002:2212</td>
+        <td>line: the-Fmmn "McsnotnTranslation" is NOT on the-first name-line (now: "Mcsnotn.(!=)_translation!⇒McsnotnTranslation"): the-first name-line is "Mcsnotn.(!⇒McsnotnTranslation", the-second "McsnotnTranslation!=Mcsnotn.("</td>
+        <td>Mcsnotn.(!=)_translation</td>
       </tr>
   </tbody>
 </table>

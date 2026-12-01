@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-23-0.2026-12-01: dblclick on X\'NN_last (X\'attribute) lists the-number-space as inheritMcsh: a-join shows ALL it inherits, renumbered "21 ← model\'03_archetype" (fSpaceOf, fAttrFlat)',
     'mMcsh2.js.27-22-0.2026-11-29: Mmn → Fmmn (formal main-mind-name) in names and comments',
     'mMcsh2.js.27-21-0.2026-11-28: !@ references are-written "!@McshCor000002.last.html#idX" (was "!@McshCor000002#idX"); both are-read',
     'mMcsh2.js.27-20-1.2026-11-27: no idSearch',
@@ -1766,7 +1767,7 @@ let fContainersInsert = function () {
      *     that does-not really match, is visible);
      *   - X'y.z (a-specific of an-attribute) and unnumbered attributes are-not listed.
      */
-    async function fAttrChain(sFmmnIn, bFlatIn) {
+    async function fAttrChain(sFmmnIn) {
       const
         aoLevel = [],          // { sHead, aoAttr: [{ sInformal, sRef, nNum, oBy }] }
         oMapNum = new Map()    // nNum -> the-attribute of the-concept or a-nearer generic that gives it
@@ -1855,18 +1856,6 @@ let fContainersInsert = function () {
         }
       }
 
-      // bFlatIn (Fmmn'attribute): ONE list of the-numbered attributes, own and inherited, 01, 02, ..
-      //   (per number the-nearer wins); then the-other own attributes, alphabetical
-      if (bFlatIn) {
-        const
-          aoNum = [...oMapNum.values()].sort((oA, oB) => oA.nNum - oB.nNum),
-          oSetRefNum = new Set(aoNum.map(oA => oA.sRef)),
-          aoOther = (await fSpecNamidx(sFmmnIn, "'", 'attribute', true))
-            .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last)$/.test(oA.sInformal))
-            .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)),
-          fLine = oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','
-        return aoNum.map(fLine).concat(aTail, aoOther.map(fLine))
-      }
       // ordered 01, 02, ..: the-generics from the-farthest (entity) to the-nearest, the-reverse of
       //   the-walk (entity, bodyNo, relation); each level by number. a-closing '===' ends the-list
       const aOut = []
@@ -1882,9 +1871,220 @@ let fContainersInsert = function () {
       return aOut.concat(aTail, ['==='])
     }
 
+    /**
+     * created: {2026-12-01}
+     * the-number-space of a-concept as inheritMcsh.mjs computes it (fFindNumSpace), so a-JOIN shows ALL
+     *   it inherits, numbered by the-join (Mindcnpt: model'03_archetype as 21):
+     *   - an-attribute is ONE target section, its keys ALL its attr-words (X'04_part, X'part: 'part');
+     *   - the-generics of a-concept are the-first lines of the-'===' groups of its generic-tree::;
+     *     a-generic in the-chain of another is NOT one of a-join; 2+ generics with numbers: a-JOIN;
+     *   - a-chain: level by level, a-nearer generic wins; a-farther attribute enters ONLY if its number
+     *     and its keys are free; a-join generic gives its own + its space and its generics are NOT walked;
+     *   - a-join: the-union of its generics' full spaces (a-key once), numbered: 1. its own number
+     *     (the-attribute it writes), 2. the-generic's number if free, 3. the-next after the-last inherited.
+     */
+    const
+      oMapAttrKey = new Map(),   // sName -> [{ nNum, sInformal, sRef, oSetKey }]
+      oMapGen = new Map(),       // sName -> [sName generic]
+      oMapChain = new Map(),     // sName -> Set of the-names of its chain
+      oMapJoin = new Map(),      // sName -> [sName] the-generics of a-join, or null
+      oMapSpace = new Map()      // sName -> [{ nNum, nNumGen, sInformal, sRef, oSetKey }]
+    const fEscRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    // the-numbered attributes of a-name, one per target section, with all its attr-words as keys
+    async function fAttrKeyOf(sNameIn) {
+      if (oMapAttrKey.has(sNameIn)) return oMapAttrKey.get(sNameIn)
+      const sPrefix = sNameIn + "'", oByRef = new Map()
+      let aaNu = []
+      try { aaNu = await fSearchName(fEscRe(sPrefix), 'lagEngl') } catch (oErr) { console.warn(oErr) }
+      aaNu.forEach(function (aNu) {
+        const sName = aNu[0], sUrl = aNu[1]
+        if (!sName.startsWith(sPrefix)) return
+        let sChild = sName.slice(sPrefix.length)
+        const nR = sChild.search(/!(⇒|=|~|⇨)/)
+        if (nR >= 0) sChild = sChild.slice(0, nR)
+        sChild = sChild.trim()
+        // X'y.z is a-specific of an-attribute; X'NN_last is the-marker of the-last number
+        if (!sChild || /[.'\/:;@]/.test(sChild) || /^\d+_last$/.test(sChild)) return
+        const
+          sHash = sUrl.indexOf('#') >= 0 ? sUrl.slice(sUrl.indexOf('#')) : '',
+          sFile = sUrl.split('#')[0],
+          sRef = sFile.slice(sFile.lastIndexOf('/') + 1).replace(/\.last\.html$/, '') + '.last.html' + sHash,
+          aN = sChild.match(/^(\d+)_(.+)$/)
+        let oA = oByRef.get(sRef)
+        if (!oA) { oA = { nNum: NaN, sInformal: '', sRef: sRef, oSetKey: new Set() }; oByRef.set(sRef, oA) }
+        oA.oSetKey.add((aN ? aN[2] : sChild).toLowerCase().replace(/-/g, '_'))
+        if (aN && isNaN(oA.nNum)) { oA.nNum = Number(aN[1]); oA.sInformal = sPrefix + sChild }
+      })
+      const aoOut = [...oByRef.values()].filter(oA => !isNaN(oA.nNum)).sort((oA, oB) => oA.nNum - oB.nNum)
+      oMapAttrKey.set(sNameIn, aoOut)
+      return aoOut
+    }
+    // the-direct generics of a-name: the-first line of every '===' group of its generic-tree::
+    async function fGenOf(sNameIn) {
+      if (oMapGen.has(sNameIn)) return oMapGen.get(sNameIn)
+      oMapGen.set(sNameIn, [])
+      const sUrl = await fNameUrl(sNameIn + ':generic'), oG = sUrl ? await fGntrOfUrl(sUrl) : null, aOut = []
+      // the-head name 'McshEngl.X:generic' of a-gntr-paragraph
+      const fHead = oGntrIn => ((fLines(oGntrIn).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+):generic/) || [])[1]
+      if (oG) {
+        // a-specific section "W.y" (NOT "x of W") inside its whole W: W is its generic, FIRST (inheritMcsh)
+        const oSectC = oG.oGntr.closest('section') && oG.oGntr.closest('section').parentElement
+          ? oG.oGntr.closest('section').parentElement.closest('section') : null
+        const oH = oSectC ? oSectC.querySelector('h1,h2,h3,h4,h5,h6') : null
+        const sTitle = oH ? oH.textContent.replace(/\(\s*link\s*\)/g, '').replace(/\s+\([^\s()]+\)/g, '').replace(/\s+/g, ' ').trim() : ''
+        if (sTitle && !/ of \S/.test(sTitle) && sTitle.includes('.')) {
+          const oSectW = oSectC.parentElement ? oSectC.parentElement.closest('section') : null
+          let sW = ''
+          if (oSectW) {
+            const oGntrW = [...oSectW.querySelectorAll('p[id$="gntr"]')]
+              .find(oPIn => { const oS = oPIn.closest('section'); return oS && oS.parentElement && oS.parentElement.closest('section') === oSectW })
+            sW = oGntrW ? fHead(oGntrW) : ''
+          } else {
+            const oTop = await fGntrOfUrl(oG.sUrl.split('#')[0])
+            sW = oTop ? fHead(oTop.oGntr) : ''
+          }
+          if (sW && sW !== sNameIn) aOut.push(sW)
+        }
+        const aL = fLines(oG.oGntr).map(s => s.replace(/<a class="clsHide"[\s\S]*$/, '').trim())
+        let bInGroup = false
+        for (const sL of aL) {
+          if (sL.startsWith('===')) { if (sL !== '===') break; bInGroup = true; continue }
+          if (!bInGroup || !sL.startsWith('*')) continue
+          bInGroup = false
+          if (/^\*\s*(\.\.\.\s*)?entity(:generic)?(?=[,!\s]|$)/.test(sL)) { aOut.push('entity'); continue }
+          const oGG = await fGntrOfLine(sL, oG.sUrl)
+          const aN = oGG ? (fLines(oGG.oGntr).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+):generic/) : null
+          if (aN && aN[1] !== sNameIn && !aOut.includes(aN[1])) aOut.push(aN[1])
+        }
+      }
+      oMapGen.set(sNameIn, aOut)
+      return aOut
+    }
+    async function fChainOf(sNameIn) {
+      if (oMapChain.has(sNameIn)) return oMapChain.get(sNameIn)
+      const oSet = new Set()
+      oMapChain.set(sNameIn, oSet)
+      let aLevel = (await fGenOf(sNameIn)).slice()
+      for (let n = 0; n < 40 && aLevel.length; n++) {
+        const aNext = []
+        for (const sG of aLevel) {
+          if (oSet.has(sG) || sG === sNameIn) continue
+          oSet.add(sG)
+          aNext.push(...await fGenOf(sG))
+        }
+        aLevel = aNext
+      }
+      return oSet
+    }
+    async function fJoinOf(sNameIn) {
+      if (oMapJoin.has(sNameIn)) return oMapJoin.get(sNameIn)
+      oMapJoin.set(sNameIn, null)
+      const aNum = []
+      for (const sG of await fGenOf(sNameIn)) {
+        if ((await fAttrKeyOf(sG)).length) { aNum.push(sG); continue }
+        for (const sC of await fChainOf(sG)) if ((await fAttrKeyOf(sC)).length) { aNum.push(sG); break }
+      }
+      const aJoin = []
+      for (const sG of aNum) {
+        let bIn = false
+        for (const sH of aNum) if (sH !== sG && (await fChainOf(sH)).has(sG)) { bIn = true; break }
+        if (!bIn) aJoin.push(sG)
+      }
+      const aOut = aJoin.length >= 2 ? aJoin : null
+      oMapJoin.set(sNameIn, aOut)
+      return aOut
+    }
+    const fKeyHit = (oSetKeyIn, oSetIn) => [...oSetKeyIn].some(sK => oSetIn.has(sK))
+    async function fSpaceOf(sNameIn) {
+      if (oMapSpace.has(sNameIn)) return oMapSpace.get(sNameIn)
+      oMapSpace.set(sNameIn, [])   // a-cycle: empty
+      const aJoin = await fJoinOf(sNameIn), aoSpace = []
+      if (!aJoin) {
+        // a-chain: level by level, the-nearer wins
+        const oSetNum = new Set(), oSetKey = new Set(), oSetSeen = new Set([sNameIn])
+        let aLevel = (await fGenOf(sNameIn)).slice()
+        for (let n = 0; n < 40 && aLevel.length; n++) {
+          const aNext = []
+          for (const sG of aLevel) {
+            if (oSetSeen.has(sG)) continue
+            oSetSeen.add(sG)
+            const bJoinGen = !!(await fJoinOf(sG))
+            const aoE = (await fAttrKeyOf(sG)).map(oA => Object.assign({}, oA, { nNumGen: oA.nNum }))
+            if (bJoinGen) aoE.push(...await fSpaceOf(sG))
+            const aoAdd = []
+            for (const oE of aoE) {
+              if (oSetNum.has(oE.nNum) || fKeyHit(oE.oSetKey, oSetKey)) continue
+              if (aoAdd.some(oA => fKeyHit(oA.oSetKey, oE.oSetKey))) continue
+              aoAdd.push(oE)
+            }
+            for (const oE of aoAdd) { oSetNum.add(oE.nNum); oE.oSetKey.forEach(sK => oSetKey.add(sK)); aoSpace.push(oE) }
+            if (!bJoinGen) aNext.push(...await fGenOf(sG))
+          }
+          aLevel = aNext
+        }
+      } else {
+        // a-join: the-union of the-full spaces of its generics, numbered by the-join
+        const aoUnion = [], oSetRef = new Set(), oSetKey = new Set()
+        for (const sG of aJoin) {
+          const aoFull = (await fAttrKeyOf(sG)).map(oA => Object.assign({}, oA, { nNumGen: oA.nNum }))
+          const oSetN = new Set(aoFull.map(oA => oA.nNum)), oSetK = new Set()
+          aoFull.forEach(oA => oA.oSetKey.forEach(sK => oSetK.add(sK)))
+          for (const oE of await fSpaceOf(sG)) {
+            if (oSetN.has(oE.nNum) || fKeyHit(oE.oSetKey, oSetK)) continue
+            aoFull.push(oE); oSetN.add(oE.nNum); oE.oSetKey.forEach(sK => oSetK.add(sK))
+          }
+          for (const oE of aoFull) {
+            if (oSetRef.has(oE.sRef) || fKeyHit(oE.oSetKey, oSetKey)) continue
+            oSetRef.add(oE.sRef); oE.oSetKey.forEach(sK => oSetKey.add(sK)); aoUnion.push(oE)
+          }
+        }
+        const aoOwn = await fAttrKeyOf(sNameIn), oSetUsed = new Set(), oSetMatched = new Set(), aoOut = new Array(aoUnion.length)
+        // 1. the-number the-join writes
+        aoUnion.forEach(function (oE, nI) {
+          const oOwn = aoOwn.find(oA => !oSetMatched.has(oA) && fKeyHit(oA.oSetKey, oE.oSetKey))
+          if (oOwn && !oSetUsed.has(oOwn.nNum)) { oSetMatched.add(oOwn); oSetUsed.add(oOwn.nNum); aoOut[nI] = Object.assign({}, oE, { nNum: oOwn.nNum }) }
+        })
+        aoOwn.forEach(oA => { if (!oSetMatched.has(oA)) oSetUsed.add(oA.nNum) })
+        // 2. the-generic's number, if free
+        aoUnion.forEach(function (oE, nI) {
+          if (aoOut[nI] || oSetUsed.has(oE.nNum)) return
+          oSetUsed.add(oE.nNum); aoOut[nI] = Object.assign({}, oE)
+        })
+        // 3. the-next after the-last inherited, skipping the-used
+        let nNext = Math.max(0, ...aoOut.filter(Boolean).map(oO => oO.nNum))
+        aoUnion.forEach(function (oE, nI) {
+          if (aoOut[nI]) return
+          do nNext++; while (oSetUsed.has(nNext))
+          aoOut[nI] = Object.assign({}, oE, { nNum: nNext })
+        })
+        aoSpace.push(...aoOut.sort((oA, oB) => oA.nNum - oB.nNum))
+      }
+      oMapSpace.set(sNameIn, aoSpace)
+      return aoSpace
+    }
+    // Fmmn'attribute: the-numbered ones 01, 02, .. (own, else inherited by the-number-space; one a-join
+    //   renumbers shows "NN ← G'MM_x"), then the-other own attributes, alphabetical
+    async function fAttrFlat(sFmmnIn) {
+      const sUrl = await fNameUrl(sFmmnIn + ':generic')
+      const aoOwn = await fAttrKeyOf(sFmmnIn), oSetKeyOwn = new Set(), oSetNumOwn = new Set(aoOwn.map(oA => oA.nNum))
+      aoOwn.forEach(oA => oA.oSetKey.forEach(sK => oSetKeyOwn.add(sK)))
+      const aoSpace = sUrl ? await fSpaceOf(sFmmnIn) : []
+      const aoNum = aoOwn.map(oA => Object.assign({}, oA, { bOwn: true }))
+        .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !fKeyHit(oE.oSetKey, oSetKeyOwn)))
+        .sort((oA, oB) => oA.nNum - oB.nNum)
+      const oSetRefNum = new Set(aoNum.map(oA => oA.sRef))
+      const aoOther = (await fSpecNamidx(sFmmnIn, "'", 'attribute', true))
+        .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last)$/.test(oA.sInformal))
+        .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal))
+      const fNum = n => String(n).padStart(2, '0')
+      return aoNum.map(oA => '* ' + (!oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ',')
+        .concat(sUrl ? [] : ['* ?? (no generic-tree for ' + sFmmnIn + ')'], aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
+    }
+
     if (sWord === 'attributeChain') aGeneric = await fAttrChain(sFmmn)
-    // Fmmn'attribute: the-numbered ones (own + inherited) 01, 02, .., then the-others
-    if (sWord === 'attribute') aGeneric = await fAttrChain(sFmmn, true)
+    // Fmmn'attribute: the-numbered ones (own + inherited, by the-number-space of inheritMcsh) 01, 02, ..,
+    //   then the-others
+    if (sWord === 'attribute') aGeneric = await fAttrFlat(sFmmn)
     if (sWord === 'generic' && !bGeneric) aGeneric = await fGenericOwn(oP)
     const aoSpec = (bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute') ? [] :
       await fSpecNamidx(sFmmn, sMark, sWord, bHoldOpp)
