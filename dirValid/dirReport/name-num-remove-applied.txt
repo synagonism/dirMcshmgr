@@ -1,0 +1,123 @@
+name-num-remove applied {2026-12-01}
+rule: a zero-padded ordinal [_-]0dd.. at the end of a formal name is removed; a duplicate line is deleted
+
+=== renamed: 17
+  McshCor000003:5280  entity.nothingness_002  →  entity.nothingness
+  McshCor000016:122  McshTest.specific1_001  →  McshTest.specific1
+  McshCor000018:5246  FctgBraining.FctgCreating_009  →  FctgBraining.FctgCreating
+  McshHlth000004:2620  Hbcell.Leydig_006  →  Hbcell.Leydig
+  McshNtr000002:644  material.micro_scale_001  →  material.micro_scale
+  McshNtr000002:665  material.eye_scale_002  →  material.eye_scale
+  McshNtr000002:685  material.macro_scale_003  →  material.macro_scale
+  McshNtr000005:638  MtrlSysMols.unit_of_measurement_007  →  MtrlSysMols.unit_of_measurement
+  McshNtr000012:230  force.contactNo_007  →  force.contactNo
+  McshOgm000005:4196  SystMolsOgsm.growth_factor_007  →  SystMolsOgsm.growth_factor
+  McshOgm000006:1681  MoleProtein.ApoB_021  →  MoleProtein.ApoB
+  McshOgm000007:1074  Ogmcelreceptor.intracellular_003  →  Ogmcelreceptor.intracellular
+  McshOgm000007:1105  Ogmcelreceptor.steroid_hormone_004  →  Ogmcelreceptor.steroid_hormone
+  McshOgm000007:1120  Ogmcelreceptor.immune_005  →  Ogmcelreceptor.immune
+  McshStn000014:1187  OgznCsmg.kinship_based_001  →  OgznCsmg.kinship_based
+  McshStn000014:1201  OgznCsmg.kinship_basedNo_002  →  OgznCsmg.kinship_basedNo
+  McshStn000020:18523  EuwGvc.High_Representative_for_Common_Foreign_and_Security_Policy_001  →  EuwGvc.High_Representative_for_Common_Foreign_and_Security_Policy
+
+=== deleted (new name already in name::): 50
+  McshCor000008:1100  <br>* McshEngl.whole.bodyNo_004,   (whole.bodyNo already there)
+  McshCor000012:566  <br>* McshEngl.model.codomain_026,   (model.codomain already there)
+  McshEdu000002:1146  <br>* McshEngl.science.social_011,   (science.social already there)
+  McshEdu000002:1165  <br>* McshEngl.science.natural_012,   (science.natural already there)
+  McshEdu000002:1298  <br>* McshEngl.science.applied_009,   (science.applied already there)
+  McshHlth000012:242  <br>* McshEngl.foodBio.groupOgsm_004,   (foodBio.groupOgsm already there)
+  McshHlth000012:256  <br>* McshEngl.foodBio.OgznOgsm_005,   (foodBio.OgznOgsm already there)
+  McshHlth000012:270  <br>* McshEngl.foodBio.societyOgsm_006,   (foodBio.societyOgsm already there)
+  McshHlth000014:2455  <br>* McshEngl.medication.cetirizine_022,   (medication.cetirizine already there)
+  McshHlth000018:467  <br>* McshEngl.DongExercising.cycling_008,   (DongExercising.cycling already there)
+  McshHmn000002:5708  <br>* McshEngl.human.age.65plus_024,   (human.age.65plus already there)
+  McshHmn000002:5873  <br>* McshEngl.human.criminalNo_026,   (human.criminalNo already there)
+  McshHmn000002:5914  <br>* McshEngl.human.asylum_seaker_027,   (human.asylum_seaker already there)
+  McshLag000007:33526  <br>* McshEngl.Hnmdlago.variety_0007,   (Hnmdlago.variety already there)
+  McshLag000007:33674  <br>* McshEngl.Hnmdlago.aliveNo_0015,   (Hnmdlago.aliveNo already there)
+  McshLag000014:253  <br>* McshEngl.irBook.aggregate_000000,   (irBook.aggregate already there)
+  McshNtr000012:279  <br>* McshEngl.force.fundamental_010,   (force.fundamental already there)
+  McshNtr000012:593  <br>* McshEngl.force.pressure_012,   (force.pressure already there)
+  McshOgm000003:1939  <br>* McshEngl.Ogsm.group_035,   (Ogsm.group already there)
+  McshOgm000003:1957  <br>* McshEngl.Ogsm.organization_036,   (Ogsm.organization already there)
+  McshOgm000003:1971  <br>* McshEngl.Ogsm.society_037,   (Ogsm.society already there)
+  McshOgm000007:2652  <br>* McshEngl.Ogsmcell.excitable_012,   (Ogsmcell.excitable already there)
+  McshStn000002:669  <br>* McshEngl.Ogsmsyst.humanNo_002,   (Ogsmsyst.humanNo already there)
+  McshStn000002:698  <br>* McshEngl.Ogsmsyst.societal_006,   (Ogsmsyst.societal already there)
+  McshStn000002:714  <br>* McshEngl.Ogsmsyst.societalNo_007,   (Ogsmsyst.societalNo already there)
+  McshStn000002:728  <br>* McshEngl.Ogsmsyst.satisfier_008,   (Ogsmsyst.satisfier already there)
+  McshStn000002:742  <br>* McshEngl.Ogsmsyst.satisfierNo_009,   (Ogsmsyst.satisfierNo already there)
+  McshStn000005:509  <br>* McshEngl.groupOgsm.humanNo_002,   (groupOgsm.humanNo already there)
+  McshStn000005:544  <br>* McshEngl.groupOgsm.societyNo_004,   (groupOgsm.societyNo already there)
+  McshStn000005:557  <br>* McshEngl.groupOgsm.same_species_005,   (groupOgsm.same_species already there)
+  McshStn000005:570  <br>* McshEngl.groupOgsm.sameNo_species_006,   (groupOgsm.sameNo_species already there)
+  McshStn000005:625  <br>* McshEngl.groupOgsm.pack_009,   (groupOgsm.pack already there)
+  McshStn000010:3516  <br>* McshEngl.satisfier.financialNo_027,   (satisfier.financialNo already there)
+  McshStn000010:3556  <br>* McshEngl.satisfier.fungible_045,   (satisfier.fungible already there)
+  McshStn000010:3571  <br>* McshEngl.satisfier.fungibleNo_046,   (satisfier.fungibleNo already there)
+  McshStn000012:4506  <br>* McshEngl.SoctEcon.ecoNo_002,   (SoctEcon.ecoNo already there)
+  McshStn000016:533  <br>* McshEngl.OgznIntl.WTO_006,   (OgznIntl.WTO already there)
+  McshStn000016:551  <br>* McshEngl.OgznIntl.WEF_007,   (OgznIntl.WEF already there)
+  McshStn000016:568  <br>* McshEngl.OgznIntl.SIPRI_008,   (OgznIntl.SIPRI already there)
+  McshStn000029:690  <br>* McshEngl.sfrFin.liquid_007,   (sfrFin.liquid already there)
+  McshStn000029:705  <br>* McshEngl.sfrFin.liquidNo_008,   (sfrFin.liquidNo already there)
+  McshStnlaw000002:2285  <br>* McshEngl.law.aggregate_006,   (law.aggregate already there)
+  McshStnlaw000003:1191  <br>* McshEngl.Eulaw.aggregate_032,   (Eulaw.aggregate already there)
+  McshTch000002:753  <br>* McshEngl.tech.humanNo_002,   (tech.humanNo already there)
+  McshTchInf000002:788  <br>* McshEngl.techInfo.character_012,   (techInfo.character already there)
+  McshTchInf000002:821  <br>* McshEngl.techInfo.image_014,   (techInfo.image already there)
+  McshTchInf000002:856  <br>* McshEngl.techInfo.touching_017,   (techInfo.touching already there)
+  McshTchInf000002:872  <br>* McshEngl.techInfo.smelling_018,   (techInfo.smelling already there)
+  McshTchInf000002:893  <br>* McshEngl.techInfo.tasting_019,   (techInfo.tasting already there)
+  McshTchInf000002:912  <br>* McshEngl.techInfo.perception_020,   (techInfo.perception already there)
+
+=== tree/ref items renamed: 0
+
+=== not renamed, new name clashes: 10
+  McshHlth000002:3063  Hborgan.skin_009  (Hborgan.skin is also another concept's name)
+  McshHlth000002:8521  Hborgan.skin_011  (Hborgan.skin is also another concept's name)
+  McshHlth000013:4752  food.flavoring_039  (food.flavoring is also another concept's name)
+  McshHlth000013:6529  food.spice_088  (food.spice is also another concept's name)
+  McshHlth000014:1792  MdtnHomeopathic.kali_phosphoricum_027  (MdtnHomeopathic.kali_phosphoricum is also another concept's name)
+  McshHlth000014:1811  MdtnHomeopathic.kali_phosphoricum_028  (MdtnHomeopathic.kali_phosphoricum is also another concept's name)
+  McshLag000011:2768  Englsylb.b_056  (Englsylb.b is also another concept's name)
+  McshLag000011:2873  Englsylb.co_037  (Englsylb.co is also another concept's name)
+  McshLag000011:3957  Englsylb.co_053  (Englsylb.co is also another concept's name)
+  McshStn000010:3533  satisfier.art_051  (satisfier.art is also another concept's name)
+
+=== main-names, not touched: 0
+
+=== pages: 32
+  dirCor/McshCor000003.last.html
+  dirCor/McshCor000008.last.html
+  dirCor/McshCor000012.last.html
+  dirCor/McshCor000016.last.html
+  dirCor/McshCor000018.last.html
+  dirEdu/McshEdu000002.last.html
+  dirHlth/McshHlth000004.last.html
+  dirHlth/McshHlth000012.last.html
+  dirHlth/McshHlth000014.last.html
+  dirHlth/McshHlth000018.last.html
+  dirHmn/McshHmn000002.last.html
+  dirLag/McshLag000007.last.html
+  dirLag/McshLag000014.last.html
+  dirNtr/McshNtr000002.last.html
+  dirNtr/McshNtr000005.last.html
+  dirNtr/McshNtr000012.last.html
+  dirOgm/McshOgm000003.last.html
+  dirOgm/McshOgm000005.last.html
+  dirOgm/McshOgm000006.last.html
+  dirOgm/McshOgm000007.last.html
+  dirStn/McshStn000002.last.html
+  dirStn/McshStn000005.last.html
+  dirStn/McshStn000010.last.html
+  dirStn/McshStn000012.last.html
+  dirStn/McshStn000014.last.html
+  dirStn/McshStn000016.last.html
+  dirStn/McshStn000020.last.html
+  dirStn/McshStn000029.last.html
+  dirStnlaw/McshStnlaw000002.last.html
+  dirStnlaw/McshStnlaw000003.last.html
+  dirTch/McshTch000002.last.html
+  dirTchInf/McshTchInf000002.last.html

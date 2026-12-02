@@ -1343,9 +1343,9 @@
   "command": "mcshv.inhDeleteEmpty",
   "when": "editorTextFocus"
 },
-// p i d m :: hitP Inheritance Do (re)naMe: the-attribute word, here and in the-specifics
+// p i d r :: hitP Inheritance Do Rename: the-attribute word, here and in the-specifics
 {
-  "key": "ctrl+alt+p i d m",
+  "key": "ctrl+alt+p i d r",
   "command": "mcshv.inhRename",
   "when": "editorTextFocus"
 },

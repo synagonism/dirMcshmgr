@@ -336,7 +336,7 @@ export function fInitMcshv_bridge() {
     'ctrl+alt+p e a': 'cmdInsertAudio', 'ctrl+alt+l b': 'cmdInsertLineBreak', 'ctrl+alt+l k': 'cmdInsertLineKeyValue', 'ctrl+alt+l s': 'cmdInsertLineSentence',
     'ctrl+alt+p i n r': 'cmdInhRenumber', 'ctrl+alt+p i n w': 'cmdInhNumberOwn', 'ctrl+alt+p i n f': 'cmdInhNumberGen',
     'ctrl+alt+p i n l': 'cmdInhLast', 'ctrl+alt+p i n o': 'cmdInhReorder', 'ctrl+alt+p i d g': 'cmdInhGeneralize',
-    'ctrl+alt+p i d s': 'cmdInhSpecialize', 'ctrl+alt+p i d j': 'cmdInhSpecializeJoin', 'ctrl+alt+p i d d': 'cmdInhDeleteEmpty', 'ctrl+alt+p i d m': 'cmdInhRename',
+    'ctrl+alt+p i d s': 'cmdInhSpecialize', 'ctrl+alt+p i d j': 'cmdInhSpecializeJoin', 'ctrl+alt+p i d d': 'cmdInhDeleteEmpty', 'ctrl+alt+p i d r': 'cmdInhRename',
     'ctrl+alt+p i g g': 'cmdInhGoGeneric', 'ctrl+alt+p i g s': 'cmdInhGoSpecific', 'ctrl+alt+p i g l': 'cmdInhShow' };
   // the-clicked line, else the-host takes the-section of the-URL bar's #id
   function fInherit(sOpIn) {

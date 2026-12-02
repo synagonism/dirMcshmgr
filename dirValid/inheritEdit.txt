@@ -1,2 +1,4 @@
-inheritEdit specialize McshCor000002#idOverview
-  WRITE   McshCor000002 #idMcsatt014 "15_medium of Mcs" (from modelSyst'15_medium)
+inheritEdit rename McshCor000012#idMdlmpgdong
+  RENAME  McshCor000012:1168 "14_mapping_doing of modelSyst" → decoding
+  RENAME  McshCor000012:192 "07_mapping_doing (implementation) of model" → decoding
+  RENAME  McshLag000007:20055 "14_mapping_doing of Hnmdlogo" → decoding

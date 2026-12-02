@@ -843,8 +843,9 @@ function fBuildDoing(sTextIn, nOffIn, sDateIn) {
 /**
  * DOING: edit/insert/concept/attribute (Ctrl+Alt+P C A): a-new attribute section of the-concept at nOffIn
  *   (a-MISC-ATTRIBUTE section counts as its concept; the-file concept idOverview: its top-level sections):
- *   - 'num' own-numbered "NN_word of Main": NN = its Main'NN_last (or its biggest own number) + 1, after its
- *     last numbered attribute (none: before its first sub-section), its Main'NN_last updated;
+ *   - 'num' own-numbered "NN_word of Main": NN = the-biggest of its Main'NN_last_inherited, Main'NN_last_own
+ *     (old Main'NN_last), own numbers + 1, after its last numbered attribute (none: before its first sub-section),
+ *     its Main'NN_last_own written (after its last English name before "====== lago…"; an-old NN_last replaced);
  *   - 'misc' unnumbered "word of Main": at the-end of its MISC-ATTRIBUTE section (none: created where a-numbered
  *     would go);
  *   - 'spe' specific "Main.word": at the-end of the-concept, written in its specific-tree:: too.
@@ -914,24 +915,43 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
   if (sKindIn === 'num') {
     const aNam = /<p\b[^>]*>name::[\s\S]*?<\/p>/.exec(oCnpt.sOwn);
     const nNam = oCnpt.nOpen + aNam.index;
-    const aLast = new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sMain)}'(\\d+)_last,`).exec(aNam[0]);
-    const nNum = Math.max(aLast ? Number(aLast[1]) : 0, ...aoNum.map((oC) => Number(oC.sTitle.match(/^\d+/)[0]))) + 1;
+    // Main'NN_last_inherited (its chain), Main'NN_last_own (its own), the-old Main'NN_last: NN = the-biggest + 1
+    const aoLast = [...aNam[0].matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sMain)}'(\\d+)_last(_inherited|_own)?[,!][^\\r\\n]*`, 'g'))];
+    const nNum = Math.max(0, ...aoLast.map((aL) => Number(aL[1])), ...aoNum.map((oC) => Number(oC.sTitle.match(/^\d+/)[0]))) + 1;
     const sNum = String(nNum).padStart(2, '0');
-    if (aoNum.some((oC) => new RegExp(`^\\d+_${fEsc(sFormal)} of `).test(oC.sTitle))) return { sWhy: `${sMain} has a numbered "${sFormal}" already` };
+    if (aoNum.some((oC) => new RegExp(`^\\d+_${fEsc(sFormal)}(?: \\([A-Za-z_]+\\))* of `).test(oC.sTitle))) return { sWhy: `${sMain} has a numbered "${sFormal}" already` };
+    // the-TOC marker "(LAST_OWN)" goes from the-old last own to the-new one (as inheritMcsh --fix-lastinh)
+    for (const oC of aoNum) {
+      if (!/ \(LAST_OWN\)/.test(oC.sTitle)) continue;
+      const nH = sTextIn.indexOf('<h', oC.nStart);
+      const nM = sTextIn.indexOf(' (LAST_OWN)', nH);
+      if (nH >= 0 && nM >= 0 && nM < oC.nEnd) aoEdit.push({ nStart: nM, nEnd: nM + ' (LAST_OWN)'.length, sText: '' });
+    }
     sIdNew = fNextId(sBase + 'att').sId;
-    if (aLast) {
-      const nS = nNam + aLast.index;
-      aoEdit.push({ nStart: nS, nEnd: nS + aLast[0].length, sText: `<br>* McshEngl.${sMain}'${sNum}_last,` });
-    } else {
-      const nHide = nNam + aNam[0].lastIndexOf('<a class="clsHide"');
-      const nS = fLineStart(nHide);
-      aoEdit.push({ nStart: nS, nEnd: nS, sText: `    <br>* McshEngl.${sMain}'${sNum}_last,\n` });
+    const sLastOwn = `<br>* McshEngl.${sMain}'${sNum}_last_own,`;
+    // a-Main'NN_last_own is replaced where it is; the-old Main'NN_last (and other _own) go
+    const aoOld = aoLast.filter((aL) => aL[2] !== '_inherited');
+    const aReplace = aoOld.find((aL) => aL[2] === '_own');
+    for (const aL of aoOld) {
+      const nS = nNam + aL.index;
+      if (aL === aReplace) aoEdit.push({ nStart: nS, nEnd: nS + aL[0].length, sText: sLastOwn });
+      else { const nLs = fLineStart(nS); aoEdit.push({ nStart: nLs - (sTextIn[nLs - 2] === '\r' ? 2 : 1), nEnd: nS + aL[0].length, sText: '' }); }
+    }
+    if (!aReplace) {
+      // after the-last English name of the-first block, before the-first "====== lagoX:" line
+      const nBlock = aNam[0].search(/<br>======/);
+      const aoEngl = [...(nBlock > 0 ? aNam[0].slice(0, nBlock) : aNam[0]).matchAll(/\n([ \t]*)<br>\*\s*McshEngl\.[^\r\n]*/g)];
+      const aE = aoEngl[aoEngl.length - 1];
+      const nLsHide = fLineStart(nNam + aNam[0].lastIndexOf('<a class="clsHide"'));
+      const nS = aE ? nNam + aE.index + aE[0].length : nLsHide - (sTextIn[nLsHide - 2] === '\r' ? 2 : 1);
+      const sEol = sTextIn[nS] === '\r' ? '\r\n' : '\n';
+      aoEdit.push({ nStart: nS, nEnd: nS, sText: `${sEol}${aE ? aE[1] : '    '}${sLastOwn}` });
     }
     const sNumAtt = sIdNew.slice((sBase + 'att').length);
-    const aLine = fSection(sIdNew, nLevelSub, `${sNum}_${sFormal} of ${sMain}`,
+    const aLine = fSection(sIdNew, nLevelSub, `${sNum}_${sFormal} (LAST_OWN) of ${sMain}`,
       [`${sMain}'${sNum}_${sFormal}`, `${sMain}'${sFormal}`, `${sMain}'att${sNumAtt}_${sFormal}`], true);
     aoEdit.push({ nStart: nAtNum, nEnd: nAtNum, sText: fPlace(nAtNum, aLine.concat('  </section>').join('\n') + '\n') });
-    sHow = `#${sIdNew}: ${sNum}_${sFormal} of ${sMain} (${sMain}'${sNum}_last)`;
+    sHow = `#${sIdNew}: ${sNum}_${sFormal} of ${sMain} (${sMain}'${sNum}_last_own)`;
   } else if (sKindIn === 'misc') {
     sIdNew = fNextId(sBase + 'att').sId;
     const sNumAtt = sIdNew.slice((sBase + 'att').length);
@@ -957,12 +977,14 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
     sIdNew = sId;
     const sSpe = `${sMain}.${sFormal}`;
     if (aoChild.some((oC) => oC.sTitle === sSpe)) return { sWhy: `${sMain} has the specific ${sSpe} already` };
-    const aLine = fSection(sIdNew, nLevelSub, sSpe, [sSpe, `${sMain}.${sNum}_${sFormal}!⇒${sSpe}`], true);
+    // NO main-name (!⇒): the-user writes its Fmmn
+    const aLine = fSection(sIdNew, nLevelSub, sSpe, [sSpe, `${sMain}.${sNum}_${sFormal}`], true);
     // its specific-tree:: (or a-new GENERIC-SPECIFIC-TREE): BEFORE the-specific when at the-same place
     const oSptr = fBuildGenSpe(sTextIn, sTextIn.indexOf('>', oCnpt.nOpen) + 1, { sName: sSpe, sDescr: sSpe, sCode: sCodeIn, sId: sIdNew, sHref: '#' + sIdNew }, sDateIn, 'spe');
     const sSpeBody = fPlace(nEndScope, aLine.concat('  </section>').join('\n') + '\n');
     if (!oSptr.sWhy && oSptr.nAt === nEndScope) {
-      aoEdit.push({ nStart: nEndScope, nEnd: nEndScope, sText: oSptr.sInsert + sSpeBody.replace(/^\n/, '') });
+      // a-blank line between the-new GENERIC-SPECIFIC-TREE and the-specific
+      aoEdit.push({ nStart: nEndScope, nEnd: nEndScope, sText: oSptr.sInsert.replace(/\n*$/, '\n') + '\n' + sSpeBody.replace(/^\n/, '') });
     } else {
       if (!oSptr.sWhy) aoEdit.push({ nStart: oSptr.nAt, nEnd: oSptr.nAt, sText: oSptr.sInsert });
       aoEdit.push({ nStart: nEndScope, nEnd: nEndScope, sText: sSpeBody });
@@ -973,7 +995,7 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
   }
   if (sTextIn.includes(`id="${sIdNew}"`)) return { sWhy: `#${sIdNew} exists` };
   aoEdit.sort((oA, oB) => oA.nStart - oB.nStart);
-  return { aoEdit, sIdNew, sHow };
+  return { aoEdit, sIdNew, sHow, bNum: sKindIn === 'num' };
 }
 
 module.exports = {

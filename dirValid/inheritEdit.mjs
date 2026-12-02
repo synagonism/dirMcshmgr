@@ -28,11 +28,12 @@
 import moFs from 'fs'
 import moPath from 'path'
 import { fileURLToPath } from 'url'
-import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, fApplyLast, fDeleteEmpty,
+import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, fApplyLast, fApplyLastInh, fDeleteEmpty,
   fCheckTitleName, fApplyTitleName, fFindBlock } from './inheritMcsh.mjs'
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-8-0.2026-12-02: last (last-update) writes the-TOC markers (LAST_INHERITED) (LAST_OWN) of the-concept too',
     'inheritEdit.mjs.0-6-2.2026-11-29: Mmn → Fmmn in comments',
     'inheritEdit.mjs.0-6-1.2026-11-26: the-concept of an-attribute with its own attributes is itself (Hnmdlogo, NOT its whole Hnmdlago)',
     'inheritEdit.mjs.0-7-0.2026-11-30: specialize-join says WHY a-concept is not a-join: its written generics, and one already in the-chain of another (preconcept: system in Braininfo)',
@@ -438,11 +439,26 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
     return { bOk: true, aLine };
   }
   if (sOpIn === 'last') {
+    // its names Fmmn'NN_last_inherited, Fmmn'NN_last_own (INH-LAST), then its TOC markers
+    //   (LAST_INHERITED) (LAST_OWN) (INH-LASTINH, INH-LASTOWN)
     const aoIssue = fIssueSelf(oW, 'INH-LAST', sK);
-    if (!aoIssue.length) return { bOk: false, sWhy: `${sName}: its NN_last is right` };
-    if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: aoIssue.map(oI => `${oI.aLastNow.join(', ') || '(none)'} → ${oI.sLastNew || '(removed)'}`) };
-    fApplyLast(oW.aoFile, aoIssue);
-    return { bOk: true, aLine: aoIssue.map(oI => `LAST    ${fLabelNode(oI.oAttr)}: ${oI.sLastNew}`) };
+    const fMarkIssue = oWIn => [...fIssueSelf(oWIn, 'INH-LASTINH', sK), ...fIssueSelf(oWIn, 'INH-LASTOWN', sK)];
+    const aoMark = fMarkIssue(oW);
+    if (!aoIssue.length && !aoMark.length) return { bOk: false, sWhy: `${sName}: its NN_last and its (LAST_INHERITED) (LAST_OWN) are right` };
+    if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: [
+      ...aoIssue.map(oI => `${oI.aLastNow.join(', ') || '(none)'} → ${oI.sLastNew || '(removed)'}`),
+      ...aoMark.map(oI => oI.sLabel)] };
+    const aLine = aoIssue.map(oI => `LAST    ${fLabelNode(oI.oAttr)}: ${oI.sLastNew}`);
+    let oWNow = oW;
+    if (aoIssue.length) { fApplyLast(oWNow.aoFile, aoIssue); oWNow = fRead(sRootIn); }
+    // pass after pass, as inheritMcsh --fix-lastinh
+    for (let nPass = 0; nPass < 4; nPass++) {
+      const aoMarkNow = fMarkIssue(oWNow);
+      if (!aoMarkNow.length || fApplyLastInh(oWNow.aoFile, aoMarkNow) === 0) break;
+      aLine.push(...aoMarkNow.map(oI => `MARK    ${fLabelNode(oI.oAttr)}: ${oI.sLabel}`));
+      oWNow = fRead(sRootIn);
+    }
+    return { bOk: true, aLine };
   }
   if (sOpIn === 'reorder') {
     // 1. the-numbers: the-same or with gaps → consecutive; 2. a-name with another number than its title →

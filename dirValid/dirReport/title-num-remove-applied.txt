@@ -1,0 +1,164 @@
+title-num-remove applied {2026-12-01}
+rule: a zero-padded ordinal [_-]0dd.. at the end of a title is removed; the new title is added as a name if missing
+
+=== titles: 70
+  McshCor000003:5263  entity.aggregate-001 ≡ Sympan (link)  →  entity.aggregate
+  McshCor000011:2820  system.dynamic-009 (link)  →  system.dynamic
+  McshEdu000002:1707  science.philosophy-001 (link)  →  science.philosophy
+  McshEdu000002:1712  science.mathematics-005 (link)  →  science.mathematics
+  McshHlth000004:1515  Hbcell.brain-001 (link)  →  Hbcell.brain
+  McshHlth000006:433  healthBio.atomic-003 (link)  →  healthBio.atomic
+  McshHlth000006:438  healthBio.atomicNo-004 (link)  →  healthBio.atomicNo
+  McshHlth000007:233  healthOgsm.human-001 (link)  →  healthOgsm.human
+  McshHlth000010:277  DissOgsm.human-001 (link)  →  DissOgsm.human
+  McshHlth000012:207  foodBio.human-002 (link)  →  foodBio.human
+  McshHmn000002:5277  human.aggregate-002 (link)  →  human.aggregate
+  McshHmn000002:5358  human.system-004 (link)  →  human.system
+  McshLag000003:1528  Brninfwview.individual-001 (link)  →  Brninfwview.individual
+  McshLag000007:32777  Hnmdlago.modality.visual_0001  →  Hnmdlago.modality.visual
+  McshLag000007:32818  Hnmdlago.modality.haptic_0002  →  Hnmdlago.modality.haptic
+  McshLag000007:32838  Hnmdlago.evoluting.natural_0003  →  Hnmdlago.evoluting.natural
+  McshLag000007:32867  Hnmdlago.evoluting.naturalNo_0004  →  Hnmdlago.evoluting.naturalNo
+  McshLag000007:33046  Hnmdlago.gestural-0005 (link)  →  Hnmdlago.gestural
+  McshLag000007:33051  Hnmdlago.speech-0017 (link)  →  Hnmdlago.speech
+  McshLag000007:33056  Hnmdlago.text_0006  →  Hnmdlago.text
+  McshLag000007:33379  Hnmdlago.syllabic_0022  →  Hnmdlago.syllabic
+  McshLag000007:33543  Hnmdlago.variety_0007  →  Hnmdlago.variety
+  McshLag000007:33623  Hnmdlago.lingua_franka_0008  →  Hnmdlago.lingua_franka
+  McshLag000007:33660  Hnmdlago.ISO-0020 (link)  →  Hnmdlago.ISO
+  McshLag000007:33665  Hnmdlago.alive_0014  →  Hnmdlago.alive
+  McshLag000007:33694  Hnmdlago.aliveNo_0015  →  Hnmdlago.aliveNo
+  McshLag000007:33860  Hnmdlago.official_0024  →  Hnmdlago.official
+  McshLag000014:240  irBook.aggregate_000000  →  irBook.aggregate
+  McshLag000014:260  irBook.{1989}.Getmanova.Logic_000006  →  irBook.{1989}.Getmanova.Logic
+  McshLag000014:279  irBook.{1988}.Tikhomirov.The_psychology_of_thinking_000008  →  irBook.{1988}.Tikhomirov.The_psychology_of_thinking
+  McshLag000014:296  irBook.{1983}.Jakobson.Τα_Μεγάλα_Ρέματα..._000009  →  irBook.{1983}.Jakobson.Τα_Μεγάλα_Ρέματα...
+  McshLag000014:316  irBook.{1972}.Meadows_et_al.The_Limits_to_Growth_000003  →  irBook.{1972}.Meadows_et_al.The_Limits_to_Growth
+  McshLag000014:336  irBook.{1966}.Richardson.Fundamental_of_mathematics_000005  →  irBook.{1966}.Richardson.Fundamental_of_mathematics
+  McshLag000014:353  irBook.{1954}.Bernal.Science_in_History_000004  →  irBook.{1954}.Bernal.Science_in_History
+  McshLag000014:383  irBook.{1936}.Keynes.The-General-Theory-of-Employment-Interest-and-Money-001 (link)  →  irBook.{1936}.Keynes.The-General-Theory-of-Employment-Interest-and-Money
+  McshLag000014:388  irBook.{1867|1887}.Marx.Capital-00002 (link)  →  irBook.{1867|1887}.Marx.Capital
+  McshLag000017:635  lagoHmnm.ISO.639_2_0010  →  lagoHmnm.ISO.639_2
+  McshLag000017:32220  lagoHmnm.ISO.639_3m_0012  →  lagoHmnm.ISO.639_3m
+  McshLag000017:32252  Isolago.letter4_0023  →  Isolago.letter4
+  McshLag000019:199  irPaper.aggregate_000000  →  irPaper.aggregate
+  McshLag000019:212  irPaper.Ding...Chinese_Main_Verb_Identification_000001  →  irPaper.Ding...Chinese_Main_Verb_Identification
+  McshLag000019:228  irPaper.Waltraud_serial_verb_construction_000002  →  irPaper.Waltraud_serial_verb_construction
+  McshNtr000004:271  MtrlMole.organism-001 (link)  →  MtrlMole.organism
+  McshNtr000004:276  MtrlMole.human-002 (link)  →  MtrlMole.human
+  McshNtr000006:751  ChmcAcid.nucleic-012 (link)  →  ChmcAcid.nucleic
+  McshOgm000002:295  bio.organism-001 (link)  →  bio.organism
+  McshOgm000002:300  bio.SystOrganisms-002 (link)  →  bio.SystOrganisms
+  McshOgm000003:1384  Ogsm.cellNo-011 (link)  →  Ogsm.cellNo
+  McshOgm000003:1389  Ogsm.cellOne-003 (link)  →  Ogsm.cellOne
+  McshOgm000003:1480  Ogsm.prokaryote-002 (link)  →  Ogsm.prokaryote
+  McshOgm000003:1829  Ogsm.neural-030 (link)  →  Ogsm.neural
+  McshOgm000004:702  MoleOgsm.cell-001 (link)  →  MoleOgsm.cell
+  McshStn000002:677  Ogsmsyst.group-003 (link)  →  Ogsmsyst.group
+  McshStn000002:682  Ogsmsyst.organization-004 (link)  →  Ogsmsyst.organization
+  McshStn000002:687  Ogsmsyst.society-005 (link)  →  Ogsmsyst.society
+  McshStn000003:157  StfrOgsm.human-001 (link)  →  StfrOgsm.human
+  McshStn000003:236  StfrOgsm.food-007 (link)  →  StfrOgsm.food
+  McshStn000006:281  OgznOgsm.human-001 (link)  →  OgznOgsm.human
+  McshStn000009:11818  society.International-001 (link)  →  society.International
+  McshStn000010:3501  satisfier.financial-026 (link)  →  satisfier.financial
+  McshStn000010:3544  satisfier.money-039 (link)  →  satisfier.money
+  McshStn000015:4805  OgznPrdg.service-024 (link)  →  OgznPrdg.service
+  McshStn000015:5472  OgznPrdg.techInfo-003 (link)  →  OgznPrdg.techInfo
+  McshStn000015:5554  OgznPrdg.education-022 (link)  →  OgznPrdg.education
+  McshStn000020:4847  Euogvc.European-statistical-system-010 (link)  →  Euogvc.European-statistical-system
+  McshStnlaw000003:2881  Eulaw.written_(legal-instrument)_005  →  Eulaw.written_(legal-instrument)
+  McshTch000002:1007  tech.machine-004 (link)  →  tech.machine
+  McshTchInf000002:773  techInfo.knowledge-002 (link)  →  techInfo.knowledge
+  McshTchInf000002:1215  techInfo.artificial-intelligence-007 (link)  →  techInfo.artificial-intelligence
+  McshTchInf000007:1612  Cnptlago.McsHitp-007 (link)  →  Cnptlago.McsHitp
+
+=== names added: 9
+  McshLag000007:33065  <br>* McshEngl.Hnmdlago.text!⇒Textlago,
+  McshLag000014:307  <br>* McshEngl.irBook.{1983}.Jakobson.Τα_Μεγάλα_Ρέματα...!⇒Jakobson.Τα_Μεγάλα_Ρέματα_της_Γλωσσολογίας.{1983}.irBook,
+  McshLag000014:324  <br>* McshEngl.irBook.{1972}.Meadows_et_al.The_Limits_to_Growth!⇒The_Limits_to_Growth.Meadows_et_al.{1972}.book,
+  McshLag000014:344  <br>* McshEngl.irBook.{1966}.Richardson.Fundamental_of_mathematics!⇒Fundamentals_of_mathematics.Richardson.{1966}.book,
+  McshLag000017:32261  <br>* McshEngl.Isolago.letter4!⇒lago4,
+  McshLag000019:206  <br>* McshEngl.irPaper.aggregate!⇒irPaper000000-aggregate,
+  McshLag000019:222  <br>* McshEngl.irPaper.Ding...Chinese_Main_Verb_Identification!⇒Ding...Chinese_Main_Verb_Identification_irPaper000001,
+  McshLag000019:238  <br>* McshEngl.irPaper.Waltraud_serial_verb_construction!⇒serial-verb-construction-irPaper000002,
+  McshStnlaw000003:2894  <br>* McshEngl.Eulaw.written_(legal_instrument)!⇒EulawAct,
+
+=== skipped: 45
+  McshCor000003:5263  entity.aggregate  (no name::, name not added)
+  McshCor000011:2820  system.dynamic  (no name::, name not added)
+  McshEdu000002:1707  science.philosophy  (no name::, name not added)
+  McshEdu000002:1712  science.mathematics  (no name::, name not added)
+  McshHlth000004:1515  Hbcell.brain  (no name::, name not added)
+  McshHlth000006:433  healthBio.atomic  (no name::, name not added)
+  McshHlth000006:438  healthBio.atomicNo  (no name::, name not added)
+  McshHlth000007:233  healthOgsm.human  (no name::, name not added)
+  McshHlth000010:277  DissOgsm.human  (no name::, name not added)
+  McshHlth000012:207  foodBio.human  (no name::, name not added)
+  McshHmn000002:5277  human.aggregate  (no name::, name not added)
+  McshHmn000002:5358  human.system  (no name::, name not added)
+  McshLag000003:1528  Brninfwview.individual  (no name::, name not added)
+  McshLag000007:33046  Hnmdlago.gestural  (no name::, name not added)
+  McshLag000007:33051  Hnmdlago.speech  (no name::, name not added)
+  McshLag000007:33660  Hnmdlago.ISO  (no name::, name not added)
+  McshLag000014:383  irBook.{1936}.Keynes.The-General-Theory-of-Employment-Interest-and-Money  (no name::, name not added)
+  McshLag000014:388  irBook.{1867|1887}.Marx.Capital  (no name::, name not added)
+  McshNtr000004:271  MtrlMole.organism  (no name::, name not added)
+  McshNtr000004:276  MtrlMole.human  (no name::, name not added)
+  McshNtr000006:751  ChmcAcid.nucleic  (no name::, name not added)
+  McshOgm000002:295  bio.organism  (no name::, name not added)
+  McshOgm000002:300  bio.SystOrganisms  (no name::, name not added)
+  McshOgm000003:1384  Ogsm.cellNo  (no name::, name not added)
+  McshOgm000003:1389  Ogsm.cellOne  (no name::, name not added)
+  McshOgm000003:1480  Ogsm.prokaryote  (no name::, name not added)
+  McshOgm000003:1829  Ogsm.neural  (no name::, name not added)
+  McshOgm000004:702  MoleOgsm.cell  (no name::, name not added)
+  McshStn000002:677  Ogsmsyst.group  (no name::, name not added)
+  McshStn000002:682  Ogsmsyst.organization  (no name::, name not added)
+  McshStn000002:687  Ogsmsyst.society  (no name::, name not added)
+  McshStn000003:157  StfrOgsm.human  (no name::, name not added)
+  McshStn000003:236  StfrOgsm.food  (no name::, name not added)
+  McshStn000006:281  OgznOgsm.human  (no name::, name not added)
+  McshStn000009:11818  society.International  (no name::, name not added)
+  McshStn000010:3501  satisfier.financial  (no name::, name not added)
+  McshStn000010:3544  satisfier.money  (no name::, name not added)
+  McshStn000015:4805  OgznPrdg.service  (no name::, name not added)
+  McshStn000015:5472  OgznPrdg.techInfo  (no name::, name not added)
+  McshStn000015:5554  OgznPrdg.education  (no name::, name not added)
+  McshStn000020:4847  Euogvc.European-statistical-system  (no name::, name not added)
+  McshTch000002:1007  tech.machine  (no name::, name not added)
+  McshTchInf000002:773  techInfo.knowledge  (no name::, name not added)
+  McshTchInf000002:1215  techInfo.artificial-intelligence  (no name::, name not added)
+  McshTchInf000007:1612  Cnptlago.McsHitp  (no name::, name not added)
+
+=== pages: 30
+  dirCor/McshCor000003.last.html
+  dirCor/McshCor000011.last.html
+  dirEdu/McshEdu000002.last.html
+  dirHlth/McshHlth000004.last.html
+  dirHlth/McshHlth000006.last.html
+  dirHlth/McshHlth000007.last.html
+  dirHlth/McshHlth000010.last.html
+  dirHlth/McshHlth000012.last.html
+  dirHmn/McshHmn000002.last.html
+  dirLag/McshLag000003.last.html
+  dirLag/McshLag000007.last.html
+  dirLag/McshLag000014.last.html
+  dirLag/McshLag000017.last.html
+  dirLag/McshLag000019.last.html
+  dirNtr/McshNtr000004.last.html
+  dirNtr/McshNtr000006.last.html
+  dirOgm/McshOgm000002.last.html
+  dirOgm/McshOgm000003.last.html
+  dirOgm/McshOgm000004.last.html
+  dirStn/McshStn000002.last.html
+  dirStn/McshStn000003.last.html
+  dirStn/McshStn000006.last.html
+  dirStn/McshStn000009.last.html
+  dirStn/McshStn000010.last.html
+  dirStn/McshStn000015.last.html
+  dirStn/McshStn000020.last.html
+  dirStnlaw/McshStnlaw000003.last.html
+  dirTch/McshTch000002.last.html
+  dirTchInf/McshTchInf000002.last.html
+  dirTchInf/McshTchInf000007.last.html

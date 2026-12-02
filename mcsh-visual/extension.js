@@ -206,7 +206,7 @@ function fActivate(context) {
     const sIndent = oLine.text.match(/^\s*/)[0];
     // an-open document may hold unsaved text
     const fPageText = (sPath) => {
-      const oOpen = vscode.workspace.textDocuments.find(d => d.uri.scheme === 'file' && d.uri.fsPath.toLowerCase() === sPath.toLowerCase());
+      const oOpen = vscode.workspace.textDocuments.find((oD) => oD.uri.scheme === 'file' && oD.uri.fsPath.toLowerCase() === sPath.toLowerCase());
       return oOpen ? oOpen.getText() : fs.readFileSync(sPath, 'utf8');
     };
     let aLine;
@@ -854,7 +854,12 @@ function fCreateProvider(context) {
               bSelfEditing = true;
               const bOkAttr = await vscode.workspace.applyEdit(oWe);
               bSelfEditing = false;
-              if (bOkAttr) { fStatus(oAttr.sHow); await document.save(); }
+              if (bOkAttr) {
+                await document.save();
+                const sMark = oAttr.bNum ? await fMarkLastAfterAttr(oActiveDoc, oAttr.sIdNew) : '';
+                fStatus(oAttr.sHow + sMark);
+                if (sMark && fReloadVisual) fReloadVisual();
+              }
             } catch (oErrAttr) { bSelfEditing = false; vscode.window.showErrorMessage('Mcs insert-attribute: ' + (oErrAttr && oErrAttr.message || oErrAttr)); }
             break;
           }
@@ -1277,7 +1282,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem" title="an inherited attribute (chosen) is written into the concept as NN_x of C" data-cmd="cmdInhSpecialize">specialize<span class="clsKbd">CA+P I D S</span></div>
               <div class="clsItem" title="a join (generic-tree with 2+ numbered generics) writes every attribute it renumbers, then its NN_last" data-cmd="cmdInhSpecializeJoin">specialize-join<span class="clsKbd">CA+P I D J</span></div>
               <div class="clsItem" title="the inherited attributes of the concept that say nothing are deleted" data-cmd="cmdInhDeleteEmpty">delete-empty<span class="clsKbd">CA+P I D D</span></div>
-              <div class="clsItem" title="the word of the attribute, here and in the specifics that inherit it" data-cmd="cmdInhRename">rename<span class="clsKbd">CA+P I D M</span></div>
+              <div class="clsItem" title="the word of the attribute, here and in the specifics that inherit it" data-cmd="cmdInhRename">rename<span class="clsKbd">CA+P I D R</span></div>
               <div class="clsSep"></div>
               <div class="clsItem" title="the generic attribute (or generic concept)" data-cmd="cmdInhGoGeneric">go-generic<span class="clsKbd">CA+P I G G</span></div>
               <div class="clsItem" title="the same attribute in the specifics (or the specific concepts)" data-cmd="cmdInhGoSpecific">go-specific<span class="clsKbd">CA+P I G S</span></div>
@@ -2283,6 +2288,7 @@ async function fInsertAttrSource() {
     for (const oE of oAttr.aoEdit) oBuilder.replace(new vscode.Range(oDoc.positionAt(oE.nStart), oDoc.positionAt(oE.nEnd)), oE.sText);
   });
   if (!bOk) return;
+  const sMark = oAttr.bNum ? await fMarkLastAfterAttr(oDoc, oAttr.sIdNew) : '';
   const sText = oDoc.getText();
   const nDsn = sText.indexOf(`id="${oAttr.sIdNew}dsn"`);
   const nDot = nDsn < 0 ? -1 : sText.indexOf('<br>· ', nDsn);
@@ -2291,7 +2297,23 @@ async function fInsertAttrSource() {
     oEd.selection = new vscode.Selection(oPos, oPos);
     oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
   }
-  vscode.window.setStatusBarMessage('Mcs: ' + oAttr.sHow, 8000);
+  vscode.window.setStatusBarMessage('Mcs: ' + oAttr.sHow + sMark, 8000);
+}
+
+/**
+ * DOING: after insert-attribute own-numbered: last-update (inheritEdit --op last) of its concept: the-names
+ *   Fmmn'NN_last_inherited, Fmmn'NN_last_own and the-TOC markers (LAST_INHERITED) (LAST_OWN), e.g. the-link-stub
+ *   "02_expression (LAST_INHERITED) of Modelarcho" before its first own attribute. The-document is saved first;
+ *   after the-write it waits for it to reload from disk.
+ * OUTPUT: '' (nothing changed) or "; last-update: N changes".
+ */
+async function fMarkLastAfterAttr(oDocIn, sIdNewIn) {
+  if (oDocIn.isDirty) await oDocIn.save();
+  const sBefore = oDocIn.getText();
+  const oOut = await fRunInheritEdit(oDocIn.uri.fsPath, ['--op', 'last', '--id', sIdNewIn]);
+  if (!oOut.bOk) return '';
+  for (let nI = 0; nI < 40 && oDocIn.getText() === sBefore; nI++) await new Promise((fResolve) => setTimeout(fResolve, 50));
+  return `; last-update: ${(oOut.aLine || []).length} changes`;
 }
 
 /**
@@ -2398,7 +2420,13 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
     if (!sTo) return;
     aArgOp = ['--to', String(sTo).trim().padStart(2, '0')];
   } else if (sOpIn === 'rename') {
-    const sWord = await fInputClickValid({ prompt: 'rename: the new word of this attribute (here and in its specifics)', value: '' });
+    // the-old name: the-word of its title "NN_word of Main", shown and given to edit
+    const sTextRen = oDocIn.getText();
+    const aHeadRen = new RegExp(`<h[1-6]\\b[^>]*\\bid="${sId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}H[1-6]"[^>]*>([^\\n<]*)`).exec(sTextRen);
+    const sTitleOld = aHeadRen ? aHeadRen[1].trim() : '';
+    const aWordOld = sTitleOld.match(/^\d{2,3}_(\S+?)(?:\s\([A-Za-z_]+\))*\s+of\s/);
+    const sOld = aWordOld ? aWordOld[1] : sTitleOld;
+    const sWord = await fInputClickValid({ prompt: `rename: the new name of this attribute (here and in its specifics); old: ${sOld || '?'}${sTitleOld ? ' — ' + sTitleOld : ''}`, value: sOld });
     if (!sWord) return;
     aArgOp = ['--word', String(sWord).trim()];
   } else if (sOpIn === 'specialize') {

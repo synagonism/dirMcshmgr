@@ -1,0 +1,24 @@
+name-num-remove dry run {2026-12-01}
+rule: a zero-padded ordinal [_-]0dd.. at the end of a formal name is removed; a duplicate line is deleted
+
+=== renamed: 0
+
+=== deleted (new name already in name::): 0
+
+=== tree/ref items renamed: 0
+
+=== not renamed, new name clashes: 10
+  McshHlth000002:3063  Hborgan.skin_009  (Hborgan.skin is also another concept's name)
+  McshHlth000002:8521  Hborgan.skin_011  (Hborgan.skin is also another concept's name)
+  McshHlth000013:4752  food.flavoring_039  (food.flavoring is also another concept's name)
+  McshHlth000013:6529  food.spice_088  (food.spice is also another concept's name)
+  McshHlth000014:1792  MdtnHomeopathic.kali_phosphoricum_027  (MdtnHomeopathic.kali_phosphoricum is also another concept's name)
+  McshHlth000014:1811  MdtnHomeopathic.kali_phosphoricum_028  (MdtnHomeopathic.kali_phosphoricum is also another concept's name)
+  McshLag000011:2768  Englsylb.b_056  (Englsylb.b is also another concept's name)
+  McshLag000011:2873  Englsylb.co_037  (Englsylb.co is also another concept's name)
+  McshLag000011:3957  Englsylb.co_053  (Englsylb.co is also another concept's name)
+  McshStn000010:3532  satisfier.art_051  (satisfier.art is also another concept's name)
+
+=== main-names, not touched: 0
+
+=== pages: 0
