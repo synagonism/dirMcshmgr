@@ -2450,6 +2450,17 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
     aArgOp = ['--gen', oGen.oG.sKey];
     oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-generalize', ...aArgId, ...aArgOp]);
   }
+  // rename of an-inherited attribute: from the-generic (the-same word only) or this concept and its specifics
+  if (sOpIn === 'rename' && !oPlan.bOk && oPlan.bAskScope) {
+    const aoScope = [
+      ...(oPlan.bSameWord ? [{ label: 'from the generic', description: `${oPlan.sGen} and every specific with this word`, sScope: 'origin' }] : []),
+      { label: 'this concept and its specifics', description: `same number; it keeps the old word as a name, so it still matches ${oPlan.sGen}`, sScope: 'here' }
+    ];
+    const oScope = await vscode.window.showQuickPick(aoScope, { placeHolder: `rename: inherited from ${oPlan.sGen} — where?` });
+    if (!oScope) return;
+    aArgOp = [...aArgOp, '--scope', oScope.sScope];
+    oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-rename', ...aArgId, ...aArgOp]);
+  }
   if (!oPlan.bOk) return fWarn(oPlan.sWhy);
   const sYes = 'Write';
   const sAnswer = await vscode.window.showInformationMessage(sLabel + ':', {

@@ -33,6 +33,9 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-11-0.2026-12-02: rename: a-follower is an-attribute whose OWN match leads to the-renamed one (NOT one of a-nearer generic with the-same word: Sngulagu 12_evaluation is Hnmdlago\'s); a-follower with another word gets only its names X\'old → X\'new',
+    'inheritEdit.mjs.0-10-0.2026-12-02: rename of an-inherited attribute asks --scope: origin (the-same word only: from the-generic, the-whole tree) or here (this concept and its specifics, it keeps X\'old as a-name to still match); a-name line made twice is removed',
+    'inheritEdit.mjs.0-9-0.2026-12-02: rename of an-inherited attribute with the-SAME word as its generic\'s goes up to the-origin of the-word and renames there and in every specific (from any specific); another word is still refused; numbered titles get "_"',
     'inheritEdit.mjs.0-8-2.2026-12-02: renumber, reorder, number-own, number-from-generic, rename, generalize (fFollow) move the-markers (LAST_INHERITED) (LAST_OWN) of the-touched concepts to the-new last',
     'inheritEdit.mjs.0-8-1.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'inheritEdit.mjs.0-8-0.2026-12-02: last (last-update) writes the-TOC markers (LAST_INHERITED) (LAST_OWN) of the-concept too',
@@ -634,25 +637,63 @@ function fSpecializeJoin(sRootIn, oW, oNodeIn, bWriteIn) {
 /**
  * DOING: the-word of an-attribute "03_method of G" → "03_way of G", and in every specific that inherits
  *   it with the-same word: the-titles and the-names X'03_method, X'method (formal) of their name::.
- *   An-inherited attribute is renamed at its generic.
+ *   An-inherited attribute asks the-scope (sScopeIn; none given: { bAskScope, bSameWord, sGen }):
+ *   - 'origin' (ONLY with the-SAME word as its generic's): renamed from where that word starts, up the-chain
+ *     (09_mapping_unit of Hnmdlogo → modelSyst'09_mapping_unit), and in every specific with that word;
+ *   - 'here': this concept and its specifics with the-same number; this one keeps the-old word as a-name
+ *     (Hnmdlogo'mapping_unit), so it still matches its generic's attribute.
  */
-function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn) {
-  const oAttr = fFindAttr(oNodeIn);
-  if (!oAttr) return { bOk: false, sWhy: 'no attribute "x of M" here' };
+function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn, sScopeIn) {
+  const oAttrIn = fFindAttr(oNodeIn);
+  if (!oAttrIn) return { bOk: false, sWhy: 'no attribute "x of M" here' };
   const sWordNew = String(sWordIn).trim();
   if (!/^[^\s,!<>'"]+( [^\s,!<>'"]+)*$/.test(sWordNew)) return { bOk: false, sWhy: `"${sWordNew}" is not a name` };
-  const oC = oAttr.oWholeNode;
-  const oInh = oW.oRes.fMatchAttr(oAttr, oW.oRes.fFindNumSpace(oC));
-  if (oInh) return { bOk: false, sWhy: `"${oAttr.sTitle}" is inherited from ${oInh.oGen.sFmmn}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord}: rename it there` };
-  const sWordOld = oAttr.sAttrWord.trim().replace(/\s+\([^)]*\)$/, '');
-  const fNorm = sIn => sIn.toLowerCase().replace(/\s+\([^)]*\)$/, '').trim();
-  // the-attribute and its followers: the-same word, in a-concept whose chain has C
-  const aoNode = [oAttr];
-  for (const oFile of oW.aoFile) for (const oN of oFile.aoNode) {
-    if (oN === oAttr || !oN.bAttr || oN.bTree || !oN.oWholeNode || fNorm(oN.sAttrWord) !== fNorm(sWordOld)) continue;
-    if (oW.oRes.fFindChain(oN.oWholeNode).includes(oC) && oW.oRes.fMatchAttr(oN, [{ oGen: oC, oGenAttr: oAttr }])) aoNode.push(oN);
+  const fNorm = sIn => sIn.toLowerCase().replace(/\s+\([^)]*\)$/, '').replace(/-/g, '_').trim();
+  const oInhIn = oW.oRes.fMatchAttr(oAttrIn, oW.oRes.fFindNumSpace(oAttrIn.oWholeNode));
+  const bSameWord = !!oInhIn && fNorm(oInhIn.oGenAttr.sAttrWord) === fNorm(oAttrIn.sAttrWord);
+  if (oInhIn && !sScopeIn) return { bOk: false, bAskScope: true, bSameWord,
+    sGen: `${oInhIn.oGen.sFmmn}'${oInhIn.oGenAttr.sNum}_${oInhIn.oGenAttr.sAttrWord}`,
+    sWhy: `"${oAttrIn.sTitle}" is inherited: --scope origin|here` };
+  if (sScopeIn === 'origin' && oInhIn && !bSameWord) return { bOk: false, sWhy: `"${oAttrIn.sTitle}" is inherited from ${oInhIn.oGen.sFmmn}'${oInhIn.oGenAttr.sNum}_${oInhIn.oGenAttr.sAttrWord} with another word: rename it there, or --scope here` };
+  // 'origin': up the-chain while the-generic-attribute has the-same word: the-origin of the-word
+  let oAttr = oAttrIn;
+  for (let nI = 0; sScopeIn !== 'here' && nI < 30; nI++) {
+    const oInh = oW.oRes.fMatchAttr(oAttr, oW.oRes.fFindNumSpace(oAttr.oWholeNode));
+    if (!oInh || fNorm(oInh.oGenAttr.sAttrWord) !== fNorm(oAttr.sAttrWord)) break;
+    oAttr = oInh.oGenAttr;
   }
-  if (!bWriteIn) return { bOk: true, aChange: aoNode.map(oN => `"${oN.sTitle}" → ${oN.sTitle.replace(sWordOld, sWordNew)}`) };
+  // 'here' on an-inherited attribute: it keeps the-old word as a-name, the-key of its match
+  const bKeepOld = sScopeIn === 'here' && !!oInhIn;
+  const oC = oAttr.oWholeNode;
+  const sWordOld = oAttr.sAttrWord.trim().replace(/\s+\([^)]*\)$/, '');
+  // the-attribute and its followers: an-attribute in a-concept whose chain has C, whose OWN match (through
+  //   its nearest generics) is the-attribute or a-follower {2026-12-02}: NOT one that matches a-nearer
+  //   generic's attribute of the-same word (12_evaluation of Sngulagu is Hnmdlogo's, NOT model's)
+  const aoNode = [oAttr];
+  const oSetIn = new Set([oAttr]);
+  const aoCand = [];
+  for (const oFile of oW.aoFile) for (const oN of oFile.aoNode) {
+    if (oN === oAttr || !oN.bAttr || oN.bTree || !oN.oWholeNode) continue;
+    if (oW.oRes.fFindChain(oN.oWholeNode).includes(oC)) aoCand.push(oN);
+  }
+  for (let bMore = true; bMore;) {
+    bMore = false;
+    for (const oN of aoCand) {
+      if (oSetIn.has(oN)) continue;
+      const oM = oW.oRes.fMatchAttr(oN, oW.oRes.fFindNumSpace(oN.oWholeNode));
+      if (oM && oSetIn.has(oM.oGenAttr)) { oSetIn.add(oN); aoNode.push(oN); bMore = true; }
+    }
+  }
+  // a-follower with ANOTHER word (science'11_rlnReferent, by its name science'mapping_relation): its title
+  //   stays, its names X'old become X'new, so it still matches
+  const fSame = oN => fNorm(oN.sAttrWord) === fNorm(sWordOld);
+  // a-numbered title has "_", NOT "-" or space (INH-HYPHEN): 09_mapping_unit
+  const fWordTitle = oN => oN.sNum ? fFormal(sWordNew) : sWordNew;
+  const sFrom = oAttr === oAttrIn ? [] : [`from its origin "${oAttr.sTitle}" (${oAttr.sNameShort}:${oAttr.nLine}), the-same word up the-chain`];
+  const sKeep = bKeepOld ? [`here and in its specifics; "${oAttrIn.sTitle}" keeps the name ${oAttrIn.oWholeNode.sFmmn}'${fFormal(sWordOld)}: it still matches ${oInhIn.oGen.sFmmn}'${oInhIn.oGenAttr.sNum}_${oInhIn.oGenAttr.sAttrWord}`] : [];
+  if (!bWriteIn) return { bOk: true, aChange: [...sFrom, ...sKeep, ...aoNode.map(oN => fSame(oN)
+    ? `"${oN.sTitle}" → ${oN.sTitle.replace(sWordOld, fWordTitle(oN))}`
+    : `"${oN.sTitle}": its names ${oN.oWholeNode.sFmmn}'${fFormal(sWordOld)} → '${fFormal(sWordNew)} (its own word stays)`)] };
   const sOldF = fEsc(fFormal(sWordOld)), sNewF = fFormal(sWordNew);
   const ooByFile = {};
   for (const oN of aoNode) (ooByFile[oN.sNameShort] ??= []).push(oN);
@@ -665,10 +706,29 @@ function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn) {
       const nSub = sSect.indexOf('<section', 1);
       let sOwn = nSub > 0 ? sSect.slice(0, nSub) : sSect;
       // the-title: the-word after its NN_
-      sOwn = sOwn.replace(new RegExp(`(<h[1-6]\\b[^>]*>(?:\\d{2}_)?)${fEsc(sWordOld)}`, 'i'), `$1${sWordNew}`);
+      if (fSame(oN)) sOwn = sOwn.replace(new RegExp(`(<h[1-6]\\b[^>]*>(?:\\d{2,3}_)?)${fEsc(sWordOld)}`, 'i'), `$1${fWordTitle(oN)}`);
       // the-names: X'NN_old, X'old (and as targets !⇒, !=)
-      sOwn = sOwn.replace(/<p\b[^>]*>name::[\s\S]*?<\/p>/, sPara =>
-        sPara.replace(new RegExp(`'(\\d{2}_)?${sOldF}(?=[,!\\s<])`, 'gi'), `'$1${sNewF}`));
+      sOwn = sOwn.replace(/<p\b[^>]*>name::[\s\S]*?<\/p>/, sPara => {
+        let sP = sPara.replace(new RegExp(`'(\\d{2,3}_)?${sOldF}(?=[,!\\s<])`, 'gi'), `'$1${sNewF}`);
+        // a-name line the-rename made twice (X'old!⇒M and X'new!⇒M were both there): once
+        const oSetLine = new Set();
+        sP = sP.replace(/(\r?\n[ \t]*)(<br>\*\s*McshEngl\.[^\n]*)/g, (s0, sNl, sLine) => {
+          if (oSetLine.has(sLine.trim())) return '';
+          oSetLine.add(sLine.trim());
+          return s0;
+        });
+        // 'here': the-clicked one keeps "X'old," after its LAST renamed name line (the-Fmmn pair stays first)
+        if (bKeepOld && oN === oAttrIn) {
+          const sOldName = `${oN.oWholeNode.sFmmn}'${fFormal(sWordOld)}`;
+          const aoL = [...sP.matchAll(new RegExp(`(\\r?\\n)([ \\t]*)<br>\\*\\s*McshEngl\\.[^\\n]*'(?:\\d{2,3}_)?${fEsc(sNewF)}[,!][^\\n]*`, 'g'))];
+          const aL = aoL[aoL.length - 1];
+          if (aL && !sP.includes(`McshEngl.${sOldName},`)) {
+            const nAt = aL.index + aL[0].length;
+            sP = sP.slice(0, nAt) + `${aL[1]}${aL[2]}<br>* McshEngl.${sOldName},` + sP.slice(nAt);
+          }
+        }
+        return sP;
+      });
       sSect = sOwn + (nSub > 0 ? sSect.slice(nSub) : '');
       sText = sText.slice(0, oN.nStart) + sSect + sText.slice(oN.nEnd);
       aLine.push(`RENAME  ${fLabelNode(oN)} → ${sWordNew}`);
@@ -742,7 +802,7 @@ function fMain() {
   }
   else if (sOp === 'plan-specialize-join' || sOp === 'specialize-join') oOut = fSpecializeJoin(sRoot, oW, oNode, sOp === 'specialize-join');
   else if (sOp === 'plan-specialize' || sOp === 'specialize') oOut = fSpecialize(oW, oNode, fArg('--gen'), sOp === 'specialize');
-  else if (sOp === 'plan-rename' || sOp === 'rename') oOut = fRename(sRoot, oW, oNode, fArg('--word'), sOp === 'rename');
+  else if (sOp === 'plan-rename' || sOp === 'rename') oOut = fRename(sRoot, oW, oNode, fArg('--word'), sOp === 'rename', fArg('--scope'));
   else if (sOp === 'go-generic' || sOp === 'go-specific') oOut = fGo(oW, oNode, sOp);
   else oOut = { bOk: false, sWhy: 'unknown --op ' + sOp };
   if (oOut.aLine) {

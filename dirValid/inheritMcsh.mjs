@@ -51,6 +51,8 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-35-0.2026-12-02: (OWN) in the-title of every own attribute of a-join INSIDE its inherited numbers, except the-last own (LAST_OWN): 09_decoding_unit (OWN) of modelSyst',
+    'inheritMcsh.mjs.0-34-0.2026-12-02: a-join with own numbers below its last inherited (INH-JOINOWN, modelSyst own 09 10, last 19) gets (LAST_INHERITED) too; a-stub goes before the-first numbered attribute above the-last inherited',
     'inheritMcsh.mjs.0-33-1.2026-12-02: MvrwMain → MvrwFmmn in a-comment',
     'inheritMcsh.mjs.0-33-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'inheritMcsh.mjs.0-32-0.2026-12-01: TOC markers (LAST_INHERITED) (also on all-inherited concepts: after the-last numbered) and (LAST_OWN) on the-last own; names Fmmn\'NN_last_inherited and Fmmn\'NN_last_own replace Fmmn\'NN_last',
@@ -237,6 +239,7 @@ function fReadFile(sPathIn) {
     const bLastInh = rLastInh.test(sTitle);
     const bLastInhStub = bLastInh && bLinkStub;
     const bLastOwn = rLastOwn.test(sTitle);
+    const bOwnMark = /\s\(OWN\)/.test(sTitle);
     const oNode = {
       sNameShort,
       sId: oRaw.sNameId,
@@ -252,6 +255,7 @@ function fReadFile(sPathIn) {
       bLastInh,
       bLastInhStub,
       bLastOwn,
+      bOwnMark,
       nLevel: aHead ? Number(aHead[1]) : 0,
       bAttr: !!aAttr && !/^overview$/i.test(aAttr[2]) && !bLastInhStub,
       sNum: aAttr ? (aAttr[1] ?? null) : null,
@@ -608,13 +612,12 @@ function fCheck(aoFileIn, nLocalMinIn) {
   function fCheckLastInh(oNodeIn, oSpaceLastIn, aoOwnNumIn) {
     const sNumL = oSpaceLastIn.sNum, sMark = 'LAST_INHERITED';
     const aoMark = oNodeIn.aoChild.filter(oC => oC.bLastInh);
-    // a-join keeps its own numbers: an-own number BELOW the-last inherited (Hnmdsemuverb 15_valence, last 30)
-    //   has NO place for a-marker: INH-JOINOWN, its old markers removed
+    // a-join keeps its own numbers: an-own number BELOW the-last inherited (modelSyst own 09 10, last 19):
+    //   INH-JOINOWN (report), and BOTH markers: (LAST_OWN) on 10, (LAST_INHERITED) on 19 {2026-12-02}
     const aoBelow = aoOwnNumIn.filter(oA => Number(oA.sNum) <= Number(sNumL));
     if (aoBelow.length) {
       ooIssue['INH-JOINOWN'].push({ oAttr: oNodeIn,
         sLabel: `own ${aoBelow.map(oA => oA.sNum + '_').join(' ')} ≤ last inherited ${fLabelSpace(oSpaceLastIn)}` });
-      return aoMark.length ? { oAttr: oNodeIn, sMark, sLabel: 'join with own numbers below the-last inherited: remove (LAST_INHERITED)', aoDel: aoMark } : null;
     }
     const oSpec = oNodeIn.aoChild.find(oC => oC.bAttr && !oC.bTree && oC.sNum === sNumL && !aoOwnNumIn.includes(oC));
     const sWhat = `${sNumL}_${fFormalMvrwName01(oSpaceLastIn.oGenAttr.sAttrWord.trim())}`;
@@ -624,7 +627,8 @@ function fCheck(aoFileIn, nLocalMinIn) {
         aoDel: aoMark.filter(oM => oM !== oSpec) };
     }
     const aoNum = oNodeIn.aoChild.filter(oC => oC.bAttr && oC.sNum && !oC.bTree);
-    const oBefore = aoOwnNumIn.length ? aoOwnNumIn.slice().sort((oA, oB) => oA.nStart - oB.nStart)[0] : null;
+    // before the-first numbered attribute ABOVE the-last inherited (an-own one), else after the-last numbered
+    const oBefore = aoNum.filter(oC => Number(oC.sNum) > Number(sNumL)).sort((oA, oB) => oA.nStart - oB.nStart)[0] ?? null;
     const oAfter = oBefore ? null : aoNum.slice().sort((oA, oB) => oB.nEnd - oA.nEnd)[0];
     const oNear = oBefore ?? oAfter;
     const aOf = oNear.sTitle.replace(rNewNameTitle, '').match(rTitleAttr);
@@ -641,19 +645,32 @@ function fCheck(aoFileIn, nLocalMinIn) {
     return { oAttr: oNodeIn, sMark, sLabel: `${aoMark.length ? 'renew' : 'add'} "${sTitle}" ${oBefore ? 'before' : 'after'} "${oNear.sTitle}"`,
       oStub, aoDel: aoMark };
   }
-  // INH-LASTOWN of a-concept: its own numbered attribute with the-highest number has "(LAST_OWN)" in its title
-  function fCheckLastOwn(oNodeIn, aoOwnIn) {
+  // INH-LASTOWN of a-concept: its own numbered attribute with the-highest number has "(LAST_OWN)" in its title;
+  //   in a-join with own numbers INSIDE the-inherited ones (nLastInhIn: its last inherited number), the-other
+  //   own ones there have "(OWN)": 09_decoding_unit (OWN), 10_decoding_unit_system (LAST_OWN) of modelSyst
+  //   OUTPUT: [issue]: one per mark to add, one with the-marks to remove
+  function fCheckLastOwn(oNodeIn, aoOwnIn, nLastInhIn) {
+    const aoOut = [];
     const aoMark = oNodeIn.aoChild.filter(oC => oC.bLastOwn);
     const oLast = aoOwnIn.slice().sort((oA, oB) => Number(oB.sNum) - Number(oA.sNum) || oB.nStart - oA.nStart)[0] ?? null;
-    if ((oLast ? aoMark.length === 1 && aoMark[0] === oLast : aoMark.length === 0)) return null;
-    return { oAttr: oNodeIn, sMark: 'LAST_OWN', oSpec: oLast, aoDel: aoMark.filter(oM => oM !== oLast),
-      sLabel: oLast ? `"${oLast.sTitle}" gets (LAST_OWN)` : 'NO own numbered attributes: remove (LAST_OWN)' };
+    if (!(oLast ? aoMark.length === 1 && aoMark[0] === oLast : aoMark.length === 0)) {
+      aoOut.push({ oAttr: oNodeIn, sMark: 'LAST_OWN', oSpec: oLast, aoDel: aoMark.filter(oM => oM !== oLast),
+        sLabel: oLast ? `"${oLast.sTitle}" gets (LAST_OWN)` : 'NO own numbered attributes: remove (LAST_OWN)' });
+    }
+    const oSetOwnIn = new Set(nLastInhIn ? aoOwnIn.filter(oA => oA !== oLast && Number(oA.sNum) <= nLastInhIn) : []);
+    const aoOwnMark = oNodeIn.aoChild.filter(oC => oC.bOwnMark);
+    for (const oA of oSetOwnIn) if (!oA.bOwnMark) aoOut.push({ oAttr: oNodeIn, sMark: 'OWN', oSpec: oA, aoDel: [], sLabel: `"${oA.sTitle}" gets (OWN)` });
+    const aoDelOwn = aoOwnMark.filter(oC => !oSetOwnIn.has(oC));
+    if (aoDelOwn.length) aoOut.push({ oAttr: oNodeIn, sMark: 'OWN', aoDel: aoDelOwn, sLabel: `remove (OWN) from ${aoDelOwn.map(oC => oC.sNum + '_').join(' ')}` });
+    return aoOut;
   }
 
   const ooIssue = { 'INH-NONUM': [], 'INH-WRONGNUM': [], 'INH-OWNNUM': [], 'INH-OWNNONUM': [], 'INH-LAST': [], 'INH-ORDER': [], 'INH-EMPTY': [], 'INH-GENDUP': [], 'INH-LOCAL': [], 'INH-REFBROKEN': [],
     'INH-GNTRTEXT': aoGntrText, 'INH-HYPHEN': [], 'INH-LASTINH': [], 'INH-LASTOWN': [], 'INH-JOINOWN': [] };
   // a-concept → its own numbered attributes (the-main loop), for (LAST_OWN) and X'NN_last_own
   const oMapOwn = new Map();
+  // a-concept → its last inherited number, for (OWN) inside the-inherited ones of a-join
+  const oMapLastInhNum = new Map();
   // the-dir of a-file, for the-href of a-marker: McshLag000003 → dirLag
   const oDirByFile = {};
   for (const oFile of aoFileIn) oDirByFile[oFile.sNameShort] = moPath.basename(moPath.dirname(oFile.sPath ?? ''));
@@ -775,6 +792,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     }
     // the-own numbered attributes, for (LAST_OWN) and X'NN_last_own: with own numbering, all
     oMapOwn.set(oNode, bOwnNumbering ? oNode.aoChild.filter(oC => oC.bAttr && oC.sNum && !oC.bTree) : aoOwnNum);
+    if (oSpaceLast && !bOwnNumbering) oMapLastInhNum.set(oNode, nNumLast);
     for (let nI = 1; nI < aoOrder.length; nI++) {
       if (Number(aoOrder[nI].sNum) < Number(aoOrder[nI - 1].sNum)) {
         ooIssue['INH-ORDER'].push({ oAttr: oNode, aoOrder,
@@ -794,8 +812,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
   for (const oNode of aoNodeAll) {
     if (oNode.bTree) continue;
     const aoOwn = fInEvoluting(oNode) ? [] : oMapOwn.get(oNode) ?? oNode.aoChild.filter(oC => oC.bAttr && oC.sNum && !oC.bTree);
-    const oIssue = fCheckLastOwn(oNode, aoOwn);
-    if (oIssue) ooIssue['INH-LASTOWN'].push(oIssue);
+    ooIssue['INH-LASTOWN'].push(...fCheckLastOwn(oNode, aoOwn, oMapLastInhNum.get(oNode) ?? 0));
   }
   // INH-HYPHEN: a-numbered attribute has "_" in its title, NOT "-": 26_relation_to_logo
   for (const oNode of aoNodeAll) {
@@ -1182,7 +1199,7 @@ function fApplyLastInh(aoFileIn, aoIssueIn) {
     // 2. the-titles, by their id
     for (const [sIdHead, sMark, bAdd] of aTitleEdit) {
       const rHead = new RegExp(`(<h([1-6])\\b[^>]*\\bid="${fEscId(sIdHead)}"[^>]*>)([\\s\\S]*?)(</h\\2>)`);
-      const rStrip = sMark === 'LAST_OWN' ? /\s\(LAST_OWN\)/g : /\s\((?:last_inherited|LAST_INHERITED)\)/g;
+      const rStrip = sMark === 'LAST_OWN' ? /\s\(LAST_OWN\)/g : sMark === 'OWN' ? /\s\(OWN\)/g : /\s\((?:last_inherited|LAST_INHERITED)\)/g;
       sText = sText.replace(rHead, (s0, sOpen, sL, sInner, sClose) => {
         let sIn = sInner.replace(rStrip, '');
         if (bAdd) sIn = sIn.replace(/^(\s*\d{2,3}_[^\s(<]+)/, `$1 (${sMark})`);
@@ -1705,8 +1722,8 @@ function fMain() {
     'INH-LOCAL': `an-attribute in ${nLocalMin}+ specifics, not in the-generic: lift it up?`,
     'INH-HYPHEN': 'a-numbered attribute with "-" in its title: "_" (26_relation_to_logo) (--fix-hyphen, --fix)',
     'INH-LASTINH': 'a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)',
-    'INH-LASTOWN': 'a-concept with own numbered attributes without the-marker "NN_attr (LAST_OWN) of X" on its last own (--fix-lastinh, --fix)',
-    'INH-JOINOWN': 'a-join with own numbers below its last inherited number: NO (LAST_INHERITED) marker; renumber by hand'
+    'INH-LASTOWN': 'a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)',
+    'INH-JOINOWN': 'a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after'
   };
   for (const sCode of Object.keys(ooIssue)) {
     fOut(`  ${sCode.padEnd(13)} ${String(ooIssue[sCode].length).padStart(5)}  ${ooDesc[sCode]}`);

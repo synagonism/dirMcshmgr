@@ -1,6 +1,6 @@
-inheritance-chain of relation (McshCor000005:20 #idOverview)
-  [relation](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idOverview)
-  chain: entity → bodyNo → relation
+inheritance-chain of Hnmdlago (McshLag000007:20 #idOverview)
+  [Hnmdlago](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idOverview)
+  chain: entity → bodyNo → relation → RltnSameness → RltnMapping → Ogsmlago → Humnlago → Hnmdlago
 === entity:
   [entity'01_attribute](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntatt)
   [entity'02_expression](http://localhost/dirMcsh/dirCor/McshCor000003.last.html#idEntexrn)
@@ -15,5 +15,46 @@ inheritance-chain of relation (McshCor000005:20 #idOverview)
   ~ [relation'03_argument](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnarg)  overrides bodyNo'03_argument
   .. [relation'info_resource](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnirsc)
   .. [relation'evoluting](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnevog)
-  last: 03_
+=== RltnSameness:
+  (empty)
+=== RltnMapping:
+  ~ [RltnMapping'03_argument](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgarg)  overrides relation'03_argument
+  [RltnMapping'04_input](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgarch)
+  [RltnMapping'05_output](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgmdl)
+  [RltnMapping'06_method](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgmthd)
+  [RltnMapping'07_implementor](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgiplr)
+  [RltnMapping'08_implementation](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgipln)
+  [RltnMapping'09_evaluation](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgatt001eval)
+  [RltnMapping'10_modality](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgmdlt)
+  .. [RltnMapping'DOING](http://localhost/dirMcsh/dirCor/McshCor000005.last.html#idRlnMpgdong)
+=== Ogsmlago:
+  ~ [Ogsmlago'04_input](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsminpt)  overrides RltnMapping'04_input
+  ~ [Ogsmlago'05_output](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmotpt)  overrides RltnMapping'05_output
+  ~ [Ogsmlago'06_method](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmgrmr)  overrides RltnMapping'06_method
+  ~ [Ogsmlago'07_implementor](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmentt)  overrides RltnMapping'07_implementor
+  [Ogsmlago'11_science](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmsci)
+  .. [Ogsmlago'info_resource](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmirsc)
+  .. [Ogsmlago'DOING](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmdong)
+  .. [Ogsmlago'evoluting](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLOgsmevog)
+=== Humnlago:
+  ~ [Humnlago'10_science](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLHumnsci)  overrides RltnMapping'10_modality
+  ~ [Humnlago'11_manager](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLHumnmngr)  overrides Ogsmlago'11_science
+  ~ [Humnlago'12_evaluation](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLHumneval)  overrides RltnMapping'09_evaluation  ✗ number must be 09_
+  [Humnlago'13_organization](http://localhost/dirMcsh/dirLag/McshLag000005.last.html#idLHumnogzn)
+=== Hnmdlago:
+  ~ [Hnmdlago'04_input](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdinpt)  overrides Ogsmlago'04_input
+  ~ [Hnmdlago'05_output](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdotpt)  overrides Ogsmlago'05_output
+  ~ [Hnmdlago'06_method](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdgrmr)  overrides Ogsmlago'06_method
+  ~ [Hnmdlago'07_implementor](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdiplr)  overrides Ogsmlago'07_implementor
+  ~ [Hnmdlago'08_implementation](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmddongImpn)  overrides RltnMapping'08_implementation
+  ~ [Hnmdlago'10_science](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdlgcs)  overrides Humnlago'10_science
+  ~ [Hnmdlago'11_manager](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdmngr)  overrides Humnlago'11_manager
+  ~ [Hnmdlago'12_evaluation](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdeval)  overrides Humnlago'12_evaluation
+  ~ [Hnmdlago'13_organization](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdogzn)  overrides Humnlago'13_organization
+  ~ [Hnmdlago'14_modality](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdmdlt)  overrides RltnMapping'10_modality  ✗ number must be 10_
+  .. [Hnmdlago'MISC_ATTRIBUTE](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdattMsc)
+  .. [Hnmdlago'info_resource](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdirsc)
+  .. [Hnmdlago'DOING](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmddong)
+  .. [Hnmdlago'evoluting](http://localhost/dirMcsh/dirLag/McshLag000007.last.html#idLHnmdevog)
+  last: 14_
 
