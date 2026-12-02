@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-8-2.2026-12-02: renumber, reorder, number-own, number-from-generic, rename, generalize (fFollow) move the-markers (LAST_INHERITED) (LAST_OWN) of the-touched concepts to the-new last',
     'inheritEdit.mjs.0-8-1.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'inheritEdit.mjs.0-8-0.2026-12-02: last (last-update) writes the-TOC markers (LAST_INHERITED) (LAST_OWN) of the-concept too',
     'inheritEdit.mjs.0-6-2.2026-11-29: Mmn → Fmmn in comments',
@@ -215,6 +216,17 @@ function fFollow(sRootIn, oMovedIn, oSetTouchIn, fExtraIn = () => []) {
   if (aoLast.length) {
     fApplyLast(oW.aoFile, aoLast);
     for (const oI of aoLast) aLine.push(`LAST    ${fLabelNode(oI.oAttr)}: ${oI.sLastNew}`);
+    oW = fRead(sRootIn);
+  }
+  // the-TOC markers (LAST_INHERITED) (LAST_OWN) of the-touched concepts: they move to the-new last
+  //   (renumber 09_evaluation (LAST_OWN) → 10_modality (LAST_OWN)); pass after pass, as inheritMcsh --fix-lastinh
+  const fMarkTouch = oWIn => [...oWIn.oRes.ooIssue['INH-LASTINH'], ...oWIn.oRes.ooIssue['INH-LASTOWN']]
+    .filter(oI => oSetTouchIn.has(oI.oAttr.sKey));
+  for (let nPass = 0; nPass < 4; nPass++) {
+    const aoMark = fMarkTouch(oW);
+    if (!aoMark.length || fApplyLastInh(oW.aoFile, aoMark) === 0) break;
+    for (const oI of aoMark) aLine.push(`MARK    ${fLabelNode(oI.oAttr)}: ${oI.sLabel}`);
+    oW = fRead(sRootIn);
   }
   return aLine;
 }
