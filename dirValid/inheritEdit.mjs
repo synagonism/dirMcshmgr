@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-8-1.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'inheritEdit.mjs.0-8-0.2026-12-02: last (last-update) writes the-TOC markers (LAST_INHERITED) (LAST_OWN) of the-concept too',
     'inheritEdit.mjs.0-6-2.2026-11-29: Mmn → Fmmn in comments',
     'inheritEdit.mjs.0-6-1.2026-11-26: the-concept of an-attribute with its own attributes is itself (Hnmdlogo, NOT its whole Hnmdlago)',
@@ -100,7 +101,7 @@ function fShow(oW, oNodeIn) {
   const aoItem = aoSpace.map(({ oGen, oGenAttr, sNum }) => {
     const oOwn = oC.aoChild.find(oA => oA.bAttr && !oA.bTree && oW.oRes.fMatchAttr(oA, [{ oGen, oGenAttr }]));
     if (oOwn) oSetOwnMatched.add(oOwn);
-    return { sNum, sWord: oGenAttr.sAttrWord, sGen: oGen.sMain || oGen.sTitle,
+    return { sNum, sWord: oGenAttr.sAttrWord, sGen: oGen.sFmmn || oGen.sTitle,
       sPathGen: fPath(oGenAttr), sIdGen: oGenAttr.sId,
       sPathOwn: oOwn ? fPath(oOwn) : '', sIdOwn: oOwn ? oOwn.sId : '', sTitleOwn: oOwn ? oOwn.sTitle : '' };
   });
@@ -111,7 +112,7 @@ function fShow(oW, oNodeIn) {
       sPathOwn: fPath(oA), sIdOwn: oA.sId, sTitleOwn: oA.sTitle });
   }
   aoItem.sort((oA, oB) => (oA.sNum || '99') .localeCompare(oB.sNum || '99'));
-  return { bOk: true, sConcept: oC.sMain || oC.sTitle, aChain: aoChain.map(oG => oG.sMain || oG.sTitle), aoItem };
+  return { bOk: true, sConcept: oC.sFmmn || oC.sTitle, aChain: aoChain.map(oG => oG.sFmmn || oG.sTitle), aoItem };
 }
 
 // ── renumber ─────────────────────────────────────────────────────────────────
@@ -126,7 +127,7 @@ function fPlanRenumber(oW, oNodeIn, sToIn) {
   const aoSpace = oW.oRes.fFindNumSpace(oC);
   if (aoSpace.bJoin) return fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn);
   const oInh = oW.oRes.fMatchAttr(oAttr, aoSpace);
-  if (oInh) return { sWhy: `"${oAttr.sTitle}" is inherited: its number is of ${oInh.oGen.sMain || oInh.oGen.sTitle}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord} (${oInh.oGenAttr.sNameShort}): renumber it there` };
+  if (oInh) return { sWhy: `"${oAttr.sTitle}" is inherited: its number is of ${oInh.oGen.sFmmn || oInh.oGen.sTitle}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord} (${oInh.oGenAttr.sNameShort}): renumber it there` };
   const nChainLast = Math.max(0, ...aoSpace.map(oS => Number(oS.sNum)));
   // the-own numbered attributes: NOT the-inherited ones
   const aoNum = oC.aoChild.filter(oA => fNumbered(oA) && !oW.oRes.fMatchAttr(oA, aoSpace));
@@ -158,7 +159,7 @@ function fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn) {
   for (const oE of aoSpace) if (!fWritten(oE)) aoItem.push({ oE, nNum: Number(oE.sNum) });
   const nLast = Math.max(...aoItem.map(oI => oI.nNum));
   const nFrom = Number(oAttr.sNum), nTo = Number(sToIn);
-  if (!(nTo >= 1 && nTo <= nLast)) return { sWhy: `the-number must be 01..${fNum2(nLast)} (the-numbers of the-join ${oC.sMain || oC.sTitle})` };
+  if (!(nTo >= 1 && nTo <= nLast)) return { sWhy: `the-number must be 01..${fNum2(nLast)} (the-numbers of the-join ${oC.sFmmn || oC.sTitle})` };
   if (nTo === nFrom) return { sWhy: `"${oAttr.sTitle}" has ${fNum2(nTo)} already` };
   const aoShift = [{ oAttr, sNumNew: fNum2(nTo) }], aoWrite = [];
   for (const oI of aoItem) {
@@ -221,10 +222,10 @@ function fFollow(sRootIn, oMovedIn, oSetTouchIn, fExtraIn = () => []) {
 function fRenumber(sRootIn, oW, oNodeIn, sToIn, bWriteIn) {
   const oPlan = fPlanRenumber(oW, oNodeIn, sToIn);
   if (oPlan.sWhy) return { bOk: false, sWhy: oPlan.sWhy };
-  const oC = oPlan.oConcept, sName = oC.sMain || oC.sTitle;
+  const oC = oPlan.oConcept, sName = oC.sFmmn || oC.sTitle;
   const aoWrite = oPlan.aoWrite ?? [];
   const aChange = [...oPlan.aoShift.map(oS => `"${oS.oAttr.sTitle}" → ${oS.sNumNew}_`),
-    ...aoWrite.map(oW2 => `"${oW2.sNumNew}_${oW2.oE.oGenAttr.sAttrWord.trim()} of ${sName}" written (inherited ${oW2.oE.oGen.sMain || oW2.oE.oGen.sTitle}'${oW2.oE.oGenAttr.sNum}_${oW2.oE.oGenAttr.sAttrWord.trim()}, was ${oW2.oE.sNum}_ here)`)];
+    ...aoWrite.map(oW2 => `"${oW2.sNumNew}_${oW2.oE.oGenAttr.sAttrWord.trim()} of ${sName}" written (inherited ${oW2.oE.oGen.sFmmn || oW2.oE.oGen.sTitle}'${oW2.oE.oGenAttr.sNum}_${oW2.oE.oGenAttr.sAttrWord.trim()}, was ${oW2.oE.sNum}_ here)`)];
   if (!bWriteIn) return { bOk: true, sConcept: sName, aChange };
   const oMoved = new Map(oPlan.aoShift.map(oS => [oS.oAttr.sKey, oS.oAttr.sNum]));
   const oSetTouch = new Set([oC.sKey]);
@@ -250,12 +251,12 @@ function fPlanGeneralize(oW, oNodeIn, sGenIn) {
   if (!oAttr) return { sWhy: 'no attribute "x of S" here' };
   const oSpec = oAttr.oWholeNode;
   const aoGen = oSpec.aoGeneric.filter(oG => !oG.bTree);
-  if (aoGen.length === 0) return { sWhy: `"${oSpec.sMain || oSpec.sTitle}" has no generic` };
+  if (aoGen.length === 0) return { sWhy: `"${oSpec.sFmmn || oSpec.sTitle}" has no generic` };
   const oSpaceSpec = oW.oRes.fMatchAttr(oAttr, oW.oRes.fFindNumSpace(oSpec));
-  if (oSpaceSpec) return { sWhy: `"${oAttr.sTitle}" is inherited already: ${oSpaceSpec.oGen.sMain}'${oSpaceSpec.oGenAttr.sNum}_${oSpaceSpec.oGenAttr.sAttrWord}` };
+  if (oSpaceSpec) return { sWhy: `"${oAttr.sTitle}" is inherited already: ${oSpaceSpec.oGen.sFmmn}'${oSpaceSpec.oGenAttr.sNum}_${oSpaceSpec.oGenAttr.sAttrWord}` };
   const oGen = sGenIn ? aoGen.find(oG => oG.sKey === sGenIn) : aoGen.length === 1 ? aoGen[0] : null;
   if (!oGen) return { aoGen };
-  if (!oGen.sMain) return { sWhy: `the generic "${oGen.sTitle}" has no main-name` };
+  if (!oGen.sFmmn) return { sWhy: `the generic "${oGen.sTitle}" has no Fmmn` };
   // the-next number of G: after its own numbers and its chain's
   const nOwn = Math.max(0, ...oGen.aoChild.filter(fNumbered).map(oA => Number(oA.sNum)));
   const nChain = Math.max(0, ...oW.oRes.fFindNumSpace(oGen).map(oS => Number(oS.sNum)));
@@ -313,8 +314,8 @@ function fBuildCopy(oW, oAttrIn, oGenIn, sNumIn) {
     .replace(/(id="[^"]*H)([1-6])"/g, (sAll, sPre, sN) => `${sPre}${Math.min(6, Math.max(1, Number(sN) + nShift))}"`);
   // the-title "NN_x of G"; its names: G'NN_x, G'x (the-names of S's attribute stay with it)
   const sWord = oAttrIn.sAttrWord.trim();
-  sBlock = sBlock.replace(/(<h[1-6]\b[^>]*>)[^\n]*/, `$1${sNumIn}_${sWord} of ${oGenIn.sMain}`);
-  const sGm = fFormal(oGenIn.sMain), sWm = fFormal(sWord);
+  sBlock = sBlock.replace(/(<h[1-6]\b[^>]*>)[^\n]*/, `$1${sNumIn}_${sWord} of ${oGenIn.sFmmn}`);
+  const sGm = fFormal(oGenIn.sFmmn), sWm = fFormal(sWord);
   sBlock = sBlock.replace(/(<p\b[^>]*>name::\n)((?:[ \t]*<br>[^\n]*\n)*)/, (sAll, sHead, sLines) => {
     const sIndent = (sLines.match(/^([ \t]*)<br>/) ?? ['', '    '])[1];
     return `${sHead}${sIndent}<br>* McshEngl.${sGm}'${sNumIn}_${sWm},\n${sIndent}<br>* McshEngl.${sGm}'${sWm},\n`;
@@ -340,22 +341,22 @@ function fGeneralize(sRootIn, oW, oNodeIn, sGenIn, bWriteIn) {
   const oPlan = fPlanGeneralize(oW, oNodeIn, sGenIn);
   if (oPlan.sWhy) return { bOk: false, sWhy: oPlan.sWhy };
   if (!oPlan.oGen) {
-    return { bOk: true, aoGen: oPlan.aoGen.map(oG => ({ sKey: oG.sKey, sMain: oG.sMain || oG.sTitle, sFile: oG.sNameShort })) };
+    return { bOk: true, aoGen: oPlan.aoGen.map(oG => ({ sKey: oG.sKey, sFmmn: oG.sFmmn || oG.sTitle, sFile: oG.sNameShort })) };
   }
   const { oAttr, oSpec, oGen, sNum } = oPlan;
-  const sMainS = oSpec.sMain || oSpec.sTitle;
+  const sFmmnS = oSpec.sFmmn || oSpec.sTitle;
   const aChange = [
-    `"${oAttr.sTitle}" is copied to ${oGen.sMain} (${oGen.sNameShort}) as "${sNum}_${oAttr.sAttrWord} of ${oGen.sMain}"`,
-    `${sMainS} keeps it, numbered ${sNum}_ (and every specific of ${oGen.sMain} with the same attribute)`,
-    `the own numbers ${sNum}.. of the specifics of ${oGen.sMain} shift up`];
-  if (!bWriteIn) return { bOk: true, sGen: oGen.sMain, sNum, aChange };
+    `"${oAttr.sTitle}" is copied to ${oGen.sFmmn} (${oGen.sNameShort}) as "${sNum}_${oAttr.sAttrWord} of ${oGen.sFmmn}"`,
+    `${sFmmnS} keeps it, numbered ${sNum}_ (and every specific of ${oGen.sFmmn} with the same attribute)`,
+    `the own numbers ${sNum}.. of the specifics of ${oGen.sFmmn} shift up`];
+  if (!bWriteIn) return { bOk: true, sGen: oGen.sFmmn, sNum, aChange };
   // 1. the-copy into G's file
   const oFileG = oW.ooFile[oGen.sNameShort];
   const { sBlock, sIdSect } = fBuildCopy(oW, oAttr, oGen, sNum);
   const nAt = fFindPlaceInGen(oW, oGen);
   moFs.writeFileSync(oFileG.sPath, oFileG.sText.slice(0, nAt) + sBlock + oFileG.sText.slice(nAt));
   const sKeyNew = oGen.sNameShort + '#' + sIdSect;
-  const aLine = [`COPY    ${fLabelNode(oAttr)} → ${oGen.sNameShort} #${sIdSect} "${sNum}_${oAttr.sAttrWord} of ${oGen.sMain}"`];
+  const aLine = [`COPY    ${fLabelNode(oAttr)} → ${oGen.sNameShort} #${sIdSect} "${sNum}_${oAttr.sAttrWord} of ${oGen.sFmmn}"`];
   // 2. the-specifics: their x gets NN_ (NONUM of the-new attribute), their own numbers shift (OWNNUM)
   const oMoved = new Map([[sKeyNew, '']]);
   // touched: G, S and every concept under G (their NN_last grows with G's)
@@ -420,7 +421,7 @@ function fPlanReorderNum(oW, oCIn) {
  */
 function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
   const oC = fFindConcept(oNodeIn);
-  const sK = oC.sKey, sName = oC.sMain || oC.sTitle;
+  const sK = oC.sKey, sName = oC.sFmmn || oC.sTitle;
   if (ooNumIssue[sOpIn]) {
     const aoIssue = ooNumIssue[sOpIn](oW, sK);
     if (!aoIssue.length) return { bOk: false, sWhy: `${sName}: nothing to number (${sOpIn})` };
@@ -529,16 +530,16 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
  */
 function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   const oC = fFindConcept(oNodeIn);
-  if (!oC.sMain) return { bOk: false, sWhy: `"${oC.sTitle}" has no main-name` };
+  if (!oC.sFmmn) return { bOk: false, sWhy: `"${oC.sTitle}" has no Fmmn` };
   const aoSpace = oW.oRes.fFindNumSpace(oC);
   const oSpace = aoSpace.find(oS => oS.oGenAttr.sKey === sKeyGenIn);
-  if (!oSpace) return { bOk: false, sWhy: `${sKeyGenIn} is not an inherited attribute of ${oC.sMain}` };
+  if (!oSpace) return { bOk: false, sWhy: `${sKeyGenIn} is not an inherited attribute of ${oC.sFmmn}` };
   const oOwn = oC.aoChild.find(oA => oA.bAttr && !oA.bTree && oW.oRes.fMatchAttr(oA, [oSpace]));
-  if (oOwn) return { bOk: false, sWhy: `${oC.sMain} writes it already: "${oOwn.sTitle}"` };
+  if (oOwn) return { bOk: false, sWhy: `${oC.sFmmn} writes it already: "${oOwn.sTitle}"` };
   const { oGen, oGenAttr } = oSpace;
   const sNum = sNumIn || oSpace.sNum, sWord = oGenAttr.sAttrWord.trim();
-  const sTitle = `${sNum}_${sWord} of ${oC.sMain}`;
-  if (!bWriteIn) return { bOk: true, sConcept: oC.sMain, aChange: [`"${sTitle}" written into ${oC.sMain} (${oC.sNameShort}), from ${oGen.sMain}'${oGenAttr.sNum}_${sWord}`] };
+  const sTitle = `${sNum}_${sWord} of ${oC.sFmmn}`;
+  if (!bWriteIn) return { bOk: true, sConcept: oC.sFmmn, aChange: [`"${sTitle}" written into ${oC.sFmmn} (${oC.sNameShort}), from ${oGen.sFmmn}'${oGenAttr.sNum}_${sWord}`] };
   const oFile = oW.ooFile[oC.sNameShort];
   const sText = oFile.sText;
   // the-id: the-stem of C + the-ending of G's attribute id (idRlnMpgmthd → idLOgsmmthd), unique
@@ -546,7 +547,7 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   let sId = sStemC + (oGenAttr.sId.startsWith(sStemG) ? oGenAttr.sId.slice(sStemG.length) : fFormal(sWord).replace(/\W/g, ''));
   while (oFile.oSetId.has(sId) || oFile.oSetId.has(sId + 'dsn')) sId += 'S';
   const nLevel = fFindAttrLevel(sText, oC);
-  const sCm = fFormal(oC.sMain), sWm = fFormal(sWord);
+  const sCm = fFormal(oC.sFmmn), sWm = fFormal(sWord);
   const sDate = new Date().toISOString().slice(0, 10);
   const sBlock = [
     `  <section id="${sId}">`,
@@ -572,7 +573,7 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   // a-blank line before a-next section; none before the-concept's </section>
   const sBlockAt = /^\s*<section\b/.test(sText.slice(nAt, nAt + 40)) ? sBlock : sBlock.replace(/\n\n$/, '\n');
   moFs.writeFileSync(oFile.sPath, sText.slice(0, nAt) + sBlockAt + sText.slice(nAt));
-  return { bOk: true, aLine: [`WRITE   ${oC.sNameShort} #${sId} "${sTitle}" (from ${oGen.sMain}'${oGenAttr.sNum}_${sWord})`], sId, sPath: oFile.sPath };
+  return { bOk: true, aLine: [`WRITE   ${oC.sNameShort} #${sId} "${sTitle}" (from ${oGen.sFmmn}'${oGenAttr.sNum}_${sWord})`], sId, sPath: oFile.sPath };
 }
 
 // ── specialize-join ──────────────────────────────────────────────────────────
@@ -583,12 +584,12 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
  */
 function fSpecializeJoin(sRootIn, oW, oNodeIn, bWriteIn) {
   const oC = fFindConcept(oNodeIn);
-  const sName = oC.sMain || oC.sTitle;
-  if (!oC.sMain) return { bOk: false, sWhy: `"${oC.sTitle}" has no main-name` };
+  const sName = oC.sFmmn || oC.sTitle;
+  if (!oC.sFmmn) return { bOk: false, sWhy: `"${oC.sTitle}" has no Fmmn` };
   const aoSpace = oW.oRes.fFindNumSpace(oC);
   if (!aoSpace.bJoin) {
     // why NOT a-join: the-written generics, and those already in the-chain of another one (redundant)
-    const fN = oG => oG.sMain || oG.sTitle;
+    const fN = oG => oG.sFmmn || oG.sTitle;
     const aoTree = (oC.aoGenTree ?? []).filter(oG => oC.aoGeneric.includes(oG) && !oG.bTree);
     const aRedundant = aoTree.filter(oG => aoTree.some(oH => oH !== oG && oW.oRes.fFindChain(oH).includes(oG)))
       .map(oG => `${fN(oG)} is already in the chain of ${fN(aoTree.find(oH => oH !== oG && oW.oRes.fFindChain(oH).includes(oG)))}`);
@@ -600,7 +601,7 @@ function fSpecializeJoin(sRootIn, oW, oNodeIn, bWriteIn) {
   if (!aoTodo.length) return { bOk: false, sWhy: `${sName} writes every renumbered attribute of its join` };
   const aKeyGen = aoTodo.map(oE => oE.oGenAttr.sKey);
   if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: [...aoTodo.map(oE =>
-    `"${oE.sNum}_${oE.oGenAttr.sAttrWord.trim()} of ${sName}" from ${oE.oGen.sMain || oE.oGen.sTitle}'${oE.sNumGen}_${oE.oGenAttr.sAttrWord.trim()}`),
+    `"${oE.sNum}_${oE.oGenAttr.sAttrWord.trim()} of ${sName}" from ${oE.oGen.sFmmn || oE.oGen.sTitle}'${oE.sNumGen}_${oE.oGenAttr.sAttrWord.trim()}`),
     `${sName}'NN_last updated`] };
   const aLine = [];
   let oWNow = oW, sIdFirst = '', sPath = '';
@@ -630,7 +631,7 @@ function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn) {
   if (!/^[^\s,!<>'"]+( [^\s,!<>'"]+)*$/.test(sWordNew)) return { bOk: false, sWhy: `"${sWordNew}" is not a name` };
   const oC = oAttr.oWholeNode;
   const oInh = oW.oRes.fMatchAttr(oAttr, oW.oRes.fFindNumSpace(oC));
-  if (oInh) return { bOk: false, sWhy: `"${oAttr.sTitle}" is inherited from ${oInh.oGen.sMain}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord}: rename it there` };
+  if (oInh) return { bOk: false, sWhy: `"${oAttr.sTitle}" is inherited from ${oInh.oGen.sFmmn}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord}: rename it there` };
   const sWordOld = oAttr.sAttrWord.trim().replace(/\s+\([^)]*\)$/, '');
   const fNorm = sIn => sIn.toLowerCase().replace(/\s+\([^)]*\)$/, '').trim();
   // the-attribute and its followers: the-same word, in a-concept whose chain has C

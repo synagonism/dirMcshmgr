@@ -68,8 +68,8 @@
  *   --nest: the-obvious Hvrw08 nesting-errors, same files as --headgap: a-whole
  *   whose parts from X on have its OWN level gets its </section> moved before X.
  *
- *   --mainname: the-fix of MvrlMmn01: a-main-name (after "!⇒") with "-" gets "_",
- *   in every "!⇒X" and in its main-name-line; the-old form stays as a-synonym X!⇒X'.
+ *   --mainname: the-fix of MvrlMmn01: a-Fmmn (after "!⇒") with "-" gets "_",
+ *   in every "!⇒X" and in its Fmmn-line; the-old form stays as a-synonym X!⇒X'.
  *
  *   --srtr: the-fix of MvrwId13_suffix_srtr: a-structure-concept's id gets the-suffix srtr
  *   (idXsrtrF → idXsrtr, idXstcr → idXsrtr, idX → idXsrtr), with its own ids that
@@ -79,7 +79,7 @@
  *   rule (ooFixCode): it changes only the-clear cases and SKIPs the-rest with why; a-rule
  *   that needs you (MvreFile01_overview, MvrwSect02_description_empty) gets NOFIX with why. A-rule
  *   with its own mode runs it (--code MvreName01_duplicate_line = --dupname).
- *   --code MvrwGstr01_gnsp_then_spgn: a-specific S WITHOUT generic-tree:: that HAS a-main-name M (one !⇒ target
+ *   --code MvrwGstr01_gnsp_then_spgn: a-specific S WITHOUT generic-tree:: that HAS a-Fmmn M (one !⇒ target
  *   in its name::) gets the-para {S}gntr "McshEngl.M:generic, === G:generic, ...entity:generic"
  *   right after its name::, in S's file (any file); G = the-generic whose specific-tree lists S.
  *   The-worldview is checked ONCE (S can be in another file). "does not list it": S's generic-tree::
@@ -91,9 +91,9 @@
  *
  *   --code MvrwName01_formal: a-formal-name (X'Y, X.Y, X:Y, X;Y, X/Y) of a-name:: or a-formal title with
  *   a-space | hyphen gets "_" in place (X'a-b → X'a_b); an-old spelling "X'a-b!⇒X'a_b" and a-doubled
- *   line are deleted. It SKIPS a-main-name (a "!⇒" target): --mainname renames those.
+ *   line are deleted. It SKIPS a-Fmmn (a "!⇒" target): --mainname renames those.
  *
- *   --code MvrwMain11_line: the-Fmmn M goes on the-first line of its name::: "M," | "D!⇒M," then "M!=D,"
+ *   --code MvrwFmmn11_line: the-Fmmn M goes on the-first line of its name::: "M," | "D!⇒M," then "M!=D,"
  *   ("D!⇒M," is written when missing); the-other lines keep their order.
  *
  *   --name: the-fix of MvrwSect03_name_miss: a-section without name:: gets a-name::-para with
@@ -122,6 +122,8 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-50-0.2026-12-02: --code MvreFmmn01_char (was MvreMain01_char, which no longer matched the-validator MvreMain01_Fmmn), MvrwFmmn01..11 (was MvrwMain01..11)',
+    'createMcsh.mjs.0-49-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments; reads the-new messages of structuralMcsh 0-89-0',
     'createMcsh.mjs.0-48-0.2026-11-29: --code MvrwGstr04_vicious_circle: NOFIX, a-choice by hand',
     'createMcsh.mjs.0-47-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr); reads the-new messages of structuralMcsh 0-86-0',
     'createMcsh.mjs.0-46-0.2026-11-28: the-!@ items are-written "G.S!@File.last.html#id" (was "!@File#id"); an-item already there in either form is-not added',
@@ -175,7 +177,7 @@ const
   aModeAll = ['missing', 'name', 'overview', 'undated', 'nameid', 'headgap', 'nest', 'mainname', 'srtr', 'dupname', 'namecomma', 'attribute', 'auto'],
   // 'code:<rule>': the-fix of that rule (as --code <rule>)
   // then the-unambiguous rule fixes, 'code:<rule>' as --code <rule>: the-ids (and their links),
-  // the-broken links, the-main-names and names; MvrwMain11_line last: it orders the-name-lines
+  // the-broken links, the-Fmmns and names; MvrwFmmn11_line last: it orders the-name-lines
   aModeAuto = ['namecomma', 'dupname', 'nest', 'headgap', 'missing', 'mainname', 'srtr', 'attribute',
     'code:MvrwId01_char',
     'code:MvrwId02_suffix_dong',
@@ -190,20 +192,20 @@ const
     'code:MvrwId12_suffix_sptr',
     'code:Hvre05',
     'code:Hvre06',
-    'code:MvrwMain01_Attrbase',
-    'code:MvrwMain02_evolg',
-    'code:MvrwMain03_eval',
-    'code:MvrwMain04_doing',
-    'code:MvrwMain05_infrsc',
-    'code:MvrwMain06_srtr',
-    'code:MvrwMain07_Attrbase_line',
+    'code:MvrwFmmn01_Attrbase',
+    'code:MvrwFmmn02_evolg',
+    'code:MvrwFmmn03_eval',
+    'code:MvrwFmmn04_doing',
+    'code:MvrwFmmn05_infrsc',
+    'code:MvrwFmmn06_srtr',
+    'code:MvrwFmmn07_Attrbase_line',
     'code:MvrwName01_formal',
     'code:MvrwSect04_name_empty',
     'code:MvrwMisc01_date',
     // the-inheritance numbers (inheritMcsh --fix --fix-num --fix-order --fix-name), BEFORE
-    //   MvrwMain11_line: it writes name-lines that MvrwMain11 then orders
+    //   MvrwFmmn11_line: it writes name-lines that MvrwFmmn11 then orders
     'code:MvrwGstr03_inherited_attr',
-    'code:MvrwMain11_line'],
+    'code:MvrwFmmn11_line'],
   // the-kinds of notes in createMcsh.txt, one === heading each
   ooKindDesc = {
     NODESC:   'idOverview without description::',
@@ -212,7 +214,7 @@ const
     BAD:      'the-file is NOT written: its check failed',
     DELETE:   'a-creation-para deleted, its date put in the-description::',
     CREATE:   'a-new description:: created',
-    ATTR:     'MvrwMain10_attribute: an-attribute | specific title set to "x of M" | "M.x" and its formal name M\x27x | M.x added',
+    ATTR:     'MvrwFmmn10_attribute: an-attribute | specific title set to "x of M" | "M.x" and its formal name M\x27x | M.x added',
     FORMAL:   'MvrwName01_formal: a-formal-name | formal title with a-space | hyphen got "_"; an-old spelling or a-doubled line deleted',
     NAME:     'a-new name:: (or name-line) from the-heading (MvrwSect03_name_miss, MvrwSect04_name_empty): check the-name',
     INHERIT:  'MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary',
@@ -226,7 +228,7 @@ const
     QUOTE:    'an-attribute value double-quoted (Hvrw06)',
     CLOSE:    'a-</p> added where the-browser closes the-<p> (Hvre07)',
     TITLE:    'the-<title> got the-version of idMetaVersion (Hvrw01, Hvrw02)',
-    MOVE:     'the-Attrbase-line moved after M!@McshXxx | M!=I (MvrwMain07_Attrbase_line)',
+    MOVE:     'the-Attrbase-line moved after M!@McshXxx | M!=I (MvrwFmmn07_Attrbase_line)',
     DATE:     'a-date padded to {YYYY-MM-DD} (MvrwMisc01_date)',
     LINKFX:   'a-broken link re-pointed to its ONE certain target (Hvre05, Hvre06)',
     GNTRNEW:  'a-specific without generic-tree:: got its {S}gntr para, its generic G first (MvrwGstr01_gnsp_then_spgn)',
@@ -240,8 +242,8 @@ const
     NEST:     'a-</section> moved up (Hvrw08 nesting)',
     DUPNAME:  'a-name-line written twice in ONE para: the-line without date | info deleted (MvreName01_duplicate_line)',
     NAMECOMMA: 'a-name-line without a-comma: the-comma added at the-end (MvreName02_comma)',
-    MAINNAME: 'a-name-line whose main-name changed (MvreMain01_char underscores, MvrwMain01_Attrbase Attrbase, MvrwMain02..06 suffix)',
-    ADD:      "the-old main-name kept as a-synonym: X!⇒X'",
+    MAINNAME: 'a-name-line whose Fmmn changed (MvreFmmn01_char underscores, MvrwFmmn01_Attrbase Attrbase, MvrwFmmn02..06 suffix)',
+    ADD:      "the-old Fmmn kept as a-synonym: X!⇒X'",
     IDSRTR:   'a-structure-concept id renamed to end in srtr (MvrwId13_suffix_srtr), with its own ids',
     LINK:     'a-line whose ids or links to a-renamed id changed'
   },
@@ -574,14 +576,14 @@ function fFindNameAll(sNameDirIn) {
 /**
  * OUTPUT: why a-heading can NOT be a-name, '' when it can: empty, "," or "!" (they end
  *   a-name-line or mark a-relation), "{" (a-date-token), an-attribute heading (DOING of X,
- *   structure of X: its main-name follows a-rule, MvrwMain02..06), a-name that exists already.
+ *   structure of X: its Fmmn follows a-rule, MvrwFmmn02..06), a-name that exists already.
  *   A-name taken here is added to oSetNameAllIn.
  */
 function fFindNameBad(sNameIn, oSetNameAllIn) {
   if (!sNameIn || /[,!]/.test(sNameIn)) return 'is empty or has "," or "!"';
   if (sNameIn.includes('{')) return 'has "{"';
   if (/^(\d+_)?(DOING|doing|evoluting|evaluation|evaluating|info-resource|structure) of |'(doing|evoluting|evaluation|evaluating|info-resource|structure)$/i.test(sNameIn)) {
-    return 'is an-attribute heading: its main-name follows a-rule (Xdoing, Xevolg, Xsrtr ...)';
+    return 'is an-attribute heading: its Fmmn follows a-rule (Xdoing, Xevolg, Xsrtr ...)';
   }
   if (oSetNameAllIn.has('McshEngl.' + sNameIn)) return 'is a-name already in the-worldview (MvreName01_duplicate_line)';
   oSetNameAllIn.add('McshEngl.' + sNameIn);
@@ -996,27 +998,27 @@ function fPlanNest(sRawIn, sNameShortIn, oFileHitpIn) {
 }
 
 /**
- * DOING: --mainname mode: the-fix of MvrlMmn01 no-hyphen. A-main-name X (the-text
+ * DOING: --mainname mode: the-fix of MvrlMmn01 no-hyphen. A-Fmmn X (the-text
  *   after "!⇒" in a-name-line) with "-" becomes X' with "_", as the-English names
  *   were done (e-mail!⇒e_mail):
  *   - every "!⇒X" of its McsLago, in every file → "!⇒X'",
- *   - the-main-name-line "McshLago.X" of a-para that points to X → "McshLago.X'",
+ *   - the-Fmmn-line "McshLago.X" of a-para that points to X → "McshLago.X'",
  *     and right after it the-old form is KEPT as a-synonym: "McshLago.X!⇒X'"
  *     (with the-!~PoS of the-main-line, if any).
  *   Names that only CONTAIN X (ρήμα.ἀγανακτέω-ῶ) are other names: not changed.
- *   A-main-name whose X' is a-name already in its McsLago is skipped by fMain.
- * INPUT: oMapMainIn: 'Lago|X' → X' of the-main-names to change.
- *   oSetMainAlwaysIn: 'Lago|X' whose line "McshLago.X" is the-main-name-line also when
- *   nothing points to it (the-ONE name of its para: MvrwMain02..06 from the-whole's main-name).
+ *   A-Fmmn whose X' is a-name already in its McsLago is skipped by fMain.
+ * INPUT: oMapFmmnIn: 'Lago|X' → X' of the-Fmmns to change.
+ *   oSetFmmnAlwaysIn: 'Lago|X' whose line "McshLago.X" is the-Fmmn-line also when
+ *   nothing points to it (the-ONE name of its para: MvrwFmmn02..06 from the-whole's Fmmn).
  * OUTPUT: { aoEdit, aoNote, sRawNew }
  */
-function fPlanMainName(sRawIn, sNameShortIn, oMapMainIn, oSetMainAlwaysIn = new Set()) {
+function fPlanFmmn(sRawIn, sNameShortIn, oMapFmmnIn, oSetFmmnAlwaysIn = new Set()) {
   const aLine = sRawIn.split('\n');
   const aoEdit = [];
   const aoNote = [];
-  const fMainNew = (sLagoIn, sMainIn) => oMapMainIn.get(`${sLagoIn}|${sMainIn.trim()}`);
-  // 'Lago|X'' → X: the-old main-name of a-new one
-  const oMapOld = new Map([...oMapMainIn].map(([sKey, sNew]) => [`${sKey.split('|')[0]}|${sNew}`, sKey.split('|')[1]]));
+  const fFmmnNew = (sLagoIn, sFmmnIn) => oMapFmmnIn.get(`${sLagoIn}|${sFmmnIn.trim()}`);
+  // 'Lago|X'' → X: the-old Fmmn of a-new one
+  const oMapOld = new Map([...oMapFmmnIn].map(([sKey, sNew]) => [`${sKey.split('|')[0]}|${sNew}`, sKey.split('|')[1]]));
 
   for (let nL = 0; nL < aLine.length; nL++) {
     const aName = aLine[nL].match(rNameLine);
@@ -1027,19 +1029,19 @@ function fPlanMainName(sRawIn, sNameShortIn, oMapMainIn, oSetMainAlwaysIn = new 
     const sName = sRest.split('!')[0].trim();
 
     // every "!⇒X" → "!⇒X'"
-    let sRestNew = sRest.replace(/!⇒([^!]*)/g, (sAll, sMain) => {
-      const sMainNew = fMainNew(sLago, sMain);
-      return sMainNew ? '!⇒' + sMainNew : sAll;
+    let sRestNew = sRest.replace(/!⇒([^!]*)/g, (sAll, sFmmn) => {
+      const sFmmnNew = fFmmnNew(sLago, sFmmn);
+      return sFmmnNew ? '!⇒' + sFmmnNew : sAll;
     });
 
-    // the-main-name-line: a-line of its para points to IT with "!⇒"
+    // the-Fmmn-line: a-line of its para points to IT with "!⇒"
     const aIns = [];
-    const sNameNew = fMainNew(sLago, sName);
+    const sNameNew = fFmmnNew(sLago, sName);
     if (sNameNew && !sRest.includes('!⇒')) {
       let nOpen = nL, nClose = nL;
       while (nOpen > 0 && !/<p\b/.test(aLine[nOpen])) nOpen--;
       while (nClose < aLine.length - 1 && !aLine[nClose].includes('</p>')) nClose++;
-      const bPointed = oSetMainAlwaysIn.has(`${sLago}|${sName}`) || aLine.slice(nOpen, nClose + 1).some(sLine => {
+      const bPointed = oSetFmmnAlwaysIn.has(`${sLago}|${sName}`) || aLine.slice(nOpen, nClose + 1).some(sLine => {
         const aOther = sLine.match(rNameLine);
         return aOther && aOther[1] === sLago &&
           [...aOther[2].matchAll(/!⇒([^!]*)/g)].some(aM => aM[1].trim() === sName);
@@ -1056,10 +1058,10 @@ function fPlanMainName(sRawIn, sNameShortIn, oMapMainIn, oSetMainAlwaysIn = new 
       }
     }
     // a-synonym "X'!⇒X" became "X'!⇒X'": it is swapped to "X!⇒X'", the-old form kept
-    const sMainOld = oMapOld.get(`${sLago}|${sName}`);
-    if (sMainOld && sRestNew.split('!')[0].trim() === sName &&
+    const sFmmnOld = oMapOld.get(`${sLago}|${sName}`);
+    if (sFmmnOld && sRestNew.split('!')[0].trim() === sName &&
         [...sRestNew.matchAll(/!⇒([^!]*)/g)].some(aM => aM[1].trim() === sName)) {
-      sRestNew = sMainOld + sRestNew.slice(sRestNew.indexOf(sName) + sName.length);
+      sRestNew = sFmmnOld + sRestNew.slice(sRestNew.indexOf(sName) + sName.length);
     }
     if (sRestNew === sRest) continue;
 
@@ -1280,7 +1282,7 @@ const oLetterLatin = {
 };
 
 // the-fix of each rule: sKind idmap (rename ids, re-point links in every file), line
-// (edits in the-file), main (rename main-names), none (sWhy: it needs you)
+// (edits in the-file), main (rename Fmmns), none (sWhy: it needs you)
 const ooFixCode = {
   // MvrwId01_char id_char: look-alike letters to Latin; space ' - . to "_" ("vs._out" → "vs_out",
   //   a-"__" made by IT becomes "_"); any other character needs you
@@ -1313,15 +1315,15 @@ const ooFixCode = {
   Hvrw05:   { sKind: 'line', fPlan: (...a) => fPlanTagCase(...a) },
   Hvrw06:   { sKind: 'line', fPlan: (...a) => fPlanAttrQuote(...a) },
   MvrwSect04_name_empty: { sKind: 'line', fPlan: (...a) => fPlanNameEmpty(...a) },
-  MvrwMain01_Attrbase: { sKind: 'main' },
-  MvrwMain02_evolg: { sKind: 'main', sSuffix: 'evolg' },
-  MvrwMain03_eval: { sKind: 'main' },
-  MvrwMain04_doing: { sKind: 'main', sSuffix: 'doing' },
-  MvrwMain05_infrsc: { sKind: 'main', sSuffix: 'infrsc' },
-  MvrwMain06_srtr: { sKind: 'main', sSuffix: 'srtr' },
-  MvrwMain07_Attrbase_line: { sKind: 'line', fPlan: (...a) => fPlanAttrbase(...a) },
-  MvrwMain10_attribute: { sKind: 'line', fPlan: (...a) => fPlanAttribute(...a) },
-  MvrwMain11_line: { sKind: 'line', fPlan: (...a) => fPlanMainLine(...a) },
+  MvrwFmmn01_Attrbase: { sKind: 'main' },
+  MvrwFmmn02_evolg: { sKind: 'main', sSuffix: 'evolg' },
+  MvrwFmmn03_eval: { sKind: 'main' },
+  MvrwFmmn04_doing: { sKind: 'main', sSuffix: 'doing' },
+  MvrwFmmn05_infrsc: { sKind: 'main', sSuffix: 'infrsc' },
+  MvrwFmmn06_srtr: { sKind: 'main', sSuffix: 'srtr' },
+  MvrwFmmn07_Attrbase_line: { sKind: 'line', fPlan: (...a) => fPlanAttrbase(...a) },
+  MvrwFmmn10_attribute: { sKind: 'line', fPlan: (...a) => fPlanAttribute(...a) },
+  MvrwFmmn11_line: { sKind: 'line', fPlan: (...a) => fPlanFmmnLine(...a) },
   MvrwName01_formal: { sKind: 'line', fPlan: (...a) => fPlanFormal(...a) },
   MvrwMisc01_date: { sKind: 'line', fPlan: (...a) => fPlanDate(...a) },
   MvreFile01_overview: { sKind: 'none', sWhy: 'a-file without <section id="idOverview">: write its overview, description:: and name::, by hand' },
@@ -1731,7 +1733,7 @@ function fPlanNameEmpty(sRawIn, sNameShortIn, aoIssueIn, sNameDirIn) {
 }
 
 /**
- * DOING: MvrwMain07_Attrbase_line: a-misplaced Attrbase-line "McshEngl.B!Attrbase[!⇒M]," moves right after
+ * DOING: MvrwFmmn07_Attrbase_line: a-misplaced Attrbase-line "McshEngl.B!Attrbase[!⇒M]," moves right after
  *   "M!@McshXxx" (a-file-concept) or "M!=I" of its name::-para. A-badly written line is skipped.
  */
 function fPlanAttrbase(sRawIn, sNameShortIn, aoIssueIn) {
@@ -1762,11 +1764,11 @@ function fPlanAttrbase(sRawIn, sNameShortIn, aoIssueIn) {
 }
 
 /**
- * DOING: MvrwMain10_attribute: the-CLEAR cases of an-attribute | attribute-specific section of a-concept with main-name M:
+ * DOING: MvrwFmmn10_attribute: the-CLEAR cases of an-attribute | attribute-specific section of a-concept with Fmmn M:
  *   a) title "X'y" (X any, y without ".")       → "y of M" (an-attribute)
  *   b) title "X.y", X a-name of M ("X!⇒M,")     → "M.y" (a-specific); "X.EVOLUTING" → "evoluting of M"
  *   c) title "x of X", X a-name of M             → "x of M"
- *   then its formal name M'x | M.y goes first in its name:: (a-pointer "!⇒Fmmn" when the-section has a-main-name;
+ *   then its formal name M'x | M.y goes first in its name:: (a-pointer "!⇒Fmmn" when the-section has a-Fmmn;
  *   a-new name:: right after the-heading when it has none). The-"(…)" "{…}" "<a" tail of a-title is kept.
  *   SKIPPED, a-decision by hand: a-title "of X" with X another concept (the-section may belong elsewhere),
  *   an-attribute name M'x where the-title says specific M.x (or the-reverse), other title forms.
@@ -1776,24 +1778,24 @@ function fPlanAttribute(sRawIn, sNameShortIn, aoIssueIn) {
   const aoNote = [];
   const fEsc = sIn => sIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const fForm = sIn => sIn.replace(/-+/g, '_').replace(/\s+/g, '_');
-  // the-English names of section sIdIn: { nName (line of name::), aName, sMain }
+  // the-English names of section sIdIn: { nName (line of name::), aName, sFmmn }
   const fNamesOf = sIdIn => {
     const nName = aLine.findIndex(sL => sL.includes(`<p id="${sIdIn}nam">name::`));
-    if (nName === -1) return { nName, aName: [], sMain: '' };
-    const aName = [], oSetMain = new Set();
+    if (nName === -1) return { nName, aName: [], sFmmn: '' };
+    const aName = [], oSetFmmn = new Set();
     for (let nL = nName + 1; nL < aLine.length && !aLine[nL].includes('</p>'); nL++) {
       const aM = /^\s*<br>\*\s*McshEngl\.([^!,]+)(?:!=[^,!]*)?(?:!⇒([^,!\s]+))?,/.exec(aLine[nL]);
-      if (aM) { aName.push(aM[1]); if (aM[2]) oSetMain.add(aM[2]); }
+      if (aM) { aName.push(aM[1]); if (aM[2]) oSetFmmn.add(aM[2]); }
     }
-    return { nName, aName, sMain: oSetMain.size === 1 ? [...oSetMain][0] : '' };
+    return { nName, aName, sFmmn: oSetFmmn.size === 1 ? [...oSetFmmn][0] : '' };
   };
-  // true: X is a-name of the-concept with main-name M (a-line "McshEngl.X!⇒M," in the-file)
+  // true: X is a-name of the-concept with Fmmn M (a-line "McshEngl.X!⇒M," in the-file)
   const fIsNameOf = (sXIn, sMIn) => sXIn === sMIn || aLine.some(sL => new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sXIn)}!⇒${fEsc(sMIn)},`).test(sL));
   const aoEdit = [];
   for (const oIssue of aoIssueIn) {
     const aMsg = /attribute: "(.*)" \((id[^)]+)\) of (?:file-concept )?"([^"]+)": (.*)$/.exec(oIssue.sMessage ?? '');
     const sLoc = `${sNameShortIn}:${oIssue.nLine ?? '?'}`;
-    if (!aMsg) { aoNote.push(`SKIP   ${sLoc}  MvrwMain10_attribute: message not understood`); continue; }
+    if (!aMsg) { aoNote.push(`SKIP   ${sLoc}  MvrwFmmn10_attribute: message not understood`); continue; }
     const [, sTitleNorm, sId, sM] = aMsg;
     const nH = aLine.findIndex(sL => new RegExp(`<h[1-7] id="${fEsc(sId)}H[1-7]">`).test(sL));
     if (nH === -1) { aoNote.push(`SKIP   ${sLoc}  #${sId}: heading not found`); continue; }
@@ -1820,7 +1822,7 @@ function fPlanAttribute(sRawIn, sNameShortIn, aoIssueIn) {
     if (sOther && oNames.aName.includes(sOther)) { aoNote.push(`SKIP   ${sLoc}  #${sId} "${sTitle}": its name is "${sOther}", the-title says "${sNameNew}": attribute or specific? by hand`); continue; }
     if (sTitleNew !== sTitle) aoEdit.push({ nAt: nH, nDel: 1, aIns: [`${aH[1]}${sTitleNew}${sTail}${sCr}`] });
     if (!oNames.aName.includes(sNameNew)) {
-      const sLineName = `    <br>* McshEngl.${sNameNew}${oNames.sMain ? '!⇒' + oNames.sMain : ''},${sCr}`;
+      const sLineName = `    <br>* McshEngl.${sNameNew}${oNames.sFmmn ? '!⇒' + oNames.sFmmn : ''},${sCr}`;
       if (oNames.nName !== -1) aoEdit.push({ nAt: oNames.nName + 1, nDel: 0, aIns: [sLineName] });
       else {
         let nE = nH; while (nE < aLine.length && !/<\/h[1-7]>/.test(aLine[nE])) nE++;
@@ -1833,12 +1835,12 @@ function fPlanAttribute(sRawIn, sNameShortIn, aoIssueIn) {
 }
 
 /**
- * DOING: MvrwMain11_line: the-Fmmn M goes on the-FIRST line of its name::-para:
+ * DOING: MvrwFmmn11_line: the-Fmmn M goes on the-FIRST line of its name::-para:
  *   a) "M," (no descriptive-name): its line moves first;
  *   b) "M!=D,": the-line "D!⇒M," moves first (it is written when missing) and the-M line second.
  *   The-other lines keep their order. SKIPPED: a-message not understood, a-line not found.
  */
-function fPlanMainLine(sRawIn, sNameShortIn, aoIssueIn) {
+function fPlanFmmnLine(sRawIn, sNameShortIn, aoIssueIn) {
   const aLine = sRawIn.split('\n');
   const aoEdit = [];
   const aoNote = [];
@@ -1847,7 +1849,7 @@ function fPlanMainLine(sRawIn, sNameShortIn, aoIssueIn) {
   for (const oIssue of aoIssueIn) {
     const sLoc = `${sNameShortIn}:${oIssue.nLine ?? '?'}`;
     const aMsg = /^line: the-Fmmn "(.+?)" is NOT on the-first name-line \(now: .*\): the-first name-line is "(.+?)"(?:, the-second "(.+?)")?$/.exec(oIssue.sMessage ?? '');
-    if (!aMsg) { aoNote.push(`SKIP   ${sLoc}  MvrwMain11_line: message not understood`); continue; }
+    if (!aMsg) { aoNote.push(`SKIP   ${sLoc}  MvrwFmmn11_line: message not understood`); continue; }
     const [, sFmmn, sFirst, sSecond] = aMsg;
     const nL = (oIssue.nLine ?? 0) - 1;
     // the-name-lines of its para
@@ -1901,7 +1903,7 @@ function fPlanMainLine(sRawIn, sNameShortIn, aoIssueIn) {
  *      an-old spelling "X'a-b!⇒X'a_b," is deleted when its para has a-line of X'a_b;
  *      a-renamed line equal to another line of its para is deleted;
  *   b) a-formal title: renamed in its heading.
- *   SKIPPED: a-name that is a-main-name (a "!⇒" target in the-file): it is the-work of --mainname;
+ *   SKIPPED: a-name that is a-Fmmn (a "!⇒" target in the-file): it is the-work of --mainname;
  *   an-old spelling without its "_" line; a-line | heading not found.
  */
 function fPlanFormal(sRawIn, sNameShortIn, aoIssueIn) {
@@ -1935,7 +1937,7 @@ function fPlanFormal(sRawIn, sNameShortIn, aoIssueIn) {
       const aL = nL >= 0 && nL < aLine.length && !oMapNew.has(nL)
         ? new RegExp(`^(\\s*<br>\\*\\s*${sLago}\\.\\s*)${fEsc(sName)}(\\s*(?:[!,][\\s\\S]*)?)$`).exec(aLine[nL]) : null;
       if (!aL) { aoNote.push(`SKIP   ${sLoc}  name "${sLago}.${sName}": name-line not found`); continue; }
-      if (oSetTarget.has(sName)) { aoNote.push(`SKIP   ${sLoc}  name "${sLago}.${sName}": it is a-main-name (a "!⇒" target): use --mainname`); continue; }
+      if (oSetTarget.has(sName)) { aoNote.push(`SKIP   ${sLoc}  name "${sLago}.${sName}": it is a-Fmmn (a "!⇒" target): use --mainname`); continue; }
       const sTarget = (/^\s*!⇒([^,!\r\n]+)/.exec(aL[2]) ?? [])[1]?.trim();
       if (sTarget === sNameNew) {
         // an-old spelling of the-"_" name
@@ -1993,31 +1995,31 @@ function fPlanDate(sRawIn, sNameShortIn, aoIssueIn) {
 }
 
 /**
- * OUTPUT: the-new main-name of MvrwMain02..06 or null: capital first, no apostrophe before
+ * OUTPUT: the-new Fmmn of MvrwFmmn02..06 or null: capital first, no apostrophe before
  *   the-suffix (Food'evaln → Foodevaln); a-genericSpecific name keeps its small-letter word
- *   (foodLemon'evaln → foodLemonevaln), as the-validator. A-main-name WITHOUT the-suffix
+ *   (foodLemon'evaln → foodLemonevaln), as the-validator. A-Fmmn WITHOUT the-suffix
  *   gets sBaseIn + the-suffix; without sBaseIn: null.
  */
-function fFindMainNew(sMainIn, sSuffixIn, sBaseIn = '') {
-  let sMain = sMainIn;
-  if (sMain.endsWith("'" + sSuffixIn)) sMain = sMain.slice(0, -sSuffixIn.length - 1) + sSuffixIn;
-  // without the-suffix: the-Attrbase (or main-name) of its whole + the-suffix (Smp → Smpsrtr), as mMcshNew.mjs
-  if (!sMain.endsWith(sSuffixIn)) sMain = sBaseIn ? sBaseIn + sSuffixIn : '';
-  if (!sMain) return null;
-  if (/^[a-z]+[A-Z]/.test(sMain)) return sMain;
-  return sMain.charAt(0).toUpperCase() + sMain.slice(1);
+function fFindFmmnNew(sFmmnIn, sSuffixIn, sBaseIn = '') {
+  let sFmmn = sFmmnIn;
+  if (sFmmn.endsWith("'" + sSuffixIn)) sFmmn = sFmmn.slice(0, -sSuffixIn.length - 1) + sSuffixIn;
+  // without the-suffix: the-Attrbase (or Fmmn) of its whole + the-suffix (Smp → Smpsrtr), as mMcshNew.mjs
+  if (!sFmmn.endsWith(sSuffixIn)) sFmmn = sBaseIn ? sBaseIn + sSuffixIn : '';
+  if (!sFmmn) return null;
+  if (/^[a-z]+[A-Z]/.test(sFmmn)) return sFmmn;
+  return sFmmn.charAt(0).toUpperCase() + sFmmn.slice(1);
 }
 
 /**
- * OUTPUT: the-main-name of the-whole of section sIdSectIn (its name::-para's ONE !⇒ target);
- *   '' when the-whole or its main-name is not found.
+ * OUTPUT: the-Fmmn of the-whole of section sIdSectIn (its name::-para's ONE !⇒ target);
+ *   '' when the-whole or its Fmmn is not found.
  */
-function fFindMainOfWhole(aLineIn, sIdSectIn) {
+function fFindFmmnOfWhole(aLineIn, sIdSectIn) {
   const nSect = aLineIn.findIndex(sLine => fLineClean(sLine).match(rSectOpen)?.[1] === sIdSectIn);
   if (nSect <= 0) return '';
   const nWhole = fFindSectOpen(aLineIn, nSect);
   const sIdWhole = nWhole === -1 ? '' : fLineClean(aLineIn[nWhole]).match(rSectOpen)?.[1] ?? '';
-  return sIdWhole ? fFindMainOfSect(aLineIn, sIdWhole)?.sMain ?? '' : '';
+  return sIdWhole ? fFindFmmnOfSect(aLineIn, sIdWhole)?.sFmmn ?? '' : '';
 }
 
 /**
@@ -2099,21 +2101,21 @@ function fPlanLink(sRawIn, sNameShortIn, aoIssueIn, sPathFileIn, sNameDirIn, oMa
 }
 
 /**
- * OUTPUT: { nName, nNameEnd, sMain } of the-section sIdSectIn: its name::-para (in its OWN text)
- *   and its main-name = the-ONE !⇒ target of that para; sMain '' when none, null when several.
+ * OUTPUT: { nName, nNameEnd, sFmmn } of the-section sIdSectIn: its name::-para (in its OWN text)
+ *   and its Fmmn = the-ONE !⇒ target of that para; sFmmn '' when none, null when several.
  *   null when the-section or its name:: is not found.
  */
-function fFindMainOfSect(aLineIn, sIdSectIn) {
+function fFindFmmnOfSect(aLineIn, sIdSectIn) {
   const nSect = aLineIn.findIndex(sLine => fLineClean(sLine).match(rSectOpen)?.[1] === sIdSectIn);
   if (nSect === -1) return null;
   const nOwnEnd = fFindSectOwnEnd(aLineIn, nSect);
   const nName = aLineIn.findIndex((sLine, nL) => nL > nSect && nL < nOwnEnd && sLine.includes(`<p id="${sIdSectIn}nam">name::`));
   if (nName === -1) return null;
   let nNameEnd = nName; while (nNameEnd < aLineIn.length - 1 && !aLineIn[nNameEnd].includes('</p>')) nNameEnd++;
-  const oSetMain = new Set();
+  const oSetFmmn = new Set();
   for (let nL = nName; nL <= nNameEnd; nL++)
-    for (const aM of aLineIn[nL].matchAll(/!⇒\s*([^,\s<]+),/g)) oSetMain.add(aM[1]);
-  return { nName, nNameEnd, sMain: oSetMain.size === 1 ? [...oSetMain][0] : oSetMain.size === 0 ? '' : null };
+    for (const aM of aLineIn[nL].matchAll(/!⇒\s*([^,\s<]+),/g)) oSetFmmn.add(aM[1]);
+  return { nName, nNameEnd, sFmmn: oSetFmmn.size === 1 ? [...oSetFmmn][0] : oSetFmmn.size === 0 ? '' : null };
 }
 
 /**
@@ -2162,7 +2164,7 @@ function fPlanGntrList(aLineIn, sNameShortIn, oJobIn, sFromIn, aoEditIn, aoNoteI
  * DOING: MvrwGstr01_gnsp_then_spgn: each specific S of ONE file (aoJobIn: { sIdS, aItemG, aFrom }) that has
  *   no generic-tree:: gets "{S}gntr" right after its name::-para:
  *     generic-tree::  McshEngl.M:generic,  ===  G:generic,  [===  G2:generic,]  ...entity:generic,
- *   M = S's main-name (the-ONE !⇒ target). It SKIPS: no name::, no or several main-names,
+ *   M = S's Fmmn (the-ONE !⇒ target). It SKIPS: no name::, no or several Fmmns,
  *   the-id {S}gntr taken, the-name M:generic taken (oSetHeadIn).
  */
 function fPlanGntrNew(sRawIn, sNameShortIn, aoJobIn, oSetHeadIn) {
@@ -2173,19 +2175,19 @@ function fPlanGntrNew(sRawIn, sNameShortIn, aoJobIn, oSetHeadIn) {
   for (const oJob of aoJobIn) {
     const sFrom = `(specific of ${oJob.aItemG.join(', ')}, from ${oJob.aFrom.join(', ')})`;
     if (oJob.sIdGntr) { fPlanGntrList(aLine, sNameShortIn, oJob, sFrom, aoEdit, aoNote, oSetHeadIn); continue; }
-    const oMain = fFindMainOfSect(aLine, oJob.sIdS);
-    if (!oMain) { aoNote.push(`SKIP   ${sNameShortIn}  #${oJob.sIdS}: no section or no name::-para ${sFrom}`); continue; }
-    const sLoc = `${sNameShortIn}:${oMain.nName + 1}`;
-    if (oMain.sMain === '') { aoNote.push(`SKIP   ${sLoc}  #${oJob.sIdS}: its name:: has no main-name (no !⇒): give it one ${sFrom}`); continue; }
-    if (oMain.sMain === null) { aoNote.push(`SKIP   ${sLoc}  #${oJob.sIdS}: its name:: has several !⇒ targets ${sFrom}`); continue; }
+    const oFmmn = fFindFmmnOfSect(aLine, oJob.sIdS);
+    if (!oFmmn) { aoNote.push(`SKIP   ${sNameShortIn}  #${oJob.sIdS}: no section or no name::-para ${sFrom}`); continue; }
+    const sLoc = `${sNameShortIn}:${oFmmn.nName + 1}`;
+    if (oFmmn.sFmmn === '') { aoNote.push(`SKIP   ${sLoc}  #${oJob.sIdS}: its name:: has no Fmmn (no !⇒): give it one ${sFrom}`); continue; }
+    if (oFmmn.sFmmn === null) { aoNote.push(`SKIP   ${sLoc}  #${oJob.sIdS}: its name:: has several !⇒ targets ${sFrom}`); continue; }
     const sIdGntr = oJob.sIdS + 'gntr';
     if (oSetId.has(sIdGntr)) { aoNote.push(`SKIP   ${sLoc}  #${sIdGntr} exists but is not a-generic-tree:: ${sFrom}`); continue; }
-    const sHead = oMain.sMain + ':generic';
+    const sHead = oFmmn.sFmmn + ':generic';
     if (oSetHeadIn.has(sHead)) { aoNote.push(`SKIP   ${sLoc}  #${oJob.sIdS}: ${sHead} is the-head of another generic-tree:: ${sFrom}`); continue; }
-    const sIndent = aLine[oMain.nName].match(/^( *)/)[1];
-    const sIn = fFindIndentNext(aLine, oMain.nName, sIndent);
+    const sIndent = aLine[oFmmn.nName].match(/^( *)/)[1];
+    const sIn = fFindIndentNext(aLine, oFmmn.nName, sIndent);
     const aGroup = oJob.aItemG.flatMap((sG, nG) => [...(nG ? [`${sIn}<br>===`] : []), `${sIn}<br>* ${sG},`]);
-    aoEdit.push({ nAt: oMain.nNameEnd + 1, nDel: 0, aIns: [
+    aoEdit.push({ nAt: oFmmn.nNameEnd + 1, nDel: 0, aIns: [
       `${sIndent}<p id="${sIdGntr}">generic-tree::`,
       `${sIn}<br>* McshEngl.${sHead},`,
       `${sIn}<br>===`,
@@ -2201,15 +2203,15 @@ function fPlanGntrNew(sRawIn, sNameShortIn, aoJobIn, oSetHeadIn) {
 
 /**
  * OUTPUT: the-item of specific S in G's specific-tree:: "G.S!@file.last.html#id" (user {2026-11-03}):
- *   a-dotted main-name S (Hmbdnutrient.010_iron_Fe) is written itself, without its NNN_ numbers.
+ *   a-dotted Fmmn S (Hmbdnutrient.010_iron_Fe) is written itself, without its NNN_ numbers.
  */
-function fFindItemSptr(sMainGIn, sMainSIn, sFileSIn, sIdSIn) {
-  const sName = sMainSIn.includes('.') ? sMainSIn.replace(/\.\d+_/g, '.') : `${sMainGIn}.${sMainSIn}`;
+function fFindItemSptr(sFmmnGIn, sFmmnSIn, sFileSIn, sIdSIn) {
+  const sName = sFmmnSIn.includes('.') ? sFmmnSIn.replace(/\.\d+_/g, '.') : `${sFmmnGIn}.${sFmmnSIn}`;
   return `${sName}!@${sFileSIn}.last.html#${sIdSIn}`;
 }
 
 /**
- * DOING: MvrwGstr02_spgn_then_gnsp: each generic G of ONE file (aoJobIn: { sIdG, sMainG, aItem, aFrom }) lists
+ * DOING: MvrwGstr02_spgn_then_gnsp: each generic G of ONE file (aoJobIn: { sIdG, sFmmnG, aItem, aFrom }) lists
  *   its specifics S: a-new "===" group at the-end of G's specific-tree:: (before an-"=== address" part),
  *   or, when G has none, a-new "{G}sptr" para "McshEngl.G.specific, === items" right after G's generic-tree::.
  *   An-item whose link is in the-para already is not added. A-<div> specific-tree is SKIPPED.
@@ -2247,12 +2249,12 @@ function fPlanSptrAdd(sRawIn, sNameShortIn, aoJobIn) {
     const sIn = fFindIndentNext(aLine, nGntr, sIndent);
     aoEdit.push({ nAt: nGntrEnd + 1, nDel: 0, aIns: [
       `${sIndent}<p id="${sIdSptr}">specific-tree::`,
-      `${sIn}<br>* McshEngl.${oJob.sMainG}.specific,`,
+      `${sIn}<br>* McshEngl.${oJob.sFmmnG}.specific,`,
       `${sIn}<br>===`,
       ...oJob.aItem.map(sItem => `${sIn}<br>* ${sItem},`),
       `${sIndent}  <a class="clsHide" href="#${sIdSptr}"></a></p>`
     ] });
-    aoNote.push(`SPTRNEW ${sNameShortIn}:${nGntrEnd + 2}  #${sIdSptr}  McshEngl.${oJob.sMainG}.specific === ${oJob.aItem.join(', ')}  ${sFrom}`);
+    aoNote.push(`SPTRNEW ${sNameShortIn}:${nGntrEnd + 2}  #${sIdSptr}  McshEngl.${oJob.sFmmnG}.specific === ${oJob.aItem.join(', ')}  ${sFrom}`);
   }
   return { aoEdit, aoNote, sRawNew: fApplyEdit(aLine, aoEdit) };
 }
@@ -2309,7 +2311,7 @@ async function fMain() {
   const aModeGiven = aModeAll.filter(sMode => aArg.includes('--' + sMode));
   // a-rule with its own mode runs that mode: --code MvreName01_duplicate_line = --dupname
   const ooModeOfCode = { MvreName01_duplicate_line: 'dupname', MvreName02_comma: 'namecomma', Hvrw08: 'nest', Hvrw07: 'headgap',
-    MvrwSect01_description_miss: 'missing', MvrwSect03_name_miss: 'name', MvreMain01_char: 'mainname', MvrwMain10_attribute: 'attribute' };
+    MvrwSect01_description_miss: 'missing', MvrwSect03_name_miss: 'name', MvreFmmn01_char: 'mainname', MvrwFmmn10_attribute: 'attribute' };
   if (sCodeOne) aModeGiven.push(ooModeOfCode[sCodeOne] ?? 'code');
   if (aModeGiven.length > 1) {
     console.error(`${aModeAll.map(sMode => '--' + sMode).join(', ')}, --code are separate runs: give one of them`);
@@ -2356,12 +2358,12 @@ async function fMain() {
     console.log('  --headgap    the-obvious Hvrw07 heading-gaps (h1 → h3) of Mcsh* and dirStnlaw files;');
     console.log('               law-articles keep their level');
     console.log('  --nest       the-obvious Hvrw08 nesting-errors: a-</section> moved up, same files');
-    console.log('  --mainname   MvreMain01_char: English main-names (after !⇒) with "-" get "_", the-old form kept as synonym; a-non-English one is skipped');
+    console.log('  --mainname   MvreFmmn01_char: English Fmmns (after !⇒) with "-" get "_", the-old form kept as synonym; a-non-English one is skipped');
     console.log('  --srtr       MvrwId13_suffix_srtr: structure-ids get the-suffix srtr, links re-pointed (.last.html only)');
     console.log('  --dupname    MvreName01_duplicate_line: a-name-line twice in ONE para, the-line without date | info deleted');
     console.log('  --namecomma  MvreName02_comma: a-name-line without a-comma gets it at the-end; a-comma in the-middle is reported');
-    console.log('  --attribute  MvrwMain10_attribute: the-clear attribute ("X\x27y" → "y of M") | specific ("X.y" → "M.y") titles + their formal names; "of" another concept is reported');
-  console.log('  --auto       with --file | --dir | --list | --all: --namecomma, --dupname, --nest, --headgap, --missing, --mainname, --srtr, --attribute, then --code of MvrwId01..12, Hvre05/06, MvrwMain01..07, MvrwName01, MvrwSect04, MvrwMisc01, MvrwMain11');
+    console.log('  --attribute  MvrwFmmn10_attribute: the-clear attribute ("X\x27y" → "y of M") | specific ("X.y" → "M.y") titles + their formal names; "of" another concept is reported');
+  console.log('  --auto       with --file | --dir | --list | --all: --namecomma, --dupname, --nest, --headgap, --missing, --mainname, --srtr, --attribute, then --code of MvrwId01..12, Hvre05/06, MvrwFmmn01..07, MvrwName01, MvrwSect04, MvrwMisc01, MvrwFmmn11');
     console.log('  --file       the-fixes START in one file (--mainname, --srtr still re-point other files)');
     console.log('  --id X       with --file: only the-edits inside concept X (its section | paragraph); other files are not written');
     console.log('  --fix        it WRITES the-files; without it a-dry-run');
@@ -2446,13 +2448,13 @@ async function fMain() {
       }
       sCount = `${oCount.IDSRTR ?? 0} structure-ids renamed · ${oCount.LINK ?? 0} lines changed`;
     } else if (sMode === 'mainname') {
-      // all Mcsh-files read once: the-main-names to change, and every name for the-collisions
+      // all Mcsh-files read once: the-Fmmns to change, and every name for the-collisions
       const aPath = fFindFileAll(sNameDir).filter(sPath => moPath.basename(sPath).startsWith('Mcsh'));
       const aRaw = aPath.map(sPath => moFs.readFileSync(sPath, 'utf8'));
       const oSetName = new Set();
       // 'Lago|Y' → Set of what its name-lines point to ('' = a-line without "!⇒")
       const oMapNameTarget = new Map();
-      const oMapMainFirst = new Map(); // 'Lago|X' → the-first file:line pointing to X
+      const oMapFmmnFirst = new Map(); // 'Lago|X' → the-first file:line pointing to X
       aRaw.forEach((sRaw, nI) => sRaw.split('\n').forEach((sLine, nL) => {
         const aName = sLine.match(rNameLine);
         if (!aName) return;
@@ -2462,36 +2464,36 @@ async function fMain() {
         oMapNameTarget.get(sKeyName).add(aName[2].match(/!⇒([^!]*)/)?.[1].trim() ?? '');
         for (const aM of aName[2].matchAll(/!⇒([^!]*)/g)) {
           const sKey = `${aName[1]}|${aM[1].trim()}`;
-          if (aM[1].includes('-') && !oMapMainFirst.has(sKey) && !fSkipFile(aPath[nI])) {
-            oMapMainFirst.set(sKey, `${moPath.basename(aPath[nI], '.last.html')}:${nL + 1}`);
+          if (aM[1].includes('-') && !oMapFmmnFirst.has(sKey) && !fSkipFile(aPath[nI])) {
+            oMapFmmnFirst.set(sKey, `${moPath.basename(aPath[nI], '.last.html')}:${nL + 1}`);
           }
         }
       }));
-      const oMapMain = new Map();
-      for (const [sKey, sLoc] of oMapMainFirst) {
-        const [sLago, sMain] = sKey.split('|');
-        const sMainNew = sMain.replace(/-/g, '_');
+      const oMapFmmn = new Map();
+      for (const [sKey, sLoc] of oMapFmmnFirst) {
+        const [sLago, sFmmn] = sKey.split('|');
+        const sFmmnNew = sFmmn.replace(/-/g, '_');
         // an-Fmmn starts with an-English letter | digit: όγδοος-η-ο is NOT όγδοος_η_ο, by hand
-        if (!/^[A-Za-z0-9]/.test(sMainNew)) {
-          aLineOut.push(`SKIP   ${sLoc}  Mcsh${sLago}.${sMain}: not an-English main-name, give an-English one or none, by hand`);
+        if (!/^[A-Za-z0-9]/.test(sFmmnNew)) {
+          aLineOut.push(`SKIP   ${sLoc}  Mcsh${sLago}.${sFmmn}: not an-English Fmmn, give an-English one or none, by hand`);
           oCount.SKIP = (oCount.SKIP ?? 0) + 1;
           continue;
         }
         // X' only as a-synonym of X ("X'!⇒X"): swapped, not a-collision
-        const oSetTarget = oMapNameTarget.get(`${sLago}|${sMainNew}`);
-        const bSynOfMain = oSetTarget?.size === 1 && oSetTarget.has(sMain);
-        if (oSetName.has(`${sLago}|${sMainNew}`) && !bSynOfMain) {
-          aLineOut.push(`SKIP   ${sLoc}  Mcsh${sLago}.${sMain}: Mcsh${sLago}.${sMainNew} is a-name already`);
+        const oSetTarget = oMapNameTarget.get(`${sLago}|${sFmmnNew}`);
+        const bSynOfFmmn = oSetTarget?.size === 1 && oSetTarget.has(sFmmn);
+        if (oSetName.has(`${sLago}|${sFmmnNew}`) && !bSynOfFmmn) {
+          aLineOut.push(`SKIP   ${sLoc}  Mcsh${sLago}.${sFmmn}: Mcsh${sLago}.${sFmmnNew} is a-name already`);
           oCount.SKIP = (oCount.SKIP ?? 0) + 1;
           continue;
         }
-        oMapMain.set(sKey, sMainNew);
+        oMapFmmn.set(sKey, sFmmnNew);
       }
       aPath.forEach((sPath, nI) => {
         const sNameShort = moPath.basename(sPath, '.last.html');
-        fWriteFile(sPath, aRaw[nI], sNameShort, fPlanMainName(aRaw[nI], sNameShort, oMapMain));
+        fWriteFile(sPath, aRaw[nI], sNameShort, fPlanFmmn(aRaw[nI], sNameShort, oMapFmmn));
       });
-      sCount = `${oMapMain.size} main-names with underscores · ${oCount.MAINNAME ?? 0} lines changed · ` +
+      sCount = `${oMapFmmn.size} Fmmns with underscores · ${oCount.MAINNAME ?? 0} lines changed · ` +
         `${oCount.ADD ?? 0} old forms kept as synonyms`;
     } else if (sMode === 'nest') {
       for (const oFile of fReadHitpSome()) {
@@ -2677,21 +2679,21 @@ async function fMain() {
           }
         }
       } else if (oFix.sKind === 'main') {
-        // the-new main-name of each issue; then every "!⇒X" and main-line of X, in every file
-        const oMapMain = new Map();
-        const aLineMain = sRaw.split('\n');
-        const fSkipMain = (oIssueIn, sWhyIn) => {
-          aLineOut.push(`SKIP   ${sNameShort}:${oIssueIn.nLine ?? '?'}  ${sWhyIn}: give the-main-name by hand`);
+        // the-new Fmmn of each issue; then every "!⇒X" and main-line of X, in every file
+        const oMapFmmn = new Map();
+        const aLineFmmn = sRaw.split('\n');
+        const fSkipFmmn = (oIssueIn, sWhyIn) => {
+          aLineOut.push(`SKIP   ${sNameShort}:${oIssueIn.nLine ?? '?'}  ${sWhyIn}: give the-Fmmn by hand`);
           oCount.SKIP = (oCount.SKIP ?? 0) + 1;
         };
-        // the-main-names from the-whole's main-name: their only line is the-main-name-line
-        const oSetMainAlways = new Set();
+        // the-Fmmns from the-whole's Fmmn: their only line is the-Fmmn-line
+        const oSetFmmnAlways = new Set();
         // true: "McshEngl.X" | "!⇒X" is ONLY in the-name::-para of section sIdSectIn, in the-whole worldview
-        const fIsNameOnlyInPara = (sMainIn, sIdSectIn) => {
-          const oName = fFindMainOfSect(aLineMain, sIdSectIn);
+        const fIsNameOnlyInPara = (sFmmnIn, sIdSectIn) => {
+          const oName = fFindFmmnOfSect(aLineFmmn, sIdSectIn);
           if (!oName) return false;
-          const rName = new RegExp(`(McshEngl\\.|!⇒)${sMainIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[,!]`, 'g');
-          const nInPara = (aLineMain.slice(oName.nName, oName.nNameEnd + 1).join('\n').match(rName) ?? []).length;
+          const rName = new RegExp(`(McshEngl\\.|!⇒)${sFmmnIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[,!]`, 'g');
+          const nInPara = (aLineFmmn.slice(oName.nName, oName.nNameEnd + 1).join('\n').match(rName) ?? []).length;
           let nAll = 0;
           for (const sPath of fFindFileAll(sNameDir)) {
             nAll += ((sPath === sPathFile ? sRaw : moFs.readFileSync(sPath, 'utf8')).match(rName) ?? []).length;
@@ -2699,72 +2701,72 @@ async function fMain() {
           }
           return nInPara > 0 && nAll === nInPara;
         };
-        // MvrwMain01_Attrbase: every file's text, read once, for "is X' a-name already"
+        // MvrwFmmn01_Attrbase: every file's text, read once, for "is X' a-name already"
         let oMapRawAll = null;
         const fIsNameFree = (sNameIn, sIdSectIn) => {
           oMapRawAll ??= new Map(fFindFileAll(sNameDir).map(sPath => [sPath, sPath === sPathFile ? sRaw : moFs.readFileSync(sPath, 'utf8')]));
           const rName = new RegExp(`(McshEngl\\.|!⇒)${sNameIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[,!]`, 'g');
-          const oName = fFindMainOfSect(aLineMain, sIdSectIn);
-          const nInPara = oName ? (aLineMain.slice(oName.nName, oName.nNameEnd + 1).join('\n').match(rName) ?? []).length : 0;
+          const oName = fFindFmmnOfSect(aLineFmmn, sIdSectIn);
+          const nInPara = oName ? (aLineFmmn.slice(oName.nName, oName.nNameEnd + 1).join('\n').match(rName) ?? []).length : 0;
           let nAll = 0;
           for (const sRawOne of oMapRawAll.values()) nAll += (sRawOne.match(rName) ?? []).length;
           return nAll === nInPara;
         };
         for (const oIssue of aoIssue) {
-          // MvrwMain02..06: main-name "McshEngl.X"; MvrwMain01_Attrbase: main-name "X"
-          const sMain = oIssue.sMessage.match(/main-name "(?:McshEngl\.)?([^"]+)"/)?.[1];
-          if (sCodeRun === 'MvrwMain01_Attrbase') {
-            // B + the-rest after the-concept's main-name W: bodyHumn'16_weight (W bodyHumn, B Hmbd) → Hmbdweight
-            const [, sBase, sMainCnpt] = oIssue.sMessage.match(/the-Attrbase "([^"]+)" of concept "([^"]*)"/) ?? [];
-            if (!sMain || !sBase || oIssue.sMessage.includes('has no alias')) {
-              fSkipMain(oIssue, `"${sMain}" keeps its own prefix but needs an-alias beginning with "${sBase}"`);
+          // MvrwFmmn02..06: Fmmn "McshEngl.X"; MvrwFmmn01_Attrbase: Fmmn "X"
+          const sFmmn = oIssue.sMessage.match(/Fmmn "(?:McshEngl\.)?([^"]+)"/)?.[1];
+          if (sCodeRun === 'MvrwFmmn01_Attrbase') {
+            // B + the-rest after the-concept's Fmmn W: bodyHumn'16_weight (W bodyHumn, B Hmbd) → Hmbdweight
+            const [, sBase, sFmmnCnpt] = oIssue.sMessage.match(/the-Attrbase "([^"]+)" of concept "([^"]*)"/) ?? [];
+            if (!sFmmn || !sBase || oIssue.sMessage.includes('has no alias')) {
+              fSkipFmmn(oIssue, `"${sFmmn}" keeps its own prefix but needs an-alias beginning with "${sBase}"`);
               continue;
             }
             let sRest = '';
-            if (sMainCnpt && sMain.toLowerCase().startsWith(sMainCnpt.toLowerCase())) sRest = sMain.slice(sMainCnpt.length);
-            else sRest = ['doing', 'evolg', 'evaln', 'evalg', 'infrsc', 'srtr'].find(sSuf => sMain.endsWith(sSuf)) ?? '';
+            if (sFmmnCnpt && sFmmn.toLowerCase().startsWith(sFmmnCnpt.toLowerCase())) sRest = sFmmn.slice(sFmmnCnpt.length);
+            else sRest = ['doing', 'evolg', 'evaln', 'evalg', 'infrsc', 'srtr'].find(sSuf => sFmmn.endsWith(sSuf)) ?? '';
             // without the-order number: '16_weight → weight, 'att077_odor → odor
             sRest = sRest.replace(/^['_/.]+/, '').replace(/^(att)?\d+_/, '');
             // a-specific keeps its capital: SystDynaSelf (W SystDyna, B Dyna) → DynaSelf; NOT B + SciX | RltnX
             if (!sRest || !/^[A-Za-z][A-Za-z0-9_]*$/.test(sRest) || /^(Sci|Diss|Rltn)[A-Z]/.test(sRest)) {
-              fSkipMain(oIssue, `"${sMain}" does not begin with the-concept's main-name "${sMainCnpt}" + a-word`);
+              fSkipFmmn(oIssue, `"${sFmmn}" does not begin with the-concept's Fmmn "${sFmmnCnpt}" + a-word`);
               continue;
             }
-            const sMainNew = sBase + sRest;
-            if (!fIsNameFree(sMainNew, oIssue.sIdConcept)) {
-              fSkipMain(oIssue, `"${sMain}" → "${sMainNew}": "${sMainNew}" is a-name already`);
+            const sFmmnNew = sBase + sRest;
+            if (!fIsNameFree(sFmmnNew, oIssue.sIdConcept)) {
+              fSkipFmmn(oIssue, `"${sFmmn}" → "${sFmmnNew}": "${sFmmnNew}" is a-name already`);
               continue;
             }
-            oSetMainAlways.add(`Engl|${sMain}`);
-            oMapMain.set(`Engl|${sMain}`, sMainNew);
+            oSetFmmnAlways.add(`Engl|${sFmmn}`);
+            oMapFmmn.set(`Engl|${sFmmn}`, sFmmnNew);
             continue;
           }
-          // MvrwMain05_infrsc leaf: the-main-name is removed, not renamed
+          // MvrwFmmn05_infrsc leaf: the-Fmmn is removed, not renamed
           if (oIssue.sMessage.startsWith('infrsc_info_resource_leaf')) {
-            fSkipMain(oIssue, `"${sMain}" of a-section without subsections is not needed`);
+            fSkipFmmn(oIssue, `"${sFmmn}" of a-section without subsections is not needed`);
             continue;
           }
           const sSuffix = oIssue.sMessage.split('_')[0];
-          let sBase = fFindAttrbase(aLineMain, oIssue.sIdConcept);
-          // no !Attrbase: the-main-name of its whole (nerveCranial → nerveCranialinfrsc)
-          const bBaseMain = !sBase && !!sMain && !sMain.endsWith(sSuffix) && !sMain.endsWith("'" + sSuffix);
-          if (bBaseMain) sBase = fFindMainOfWhole(aLineMain, oIssue.sIdConcept);
-          const sMainNew = sMain ? fFindMainNew(sMain, sSuffix, sBase) : null;
-          if (!sMainNew) {
-            fSkipMain(oIssue, `"${sMain}" does not end in "${sSuffix}" and its whole has no !Attrbase and no main-name`);
-          } else if (bBaseMain && !fIsNameOnlyInPara(sMain, oIssue.sIdConcept)) {
+          let sBase = fFindAttrbase(aLineFmmn, oIssue.sIdConcept);
+          // no !Attrbase: the-Fmmn of its whole (nerveCranial → nerveCranialinfrsc)
+          const bBaseFmmn = !sBase && !!sFmmn && !sFmmn.endsWith(sSuffix) && !sFmmn.endsWith("'" + sSuffix);
+          if (bBaseFmmn) sBase = fFindFmmnOfWhole(aLineFmmn, oIssue.sIdConcept);
+          const sFmmnNew = sFmmn ? fFindFmmnNew(sFmmn, sSuffix, sBase) : null;
+          if (!sFmmnNew) {
+            fSkipFmmn(oIssue, `"${sFmmn}" does not end in "${sSuffix}" and its whole has no !Attrbase and no Fmmn`);
+          } else if (bBaseFmmn && !fIsNameOnlyInPara(sFmmn, oIssue.sIdConcept)) {
             // the-rename runs in EVERY file: a-name like "resource" of other concepts is not touched
-            fSkipMain(oIssue, `"${sMain}" → "${sMainNew}": "${sMain}" is a-name outside its name::-para too`);
-          } else if (sMainNew !== sMain) {
-            if (bBaseMain) oSetMainAlways.add(`Engl|${sMain}`);
-            oMapMain.set(`Engl|${sMain}`, sMainNew);
+            fSkipFmmn(oIssue, `"${sFmmn}" → "${sFmmnNew}": "${sFmmn}" is a-name outside its name::-para too`);
+          } else if (sFmmnNew !== sFmmn) {
+            if (bBaseFmmn) oSetFmmnAlways.add(`Engl|${sFmmn}`);
+            oMapFmmn.set(`Engl|${sFmmn}`, sFmmnNew);
           }
         }
-        if (oMapMain.size > 0) {
+        if (oMapFmmn.size > 0) {
           for (const sPath of fFindFileAll(sNameDir)) {
             const sRawOne = sPath === sPathFile ? sRaw : moFs.readFileSync(sPath, 'utf8');
-            if (![...oMapMain.keys()].some(sKey => sRawOne.includes(sKey.slice(5)))) continue;
-            fWriteFile(sPath, sRawOne, fShort(sPath), fPlanMainName(sRawOne, fShort(sPath), oMapMain, oSetMainAlways));
+            if (![...oMapFmmn.keys()].some(sKey => sRawOne.includes(sKey.slice(5)))) continue;
+            fWriteFile(sPath, sRawOne, fShort(sPath), fPlanFmmn(sRawOne, fShort(sPath), oMapFmmn, oSetFmmnAlways));
           }
         }
       } else if (oFix.sKind === 'link') {
@@ -2795,12 +2797,12 @@ async function fMain() {
           if (!sIdS && !sIdGntr) { fSkipGstr(sLoc, `"${sTextS}" is the-file-concept ${sFileS}: its generic-tree:: goes in its GS-TREE, by hand`); continue; }
           let sItemG = sNameG;
           if (!sNameG.endsWith(':generic')) {
-            // G without generic-tree name: a-link with G's main-name
+            // G without generic-tree name: a-link with G's Fmmn
             const [sFileG, sIdG] = sNameG.split('#');
             const oG = ooRawAll.get(sFileG);
-            const oMainG = oG && sIdG ? fFindMainOfSect(oG.sRaw.split('\n'), sIdG) : null;
-            if (!oMainG?.sMain) { fSkipGstr(sLoc, `"${sTextS}": its generic ${sNameG} has no generic-tree:: name and no main-name`); continue; }
-            sItemG = `${oMainG.sMain}!@${sFileG}.last.html#${sIdG}`;
+            const oFmmnG = oG && sIdG ? fFindFmmnOfSect(oG.sRaw.split('\n'), sIdG) : null;
+            if (!oFmmnG?.sFmmn) { fSkipGstr(sLoc, `"${sTextS}": its generic ${sNameG} has no generic-tree:: name and no Fmmn`); continue; }
+            sItemG = `${oFmmnG.sFmmn}!@${sFileG}.last.html#${sIdG}`;
           }
           if (!ooJobGstr.has(sFileS)) ooJobGstr.set(sFileS, []);
           const aJob = ooJobGstr.get(sFileS);
@@ -2824,12 +2826,12 @@ async function fMain() {
             fSkipGstr(sLoc, `"${aM[1]}:generic": its generic-tree:: is not "{S}gntr" of a-section (a-GS-TREE of the-file?): add it by hand`);
             continue;
           }
-          const sMainG = aM[2].replace(/:generic$/, '');
-          const sItem = fFindItemSptr(sMainG, aM[1], sNameShort, sIdS);
+          const sFmmnG = aM[2].replace(/:generic$/, '');
+          const sItem = fFindItemSptr(sFmmnG, aM[1], sNameShort, sIdS);
           if (!ooJobGstr.has(oG.sFile)) ooJobGstr.set(oG.sFile, []);
           const aJob = ooJobGstr.get(oG.sFile);
           let oJob = aJob.find(o => o.sIdG === oG.sIdB);
-          if (!oJob) aJob.push(oJob = { sIdG: oG.sIdB, sMainG, aItem: [], aFrom: [] });
+          if (!oJob) aJob.push(oJob = { sIdG: oG.sIdB, sFmmnG, aItem: [], aFrom: [] });
           if (!oJob.aItem.includes(sItem)) oJob.aItem.push(sItem);
           oJob.aFrom.push(sLoc);
         }
@@ -2873,11 +2875,11 @@ async function fMain() {
       }
       sCount = `${oCount.NAME ?? 0} names created`;
     } else if (sMode === 'attribute') {
-      // the-attribute issues are what the-VALIDATOR says: MvrwMain10_attribute, file by file
+      // the-attribute issues are what the-VALIDATOR says: MvrwFmmn10_attribute, file by file
       for (const oFile of fListMcshSome()) {
         const sRaw = moFs.readFileSync(oFile.sPathFile, 'utf8');
-        const aoIssue = fRunChecksMcsh([await fReadFileMcsh(sNameDir, moPath.relative(sNameDir, oFile.sPathFile), sRaw)], sNameDir, true, ['MvrwMain10_attribute'])
-          .filter(oIssue => oIssue.sCode === 'MvrwMain10_attribute' && oIssue.sNameFile === oFile.sNameFile);
+        const aoIssue = fRunChecksMcsh([await fReadFileMcsh(sNameDir, moPath.relative(sNameDir, oFile.sPathFile), sRaw)], sNameDir, true, ['MvrwFmmn10_attribute'])
+          .filter(oIssue => oIssue.sCode === 'MvrwFmmn10_attribute' && oIssue.sNameFile === oFile.sNameFile);
         if (aoIssue.length) fWriteFile(oFile.sPathFile, sRaw, fShort(oFile.sPathFile), fPlanAttribute(sRaw, fShort(oFile.sPathFile), aoIssue));
       }
       sCount = `${oCount.ATTR ?? 0} attribute titles|names fixed · ${oCount.SKIP ?? 0} by hand`;

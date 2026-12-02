@@ -51,6 +51,8 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-33-1.2026-12-02: MvrwMain → MvrwFmmn in a-comment',
+    'inheritMcsh.mjs.0-33-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'inheritMcsh.mjs.0-32-0.2026-12-01: TOC markers (LAST_INHERITED) (also on all-inherited concepts: after the-last numbered) and (LAST_OWN) on the-last own; names Fmmn\'NN_last_inherited and Fmmn\'NN_last_own replace Fmmn\'NN_last',
     'inheritMcsh.mjs.0-31-0.2026-12-01: INH-LAST: EVERY concept with a-main-name and numbers (own or of its chain) gets Fmmn\'NN_last, an-attribute-concept too (Modelarcho\'02_last)',
     'inheritMcsh.mjs.0-30-0.2026-12-01: INH-LAST: a-concept with numbered attributes and NO specifics gets Fmmn\'NN_last too (Hnmdssmdview\'11_last)',
@@ -166,7 +168,7 @@ function fNormAttr(sAttrIn) {
 
 /**
  * OUTPUT: the-English-names of a-name::-paragraph, without their !⇒ !=... suffix,
- *   and the-main-name: the-most frequent target of !⇒, else the-first name.
+ *   and the-Fmmn: the-most frequent target of !⇒, else the-first name.
  */
 function fReadNameEngl(sNamParaIn) {
   const aName = [];
@@ -180,8 +182,8 @@ function fReadNameEngl(sNamParaIn) {
     if (aTarget) oCountTarget[aTarget[1].trim()] = (oCountTarget[aTarget[1].trim()] ?? 0) + 1;
   }
   const aoTarget = Object.entries(oCountTarget).sort((aA, aB) => aB[1] - aA[1]);
-  const sMain = aoTarget.length ? aoTarget[0][0] : (aName[0] ?? '');
-  return { aName, sMain, bMainTarget: aoTarget.length > 0 };
+  const sFmmn = aoTarget.length ? aoTarget[0][0] : (aName[0] ?? '');
+  return { aName, sFmmn, bFmmnTarget: aoTarget.length > 0 };
 }
 
 /**
@@ -228,7 +230,7 @@ function fReadFile(sPathIn) {
     }
 
     const aAttr = sTitle.replace(rNewNameTitle, "").match(rTitleAttr);
-    const { aName, sMain, bMainTarget } = fReadNameEngl(ooPara.name ?? '');
+    const { aName, sFmmn, bFmmnTarget } = fReadNameEngl(ooPara.name ?? '');
     const bTree = /^[A-Z-]*TREE\b/.test(sTitle);
     // the-marker of the-last inherited attribute "22_mind_name (last_inherited) of X": on the-attribute
     //   itself when X refines it, else a-link-stub to it, that is NOT an-attribute of X (INH-LASTINH)
@@ -256,8 +258,8 @@ function fReadFile(sPathIn) {
       sAttrWord: aAttr ? aAttr[2] : null,
       bSpecific: !aAttr && /\./.test(sTitle),
       aName,
-      sMain,
-      bMainTarget,
+      sFmmn,
+      bFmmnTarget,
       sGenericTree: ooPara['generic-tree'] ?? '',
       sSpecificTree: ooPara['specific-tree'] ?? '',
       sDescription: ooPara.description ?? '',
@@ -353,12 +355,12 @@ function fCheck(aoFileIn, nLocalMinIn) {
   // a-link-stub "22_implementor of Hnmdlogo (link)" has its names at its target: the-names "Whole'word"
   //   there (Hnmdlogo'user!⇒Hnmdimpler) are attr-keys of the-stub too: it IS the-inherited user (no 28_user)
   for (const oNode of aoNodeAll) {
-    if (!oNode.bLinkStub || !oNode.bAttr || !oNode.oWholeNode?.sMain) continue;
+    if (!oNode.bLinkStub || !oNode.bAttr || !oNode.oWholeNode?.sFmmn) continue;
     const aHref = (oNode.sHrefStub ?? '').match(/^(?:.*?\/)?(?:([^/#]+)\.last\.html)?#([^#]+)$/);
     if (!aHref) continue;
     const oNodeT = aoFileIn.find(oF => oF.sNameShort === (aHref[1] ?? oNode.sNameShort))?.oNodeById[aHref[2]];
     if (!oNodeT) continue;
-    const sPre = oNode.oWholeNode.sMain + "'";
+    const sPre = oNode.oWholeNode.sFmmn + "'";
     for (const sName of oNodeT.aName) {
       if (!sName.startsWith(sPre) || rNameLast.test(sName)) continue;
       const sKey = fNormAttr(sName.slice(sPre.length));
@@ -370,7 +372,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
   //   a-name defined twice is ambiguous: NOT used, reported.
   const ooGntrDef = {};   // sNameLower → [{ oNode, sDef }]
   const oNodeByName = {}; // sName → [oNode], the-English-names of the-concepts
-  const oNodeByMain = {}; // sMain → [oNode]
+  const oNodeByFmmn = {}; // sFmmn → [oNode]
   for (const oNode of aoNodeAll) {
     if (oNode.sGenericTree) {
       const oOwner = fOwner(oNode);
@@ -381,10 +383,10 @@ function fCheck(aoFileIn, nLocalMinIn) {
     }
     if (oNode.bTree) continue;
     for (const sName of oNode.aName) (oNodeByName[sName] ??= []).push(oNode);
-    if (oNode.sMain) (oNodeByMain[oNode.sMain] ??= []).push(oNode);
+    if (oNode.sFmmn) (oNodeByFmmn[oNode.sFmmn] ??= []).push(oNode);
   }
   // a-text-entry "X:generic" → { oNode } or { sWhy }: the-definition exact, then any case,
-  //   then the-ONE concept named X (main-name first)
+  //   then the-ONE concept named X (Fmmn first)
   function fResolveGntr(sGntrIn) {
     const aoDef = ooGntrDef[sGntrIn.toLowerCase()] ?? [];
     const aoExact = aoDef.filter(oD => oD.sDef === sGntrIn);
@@ -393,7 +395,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     if (aoUse.length > 1) return { sWhy: 'defined ' + aoUse.length + ' times: ' +
       aoUse.map(oD => `${oD.oNode.sNameShort}:${oD.oNode.nLine}`).join(', ') };
     const sName = sGntrIn.replace(/:generic$/, '');
-    for (const aoNode of [oNodeByMain[sName], oNodeByName[sName]]) {
+    for (const aoNode of [oNodeByFmmn[sName], oNodeByName[sName]]) {
       if (aoNode?.length === 1) return { oNode: aoNode[0] };
       if (aoNode?.length > 1) return { sWhy: `not defined; ${aoNode.length} concepts named ${sName}` };
     }
@@ -585,7 +587,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     return null;
   }
   function fLabel(oGen, oGenAttr) {
-    return `${oGen.sMain || oGen.sTitle}'${oGenAttr.sNum}_${oGenAttr.sAttrWord}` +
+    return `${oGen.sFmmn || oGen.sTitle}'${oGenAttr.sNum}_${oGenAttr.sAttrWord}` +
       `@${oGenAttr.sNameShort}#${oGenAttr.sId}`;
   }
   // the-label of a-space entry: a-joined number too
@@ -802,7 +804,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
   }
   // INH-LAST: a-generic has the-name "Fmmn'NN_last": NN the-last number of its chain and of its own
   //   attributes, so its specifics number their own attributes from NN+1 (a-search of "Fmmn'" shows it);
-  //   EVERY concept with a-main-name and numbers (its own or of its chain) has it, with or without
+  //   EVERY concept with a-Fmmn and numbers (its own or of its chain) has it, with or without
   //   specifics (Hnmdssmdview'19_last, Modelarcho'02_last = model'03_archetype, an-attribute-concept):
   //   its double-click lists its attributes, and a-future specific continues from it
   const oSetGen = new Set();
@@ -811,7 +813,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     if (oNode.aoChild.some(oC => oC.bAttr && oC.sNum && !oC.bTree) || fFindNumSpace(oNode).length) oSetGen.add(oNode);
   }
   for (const oGen of oSetGen) {
-    if (oGen.bTree || !oGen.sMain || !oGen.bMainTarget) continue;   // a-real main-name: a-!⇒ target
+    if (oGen.bTree || !oGen.sFmmn || !oGen.bFmmnTarget) continue;   // a-real Fmmn: a-!⇒ target
     // Fmmn'NN_last_inherited: the-last number of its chain; Fmmn'NN_last_own: of its own numbered
     //   attributes (if any); a-specific continues after the-bigger
     const aoSpaceG = fFindNumSpace(oGen);
@@ -820,8 +822,8 @@ function fCheck(aoFileIn, nLocalMinIn) {
     const nOwnMax = Math.max(0, ...aoOwnG.map(oC => Number(oC.sNum)));
     const nChainMax = Math.max(0, ...aoSpaceG.map(oS => Number(oS.sNum)));
     const fPad = nIn => String(nIn).padStart(2, '0');
-    const aLastNew = [...(nChainMax ? [`${oGen.sMain}'${fPad(nChainMax)}_last_inherited`] : []),
-      ...(nOwnMax ? [`${oGen.sMain}'${fPad(nOwnMax)}_last_own`] : [])];
+    const aLastNew = [...(nChainMax ? [`${oGen.sFmmn}'${fPad(nChainMax)}_last_inherited`] : []),
+      ...(nOwnMax ? [`${oGen.sFmmn}'${fPad(nOwnMax)}_last_own`] : [])];
     const aLastNow = oGen.aName.filter(sName => rNameLast.test(sName));
     if (aLastNow.length === aLastNew.length && aLastNew.every(sN => aLastNow.includes(sN))) continue;
     ooIssue['INH-LAST'].push({ oAttr: oGen, aLastNew, sLastNew: aLastNew.join(' '), aLastNow });
@@ -856,7 +858,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     }
   }
   return { ooIssue, oCountRefine, nSpecific, nAttrSpec, nMatch, nNode: aoNodeAll.length,
-    fFindChain, fFindNumSpace, fMatchAttr, oNodeByMain, oNodeByName };
+    fFindChain, fFindNumSpace, fMatchAttr, oNodeByFmmn, oNodeByName };
 }
 
 /**
@@ -865,11 +867,11 @@ function fCheck(aoFileIn, nLocalMinIn) {
  *   - new: a-number the-chain gives first;
  *   - "~ ... overrides NN": a-number a-farther generic gave, renamed | refined here;
  *   - "?? word → NN_": an-own attribute without number, the-number it gets.
- * INPUT: sChainIn: a-main-name (Hmmdlago), an-English-name, or McshDir000000#idX.
+ * INPUT: sChainIn: a-Fmmn (Hmmdlago), an-English-name, or McshDir000000#idX.
  * OUTPUT: the-lines of the-report.
  */
 function fChainReport(aoFileIn, oResultIn, sChainIn, sNameDirIn, sUrlBaseIn) {
-  const { fFindChain, fFindNumSpace, oNodeByMain, oNodeByName } = oResultIn;
+  const { fFindChain, fFindNumSpace, oNodeByFmmn, oNodeByName } = oResultIn;
   const ooFile = {};
   for (const oFile of aoFileIn) ooFile[oFile.sNameShort] = oFile;
   const aLine = [];
@@ -877,7 +879,7 @@ function fChainReport(aoFileIn, oResultIn, sChainIn, sNameDirIn, sUrlBaseIn) {
   let aoNode;
   const aRef = sChainIn.match(/^(Mcsh[A-Za-z]*\d{6})(?:\.last\.html)?#(id\S+)$/);
   if (aRef) aoNode = ooFile[aRef[1]]?.oNodeById[aRef[2]] ? [ooFile[aRef[1]].oNodeById[aRef[2]]] : [];
-  else aoNode = oNodeByMain[sChainIn] ?? oNodeByName[sChainIn] ?? [];
+  else aoNode = oNodeByFmmn[sChainIn] ?? oNodeByName[sChainIn] ?? [];
   aoNode = aoNode.filter(oN => !oN.bTree && !oN.bAttr);
   if (aoNode.length === 0) return [`inheritance-chain: NO concept named "${sChainIn}"`];
   const fUrl = oN => sUrlBaseIn + moPath.relative(sNameDirIn, ooFile[oN.sNameShort].sPath).replace(/\\/g, '/') + '#' + oN.sId;
@@ -886,7 +888,7 @@ function fChainReport(aoFileIn, oResultIn, sChainIn, sNameDirIn, sUrlBaseIn) {
     const aT = oA.sTitle.replace(rNewNameTitle, "").match(rTitleAttr);
     return `${fFormalMvrwName01(aT[3].trim())}'${oA.sNum ? oA.sNum + '_' : ''}${fFormalMvrwName01(aT[2].trim())}`;
   };
-  const fName = oN => oN.sMain || oN.sTitle;
+  const fName = oN => oN.sFmmn || oN.sTitle;
 
   for (const oNode of aoNode) {
     // farthest first; the-concept last
@@ -1194,7 +1196,7 @@ function fApplyLastInh(aoFileIn, aoIssueIn) {
 
 /**
  * DOING: it checks that a-numbered attribute "02_valence of relation" has its title as name:
- *   - with a-main-name (a-target of !⇒):
+ *   - with a-Fmmn (a-target of !⇒):
  *       * McshEngl.relation'02_valence!⇒Rltnvalence,
  *       * McshEngl.Rltnvalence!=relation'02_valence,
  *       * McshEngl.relation'valence!⇒Rltnvalence,
@@ -1326,13 +1328,13 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
         sPara = sPara.split(`!=${oL.sBase},`).join(`!=${sNoNum},`).split(`!⇒${oL.sBase},`).join(`!⇒${sNoNum},`);
       }
       if (bHandOld) continue;
-      // the-main-name: the-most frequent target of !⇒
+      // the-Fmmn: the-most frequent target of !⇒
       const oCountTarget = new Map();
       for (const oL of fLines()) {
         const aT = oL.sBody.match(/!⇒([^!]+)/);
         if (aT) oCountTarget.set(aT[1].trim(), (oCountTarget.get(aT[1].trim()) ?? 0) + 1);
       }
-      const sMain = [...oCountTarget.entries()].sort((aA, aB) => aB[1] - aA[1])[0]?.[0] ?? '';
+      const sFmmn = [...oCountTarget.entries()].sort((aA, aB) => aB[1] - aA[1])[0]?.[0] ?? '';
       const aoL = fLines();
       const nFirst = sPara.indexOf(aoL[0]?.sRaw ?? '\u0000');
       // it inserts a-line before the-first English name, or after a-given line
@@ -1353,50 +1355,50 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
       const fFree = sBaseIn => !oCountName.has(sBaseIn);
       if (nFirst < 0) { aoHand.push({ oNode, sWhy: 'no McshEngl name' }); continue; }
 
-      if (sMain && sMain !== sTn) {
-        const oMain = fFind(sMain);
-        if (!oMain) { aoHand.push({ oNode, sWhy: `the-main-name ${sMain} is NOT in this name::` }); continue; }
-        if (/!⇒/.test(oMain.sBody) || (oMain.sBody.match(/!=/g) ?? []).length > 1) {
-          aoHand.push({ oNode, sWhy: `the-main-name line "${oMain.sBody}" is NOT simple` }); continue;
+      if (sFmmn && sFmmn !== sTn) {
+        const oFmmn = fFind(sFmmn);
+        if (!oFmmn) { aoHand.push({ oNode, sWhy: `the-Fmmn ${sFmmn} is NOT in this name::` }); continue; }
+        if (/!⇒/.test(oFmmn.sBody) || (oFmmn.sBody.match(/!=/g) ?? []).length > 1) {
+          aoHand.push({ oNode, sWhy: `the-Fmmn line "${oFmmn.sBody}" is NOT simple` }); continue;
         }
         // the-title-name points to the-main
         const oTn = fFind(sTn);
         if (!oTn) {
           if (!fFree(sTn)) { aoHand.push({ oNode, sWhy: `${sTn} is a-name of another concept` }); continue; }
-          fInsert(`${sTn}!⇒${sMain}`);
+          fInsert(`${sTn}!⇒${sFmmn}`);
         } else if (!/!⇒/.test(oTn.sBody) && !/!=/.test(oTn.sBody)) {
-          sPara = sPara.replace(oTn.sRaw, oTn.sRaw.replace(/,$/, `!⇒${sMain},`));
-          aChange.push(`${sTn} → !⇒${sMain}`);
-        } else if (!new RegExp(`!⇒${fEsc(sMain)}(!|$)`).test(oTn.sBody)) {
-          aoHand.push({ oNode, sWhy: `${sTn} is "${oTn.sBody}", NOT !⇒${sMain}` }); continue;
+          sPara = sPara.replace(oTn.sRaw, oTn.sRaw.replace(/,$/, `!⇒${sFmmn},`));
+          aChange.push(`${sTn} → !⇒${sFmmn}`);
+        } else if (!new RegExp(`!⇒${fEsc(sFmmn)}(!|$)`).test(oTn.sBody)) {
+          aoHand.push({ oNode, sWhy: `${sTn} is "${oTn.sBody}", NOT !⇒${sFmmn}` }); continue;
         }
         // the-main is described by the-title-name
-        const oMainNow = fFind(sMain);
-        const aDesc = oMainNow.sBody.match(/!=([^!]+)$/);
+        const oFmmnNow = fFind(sFmmn);
+        const aDesc = oFmmnNow.sBody.match(/!=([^!]+)$/);
         const sDescOld = aDesc ? aDesc[1].trim() : '';
         if (sDescOld !== sTn) {
           const sRawNew = aDesc
-            ? oMainNow.sRaw.replace(`!=${aDesc[1]},`, `!=${sTn},`)
-            : oMainNow.sRaw.replace(/,$/, `!=${sTn},`);
-          sPara = sPara.replace(oMainNow.sRaw, sRawNew);
-          aChange.push(`${sMain} !=${sTn}` + (sDescOld ? ` (was !=${sDescOld})` : ''));
+            ? oFmmnNow.sRaw.replace(`!=${aDesc[1]},`, `!=${sTn},`)
+            : oFmmnNow.sRaw.replace(/,$/, `!=${sTn},`);
+          sPara = sPara.replace(oFmmnNow.sRaw, sRawNew);
+          aChange.push(`${sFmmn} !=${sTn}` + (sDescOld ? ` (was !=${sDescOld})` : ''));
           // the-old description stays a-name
           // a-formal old description (X'y, X.y …) as a-name gets "_" for hyphen (MvrwName01_formal)
           const sDescName = /['.:;\/]/.test(sDescOld.replace(/\{[^}]*\}|\([^)]*\)/g, ''))
             ? fFormal(sDescOld) : sDescOld;
-          if (sDescName && !fFind(sDescName) && sDescName !== sTn) fInsert(`${sDescName}!⇒${sMain}`, sRawNew);
+          if (sDescName && !fFind(sDescName) && sDescName !== sTn) fInsert(`${sDescName}!⇒${sFmmn}`, sRawNew);
         }
         // the-plain attr-name
-        if (!fFind(sPlain) && fFree(sPlain)) fInsert(`${sPlain}!⇒${sMain}`, fFind(sTn).sRaw);
-        // MvrwMain11_line: "X'NN_y!⇒Main" first, "Main!=X'NN_y" second
+        if (!fFind(sPlain) && fFree(sPlain)) fInsert(`${sPlain}!⇒${sFmmn}`, fFind(sTn).sRaw);
+        // MvrwFmmn11_line: "X'NN_y!⇒Main" first, "Main!=X'NN_y" second
         const aoNow = fLines();
-        const oTnL = fFind(sTn), oMainL = fFind(sMain);
-        if (aoNow[0] !== undefined && (aoNow[0].sRaw !== oTnL.sRaw || aoNow[1]?.sRaw !== oMainL.sRaw)) {
-          for (const oL of [oTnL, oMainL]) sPara = sPara.replace(new RegExp(`\\n[ \\t]*${fEsc(oL.sRaw)}`), '');
+        const oTnL = fFind(sTn), oFmmnL = fFind(sFmmn);
+        if (aoNow[0] !== undefined && (aoNow[0].sRaw !== oTnL.sRaw || aoNow[1]?.sRaw !== oFmmnL.sRaw)) {
+          for (const oL of [oTnL, oFmmnL]) sPara = sPara.replace(new RegExp(`\\n[ \\t]*${fEsc(oL.sRaw)}`), '');
           const sFirstRaw = fLines()[0].sRaw, nAt = sPara.indexOf(sFirstRaw);
           const sIndent = (sPara.slice(0, nAt).match(/\n([ \t]*)$/) ?? ['', '    '])[1];
-          sPara = sPara.slice(0, nAt) + oTnL.sRaw + '\n' + sIndent + oMainL.sRaw + '\n' + sIndent + sPara.slice(nAt);
-          aChange.push(`${sTn}, ${sMain} moved first`);
+          sPara = sPara.slice(0, nAt) + oTnL.sRaw + '\n' + sIndent + oFmmnL.sRaw + '\n' + sIndent + sPara.slice(nAt);
+          aChange.push(`${sTn}, ${sFmmn} moved first`);
         }
       } else {
         if (!fFind(sTn)) {
@@ -1557,7 +1559,7 @@ function fMain() {
         for (const oGen of oNode.aoGeneric) { if (!ooSpec.has(oGen)) ooSpec.set(oGen, []); ooSpec.get(oGen).push(oNode); }
       }
       oSetSub = new Set();
-      const aoTodo = aSub.flatMap(sS => oResult.oNodeByMain[sS] ?? oResult.oNodeByName[sS] ?? []);
+      const aoTodo = aSub.flatMap(sS => oResult.oNodeByFmmn[sS] ?? oResult.oNodeByName[sS] ?? []);
       if (aoTodo.length === 0) throw new Error(`--sub: NO concept named ${aSub.join(',')}`);
       while (aoTodo.length) {
         const oN = aoTodo.pop();
@@ -1692,7 +1694,7 @@ function fMain() {
     'INH-WRONGNUM': 'its NN_ differs from the-generic-attribute (own numbering? by hand)',
     'INH-OWNNUM': 'an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain',
     'INH-OWNNONUM': 'an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)',
-    'INH-LAST': "a-concept with a-main-name and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)",
+    'INH-LAST': "a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)",
     'INH-ORDER': 'the-attributes of a-specific are not in the-NN order of its generic',
     'INH-EMPTY': 'an-inherited attribute that says nothing new (no info, no link): delete?',
     'INH-GENDUP': 'a-numbered generic gives the-same NN_ to two attributes: renumber',
@@ -1808,7 +1810,7 @@ function fMain() {
   fOut(`=== INH-LOCAL (${ooIssue['INH-LOCAL'].length}) — ${ooDesc['INH-LOCAL']}`);
   for (const oLocal of ooIssue['INH-LOCAL']) {
     const aWhere = oLocal.aoAttr.slice(0, 8).map(oA => `${oA.sNameShort}:${oA.nLine}`);
-    fOut(`  ${oLocal.sAttr} of ${oLocal.oGen.sMain || oLocal.oGen.sTitle}@${oLocal.oGen.sNameShort}` +
+    fOut(`  ${oLocal.sAttr} of ${oLocal.oGen.sFmmn || oLocal.oGen.sTitle}@${oLocal.oGen.sNameShort}` +
       `  ×${oLocal.aoAttr.length}  ${aWhere.join(' ')}${oLocal.aoAttr.length > 8 ? ' …' : ''}`);
   }
   fOut('');
@@ -1853,7 +1855,7 @@ function fFindInheritAttrRead(aPathIn) {
   const { aoPlan, aoHand } = fCheckTitleName(aoFile, () => true);
   const aoOut = [];
   // the-command that renumbers it, and its specifics with the-old number
-  const fFixNum = oI => ` (inheritMcsh --concept ${oI.oAttr.oWholeNode?.sMain || '?'} --fix-num --fix-name)`;
+  const fFixNum = oI => ` (inheritMcsh --concept ${oI.oAttr.oWholeNode?.sFmmn || '?'} --fix-num --fix-name)`;
   const fPush = (oAttr, sMessage) => aoOut.push({ sNameShort: oAttr.sNameShort, nLine: oAttr.nLine, sTitle: oAttr.sTitle, sMessage });
   for (const oI of ooIssue['INH-NONUM']) fPush(oI.oAttr,
     `inherited_attr: "${oI.oAttr.sTitle}" is an-inherited attribute of ${oI.sLabel}: number it ${oI.sNumNew}_`);

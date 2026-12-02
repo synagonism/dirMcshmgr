@@ -245,7 +245,7 @@ function fFindSectConcept(sText, sId) {
 /**
  * Informal and main name from a first name-line: `A!⇒B` → informal A, main B;
  * `A!=B` → main A, informal B; a plain name → nothing, the caller asks.
- * @returns {{ sInformal: string, sMain: string }}
+ * @returns {{ sInformal: string, sFmmn: string }}
  */
 function fParseNameFirst(sName) {
   const fPart = (sMark) => {
@@ -254,10 +254,10 @@ function fParseNameFirst(sName) {
   };
   const sHead = sName.split('!')[0].trim();
   const sTo = fPart('!⇒');
-  if (sTo) return { sInformal: sHead, sMain: sTo };
+  if (sTo) return { sInformal: sHead, sFmmn: sTo };
   const sEq = fPart('!=');
-  if (sEq) return { sInformal: sEq, sMain: sHead };
-  return { sInformal: '', sMain: '' };
+  if (sEq) return { sInformal: sEq, sFmmn: sHead };
+  return { sInformal: '', sFmmn: '' };
 }
 
 /**
@@ -298,7 +298,7 @@ function fBuildParaDsnNam(sTextIn, nOffLineIn, sDateIn) {
   return { nAt: nOffLineIn, sInsert, nCursor: sDsn.length };
 }
 
-// the-3 tree sections of a-concept X with main-name M (edit/insert/sect/tree-…); as the-worldview's
+// the-3 tree sections of a-concept X with Fmmn M (edit/insert/sect/tree-…); as the-worldview's
 const ooTreeKind = {
   gs: { sSect: 'gstr', sTitle: 'GENERIC-SPECIFIC-TREE', sName: 'generic_specific_tree', aoPara: [
     { sId: 'gntr', sLabel: 'generic-tree', sFirst: ':generic', aRest: ['* ...entity:generic,'] },
@@ -348,10 +348,10 @@ function fFindSectConceptAt(sTextIn, nOffIn) {
 }
 
 /**
- * OUTPUT: the-main-name of a-concept: the-most frequent "!⇒" target of its own name:: that is ALSO
- *   a-name-line of it; and the-set of its English names. { sMain ('' = none), oSetName }.
+ * OUTPUT: the-Fmmn of a-concept: the-most frequent "!⇒" target of its own name:: that is ALSO
+ *   a-name-line of it; and the-set of its English names. { sFmmn ('' = none), oSetName }.
  */
-function fFindMainName(sOwnIn) {
+function fFindFmmn(sOwnIn) {
   const aPara = sOwnIn.match(/<p\b[^>]*>name::[\s\S]*?<\/p>/);
   const oSetName = new Set();
   const oCountTarget = new Map();
@@ -361,7 +361,7 @@ function fFindMainName(sOwnIn) {
     if (aT) oCountTarget.set(aT[1].trim(), (oCountTarget.get(aT[1].trim()) || 0) + 1);
   }
   const aTarget = [...oCountTarget.entries()].sort((aA, aB) => aB[1] - aA[1]).map((aE) => aE[0]);
-  return { sMain: aTarget.find((sT) => oSetName.has(sT)) || '', oSetName };
+  return { sFmmn: aTarget.find((sT) => oSetName.has(sT)) || '', oSetName };
 }
 
 /**
@@ -382,12 +382,12 @@ function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn, sCodeIn = '') {
   const oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
   if (!oCnpt) return { sWhy: 'no concept section (with name::) here' };
   const sX = oCnpt.sId;
-  const { sMain, oSetName } = fFindMainName(oCnpt.sOwn);
-  if (!sMain) return { sWhy: `#${sX} has no main-name (x!⇒Main): add it first` };
+  const { sFmmn, oSetName } = fFindFmmn(oCnpt.sOwn);
+  if (!sFmmn) return { sWhy: `#${sX} has no formal-main-mind-name (x!⇒Fmmn): add it first` };
   // it exists: by its id, or by its heading (the-file concept's trees are top-level: idEntgstr of idOverview)
   let nExist = sTextIn.indexOf(`<section id="${sX}${oKind.sSect}"`);
   if (nExist < 0) {
-    const aH = new RegExp(`<h[1-6]\\b[^>]*>${oKind.sTitle} of ${sMain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\n`).exec(sTextIn);
+    const aH = new RegExp(`<h[1-6]\\b[^>]*>${oKind.sTitle} of ${sFmmn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\n`).exec(sTextIn);
     if (aH) nExist = sTextIn.lastIndexOf('<section', aH.index);
   }
   if (nExist >= 0) return { nAtExist: nExist };
@@ -432,13 +432,13 @@ function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn, sCodeIn = '') {
   const sS = sX + oKind.sSect;
   const aLine = [
     `  <section id="${sS}">`,
-    `  <h${nLevel} id="${sS}H${nLevel}">${oKind.sTitle} of ${sMain}`,
+    `  <h${nLevel} id="${sS}H${nLevel}">${oKind.sTitle} of ${sFmmn}`,
     `    </h${nLevel}>`,
     `  <p id="${sS}dsn">description::`,
     `    <br>× Mcsh-creation: {${sDateIn}}`,
     `    <a class="clsHide" href="#${sS}dsn"></a></p>`,
     `  <p id="${sS}nam">name::`,
-    `    <br>* McshEngl.${sMain}'${oKind.sName},`,
+    `    <br>* McshEngl.${sFmmn}'${oKind.sName},`,
     `    <a class="clsHide" href="#${sS}nam"></a></p>`
   ];
   // a-specific "Gen.spe" inside its whole Gen: the-whole is its generic (the-file concept for a-top-level one)
@@ -446,7 +446,7 @@ function fBuildTree(sTextIn, nOffIn, sKindIn, sDateIn, bAutoIn, sCodeIn = '') {
   const aGenFirst = sGenWhole ? [sGenWhole] : [];
   for (const oPara of oKind.aoPara) {
     aLine.push(`  <p id="${sX}${oPara.sId}">${oPara.sLabel}::`,
-      `    <br>* McshEngl.${sMain}${oPara.sFirst},`,
+      `    <br>* McshEngl.${sFmmn}${oPara.sFirst},`,
       '    <br>===',
       ...(oPara.sId === 'gntr' ? aGenFirst : []).map((sR) => `    <br>${sR}`),
       ...oPara.aRest.map((sR) => `    <br>${sR}`),
@@ -474,8 +474,8 @@ function fFindWholeGenLine(sTextIn, oCnptIn, sCodeIn) {
   let oWhole = fFindSectConceptAt(sTextIn, oCnptIn.nOpen);
   const nOv = sTextIn.indexOf('<section id="idOverview"');
   if (!oWhole && nOv >= 0 && oCnptIn.sId !== 'idOverview') oWhole = fFindSectConceptAt(sTextIn, sTextIn.indexOf('>', nOv) + 1);
-  const oNameWhole = oWhole ? fFindMainName(oWhole.sOwn) : null;
-  if (!oNameWhole || (oNameWhole.sMain !== aGenSpe[1] && !oNameWhole.oSetName.has(aGenSpe[1]))) return '';
+  const oNameWhole = oWhole ? fFindFmmn(oWhole.sOwn) : null;
+  if (!oNameWhole || (oNameWhole.sFmmn !== aGenSpe[1] && !oNameWhole.oSetName.has(aGenSpe[1]))) return '';
   const { sDescr } = fFindNameOfConcept(sTextIn, oWhole.sId);
   return sDescr ? `* ${sDescr}!@${sCodeIn}.last.html#${oWhole.sId},` : '';
 }
@@ -484,7 +484,7 @@ function fFindWholeGenLine(sTextIn, oCnptIn, sCodeIn) {
  * DOING: edit/insert/para/generic (Ctrl+Alt+P P G): a-generic-tree:: para of the-concept at nOffIn, AFTER the-para
  *   that holds nOffIn:
  *     <p id="Xgntr">generic-tree:: <br>* McshEngl.Fmmn:generic, <br>=== [the-whole of a-"Gen.spe"] <br>* ...entity:generic,
- *   X the-concept id, Fmmn its main-name.
+ *   X the-concept id, Fmmn its Fmmn.
  * OUTPUT: { nAt, sInsert, nCursor (in sInsert: the-end of its "<br>===" line) } | { nAtExist } | { sWhy }.
  */
 function fBuildParaGeneric(sTextIn, nOffIn, sCodeIn) {
@@ -501,15 +501,15 @@ function fBuildParaGeneric(sTextIn, nOffIn, sCodeIn) {
   if (nP < 0 || nParaEnd < nOffIn || sTextIn.slice(nP, nOffIn).includes('<section')) return { sWhy: 'the cursor is not in a para' };
   const oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
   if (!oCnpt) return { sWhy: 'no concept section (with name::) here' };
-  const { sMain } = fFindMainName(oCnpt.sOwn);
-  if (!sMain) return { sWhy: `#${oCnpt.sId} has no main-name (x!⇒Fmmn): add it first` };
+  const { sFmmn } = fFindFmmn(oCnpt.sOwn);
+  if (!sFmmn) return { sWhy: `#${oCnpt.sId} has no formal-main-mind-name (x!⇒Fmmn): add it first` };
   const sId = oCnpt.sId + 'gntr';
   const nExist = sTextIn.indexOf(`<p id="${sId}"`);
   if (nExist >= 0) return { nAtExist: nExist };
   const sWhole = fFindWholeGenLine(sTextIn, oCnpt, sCodeIn);
   const aLine = [
     `  <p id="${sId}">generic-tree::`,
-    `    <br>* McshEngl.${sMain}:generic,`,
+    `    <br>* McshEngl.${sFmmn}:generic,`,
     '    <br>===',
     ...(sWhole ? [`    <br>${sWhole}`] : []),
     '    <br>* ...entity:generic,',
@@ -567,7 +567,7 @@ function fFindParaConceptAt(sTextIn, nOffIn) {
 }
 
 /**
- * OUTPUT: the-name of the-concept sIdIn of sTextIn, to name it as a-generic: its main-name, else its
+ * OUTPUT: the-name of the-concept sIdIn of sTextIn, to name it as a-generic: its Fmmn, else its
  *   first English name; { sName, sWhy } (sWhy '' when found).
  */
 function fFindNameOfConcept(sTextIn, sIdIn) {
@@ -586,17 +586,17 @@ function fFindNameOfConcept(sTextIn, sIdIn) {
   }
   const aFirst = sOwn.match(/<br>\*\s*McshEngl\.([^\n,]+),/);
   if (!aFirst) return { sName: '', sWhy: `#${sIdIn} has no English name` };
-  const { sMain } = fFindMainName(/<p\b[^>]*>name::/.test(sOwn) ? sOwn : '<p>name::' + sOwn + '</p>');
-  const sName = sMain || aFirst[1].split('!')[0].split('~')[0].trim();
-  // the-descriptive-main-name: the-first "Main!=Descr" LONGER than the-main-name (entity!=Entt is an-abbreviation:
-  //   the-main-name "entity" is descriptive itself); no "Main!=": the-first "Descr!⇒Main" longer, not a-file path;
+  const { sFmmn } = fFindFmmn(/<p\b[^>]*>name::/.test(sOwn) ? sOwn : '<p>name::' + sOwn + '</p>');
+  const sName = sFmmn || aFirst[1].split('!')[0].split('~')[0].trim();
+  // the-descriptive-main-name: the-first "Fmmn!=Descr" LONGER than the-Fmmn (entity!=Entt is an-abbreviation:
+  //   the-Fmmn "entity" is descriptive itself); no "Fmmn!=": the-first "Descr!⇒Fmmn" longer, not a-file path;
   //   none: the-name
   let sDescr = '';
-  if (sMain) {
-    const sMainEsc = sMain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const aEq = [...sOwn.matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.${sMainEsc}!=([^\\n,!{]+)`, 'g'))].map((aM) => aM[1].trim());
-    const aTo = [...sOwn.matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.([^\\n,!]+)!⇒${sMainEsc}\\s*[,{]`, 'g'))].map((aM) => aM[1].trim());
-    const fLonger = (sD) => sD.length > sMain.length && !/\.last\.html|\/\/dir|^dir/.test(sD);
+  if (sFmmn) {
+    const sFmmnEsc = sFmmn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const aEq = [...sOwn.matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.${sFmmnEsc}!=([^\\n,!{]+)`, 'g'))].map((aM) => aM[1].trim());
+    const aTo = [...sOwn.matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.([^\\n,!]+)!⇒${sFmmnEsc}\\s*[,{]`, 'g'))].map((aM) => aM[1].trim());
+    const fLonger = (sD) => sD.length > sFmmn.length && !/\.last\.html|\/\/dir|^dir/.test(sD);
     sDescr = (aEq.length ? aEq : aTo).find(fLonger) || '';
   }
   return { sName, sDescr: sDescr || sName, sWhy: '' };
@@ -620,7 +620,7 @@ const ooGenSpeKind = {
  *   - a-para-concept: after its "<br>× Mcsh-creation:" line and the "<br>× " lines that follow it (else its
  *     title line): "<br>× generic: DESCR" | "<br>× specific: DESCR" (descriptive-main-name, plain text);
  *   - a-sect-concept: "<br>* DESCR!@CODE#ID," in its generic-tree:: (after its "<br>===") | specific-tree::
- *     (at its end); none: with a-main-name, a-new GENERIC-SPECIFIC-TREE section (fBuildTree, its automatic
+ *     (at its end); none: with a-Fmmn, a-new GENERIC-SPECIFIC-TREE section (fBuildTree, its automatic
  *     place) with it; without, a-new generic-tree:: | specific-tree:: para after its name:: (| generic-tree::) para.
  * INPUT: oGenIn: { sName, sDescr (descriptive-main-name), sCode (McshTchInf000009), sId, sHref (relative, with #id) };
  *   sKindIn: 'gen' | 'spe' | 'whl' | 'prt' | 'prn' | 'chd' (ooGenSpeKind).
@@ -666,7 +666,7 @@ function fBuildGenSpe(sTextIn, nOffIn, oGenIn, sDateIn, sKindIn) {
 
   const oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
   if (!oCnpt) {
-    // the-file concept: its trees are top-level sections "X-TREE of Main" (Main of idOverview's name::);
+    // the-file concept: its trees are top-level sections "X-TREE of Fmmn" (Fmmn of idOverview's name::);
     //   the-cursor in such a-tree section, or in idOverview
     const sSect = fFindSectIdAt(sTextIn, nOffIn);
     const nSect = sSect ? sTextIn.indexOf(`<section id="${sSect}"`) : -1;
@@ -675,11 +675,11 @@ function fBuildGenSpe(sTextIn, nOffIn, oGenIn, sDateIn, sKindIn) {
     if (nTreeSect < 0) {
       const nOv = sTextIn.indexOf('<section id="idOverview"');
       const nOvSub = nOv < 0 ? -1 : sTextIn.indexOf('<section', nOv + 8);
-      const sMainOv = nOv < 0 ? '' : fFindMainName(sTextIn.slice(nOv, nOvSub < 0 ? undefined : nOvSub)).sMain;
+      const sFmmnOv = nOv < 0 ? '' : fFindFmmn(sTextIn.slice(nOv, nOvSub < 0 ? undefined : nOvSub)).sFmmn;
       const bFileCnpt = !sSect || sSect === 'idOverview' ||
         (nSect >= 0 && /^<section[^>]*>\s*<h[1-6]\b[^>]*>[A-Z-]+-TREE of /.test(sTextIn.slice(nSect, nSect + 300)));
-      const aH = sMainOv && bFileCnpt &&
-        new RegExp(`<h[1-6]\\b[^>]*>${sTitleTree} of ${fEsc(sMainOv)}\\s*\\n`).exec(sTextIn);
+      const aH = sFmmnOv && bFileCnpt &&
+        new RegExp(`<h[1-6]\\b[^>]*>${sTitleTree} of ${fEsc(sFmmnOv)}\\s*\\n`).exec(sTextIn);
       if (aH) nTreeSect = sTextIn.lastIndexOf('<section', aH.index);
     }
     if (nTreeSect < 0) return { sWhy: 'no concept here (a section with name::, or a para-concept)' };
@@ -688,7 +688,7 @@ function fBuildGenSpe(sTextIn, nOffIn, oGenIn, sDateIn, sKindIn) {
     return fIntoPara(nTreeSect + aG.index, 'idOverview');
   }
   const sX = oCnpt.sId;
-  const { sMain } = fFindMainName(oCnpt.sOwn);
+  const { sFmmn } = fFindFmmn(oCnpt.sOwn);
   // its X-tree:: para: XNNtr; else one in its own text; else in its tree section (by heading)
   const fFindTreePara = (sTreeIn, sLabelIn) => {
     let nAt = sTextIn.indexOf(`<p id="${sX}${sTreeIn}">`);
@@ -696,8 +696,8 @@ function fBuildGenSpe(sTextIn, nOffIn, oGenIn, sDateIn, sKindIn) {
       const aOwn = new RegExp(`<p\\b[^>]*>${sLabelIn}::`).exec(oCnpt.sOwn);
       if (aOwn) nAt = oCnpt.nOpen + aOwn.index;
     }
-    if (nAt < 0 && sMain) {
-      const aH = new RegExp(`<h[1-6]\\b[^>]*>${sTitleTree} of ${fEsc(sMain)}\\s*\\n`).exec(sTextIn);
+    if (nAt < 0 && sFmmn) {
+      const aH = new RegExp(`<h[1-6]\\b[^>]*>${sTitleTree} of ${fEsc(sFmmn)}\\s*\\n`).exec(sTextIn);
       if (aH) {
         const nGs = sTextIn.lastIndexOf('<section', aH.index);
         const aG = new RegExp(`<p\\b[^>]*>${sLabelIn}::`).exec(sTextIn.slice(nGs, fFindSectClose(sTextIn, nGs)));
@@ -708,7 +708,7 @@ function fBuildGenSpe(sTextIn, nOffIn, oGenIn, sDateIn, sKindIn) {
   };
   const nTree = fFindTreePara(sTree, sWord + '-tree');
   if (nTree >= 0) return fIntoPara(nTree, sX);
-  if (sMain) {
+  if (sFmmn) {
     const oTree = fBuildTree(sTextIn, nOffIn, oKind.sKindTree, sDateIn, true);
     if (oTree.sWhy) return oTree;
     if (oTree.nAtExist != null) return { sWhy: `#${sX}: its ${sTitleTree} has no ${sWord}-tree:: para` };
@@ -717,7 +717,7 @@ function fBuildGenSpe(sTextIn, nOffIn, oGenIn, sDateIn, sKindIn) {
     const sInsert = oTree.sInsert.slice(0, nEq) + '\n' + sLine + oTree.sInsert.slice(nEq);
     return { nAt: oTree.nAt, sInsert, nCursor: nEq + 1 + sLine.length, sHow: `#${sX}: new ${sTitleTree}` };
   }
-  // no main-name: a-new X-tree:: para after its name:: para (a-specific-tree:: after its generic-tree:: too)
+  // no Fmmn: a-new X-tree:: para after its name:: para (a-specific-tree:: after its generic-tree:: too)
   const aNam = /<p\b[^>]*>name::[\s\S]*?<\/p>[^\n]*\n?/.exec(oCnpt.sOwn);
   let nAt = oCnpt.nOpen + aNam.index + aNam[0].length;
   for (const [sTreeAfter, sLabelAfter] of oKind.aAfter) {
@@ -764,9 +764,9 @@ function fFindConceptScope(sTextIn, oCnptIn) {
 }
 
 /** OUTPUT: the-id prefix of the-file concept: of its GENERIC-SPECIFIC-TREE, else the-most common of its specifics, or ''. */
-function fFindFileBase(sTextIn, sMainIn, aoChildIn) {
+function fFindFileBase(sTextIn, sFmmnIn, aoChildIn) {
   const fEsc = (sIn) => sIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const aGs = new RegExp(`<section id="(\\w+)gstr">\\s*<h1\\b[^>]*>GENERIC-SPECIFIC-TREE of ${fEsc(sMainIn)}\\s*\\n`).exec(sTextIn);
+  const aGs = new RegExp(`<section id="(\\w+)gstr">\\s*<h1\\b[^>]*>GENERIC-SPECIFIC-TREE of ${fEsc(sFmmnIn)}\\s*\\n`).exec(sTextIn);
   if (aGs) return aGs[1];
   const oCount = new Map();
   for (const oC of aoChildIn) {
@@ -777,11 +777,11 @@ function fFindFileBase(sTextIn, sMainIn, aoChildIn) {
 }
 
 /**
- * DOING: edit/insert/sect/doing (Ctrl+Alt+P T D): the-section "DOING of Main" of the-concept at nOffIn
- *   (a-MISC-ATTRIBUTE section or an-attribute without main-name: its enclosing concept), as:
- *     <section id="Xdong"> <hN>DOING of Main</hN> description:: (the-date) name:: Main'doing </section>
+ * DOING: edit/insert/sect/doing (Ctrl+Alt+P T D): the-section "DOING of Fmmn" of the-concept at nOffIn
+ *   (a-MISC-ATTRIBUTE section or an-attribute without Fmmn: its enclosing concept), as:
+ *     <section id="Xdong"> <hN>DOING of Fmmn</hN> description:: (the-date) name:: Fmmn'doing </section>
  *   its place: after its info-resource, else before its evoluting, else before its first tree
- *   (PARENT-CHILD | WHOLE-PART | GENERIC-SPECIFIC), else before its first specific "Main.x", else at its end.
+ *   (PARENT-CHILD | WHOLE-PART | GENERIC-SPECIFIC), else before its first specific "Fmmn.x", else at its end.
  *   Its id: the-stem of its info-resource | evoluting (idSysirsc → idSysdong), else the-concept id + dong.
  * OUTPUT: { nAt, sInsert, nCursor (in sInsert: the-end of its Mcsh-creation line), sId } | { nAtExist } | { sWhy }.
  */
@@ -792,43 +792,43 @@ function fBuildDoing(sTextIn, nOffIn, sDateIn) {
   let oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
   const sIdFirst = oCnpt ? oCnpt.sId : '';
   while (oCnpt && (/^MISC-ATTRIBUTE of /.test((oCnpt.sOwn.match(/<h[1-6]\b[^>]*>([^\n]*)/) || [])[1] || '') ||
-    !fFindMainName(oCnpt.sOwn).sMain)) {
+    !fFindFmmn(oCnpt.sOwn).sFmmn)) {
     oCnpt = fFindSectConceptAt(sTextIn, oCnpt.nOpen);
   }
   // a-top-level section (info-resource of the-file concept): the-file concept idOverview
   const nOverview = sTextIn.indexOf('<section id="idOverview"');
   if (!oCnpt && nOverview >= 0) {
     oCnpt = fFindSectConceptAt(sTextIn, sTextIn.indexOf('>', nOverview) + 1);
-    if (oCnpt && !fFindMainName(oCnpt.sOwn).sMain) oCnpt = null;
+    if (oCnpt && !fFindFmmn(oCnpt.sOwn).sFmmn) oCnpt = null;
   }
-  if (!oCnpt) return { sWhy: sIdFirst ? `#${sIdFirst} and its enclosing concepts have no main-name (x!⇒Main): add it first` : 'no concept section (with name::) here' };
-  const { sMain } = fFindMainName(oCnpt.sOwn);
+  if (!oCnpt) return { sWhy: sIdFirst ? `#${sIdFirst} and its enclosing concepts have no formal-main-mind-name (x!⇒Fmmn): add it first` : 'no concept section (with name::) here' };
+  const { sFmmn } = fFindFmmn(oCnpt.sOwn);
   const { bFile, aoChild, nLevelSub, nEndScope } = fFindConceptScope(sTextIn, oCnpt);
-  const fTitle = (sKindIn) => aoChild.find((oC) => oC.sTitle === `${sKindIn} of ${sMain}`);
+  const fTitle = (sKindIn) => aoChild.find((oC) => oC.sTitle === `${sKindIn} of ${sFmmn}`);
   const oDong = fTitle('DOING');
   if (oDong) return { nAtExist: oDong.nStart };
   const oIrsc = fTitle('info-resource'), oEvog = fTitle('evoluting');
   // the-id: the-stem of its info-resource | evoluting, else of the-concept (the-file concept: its prefix)
   let sStem = oIrsc && /irsc$/.test(oIrsc.sId) ? oIrsc.sId.slice(0, -4)
     : oEvog && /evog$/.test(oEvog.sId) ? oEvog.sId.slice(0, -4)
-    : bFile ? fFindFileBase(sTextIn, sMain, aoChild) : oCnpt.sId;
+    : bFile ? fFindFileBase(sTextIn, sFmmn, aoChild) : oCnpt.sId;
   if (!sStem) return { sWhy: 'the file concept: no id prefix found (no info-resource, evoluting, GENERIC-SPECIFIC-TREE, specifics): write it by hand' };
   let sId = sStem + 'dong';
   while (new RegExp(`\\bid="${fEsc(sId)}(H\\d|dsn|nam)?"`).test(sTextIn)) sId += 'D';
   // the-place
   const oTree = aoChild.find((oC) => /^(PARENT-CHILD|WHOLE-PART|GENERIC-SPECIFIC)-TREE of /.test(oC.sTitle));
-  const oSpec = aoChild.find((oC) => oC.sTitle.startsWith(sMain + '.'));
+  const oSpec = aoChild.find((oC) => oC.sTitle.startsWith(sFmmn + '.'));
   const nAt = oIrsc ? oIrsc.nEnd : (oEvog || oTree || oSpec || { nStart: nEndScope }).nStart;
   const nL = oIrsc ? oIrsc.nLevel || nLevelSub : nLevelSub;
   const aLine = [
     `  <section id="${sId}">`,
-    `  <h${nL} id="${sId}H${nL}">DOING of ${sMain}`,
+    `  <h${nL} id="${sId}H${nL}">DOING of ${sFmmn}`,
     `    </h${nL}>`,
     `  <p id="${sId}dsn">description::`,
     `    <br>× Mcsh-creation: {${sDateIn}}`,
     `    <a class="clsHide" href="#${sId}dsn"></a></p>`,
     `  <p id="${sId}nam">name::`,
-    `    <br>* McshEngl.${sMain}'doing,`,
+    `    <br>* McshEngl.${sFmmn}'doing,`,
     `    <a class="clsHide" href="#${sId}nam"></a></p>`,
     '  </section>'];
   // a-blank line between sections
@@ -843,12 +843,12 @@ function fBuildDoing(sTextIn, nOffIn, sDateIn) {
 /**
  * DOING: edit/insert/concept/attribute (Ctrl+Alt+P C A): a-new attribute section of the-concept at nOffIn
  *   (a-MISC-ATTRIBUTE section counts as its concept; the-file concept idOverview: its top-level sections):
- *   - 'num' own-numbered "NN_word of Main": NN = the-biggest of its Main'NN_last_inherited, Main'NN_last_own
- *     (old Main'NN_last), own numbers + 1, after its last numbered attribute (none: before its first sub-section),
- *     its Main'NN_last_own written (after its last English name before "====== lago…"; an-old NN_last replaced);
- *   - 'misc' unnumbered "word of Main": at the-end of its MISC-ATTRIBUTE section (none: created where a-numbered
+ *   - 'num' own-numbered "NN_word of Fmmn": NN = the-biggest of its Fmmn'NN_last_inherited, Fmmn'NN_last_own
+ *     (old Fmmn'NN_last), own numbers + 1, after its last numbered attribute (none: before its first sub-section),
+ *     its Fmmn'NN_last_own written (after its last English name before "====== lago…"; an-old NN_last replaced);
+ *   - 'misc' unnumbered "word of Fmmn": at the-end of its MISC-ATTRIBUTE section (none: created where a-numbered
  *     would go);
- *   - 'spe' specific "Main.word": at the-end of the-concept, written in its specific-tree:: too.
+ *   - 'spe' specific "Fmmn.word": at the-end of the-concept, written in its specific-tree:: too.
  *   Ids: an-attribute Xatt + the-next number of the-file (X the-concept id, idOverview: the-file's prefix);
  *   a-specific B + the-next number of the-file (B the-concept id without its digits: idMdl034 → idMdl035).
  * INPUT: sKindIn: 'num' | 'misc' | 'spe'; sWordIn: the-name ("mapping relation"); sCodeIn: McshCor000012.
@@ -864,22 +864,29 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
   const sFormal = sWord.replace(/[\s-]+/g, '_');
   const sHyph = sWord.replace(/[\s_]+/g, '-');
 
-  // the-concept: a-MISC-ATTRIBUTE section, an-attribute without main-name ("04_part of modelSyst"), is NOT:
+  // the-concept: a-MISC-ATTRIBUTE section, an-attribute without Fmmn ("04_part of modelSyst"), is NOT:
   //   its enclosing one is
   let oCnpt = fFindSectConceptAt(sTextIn, nOffIn);
   const sIdFirst = oCnpt ? oCnpt.sId : '';
   while (oCnpt && (/^MISC-ATTRIBUTE of /.test((oCnpt.sOwn.match(/<h[1-6]\b[^>]*>([^\n]*)/) || [])[1] || '') ||
-    !fFindMainName(oCnpt.sOwn).sMain)) {
+    !fFindFmmn(oCnpt.sOwn).sFmmn)) {
     oCnpt = fFindSectConceptAt(sTextIn, oCnpt.nOpen);
   }
-  if (!oCnpt) return { sWhy: sIdFirst ? `#${sIdFirst} and its enclosing concepts have no main-name (x!⇒Main): add it first` : 'no concept section (with name::) here' };
-  const { sMain } = fFindMainName(oCnpt.sOwn);
+  // NO concept at nOffIn (a-blank line between top-level attributes, a-top-level section without name::):
+  //   the-file concept idOverview. A-concept whose chain has no Fmmn: a-message, NO fallback.
+  const nOverview = sTextIn.indexOf('<section id="idOverview"');
+  if (!oCnpt && !sIdFirst && nOverview >= 0) {
+    oCnpt = fFindSectConceptAt(sTextIn, sTextIn.indexOf('>', nOverview) + 1);
+    if (oCnpt && !fFindFmmn(oCnpt.sOwn).sFmmn) oCnpt = null;
+  }
+  if (!oCnpt) return { sWhy: sIdFirst ? `#${sIdFirst} and its enclosing concepts have no formal-main-mind-name (x!⇒Fmmn): add it first` : 'no concept section (with name::) here' };
+  const { sFmmn } = fFindFmmn(oCnpt.sOwn);
   const { bFile, aoChild, nLevelSub, nEndScope } = fFindConceptScope(sTextIn, oCnpt);
   const aoNum = aoChild.filter((oC) => /^\d{2,}_\S.* of /.test(oC.sTitle));
   const oMisc = aoChild.find((oC) => /^MISC-ATTRIBUTE of /.test(oC.sTitle));
 
   // the-id prefix of the-concept: X; the-file concept: the-prefix of its GENERIC-SPECIFIC-TREE | its specifics
-  const sBase = bFile ? fFindFileBase(sTextIn, sMain, aoChild) : oCnpt.sId;
+  const sBase = bFile ? fFindFileBase(sTextIn, sFmmn, aoChild) : oCnpt.sId;
   if (!sBase) return { sWhy: 'the file concept: no id prefix found (no GENERIC-SPECIFIC-TREE, no specifics): write it by hand' };
   // the-next 3-digit number of the-file after sPrefixIn: "idMdl" → idMdl035 (NOT after idMdl021008, a-specific of idMdl021)
   const fNextId = (sPrefixIn) => {
@@ -915,11 +922,11 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
   if (sKindIn === 'num') {
     const aNam = /<p\b[^>]*>name::[\s\S]*?<\/p>/.exec(oCnpt.sOwn);
     const nNam = oCnpt.nOpen + aNam.index;
-    // Main'NN_last_inherited (its chain), Main'NN_last_own (its own), the-old Main'NN_last: NN = the-biggest + 1
-    const aoLast = [...aNam[0].matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sMain)}'(\\d+)_last(_inherited|_own)?[,!][^\\r\\n]*`, 'g'))];
+    // Fmmn'NN_last_inherited (its chain), Fmmn'NN_last_own (its own), the-old Fmmn'NN_last: NN = the-biggest + 1
+    const aoLast = [...aNam[0].matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sFmmn)}'(\\d+)_last(_inherited|_own)?[,!][^\\r\\n]*`, 'g'))];
     const nNum = Math.max(0, ...aoLast.map((aL) => Number(aL[1])), ...aoNum.map((oC) => Number(oC.sTitle.match(/^\d+/)[0]))) + 1;
     const sNum = String(nNum).padStart(2, '0');
-    if (aoNum.some((oC) => new RegExp(`^\\d+_${fEsc(sFormal)}(?: \\([A-Za-z_]+\\))* of `).test(oC.sTitle))) return { sWhy: `${sMain} has a numbered "${sFormal}" already` };
+    if (aoNum.some((oC) => new RegExp(`^\\d+_${fEsc(sFormal)}(?: \\([A-Za-z_]+\\))* of `).test(oC.sTitle))) return { sWhy: `${sFmmn} has a numbered "${sFormal}" already` };
     // the-TOC marker "(LAST_OWN)" goes from the-old last own to the-new one (as inheritMcsh --fix-lastinh)
     for (const oC of aoNum) {
       if (!/ \(LAST_OWN\)/.test(oC.sTitle)) continue;
@@ -928,8 +935,8 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
       if (nH >= 0 && nM >= 0 && nM < oC.nEnd) aoEdit.push({ nStart: nM, nEnd: nM + ' (LAST_OWN)'.length, sText: '' });
     }
     sIdNew = fNextId(sBase + 'att').sId;
-    const sLastOwn = `<br>* McshEngl.${sMain}'${sNum}_last_own,`;
-    // a-Main'NN_last_own is replaced where it is; the-old Main'NN_last (and other _own) go
+    const sLastOwn = `<br>* McshEngl.${sFmmn}'${sNum}_last_own,`;
+    // a-Fmmn'NN_last_own is replaced where it is; the-old Fmmn'NN_last (and other _own) go
     const aoOld = aoLast.filter((aL) => aL[2] !== '_inherited');
     const aReplace = aoOld.find((aL) => aL[2] === '_own');
     for (const aL of aoOld) {
@@ -948,37 +955,37 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
       aoEdit.push({ nStart: nS, nEnd: nS, sText: `${sEol}${aE ? aE[1] : '    '}${sLastOwn}` });
     }
     const sNumAtt = sIdNew.slice((sBase + 'att').length);
-    const aLine = fSection(sIdNew, nLevelSub, `${sNum}_${sFormal} (LAST_OWN) of ${sMain}`,
-      [`${sMain}'${sNum}_${sFormal}`, `${sMain}'${sFormal}`, `${sMain}'att${sNumAtt}_${sFormal}`], true);
+    const aLine = fSection(sIdNew, nLevelSub, `${sNum}_${sFormal} (LAST_OWN) of ${sFmmn}`,
+      [`${sFmmn}'${sNum}_${sFormal}`, `${sFmmn}'${sFormal}`, `${sFmmn}'att${sNumAtt}_${sFormal}`], true);
     aoEdit.push({ nStart: nAtNum, nEnd: nAtNum, sText: fPlace(nAtNum, aLine.concat('  </section>').join('\n') + '\n') });
-    sHow = `#${sIdNew}: ${sNum}_${sFormal} of ${sMain} (${sMain}'${sNum}_last_own)`;
+    sHow = `#${sIdNew}: ${sNum}_${sFormal} of ${sFmmn} (${sFmmn}'${sNum}_last_own)`;
   } else if (sKindIn === 'misc') {
     sIdNew = fNextId(sBase + 'att').sId;
     const sNumAtt = sIdNew.slice((sBase + 'att').length);
-    const aName = [`${sMain}'${sFormal}`, `${sHyph}--of-${sMain}`, `${sMain}'att${sNumAtt}_${sFormal}`];
+    const aName = [`${sFmmn}'${sFormal}`, `${sHyph}--of-${sFmmn}`, `${sFmmn}'att${sNumAtt}_${sFormal}`];
     if (oMisc) {
       const sMiscText = sTextIn.slice(oMisc.nStart, oMisc.nEnd);
-      if (new RegExp(`<h[1-6]\\b[^>]*>${fEsc(sHyph)} of ${fEsc(sMain)}\\s*\\n`).test(sMiscText)) return { sWhy: `${sMain} has "${sHyph}" in its MISC-ATTRIBUTE already` };
-      const aLine = fSection(sIdNew, Math.min(oMisc.nLevel + 1, 6), `${sHyph} of ${sMain}`, aName, true);
+      if (new RegExp(`<h[1-6]\\b[^>]*>${fEsc(sHyph)} of ${fEsc(sFmmn)}\\s*\\n`).test(sMiscText)) return { sWhy: `${sFmmn} has "${sHyph}" in its MISC-ATTRIBUTE already` };
+      const aLine = fSection(sIdNew, Math.min(oMisc.nLevel + 1, 6), `${sHyph} of ${sFmmn}`, aName, true);
       aoEdit.push({ nStart: oMisc.nCloseAt, nEnd: oMisc.nCloseAt, sText: fPlace(oMisc.nCloseAt, aLine.concat('  </section>').join('\n') + '\n') });
-      sHow = `#${sIdNew}: ${sHyph} of ${sMain} (in #${oMisc.sId})`;
+      sHow = `#${sIdNew}: ${sHyph} of ${sFmmn} (in #${oMisc.sId})`;
     } else {
       const sIdMisc = sBase + 'misc';
-      if (sTextIn.includes(`id="${sIdMisc}"`)) return { sWhy: `#${sIdMisc} exists, but not as the MISC-ATTRIBUTE of ${sMain}` };
-      const aMisc = fSection(sIdMisc, nLevelSub, `MISC-ATTRIBUTE of ${sMain}`, [`${sMain}'misc_attribute`], false);
-      const aLine = fSection(sIdNew, Math.min(nLevelSub + 1, 6), `${sHyph} of ${sMain}`, aName, true);
+      if (sTextIn.includes(`id="${sIdMisc}"`)) return { sWhy: `#${sIdMisc} exists, but not as the MISC-ATTRIBUTE of ${sFmmn}` };
+      const aMisc = fSection(sIdMisc, nLevelSub, `MISC-ATTRIBUTE of ${sFmmn}`, [`${sFmmn}'misc_attribute`], false);
+      const aLine = fSection(sIdNew, Math.min(nLevelSub + 1, 6), `${sHyph} of ${sFmmn}`, aName, true);
       const sBody = aMisc.join('\n') + '\n\n' + aLine.concat('  </section>', '  </section>').join('\n') + '\n';
       aoEdit.push({ nStart: nAtNum, nEnd: nAtNum, sText: fPlace(nAtNum, sBody) });
-      sHow = `#${sIdNew}: ${sHyph} of ${sMain} (new #${sIdMisc})`;
+      sHow = `#${sIdNew}: ${sHyph} of ${sFmmn} (new #${sIdMisc})`;
     }
   } else if (sKindIn === 'spe') {
     const sBaseSpe = bFile ? sBase : sBase.replace(/\d+$/, '');
     const { sId, sNum } = fNextId(sBaseSpe);
     sIdNew = sId;
-    const sSpe = `${sMain}.${sFormal}`;
-    if (aoChild.some((oC) => oC.sTitle === sSpe)) return { sWhy: `${sMain} has the specific ${sSpe} already` };
-    // NO main-name (!⇒): the-user writes its Fmmn
-    const aLine = fSection(sIdNew, nLevelSub, sSpe, [sSpe, `${sMain}.${sNum}_${sFormal}`], true);
+    const sSpe = `${sFmmn}.${sFormal}`;
+    if (aoChild.some((oC) => oC.sTitle === sSpe)) return { sWhy: `${sFmmn} has the specific ${sSpe} already` };
+    // NO Fmmn (!⇒): the-user writes its Fmmn
+    const aLine = fSection(sIdNew, nLevelSub, sSpe, [sSpe, `${sFmmn}.${sNum}_${sFormal}`], true);
     // its specific-tree:: (or a-new GENERIC-SPECIFIC-TREE): BEFORE the-specific when at the-same place
     const oSptr = fBuildGenSpe(sTextIn, sTextIn.indexOf('>', oCnpt.nOpen) + 1, { sName: sSpe, sDescr: sSpe, sCode: sCodeIn, sId: sIdNew, sHref: '#' + sIdNew }, sDateIn, 'spe');
     const sSpeBody = fPlace(nEndScope, aLine.concat('  </section>').join('\n') + '\n');

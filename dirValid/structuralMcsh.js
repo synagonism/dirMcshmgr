@@ -41,29 +41,29 @@
  *  MvrwId12_suffix_sptr "specific-tree::" id does-not-end in "sptr" (or sptrA, sptr2 of a-list)
  *  MvrwId13_suffix_srtr "structure of X" id does-not-end in "srtr"
  *
- *  MvreMain01_Fmmn a-formal-main-mind-name has ONLY English letters, digits and undersoce.
- *  MvrwMain01_Attrbase Fmmn of attributes begin with Attrbase of concept
- *             (Attrbase "McshEngl.B!Attrbase,"; attributes: its direct parts with a-main-name, "Y of X" and "X.Y");
+ *  MvreFmmn01_char a-formal-main-mind-name has ONLY English letters, digits and undersoce.
+ *  MvrwFmmn01_Attrbase Fmmn of attributes begin with Attrbase of concept
+ *             (Attrbase "McshEngl.B!Attrbase,"; attributes: its direct parts with a-Fmmn, "Y of X" and "X.Y");
  *             exempt: an-alias that begins with B ("McshEngl.Systsector!⇒sector_vs_system,") keeps its own
- *             main-name; SciX | DissX | RltnX need such an-alias; createMcsh fixes the-rest
- *  MvrwMain02_evolg the-Fmmn of "evoluting of X" ends in "Xevolg"
- *  MvrwMain03_eval the-Fmmn of "evaluation of X" ends in "Xevaln"
- *  MvrwMain04_doing the-Fmmn of "DOING of X" ends in "Xdoing"
- *  MvrwMain05_infrsc the-Fmmn of "info-resource of X" "Xinfrsc"
+ *             Fmmn; SciX | DissX | RltnX need such an-alias; createMcsh fixes the-rest
+ *  MvrwFmmn02_evolg the-Fmmn of "evoluting of X" ends in "Xevolg"
+ *  MvrwFmmn03_eval the-Fmmn of "evaluation of X" ends in "Xevaln"
+ *  MvrwFmmn04_doing the-Fmmn of "DOING of X" ends in "Xdoing"
+ *  MvrwFmmn05_infrsc the-Fmmn of "info-resource of X" "Xinfrsc"
  *             infrsc_leaf: has only name X'info_resource
- *  MvrwMain06_srtr the-Fmmn of "structure of X" ends in "Xsrtr"
- *  MvrwMain07_Attrbase_line the-Attrbase "McshEngl.B!Attrbase!⇒M," is not the-3rd or 4-th
+ *  MvrwFmmn06_srtr the-Fmmn of "structure of X" ends in "Xsrtr"
+ *  MvrwFmmn07_Attrbase_line the-Attrbase "McshEngl.B!Attrbase!⇒M," is not the-3rd or 4-th
  *             (after "M!=I") or (after "M!@McshXxx" of a-file-concept),
  *             or is badly written
- *  MvrwMain08_need a-concept with attribute-sections has no Fmmn
+ *  MvrwFmmn08_need a-concept with attribute-sections has no Fmmn
  *             (attribute-sections: its direct parts "Y of X" | "X'Y", not trees, links, clsText;
  *             Fmmn: "descriptive!⇒Fmmn" "Fmmn!=descriptive")
- *  MvrwMain09_human the-formal-main-name of a-human is not "Humn" + birth-year + name
+ *  MvrwFmmn09_human the-formal-Fmmn of a-human is not "Humn" + birth-year + name
  *             (Humn1959Sinagu) | "HumnB" + year for BCE (HumnB0384Arst), or is missing
- *  MvrwMain10_attribute a-direct part-section of a-concept with main-name M is not
+ *  MvrwFmmn10_attribute a-direct part-section of a-concept with Fmmn M is not
  *             "x of M" + name "M'x" or "M.x" + name "M.x" (specific)
  *             or "M//x" "M/x" "M;;x" "M;x" | "x//M" "x/M" "x;;M" "x;M" + the-same name (tree titles)
- *  MvrwMain11_line the-Fmmn is on the-FIRST line of name::, "M," alone, or
+ *  MvrwFmmn11_line the-Fmmn is on the-FIRST line of name::, "M," alone, or
  *             "D!⇒M," first and "M!=D," second (D the-descriptive-name)
  *
  *  MvrwName01_formal a-formal-name (X'Y, X.Y, X:Y, X;Y, X;;Y, X/Y, X//Y) of a-name:: or a-formal title
@@ -90,6 +90,8 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-90-0.2026-12-02: rule codes MvreMain01_Fmmn → MvreFmmn01_char, MvrwMainNN → MvrwFmmnNN; tags X_main → X_fmmn (evolg_evoluting_fmmn … human_fmmn)',
+    'structuralMcsh.js.0-89-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'structuralMcsh.js.0-88-0.2026-11-29: MvrwGstr04_vicious_circle: a-concept is NOT its own generic through its generic-trees',
     'structuralMcsh.js.0-87-0.2026-11-29: fGstrIndex exported (the-report of generic vicious-circles)',
     'structuralMcsh.js.0-86-0.2026-11-29: Mmn → Fmmn (formal main-mind-name): names, comments, messages (fFindFmmn, sFmmn, Fmmn_char, fmmn_attr)',
@@ -207,7 +209,7 @@ function fIssue(sLevel, sCode, sNameFile, oSectOrNull, sMessage, nLine = null) {
 // the-Mcsh rules: code + name. A-short code (MvrwId13) still selects its rule (fCodeFull).
 const aCodeMcsh = [
   'MvreFile01_overview',
-  'MvreMain01_Fmmn',
+  'MvreFmmn01_char',
   'MvreName01_duplicate_line',
   'MvreName02_comma',
   'MvrwGstr01_gnsp_then_spgn',
@@ -226,17 +228,17 @@ const aCodeMcsh = [
   'MvrwId11_suffix_gntr',
   'MvrwId12_suffix_sptr',
   'MvrwId13_suffix_srtr',
-  'MvrwMain01_Attrbase',
-  'MvrwMain02_evolg',
-  'MvrwMain03_eval',
-  'MvrwMain04_doing',
-  'MvrwMain05_infrsc',
-  'MvrwMain06_srtr',
-  'MvrwMain07_Attrbase_line',
-  'MvrwMain08_need',
-  'MvrwMain09_human',
-  'MvrwMain10_attribute',
-  'MvrwMain11_line',
+  'MvrwFmmn01_Attrbase',
+  'MvrwFmmn02_evolg',
+  'MvrwFmmn03_eval',
+  'MvrwFmmn04_doing',
+  'MvrwFmmn05_infrsc',
+  'MvrwFmmn06_srtr',
+  'MvrwFmmn07_Attrbase_line',
+  'MvrwFmmn08_need',
+  'MvrwFmmn09_human',
+  'MvrwFmmn10_attribute',
+  'MvrwFmmn11_line',
   'MvrwMisc01_date',
   'MvrwName01_formal',
   'MvrwSect01_description_miss',
@@ -690,7 +692,7 @@ function fCheckIdSrtr(aoCnptFile) {
   return fCheckIdSuffix(aoCnptFile, 'MvrwId13_suffix_srtr', 'srtr_structure_suffix', 'structure', 'srtr');
 }
 
-// 🔴 [MvreMain01_Fmmn] Fmmn_char: a-Fmmn (formal-main-mind-name) has ONLY English letters, digits and _
+// 🔴 [MvreFmmn01_char] Fmmn_char: a-Fmmn (formal-main-mind-name) has ONLY English letters, digits and _
 //   (no . - space, no other-language letters): rltnAttributeThenEntity.
 //   ONE issue per concept, on the-line of its Fmmn.
 const rFmmnForm = /^[A-Za-z0-9_]+$/;
@@ -700,7 +702,7 @@ function fFindFmmnFormError(sFmmnIn) {
   const aBad = [...new Set(sFmmnIn.replace(/[A-Za-z0-9_]/g, ''))].map(sC => sC === ' ' ? 'space' : sC);
   return `has ${aBad.map(sC => '"' + sC + '"').join(' ')}: only English letters, digits, _`;
 }
-function fCheckMainNameHyphen(aoCnptFile) {
+function fCheckFmmnHyphen(aoCnptFile) {
   const aoIssue = [];
   for (const oCnptFile of aoCnptFile) {
     if (oCnptFile.sError) continue;
@@ -722,7 +724,7 @@ function fCheckMainNameHyphen(aoCnptFile) {
       // the-line of the-Fmmn "McshLago.Fmmn," | "McshLago.Fmmn!=…"
       const nOffset = aLinePara.findIndex(sLine => new RegExp(`Mcsh${sLago}\\.${sFmmn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[,!]`).test(sLine));
       const nLine = nLinePara != null && nOffset !== -1 ? nLinePara + nOffset : nLinePara;
-      aoIssue.push(fIssue('ERROR', 'MvreMain01_Fmmn', oCnptFile.sNameFile, oCnpt,
+      aoIssue.push(fIssue('ERROR', 'MvreFmmn01_char', oCnptFile.sNameFile, oCnpt,
         `Fmmn_char: Fmmn "Mcsh${sLago}.${sFmmn}" ${sError}`, nLine));
     }
   }
@@ -735,46 +737,46 @@ function fCheckMainNameHyphen(aoCnptFile) {
  *   a-genericSpecific name starts with its small-letter word: foodGingerevaln (word "food" + "Ginger").
  * OUTPUT: array of WARN-issues with code sCode.
  */
-function fCheckMainNameSuffix(aoCnptFile, sCode, sNameRule, rTitle, sSuffix, bLeafNoMain = false) {
+function fCheckFmmnSuffix(aoCnptFile, sCode, sNameRule, rTitle, sSuffix, bLeafNoFmmn = false) {
   const aoIssue = [];
   for (const oCnptFile of aoCnptFile) {
     if (oCnptFile.sError) continue;
-    // bLeafNoMain: the-ids of the-sections with subsections
-    const oSetIdWhole = bLeafNoMain
+    // bLeafNoFmmn: the-ids of the-sections with subsections
+    const oSetIdWhole = bLeafNoFmmn
       ? new Set(fFindSectAll(oCnptFile).map(oSectOne => oSectOne.sIdWhole_elmt ?? null)) : null;
     for (const oSect of fFindCnpt(oCnptFile, 'CnptSect')) {
       if (!rTitle.test((oSect.sNameTitle ?? '').trim())) continue;
-      const sMain = oSect.sNameMainMindFrml ?? '';
+      const sFmmn = oSect.sNameMainMindFrml ?? '';
       // no Fmmn (main-mind-name): nothing to judge; an-Fmmn is needed only by a-concept with attributes
-      if (!sMain) continue;
-      // bLeafNoMain: a-section without subsections has NO main-name, only its formal-name X'info_resource
-      if (bLeafNoMain && !oSetIdWhole.has(oSect.sNameId)) {
+      if (!sFmmn) continue;
+      // bLeafNoFmmn: a-section without subsections has NO Fmmn, only its formal-name X'info_resource
+      if (bLeafNoFmmn && !oSetIdWhole.has(oSect.sNameId)) {
         const oParaLeaf = fFindParaAll(oSect, 'name')[0];
         const nLineLeaf = oParaLeaf ? oCnptFile.oMapIdLine.get(oParaLeaf.sNameId) ?? null : null;
         const nOffsetLeaf = String(oParaLeaf?.sPara ?? '').split('\n')
-          .findIndex(sLine => sLine.includes(`McshEngl.${sMain}`) || sLine.includes(`!⇒${sMain}`));
+          .findIndex(sLine => sLine.includes(`McshEngl.${sFmmn}`) || sLine.includes(`!⇒${sFmmn}`));
         aoIssue.push(fIssue('WARN', sCode, oCnptFile.sNameFile, oSect,
-          `${sNameRule.replace(/_main$/, '_leaf')}: main-name "McshEngl.${sMain}" of "${oSect.sNameTitle}" ` +
+          `${sNameRule.replace(/_fmmn$/, '_leaf')}: Fmmn "McshEngl.${sFmmn}" of "${oSect.sNameTitle}" ` +
           'is not needed: the-section has no subsections',
           nLineLeaf != null && nOffsetLeaf !== -1 ? nLineLeaf + nOffsetLeaf
             : nLineLeaf ?? oCnptFile.oMapIdLine.get(oSect.sNameId) ?? null));
         continue;
       }
       // capital first, unless it starts with a-word of a-genericSpecific name: foodGingerevaln
-      const bSuffix = sMain.endsWith(sSuffix) && !sMain.endsWith("'" + sSuffix),
-        bCapital = /^[A-Z]/.test(sMain) || /^[a-z]+[A-Z]/.test(sMain);
+      const bSuffix = sFmmn.endsWith(sSuffix) && !sFmmn.endsWith("'" + sSuffix),
+        bCapital = /^[A-Z]/.test(sFmmn) || /^[a-z]+[A-Z]/.test(sFmmn);
       if (bSuffix && bCapital) continue;
       // the-line of the-Fmmn inside the-name::-para, when the-para is known
       const oParaName = fFindParaAll(oSect, 'name')[0];
       const nLinePara = oParaName ? oCnptFile.oMapIdLine.get(oParaName.sNameId) ?? null : null;
       const aLinePara = String(oParaName?.sPara ?? '').split('\n');
-      const nOffset = aLinePara.findIndex(sLine => sLine.includes(`McshEngl.${sMain}`) || sLine.includes(`!⇒${sMain}`));
+      const nOffset = aLinePara.findIndex(sLine => sLine.includes(`McshEngl.${sFmmn}`) || sLine.includes(`!⇒${sFmmn}`));
       const nLine = nLinePara != null && nOffset !== -1 ? nLinePara + nOffset
         : nLinePara ?? oCnptFile.oMapIdLine.get(oSect.sNameId) ?? null;
       aoIssue.push(fIssue('WARN', sCode, oCnptFile.sNameFile, oSect,
-        `${sNameRule}: main-name "McshEngl.${sMain}" of "${oSect.sNameTitle}" ` +
+        `${sNameRule}: Fmmn "McshEngl.${sFmmn}" of "${oSect.sNameTitle}" ` +
         (bSuffix ? 'does not start with a-capital letter'
-          : sMain.endsWith("'" + sSuffix) ? `has an-apostrophe before "${sSuffix}": use X${sSuffix}`
+          : sFmmn.endsWith("'" + sSuffix) ? `has an-apostrophe before "${sSuffix}": use X${sSuffix}`
           : `does not end in "${sSuffix}"`),
         nLine));
     }
@@ -782,51 +784,51 @@ function fCheckMainNameSuffix(aoCnptFile, sCode, sNameRule, rTitle, sSuffix, bLe
   return aoIssue;
 }
 
-// 🔶 [MvrwMain02_evolg] evolg_evoluting_main: the-Fmmn of an-evoluting-concept
+// 🔶 [MvrwFmmn02_evolg] evolg_evoluting_fmmn: the-Fmmn of an-evoluting-concept
 //   ("evoluting of X", "NN_evoluting of X", "X'evoluting") is Xevolg, capital first,
 //   NOT evoluting-of-X | X'evoluting | Xevlg | Xevg | Xevog | humanevolg.
-function fCheckMainNameEvolg(aoCnptFile) {
-  return fCheckMainNameSuffix(aoCnptFile, 'MvrwMain02_evolg', 'evolg_evoluting_main',
+function fCheckFmmnEvolg(aoCnptFile) {
+  return fCheckFmmnSuffix(aoCnptFile, 'MvrwFmmn02_evolg', 'evolg_evoluting_fmmn',
     /^(\d+_)?evoluting of |^[^\s.']+'evoluting$/i, 'evolg');
 }
 
-// 🔶 [MvrwMain03_eval] evaln_evaluation_main: the-Fmmn of an-evaluation-concept
+// 🔶 [MvrwFmmn03_eval] evaln_evaluation_fmmn: the-Fmmn of an-evaluation-concept
 //   ("evaluation of X", "NN_evaluation of X", "X'evaluation") is Xevaln, capital first,
 //   NOT X'evaluation | Xeval | Xevalg (evalg until 2026-10-28);
 //   the-Fmmn of an-evaluating-concept, the-process ("evaluating of X", "X'evaluating") is Xevalg,
 //   like evoluting → Xevolg.
-function fCheckMainNameEvalg(aoCnptFile) {
+function fCheckFmmnEvalg(aoCnptFile) {
   return [
-    ...fCheckMainNameSuffix(aoCnptFile, 'MvrwMain03_eval', 'evaln_evaluation_main',
+    ...fCheckFmmnSuffix(aoCnptFile, 'MvrwFmmn03_eval', 'evaln_evaluation_fmmn',
       /^(\d+_)?evaluation of |^[^\s.']+'evaluation$/i, 'evaln'),
-    ...fCheckMainNameSuffix(aoCnptFile, 'MvrwMain03_eval', 'evalg_evaluating_main',
+    ...fCheckFmmnSuffix(aoCnptFile, 'MvrwFmmn03_eval', 'evalg_evaluating_fmmn',
       /^(\d+_)?evaluating of |^[^\s.']+'evaluating$/i, 'evalg')
   ];
 }
 
-// 🔶 [MvrwMain04_doing] doing_DOING_main: the-Fmmn of a-DOING-concept
+// 🔶 [MvrwFmmn04_doing] doing_DOING_fmmn: the-Fmmn of a-DOING-concept
 //   ("DOING of X", "NN_DOING of X", "X'DOING") is Xdoing, capital first,
 //   NOT X'doing | entity'doing | Xdong | DongX.
-function fCheckMainNameDoing(aoCnptFile) {
-  return fCheckMainNameSuffix(aoCnptFile, 'MvrwMain04_doing', 'doing_DOING_main',
+function fCheckFmmnDoing(aoCnptFile) {
+  return fCheckFmmnSuffix(aoCnptFile, 'MvrwFmmn04_doing', 'doing_DOING_fmmn',
     /^(\d+_)?DOING of |^[^\s.']+'DOING$/i, 'doing');
 }
 
-// 🔶 [MvrwMain05_infrsc] infrsc_info_resource_main: the-Fmmn of an-info-resource-concept
+// 🔶 [MvrwFmmn05_infrsc] infrsc_info_resource_fmmn: the-Fmmn of an-info-resource-concept
 //   ("info-resource of X", "NN_info-resource of X", "X'info-resource") is Xinfrsc, capital first,
 //   NOT X'info_resource | X'info-resource | info-resource-of-X | Xirsc | Xrsc.
-//   ONLY a-section with subsections has a-main-name: a-section without subsections
+//   ONLY a-section with subsections has a-Fmmn: a-section without subsections
 //   has only "McshEngl.X'info_resource," (infrsc_info_resource_leaf).
-function fCheckMainNameInfrsc(aoCnptFile) {
-  return fCheckMainNameSuffix(aoCnptFile, 'MvrwMain05_infrsc', 'infrsc_info_resource_main',
+function fCheckFmmnInfrsc(aoCnptFile) {
+  return fCheckFmmnSuffix(aoCnptFile, 'MvrwFmmn05_infrsc', 'infrsc_info_resource_fmmn',
     /^(\d+_)?info-resource of |^[^\s.']+'info-resource$/i, 'infrsc', true);
 }
 
-// 🔶 [MvrwMain06_srtr] srtr_structure_main: the-Fmmn of a-structure-concept
+// 🔶 [MvrwFmmn06_srtr] srtr_structure_fmmn: the-Fmmn of a-structure-concept
 //   ("structure of X", "NN_structure of X", "X'structure") is Xsrtr, capital first,
 //   NOT X'structure | X'attStructure | structure-of-X.
-function fCheckMainNameSrtr(aoCnptFile) {
-  return fCheckMainNameSuffix(aoCnptFile, 'MvrwMain06_srtr', 'srtr_structure_main',
+function fCheckFmmnSrtr(aoCnptFile) {
+  return fCheckFmmnSuffix(aoCnptFile, 'MvrwFmmn06_srtr', 'srtr_structure_fmmn',
     /^(\d+_)?structure of |^[^\s.']+'structure$/i, 'srtr');
 }
 
@@ -905,15 +907,15 @@ function fFindAttrDirect(oIndexIn, oCnptIn) {
   return [...oSetAttr];
 }
 
-// 🔶 [MvrwMain01_Attrbase] Attrbase: IF a-concept has Attrbase B ("McshEngl.B!Attrbase[!⇒M],"),
+// 🔶 [MvrwFmmn01_Attrbase] Attrbase: IF a-concept has Attrbase B ("McshEngl.B!Attrbase[!⇒M],"),
 //   THEN the-Fmmn of its attributes begin with B: system (B Syst) → Systnode, Systsrtr,
 //   NOT Systemdoing | sector_vs_system.
 //   Its attributes: fFindAttrDirect, with an-Fmmn (main-mind-name).
-//   EXEMPT: a-section with an-alias that begins with B keeps its own main-name:
+//   EXEMPT: a-section with an-alias that begins with B keeps its own Fmmn:
 //   "McshEngl.Systsector!⇒sector_vs_system,". SciX | DissX | RltnX… always need such an-alias
-//   (a-prefix from the-concept's own main-name is not "own": SciLago'organization → Lagosci…).
-const rMainPrefixOwn = /^(Sci|Diss|Rltn)[A-Z]/;
-function fCheckMainNameAttrbaseBegin(aoCnptFile) {
+//   (a-prefix from the-concept's own Fmmn is not "own": SciLago'organization → Lagosci…).
+const rFmmnPrefixOwn = /^(Sci|Diss|Rltn)[A-Z]/;
+function fCheckFmmnAttrbaseBegin(aoCnptFile) {
   const aoIssue = [];
   // the-Attrbase B of a-concept, from its English names: "B!Attrbase" | "B!Attrbase!⇒M"
   const fFindBase = oCnptIn => {
@@ -928,24 +930,24 @@ function fCheckMainNameAttrbaseBegin(aoCnptFile) {
     const oIndex = aoCnptBase.length ? fBuildAttrIndex(aoSect) : null;
     for (const { oCnpt, sBase } of aoCnptBase) {
       // the-Fmmn of the-concept: SciLago'organization takes "Sci" from it, it is NOT its own prefix
-      const sMainCnpt = oCnpt.sNameMainMindFrml ?? '';
+      const sFmmnCnpt = oCnpt.sNameMainMindFrml ?? '';
       for (const oSect of fFindAttrDirect(oIndex, oCnpt)) {
         // only a-section WITH an-Fmmn (main-mind-name): a-tree-view has names but no Fmmn
-        const sMain = oSect.sNameMainMindFrml ?? '';
-        if (!sMain || sMain.startsWith(sBase)) continue;
-        // an-alias that begins with B ("Systsector!⇒sector_vs_system"): it keeps its own main-name
+        const sFmmn = oSect.sNameMainMindFrml ?? '';
+        if (!sFmmn || sFmmn.startsWith(sBase)) continue;
+        // an-alias that begins with B ("Systsector!⇒sector_vs_system"): it keeps its own Fmmn
         if ((oSect.ooNameLago?.oLagoEngl?.aoName ?? []).some(o => (o.sName ?? '').startsWith(sBase))) continue;
-        const bOwn = rMainPrefixOwn.test(sMain) && !(sMainCnpt && sMain.startsWith(sMainCnpt));
+        const bOwn = rFmmnPrefixOwn.test(sFmmn) && !(sFmmnCnpt && sFmmn.startsWith(sFmmnCnpt));
         // the-line of the-Fmmn inside the-name::-para
         const oParaName = fFindParaAll(oSect, 'name')[0];
         const nLinePara = oParaName ? oCnptFile.oMapIdLine.get(oParaName.sNameId) ?? null : null;
-        const nOffset = String(oParaName?.sPara ?? '').split('\n').findIndex(sLine => sLine.includes(`!⇒${sMain},`));
+        const nOffset = String(oParaName?.sPara ?? '').split('\n').findIndex(sLine => sLine.includes(`!⇒${sFmmn},`));
         const nLine = nLinePara != null && nOffset !== -1 ? nLinePara + nOffset
           : nLinePara ?? oCnptFile.oMapIdLine.get(oSect.sNameId) ?? null;
-        aoIssue.push(fIssue('WARN', 'MvrwMain01_Attrbase', oCnptFile.sNameFile, oSect,
-          `Attrbase: main-name "${sMain}" of "${oSect.sNameId}" ` +
+        aoIssue.push(fIssue('WARN', 'MvrwFmmn01_Attrbase', oCnptFile.sNameFile, oSect,
+          `Attrbase: Fmmn "${sFmmn}" of "${oSect.sNameId}" ` +
           (bOwn ? `has no alias beginning with the-Attrbase "${sBase}"`
-            : `does not begin with the-Attrbase "${sBase}"`) + ` of concept "${sMainCnpt}"`,
+            : `does not begin with the-Attrbase "${sBase}"`) + ` of concept "${sFmmnCnpt}"`,
           nLine));
       }
     }
@@ -953,14 +955,14 @@ function fCheckMainNameAttrbaseBegin(aoCnptFile) {
   return aoIssue;
 }
 
-// 🔶 [MvrwMain08_need] fmmn_attr: a-concept WITH attribute-sections has an-Fmmn (main-mind-name),
+// 🔶 [MvrwFmmn08_need] fmmn_attr: a-concept WITH attribute-sections has an-Fmmn (main-mind-name),
 //   the-base of the-Fmmn of its attributes. An-Fmmn is-written:
 //   "descriptive!⇒Fmmn" "Fmmn!=descriptive".
 //   Many concepts have no Fmmn: only one with attributes needs it.
 //   Its attribute-sections: fFindAttrDirect (title "Y of N" | "N'Y" | "N.Y", id "idBasename").
 //   A-tree-view | grouping (MISC-ATTRIBUTE of X) concept is not checked.
 //   A-MISC-ATTRIBUTE section holds the-NOT inherited attributes of its whole, titled "x of whole":
-//   it and its direct parts need no main-name, so they do NOT make the-whole need an-Fmmn (a-concept
+//   it and its direct parts need no Fmmn, so they do NOT make the-whole need an-Fmmn (a-concept
 //   deeper inside, with attributes of its own, is checked as any concept).
 // a-grouping title: MISC-ATTRIBUTE of X (upper-case before ATTRIBUTE)
 const rTitleGroupAttr = /^[^a-z]*ATTRIBUTE\b/;
@@ -988,7 +990,7 @@ function fCheckFmmnAttr(aoCnptFile) {
         ? oCnptFile.oMapIdLine.get(oCnpt.sNameId) ?? null
         : (oParaName ? oCnptFile.oMapIdLine.get(oParaName.sNameId) ?? null : null) ?? oCnptFile.oMapIdLine.get(oCnpt.sNameId) ?? null;
       const sTitle = bFile ? (oCnptFile.sNameTitle ?? oCnptFile.sNameFile) : (oCnpt.sNameTitle ?? oCnpt.sNameId);
-      aoIssue.push(fIssue('WARN', 'MvrwMain08_need', oCnptFile.sNameFile, oCnpt,
+      aoIssue.push(fIssue('WARN', 'MvrwFmmn08_need', oCnptFile.sNameFile, oCnpt,
         `fmmn_attr: concept "${String(sTitle).trim()}" has ${aTitleAttr.length} attribute-section(s) ` +
         `("${aTitleAttr.slice(0, 3).join('", "')}"${aTitleAttr.length > 3 ? ', …' : ''}) but no Fmmn: ` +
         `write "descriptive!⇒Fmmn" "Fmmn!=descriptive"`,
@@ -998,24 +1000,24 @@ function fCheckFmmnAttr(aoCnptFile) {
   return aoIssue;
 }
 
-// 🔶 [MvrwMain09_human] human_main: the-formal-main-name of a-human (an-individual person) is
+// 🔶 [MvrwFmmn09_human] human_fmmn: the-formal-Fmmn of a-human (an-individual person) is
 //   "Humn" + birth-year (4 digits) + name, capital first: Humn1959Sinagu;
 //   for a-human born BCE "HumnB" + year: HumnB0384Arst;
 //   without a-known birth-year "Humn" + Last + First: HumnNakaSato, HumnLarimerDaniel.
 //   A-human (an-individual) is a-concept
 //   a) with an-English name "human.Surname.Given[.YYYY]" | "human.YYYY.Surname…" | "Surname.Given.human" |
-//      "human.Name" when its main-name already is a-human one (human.Aristotle!⇒hmnB0384Arst), OR
+//      "human.Name" when its Fmmn already is a-human one (human.Aristotle!⇒hmnB0384Arst), OR
 //   b) whose generic-tree:: has a-generic that is a-group of humans, written X'human | X--human
 //      (Algonet'human, Steem-net--human), and which has NO specific-tree:: items of its own (a-group has);
 //      a-GENERIC-SPECIFIC-TREE section is skipped (its generic-tree:: is its whole's).
 //   NOT human.DEVELOPER | human.Reddit (groups), NOT Ogsmlago.human!⇒Humnlago (a-language of humans:
-//   "Humn" + a-small letter is no person). A-human without main-name is-reported too.
-const rMainHuman = /^HumnB?\d{4}[A-Z][A-Za-z0-9]*$|^Humn[A-Z][a-z]+[A-Z][A-Za-z0-9]*$/;
+//   "Humn" + a-small letter is no person). A-human without Fmmn is-reported too.
+const rFmmnHuman = /^HumnB?\d{4}[A-Z][A-Za-z0-9]*$|^Humn[A-Z][a-z]+[A-Z][A-Za-z0-9]*$/;
 // a-generic that is a-group of humans: Algonet'human, Steem-net--human; NOT human, X-of-human, X.human
 const rGenericHuman = /.(?:'|--)human$/;
 const rYear = /^\{?B?\d{4}\}?$/, rWordCap = /^[A-Z][a-z]+$/;
-/** OUTPUT: true when an-English name sNameIn denotes an-individual human; sMainIn its concept's main-name. */
-function fIsNameHuman(sNameIn, sMainIn) {
+/** OUTPUT: true when an-English name sNameIn denotes an-individual human; sFmmnIn its concept's Fmmn. */
+function fIsNameHuman(sNameIn, sFmmnIn) {
   const aPart = sNameIn.split('.');
   let aWord;
   if (aPart[0] === 'human') aWord = aPart.slice(1);
@@ -1024,7 +1026,7 @@ function fIsNameHuman(sNameIn, sMainIn) {
   if (!aWord.length || !aWord.every(sW => rWordCap.test(sW) || rYear.test(sW))) return false;
   const nCap = aWord.filter(sW => rWordCap.test(sW)).length, bYear = aWord.some(sW => rYear.test(sW));
   if (!nCap) return false;
-  return nCap >= 2 || bYear || /^(Humn|hmn)(B?\d{4}|[A-Z])/.test(sMainIn);
+  return nCap >= 2 || bYear || /^(Humn|hmn)(B?\d{4}|[A-Z])/.test(sFmmnIn);
 }
 /**
  * OUTPUT: the-generic of a-concept that is a-group of humans (Algonet'human), from its
@@ -1046,17 +1048,17 @@ function fFindGenericHuman(oCnptIn, oCnptFileIn) {
   }
   return '';
 }
-function fCheckMainNameHuman(aoCnptFile) {
+function fCheckFmmnHuman(aoCnptFile) {
   const aoIssue = [];
   for (const oCnptFile of aoCnptFile) {
     if (oCnptFile.sError) continue;
     for (const oCnpt of [fFindCnptOfFile(oCnptFile), ...fFindCnpt(oCnptFile)]) {
-      const sMain = oCnpt.sNameMainMindFrml ?? '';
+      const sFmmn = oCnpt.sNameMainMindFrml ?? '';
       const aName = (oCnpt.ooNameLago?.oLagoEngl?.aoName ?? []).map(oName => String(oName.sName ?? '').trim());
-      if (rMainHuman.test(sMain)) continue;
+      if (rFmmnHuman.test(sFmmn)) continue;
       // a-person by its name, else by its generic (a-group of humans)
       const sGenericHuman = oCnpt.sType === 'CnptPara' ? '' : fFindGenericHuman(oCnpt, oCnptFile);
-      const sNameByName = aName.find(sName => fIsNameHuman(sName, sMain));
+      const sNameByName = aName.find(sName => fIsNameHuman(sName, sFmmn));
       const sWho = sNameByName ? `"${sNameByName}"`
         : sGenericHuman ? `"${aName[0] ?? oCnpt.sNameTitle}" (a-${sGenericHuman})` : '';
       if (!sWho) continue;
@@ -1065,10 +1067,10 @@ function fCheckMainNameHuman(aoCnptFile) {
       const sIdPara = bFile ? oCnpt.sNameId : (oCnpt.sType === 'CnptPara' ? oCnpt.sNameId : oParaName?.sNameId ?? oCnpt.sNameId);
       const nLinePara = oCnptFile.oMapIdLine.get(sIdPara) ?? null;
       const aLinePara = String(bFile ? '' : oCnpt.sType === 'CnptPara' ? oCnpt.sPara : oParaName?.sPara ?? '').split('\n');
-      const nOffset = sMain ? aLinePara.findIndex(sLine => sLine.includes(`McshEngl.${sMain},`) || sLine.includes(`McshEngl.${sMain}!=`) || sLine.includes(`!⇒${sMain},`)) : -1;
+      const nOffset = sFmmn ? aLinePara.findIndex(sLine => sLine.includes(`McshEngl.${sFmmn},`) || sLine.includes(`McshEngl.${sFmmn}!=`) || sLine.includes(`!⇒${sFmmn},`)) : -1;
       const nLine = nLinePara != null && nOffset !== -1 ? nLinePara + nOffset : nLinePara;
-      aoIssue.push(fIssue('WARN', 'MvrwMain09_human', oCnptFile.sNameFile, oCnpt,
-        `human_main: human ${sWho} ` + (sMain ? `has main-name "McshEngl.${sMain}"` : 'has no main-name') +
+      aoIssue.push(fIssue('WARN', 'MvrwFmmn09_human', oCnptFile.sNameFile, oCnpt,
+        `human_fmmn: human ${sWho} ` + (sFmmn ? `has Fmmn "McshEngl.${sFmmn}"` : 'has no Fmmn') +
         ': use Humn + birth-year + name (Humn1959Sinagu), HumnB + year for BCE (HumnB0384Arst), ' +
         'Humn + Last + First without birth-year (HumnNakaSato)',
         nLine));
@@ -1077,7 +1079,7 @@ function fCheckMainNameHuman(aoCnptFile) {
   return aoIssue;
 }
 
-// 🔶 [MvrwMain10_attribute] attribute: a-direct part-section of a-concept with main-name M is
+// 🔶 [MvrwFmmn10_attribute] attribute: a-direct part-section of a-concept with Fmmn M is
 //   a) an-attribute: title "x of M" (NN_x of M), name "McshEngl.M'x," (- → _), both formal-names;
 //      (whether x starts with a-small letter is NOT checked: an-open issue, {2026-11-12});
 //   b) an-attribute-specific: title "M.x", name "McshEngl.M.x,";
@@ -1090,12 +1092,12 @@ function fCheckMainNameHuman(aoCnptFile) {
 //   its issues say "of file-concept".
 // "millennium.3000!={2001..3000}": the-"!={…}" (an-equality note) goes whole, NOT only its {…}
 // a-question title "EnglvmIndi.197_dare_(he)_write?": its final "?" is NOT in the-name
-const fNormMvrwMain10 = sIn => String(sIn ?? '').replace(/!=\{[^}]*\}/g, '').replace(/\{[^}]*\}|\([^)]*\)/g, '').replace(/\s+/g, ' ').trim().replace(/\?$/, '');
+const fNormMvrwFmmn10 = sIn => String(sIn ?? '').replace(/!=\{[^}]*\}/g, '').replace(/\{[^}]*\}|\([^)]*\)/g, '').replace(/\s+/g, ' ').trim().replace(/\?$/, '');
 // a-tree title after M: "//x" whole, "/x" part, ";;x" parent, ";x" child
-const rTreeTitleMvrwMain10 = /^(\/\/|\/|;;|;)[^\s\/;]/;
+const rTreeTitleMvrwFmmn10 = /^(\/\/|\/|;;|;)[^\s\/;]/;
 // a-tree title before M: "x//" (x part of whole M), "x/", "x;;" (x child of parent M), "x;"
-const rTreeTitleEndMvrwMain10 = /[^\s\/;](\/\/|\/|;;|;)$/;
-const fFormalMvrwMain10 = sIn => sIn.replace(/-+/g, '_').replace(/\s+/g, '_');
+const rTreeTitleEndMvrwFmmn10 = /[^\s\/;](\/\/|\/|;;|;)$/;
+const fFormalMvrwFmmn10 = sIn => sIn.replace(/-+/g, '_').replace(/\s+/g, '_');
 function fCheckAttribute(aoCnptFile) {
   const aoIssue = [];
   for (const oCnptFile of aoCnptFile) {
@@ -1114,29 +1116,29 @@ function fCheckAttribute(aoCnptFile) {
     for (const oCnpt of aoWhole) {
       const sM = oCnpt.sNameMainMindFrml;
       for (const oChild of oMapChild.get(oCnpt.sNameId) ?? []) {
-        const sTitleAll = fNormMvrwMain10(oChild.sNameTitle);
+        const sTitleAll = fNormMvrwFmmn10(oChild.sNameTitle);
         if (!sTitleAll || rTitleTree.test(sTitleAll) || rSectLink.test(oChild.sNameTitle ?? '') || /^[^a-z]*ATTRIBUTE\b/.test(sTitleAll)) continue;
         if (/^char\./.test(sTitleAll)) continue;   // a-Unicode char section "char.&#xA48C; 42124 U+A48C …" (dirUcd)
         // the-names are compared like the-title: without "(…)" and "{…}"
-        const aName = (oChild.ooNameLago?.oLagoEngl?.aoName ?? []).map(oName => fNormMvrwMain10(String(oName.sName ?? '')));
+        const aName = (oChild.ooNameLago?.oLagoEngl?.aoName ?? []).map(oName => fNormMvrwFmmn10(String(oName.sName ?? '')));
         // a-new name N is written "x (N)" ("whole//the_most_whole (sympan)", "20_output (algo) of Prgmlago"):
-        // fNormMvrwMain10 drops every "(…)", so the-title is "x"; a-"|" is "or" | content
+        // fNormMvrwFmmn10 drops every "(…)", so the-title is "x"; a-"|" is "or" | content
         const fProblem = sTitle => {
         const aProblem = [];
         let mT;
         if ((mT = /^(?:\d+_)?(.+?) of (\S+)$/.exec(sTitle))) {
-          const [, sX, sOf] = mT, sForm = fFormalMvrwMain10(sX);
+          const [, sX, sOf] = mT, sForm = fFormalMvrwFmmn10(sX);
           if (sOf !== sM) aProblem.push(`title ends "of ${sOf}", not "of ${sM}"`);
           const rName = new RegExp(`^${sM.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'(\\d+_)?${sForm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
           if (!aName.some(sN => rName.test(sN))) aProblem.push(`no name "McshEngl.${sM}'${sForm}"`);
         } else if (sTitle.startsWith(sM + '.')) {
-          const sForm = fFormalMvrwMain10(sTitle);
+          const sForm = fFormalMvrwFmmn10(sTitle);
           if (!aName.some(sN => sN === sForm || sN.replace(/\.\d+_/g, '.') === sForm.replace(/\.\d+_/g, '.'))) aProblem.push(`no name "McshEngl.${sForm}"`);
-        } else if ((sTitle.startsWith(sM) && rTreeTitleMvrwMain10.test(sTitle.slice(sM.length)))
-            || (sTitle.endsWith(sM) && rTreeTitleEndMvrwMain10.test(sTitle.slice(0, -sM.length)))) {
+        } else if ((sTitle.startsWith(sM) && rTreeTitleMvrwFmmn10.test(sTitle.slice(sM.length)))
+            || (sTitle.endsWith(sM) && rTreeTitleEndMvrwFmmn10.test(sTitle.slice(0, -sM.length)))) {
           // a-tree title with M at either end: "M//x" | "x//M" (x part of whole M), "M/x" | "x/M",
           // "M;;x" | "x;;M" (x child of parent M), "M;x" | "x;M"
-          const sForm = fFormalMvrwMain10(sTitle);
+          const sForm = fFormalMvrwFmmn10(sTitle);
           if (!aName.includes(sForm)) aProblem.push(`no name "McshEngl.${sForm}"`);
         } else {
           aProblem.push(`title is not "x of ${sM}" (attribute), "${sM}.x" (specific), or "${sM}//x" "${sM}/x" "${sM};;x" "${sM};x" (whole, part, parent, child)`);
@@ -1145,7 +1147,7 @@ function fCheckAttribute(aoCnptFile) {
         };
         const sTitle = sTitleAll, aProblem = fProblem(sTitle);
         if (!aProblem.length) continue;
-        aoIssue.push(fIssue('WARN', 'MvrwMain10_attribute', oCnptFile.sNameFile, oChild,
+        aoIssue.push(fIssue('WARN', 'MvrwFmmn10_attribute', oCnptFile.sNameFile, oChild,
           `attribute: "${sTitle}" (${oChild.sNameId}) of ${oCnpt.bFile ? 'file-concept ' : ''}"${sM}": ${aProblem.join('; ')}`,
           oCnptFile.oMapIdLine.get(oChild.sNameId) ?? null));
       }
@@ -1216,12 +1218,12 @@ function fCheckFormal(aoCnptFile) {
   return aoIssue;
 }
 
-// 🔶 [MvrwMain07_Attrbase_line] attrbase_line: the-Fmmn of the-attributes of a-concept are-created of
+// 🔶 [MvrwFmmn07_Attrbase_line] attrbase_line: the-Fmmn of the-attributes of a-concept are-created of
 //   a-base plus text, the-Attrbase. It is-denoted in the-name::-para of the-concept with
 //   "McshEngl.B!Attrbase," (B = the-Fmmn) or "McshEngl.B!Attrbase!⇒M," (B another name),
 //   on the-3rd name-line, after "M!=I", or on the-4th, after "M!@McshXxx" of a-file-concept.
 //   Warns on a-misplaced or badly-written Attrbase line (e.g. "Cmpl!Attrbase⇒Cmpr_lago").
-function fCheckMainNameAttrbase(aoCnptFile) {
+function fCheckFmmnAttrbase(aoCnptFile) {
   const aoIssue = [];
   for (const oCnptFile of aoCnptFile) {
     if (oCnptFile.sError) continue;
@@ -1246,7 +1248,7 @@ function fCheckMainNameAttrbase(aoCnptFile) {
           aMsg.push('is not "McshEngl.B!Attrbase," or "McshEngl.B!Attrbase!⇒M,"');
         if (nIndex === 0 || !rBefore.test(aoLineName[nIndex - 1].sLine))
           aMsg.push(`is not right after "M!${bFile ? '@McshXxx' : '=I'}" (3rd name-line, or 4th of a-file-concept)`);
-        if (aMsg.length) aoIssue.push(fIssue('WARN', 'MvrwMain07_Attrbase_line', oCnptFile.sNameFile, oCnpt,
+        if (aMsg.length) aoIssue.push(fIssue('WARN', 'MvrwFmmn07_Attrbase_line', oCnptFile.sNameFile, oCnpt,
           `attrbase_line: "${fStripTags(o.sLine).replace(/^\*\s*/, '')}" ${aMsg.join('; ')}`, nLine));
       });
     }
@@ -1406,7 +1408,7 @@ function fGstrIndex(aoCnptFile) {
     }
     return aOut;
   };
-  // the-English names of a-concept (lower case): McshEngl names, !⇒ main-name, X of X:generic
+  // the-English names of a-concept (lower case): McshEngl names, !⇒ Fmmn, X of X:generic
   const fNames = sKey => {
     const [sFile, sId] = sKey.split('#');
     const oF = ooFile[sFile];
@@ -1521,11 +1523,11 @@ function fCheckGstrGenericSpecific(aoCnptFile) {
   return aoIssue;
 }
 
-// 🔶 [MvrwMain11_line] line: the-Fmmn (main-mind-name) is on the-FIRST line of name::
+// 🔶 [MvrwFmmn11_line] line: the-Fmmn (main-mind-name) is on the-FIRST line of name::
 //   a) "M," : the-Fmmn only (no descriptive-name), first;
 //   b) "D!⇒M," first and "M!=D," second (D the-descriptive-name).
 //   A-concept without Fmmn is skipped.
-function fCheckMainNameLine(aoCnptFile) {
+function fCheckFmmnLine(aoCnptFile) {
   const aoIssue = [];
   const fEsc = sIn => sIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const oCnptFile of aoCnptFile) {
@@ -1556,7 +1558,7 @@ function fCheckMainNameLine(aoCnptFile) {
         if (!bL1 || oL2 !== oLineFmmn) sWant = `the-first name-line is "${sDesc}!⇒${sFmmn}", the-second "${sFmmn}!=${sDesc}"`;
       }
       if (!sWant) continue;
-      aoIssue.push(fIssue('WARN', 'MvrwMain11_line', oCnptFile.sNameFile, oCnpt,
+      aoIssue.push(fIssue('WARN', 'MvrwFmmn11_line', oCnptFile.sNameFile, oCnpt,
         `line: the-Fmmn "${sFmmn}" is NOT on the-first name-line (now: "${oL1.sBody}"): ${sWant}`,
         nLinePara != null ? nLinePara + oL1.nOffset : null));
     }
@@ -1673,7 +1675,7 @@ function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
     { aCode: ['MvreFile01_overview'], sLabel: '   MvreFile01_overview    File-Mcsh (idOverview)... ', fCheck: () => fCheckCnptFile(aoCnptFile) },
     { aCode: ['MvreName01_duplicate_line'], sLabel: '   MvreName01_duplicate_line    Duplicate names (every McsLago)... ', fCheck: () => fCheckDuplicateName(aoCnptFile) },
     { aCode: ['MvreName02_comma'], sLabel: '   MvreName02_comma    Name-line comma... ', fCheck: () => fCheckNameComma(aoCnptFile) },
-    { aCode: ['MvreMain01_Fmmn'], sLabel: '   MvreMain01_Fmmn Main-names Fmmn_char... ', fCheck: () => fCheckMainNameHyphen(aoCnptFile) },
+    { aCode: ['MvreFmmn01_char'], sLabel: '   MvreFmmn01_char Fmmn Fmmn_char... ', fCheck: () => fCheckFmmnHyphen(aoCnptFile) },
     { aCode: ['MvrwSect01_description_miss', 'MvrwSect02_description_empty'], sLabel: '   MvrwSect01_description_miss/MvrwSect02_description_empty Section descriptions... ', fCheck: () => fCheckDescription(aoCnptFile) },
     { aCode: ['MvrwSect03_name_miss', 'MvrwSect04_name_empty'], sLabel: '   MvrwSect03_name_miss/MvrwSect04_name_empty Section names... ', fCheck: () => fCheckName(aoCnptFile) },
     { aCode: ['MvrwMisc01_date'], sLabel: '   MvrwMisc01_date    Dates... ', fCheck: () => fCheckDate(aoCnptFile) },
@@ -1693,17 +1695,17 @@ function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
     { aCode: ['MvrwGstr02_spgn_then_gnsp'], sLabel: '   MvrwGstr02_spgn_then_gnsp spgn_then_gnsp... ', fCheck: () => fCheckGstrGenericSpecific(aoCnptFile) },
     { aCode: ['MvrwGstr03_inherited_attr'], sLabel: '   MvrwGstr03_inherited_attr inherited_attr... ', fCheck: () => fCheckInheritAttr(aoCnptFile, sPathDir) },
     { aCode: ['MvrwGstr04_vicious_circle'], sLabel: '   MvrwGstr04_vicious_circle vicious_circle... ', fCheck: () => fCheckGstrCircle(aoCnptFile) },
-    { aCode: ['MvrwMain01_Attrbase'], sLabel: '   MvrwMain01_Attrbase Main-names Attrbase... ', fCheck: () => fCheckMainNameAttrbaseBegin(aoCnptFile) },
-    { aCode: ['MvrwMain02_evolg'], sLabel: '   MvrwMain02_evolg Main-names evolg_evoluting... ', fCheck: () => fCheckMainNameEvolg(aoCnptFile) },
-    { aCode: ['MvrwMain03_eval'], sLabel: '   MvrwMain03_eval Main-names evaln_evaluation, evalg_evaluating... ', fCheck: () => fCheckMainNameEvalg(aoCnptFile) },
-    { aCode: ['MvrwMain04_doing'], sLabel: '   MvrwMain04_doing Main-names doing_DOING... ', fCheck: () => fCheckMainNameDoing(aoCnptFile) },
-    { aCode: ['MvrwMain05_infrsc'], sLabel: '   MvrwMain05_infrsc Main-names infrsc_info_resource... ', fCheck: () => fCheckMainNameInfrsc(aoCnptFile) },
-    { aCode: ['MvrwMain06_srtr'], sLabel: '   MvrwMain06_srtr Main-names srtr_structure... ', fCheck: () => fCheckMainNameSrtr(aoCnptFile) },
-    { aCode: ['MvrwMain07_Attrbase_line'], sLabel: '   MvrwMain07_Attrbase_line Main-names attrbase_line... ', fCheck: () => fCheckMainNameAttrbase(aoCnptFile) },
-    { aCode: ['MvrwMain08_need'], sLabel: '   MvrwMain08_need Main-names fmmn_attr... ', fCheck: () => fCheckFmmnAttr(aoCnptFile) },
-    { aCode: ['MvrwMain09_human'], sLabel: '   MvrwMain09_human Main-names human_main... ', fCheck: () => fCheckMainNameHuman(aoCnptFile) },
-    { aCode: ['MvrwMain10_attribute'], sLabel: '   MvrwMain10_attribute Main-names attribute... ', fCheck: () => fCheckAttribute(aoCnptFile) },
-    { aCode: ['MvrwMain11_line'], sLabel: '   MvrwMain11_line Main-names line... ', fCheck: () => fCheckMainNameLine(aoCnptFile) },
+    { aCode: ['MvrwFmmn01_Attrbase'], sLabel: '   MvrwFmmn01_Attrbase Fmmn Attrbase... ', fCheck: () => fCheckFmmnAttrbaseBegin(aoCnptFile) },
+    { aCode: ['MvrwFmmn02_evolg'], sLabel: '   MvrwFmmn02_evolg Fmmn evolg_evoluting... ', fCheck: () => fCheckFmmnEvolg(aoCnptFile) },
+    { aCode: ['MvrwFmmn03_eval'], sLabel: '   MvrwFmmn03_eval Fmmn evaln_evaluation, evalg_evaluating... ', fCheck: () => fCheckFmmnEvalg(aoCnptFile) },
+    { aCode: ['MvrwFmmn04_doing'], sLabel: '   MvrwFmmn04_doing Fmmn doing_DOING... ', fCheck: () => fCheckFmmnDoing(aoCnptFile) },
+    { aCode: ['MvrwFmmn05_infrsc'], sLabel: '   MvrwFmmn05_infrsc Fmmn infrsc_info_resource... ', fCheck: () => fCheckFmmnInfrsc(aoCnptFile) },
+    { aCode: ['MvrwFmmn06_srtr'], sLabel: '   MvrwFmmn06_srtr Fmmn srtr_structure... ', fCheck: () => fCheckFmmnSrtr(aoCnptFile) },
+    { aCode: ['MvrwFmmn07_Attrbase_line'], sLabel: '   MvrwFmmn07_Attrbase_line Fmmn attrbase_line... ', fCheck: () => fCheckFmmnAttrbase(aoCnptFile) },
+    { aCode: ['MvrwFmmn08_need'], sLabel: '   MvrwFmmn08_need Fmmn fmmn_attr... ', fCheck: () => fCheckFmmnAttr(aoCnptFile) },
+    { aCode: ['MvrwFmmn09_human'], sLabel: '   MvrwFmmn09_human Fmmn human_fmmn... ', fCheck: () => fCheckFmmnHuman(aoCnptFile) },
+    { aCode: ['MvrwFmmn10_attribute'], sLabel: '   MvrwFmmn10_attribute Fmmn attribute... ', fCheck: () => fCheckAttribute(aoCnptFile) },
+    { aCode: ['MvrwFmmn11_line'], sLabel: '   MvrwFmmn11_line Fmmn line... ', fCheck: () => fCheckFmmnLine(aoCnptFile) },
     { aCode: ['MvrwName01_formal'], sLabel: '   MvrwName01_formal Names formal... ', fCheck: () => fCheckFormal(aoCnptFile) },
   ];
   for (const oCheck of aoCheck) {

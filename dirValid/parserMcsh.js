@@ -461,7 +461,7 @@ function fReadMcsLago_names(sTextIn) {
     const sName = sRest.split('!')[0].trim();         // the-name itself
     if (sName === '' || fIsName_id(sName)) continue;
 
-    // !-notations: "!⇒main-name", "!=translation", "!~PoS", "!-inflection|!extra-info"
+    // !-notations: "!⇒Fmmn", "!=translation", "!~PoS", "!-inflection|!extra-info"
     let sNameMainMindFrml = '', sNameTransl = '', sPos = '';
     const rNotation = /!(⇒|=|~)?([^!]*)/g;
     let aNotationMatch;
@@ -494,7 +494,7 @@ function fReadMcsLago_names(sTextIn) {
   }
 
   // ── 3. find the-Fmmn (main-mind-name), ONE per concept ─────────────────────
-  // a-concept can-have many main-names (the-"!⇒" targets); its Fmmn is the-first of them,
+  // a-concept can-have many Fmmns (the-"!⇒" targets); its Fmmn is the-first of them,
   // written on its own line, in any McsLago:
   //   1) "informal-Fmmn!⇒Fmmn" and "Fmmn!=informal-Fmmn"
   //   2) "Fmmn,"               and "name!⇒Fmmn"

@@ -496,11 +496,11 @@ function fCreateProvider(context) {
       const fAsk = (sPrompt, sValue, bPassword) => vscode.window.showInputBox({ prompt: sPrompt, value: sValue, password: !!bPassword, ignoreFocusOut: true });
       const sInformal = oName.sInformal || await fAsk('Informal title, e.g. Ethereum--blockchain-net', oSect.sNameFirst.split('!')[0].trim());
       if (!sInformal) return;
-      const sMain = oName.sMain || await fAsk('Formal short-name, e.g. Mcsmgr', oSect.sNameFirst.split('!')[0].trim());
-      if (!sMain) return;
+      const sFmmn = oName.sFmmn || await fAsk('Formal short-name, e.g. Mcsmgr', oSect.sNameFirst.split('!')[0].trim());
+      if (!sFmmn) return;
       const sIdNew = await fAsk('ID stem of the new file', sId);
       if (!sIdNew) return;
-      const sAttrbase = await fAsk('Prefix for attribute main-names, e.g. Auto', sMain);
+      const sAttrbase = await fAsk('Prefix for attribute Fmmns, e.g. Auto', sFmmn);
       if (!sAttrbase) return;
       // the-upload authenticates with the-ssh-key (<home>/.ssh/mcsh_upload).
       // Enter alone ⇒ no password, mSftp.mjs uses the-key; Esc ⇒ cancel.
@@ -519,7 +519,7 @@ function fCreateProvider(context) {
 
       const oTask = new vscode.Task(
         { type: 'shell', task: 'Make-sect-file' }, vscode.TaskScope.Workspace, 'Make-sect-file', 'mcshv',
-        new vscode.ShellExecution('node', ['../dirMcshmgr/mMcshNew.mjs', sDir, sInformal, sMain, sIdNew, sAttrbase, sDir + '/' + sBase, sId], { cwd: sRoot, env: sPassword ? { MCSH_SFTP_PASSWORD: sPassword } : {} })
+        new vscode.ShellExecution('node', ['../dirMcshmgr/mMcshNew.mjs', sDir, sInformal, sFmmn, sIdNew, sAttrbase, sDir + '/' + sBase, sId], { cwd: sRoot, env: sPassword ? { MCSH_SFTP_PASSWORD: sPassword } : {} })
       );
       const oExec = await vscode.tasks.executeTask(oTask);
       const oEnd = vscode.tasks.onDidEndTaskProcess((oEvt) => {
@@ -840,9 +840,11 @@ function fCreateProvider(context) {
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs insert-attribute: the visual shows no editable file'); break; }
             const sTextAttr = oActiveDoc.getText();
             let nOffAttr = msg.id ? omModel.fCoreStart(sTextAttr, msg) : null;
-            // no clicked line: the-#id of the-URL bar; an-address ending .last.html (no #id) = the-file concept, idOverview
+            // no clicked line: the-#id of the-URL bar; NO concept in the-address (no #id, an-#id not in the-file)
+            //   = the-file concept, idOverview
             if (nOffAttr == null) {
-              const nAtHash = sTextAttr.indexOf(`id="${sHashVisual || 'idOverview'}"`);
+              let nAtHash = sHashVisual ? sTextAttr.indexOf(`id="${sHashVisual}"`) : -1;
+              if (nAtHash < 0) nAtHash = sTextAttr.indexOf('id="idOverview"');
               if (nAtHash >= 0) nOffAttr = sTextAttr.indexOf('>', nAtHash) + 1;
             }
             if (nOffAttr == null) { vscode.window.showWarningMessage('Mcs insert-attribute: click a line of the concept first'); break; }
@@ -1807,7 +1809,7 @@ function fRunShellWait(sNameIn, aArgIn, sCwdIn) {
 // every other rule is fixed by createMcsh.mjs --code <rule> (its ooFixCode: a-fix, or why none)
 const oModeFixByCode = {
   MvreName01_duplicate_line: 'dupname', Hvrw08: 'nest', Hvrw07: 'headgap',
-  MvrwSect01_description_miss: 'missing', MvrwSect03_name_miss: 'name', MvreMain01_char: 'mainname', MvrwId13_suffix_srtr: 'srtr'
+  MvrwSect01_description_miss: 'missing', MvrwSect03_name_miss: 'name', MvreFmmn01_char: 'mainname', MvrwId13_suffix_srtr: 'srtr'
 };
 // OUTPUT: the-createMcsh.mjs arguments that fix a-rule
 const fArgFix = (sCodeIn) => oModeFixByCode[sCodeIn] ? ['--' + oModeFixByCode[sCodeIn]] : ['--code', sCodeIn];
@@ -2069,7 +2071,7 @@ async function fInsertParaGeneric() {
  * DOING: edit/insert/sect/tree-gen-spe | tree-whole-part | tree-parent-child (Ctrl+Alt+P T G|W|P) in
  *   a-source tab: before the-cursor line, the-tree section of the-cursor's concept (omModel.fBuildTree),
  *   in one edit, no clipboard; the-cursor at the-end of its first "<br>===" line.
- *   The-tree exists: the-cursor goes to it. No main-name: a-message, nothing inserted.
+ *   The-tree exists: the-cursor goes to it. No Fmmn: a-message, nothing inserted.
  *   The-visual editor does it by its bridge (structure op tree, the-automatic place).
  * INPUT: sKindIn: 'gs' | 'wp' | 'pc'.
  */
@@ -2262,9 +2264,9 @@ let sLastAttrKind = 'num';                                    // the-last kind o
  */
 async function fBuildAttrAt(oDocIn, nOffIn) {
   const aoPick = [
-    { label: 'own-numbered', description: 'NN_word of Main: after its last numbered attribute; NN = its NN_last + 1', sKind: 'num' },
-    { label: 'unnumbered', description: 'word of Main: at the end of its MISC-ATTRIBUTE (created if missing)', sKind: 'misc' },
-    { label: 'specific', description: 'Main.word: at the end of the concept, and in its specific-tree', sKind: 'spe' }
+    { label: 'own-numbered', description: 'NN_word of Fmmn: after its last numbered attribute; NN = its NN_last + 1', sKind: 'num' },
+    { label: 'unnumbered', description: 'word of Fmmn: at the end of its MISC-ATTRIBUTE (created if missing)', sKind: 'misc' },
+    { label: 'specific', description: 'Fmmn.word: at the end of the concept, and in its specific-tree', sKind: 'spe' }
   ].sort((oA, oB) => (oB.sKind === sLastAttrKind) - (oA.sKind === sLastAttrKind));
   const oPick = await vscode.window.showQuickPick(aoPick, { placeHolder: 'insert-attribute: own-numbered | unnumbered | specific' });
   if (!oPick) return null;
@@ -2420,7 +2422,7 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
     if (!sTo) return;
     aArgOp = ['--to', String(sTo).trim().padStart(2, '0')];
   } else if (sOpIn === 'rename') {
-    // the-old name: the-word of its title "NN_word of Main", shown and given to edit
+    // the-old name: the-word of its title "NN_word of Fmmn", shown and given to edit
     const sTextRen = oDocIn.getText();
     const aHeadRen = new RegExp(`<h[1-6]\\b[^>]*\\bid="${sId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}H[1-6]"[^>]*>([^\\n<]*)`).exec(sTextRen);
     const sTitleOld = aHeadRen ? aHeadRen[1].trim() : '';
@@ -2442,7 +2444,7 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
   }
   let oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-' + sOpIn, ...aArgId, ...aArgOp]);
   if (sOpIn === 'generalize' && oPlan.bOk && oPlan.aoGen) {
-    const oGen = await vscode.window.showQuickPick(oPlan.aoGen.map((oG) => ({ label: oG.sMain, description: oG.sFile, oG })),
+    const oGen = await vscode.window.showQuickPick(oPlan.aoGen.map((oG) => ({ label: oG.sFmmn, description: oG.sFile, oG })),
       { placeHolder: 'generalize: to which generic?' });
     if (!oGen) return;
     aArgOp = ['--gen', oGen.oG.sKey];
