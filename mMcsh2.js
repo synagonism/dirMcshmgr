@@ -58,6 +58,10 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-29-0.2026-12-03: TOC relation-node - show a-relation ONLY when it lives on ANOTHER page (its own page ≠ this page): drops the-self-referential nodes on a-relation\'s own page (eg every "doing — …" on the-doing-page), keeps cross-page ones (eg RltnMapping from the-model-page)',
+    'mMcsh2.js.27-28-0.2026-12-03: TOC relation-node - a-FILE-concept (the-overview) node sits at the-H1 level (the-title\'s child-list, after the-overview entry), not nested inside the-overview; section-concepts still nest inside their entry',
+    'mMcsh2.js.27-27-0.2026-12-03: TOC relation-node refinements - the-node NESTS under its concept (at its level, not a-sibling); the-green bar moved AFTER the-circle (on the-label) so the-tree-guides stay; the-relation families broadened beyond Rltn to BodyNo + Dong/Actg/Fctg (doing/acting/functing)',
+    'mMcsh2.js.27-26-0.2026-12-03: PROTOTYPE - EVERY concept-section of the-TOC (overview + section-concepts) gets, under its entry, a-collapsible node per RELATION X (Rltn… prefix) it is a-place of (McshEngl.X\'place!⇒self): X + its OTHER numbered places, links (fTocRelationsAdd)',
     'mMcsh2.js.27-25-0.2026-12-03: dblclick on a-name:: relation-place alias "McshEngl.X\'place!⇒self" pivots to X: lists X itself + its OTHER NUMBERED places (this place dropped), so the-relation shows from ANY place (fSptrInsert pivot)',
     'mMcsh2.js.27-24-0.2026-12-01: dblclick on X\'NN_last_inherited lists ONLY the-inherited attributes; on X\'NN_last_own (and the-old X\'NN_last) all, own + inherited, then the-others',
     'mMcsh2.js.27-23-0.2026-12-01: dblclick on X\'NN_last (X\'attribute) lists the-number-space as inheritMcsh: a-join shows ALL it inherits, renumbered "21 ← model\'03_archetype" (fSpaceOf, fAttrFlat)',
@@ -991,6 +995,7 @@ let fContainersInsert = function () {
   oEltTabTocDiv.id = 'idTabCntTocDiv'
   oEltTabTocDiv.setAttribute('class', 'clsTabCnt')
   oEltTabTocDiv.innerHTML = fTocTreeCreate()
+  fTocRelationsAdd() // PROTOTYPE: adds relation-place nodes to the-TOC (async, self-defers)
   // insert collaplse-button
   oEltTabTocCpsBtn.setAttribute('id', 'idBtnCollapse_All')
   oEltTabTocCpsBtn.setAttribute('type', 'button')
@@ -2161,6 +2166,138 @@ let fContainersInsert = function () {
     }
     oNode.after(oSpan)
     return true
+  }
+
+  /**
+   * created: {2026-12-03}
+   * PROTOTYPE (removable): for EVERY concept-section of the-page (the-overview AND each section-concept),
+   *   adds to the-TOC — right under that concept's own TOC-entry — one collapsible node per RELATION X
+   *   (a-'Rltn…' concept) the-concept is a-place of (read from its name:: '* McshEngl.X'place!⇒self'). the-node
+   *   expands to X itself + X's OTHER numbered places, as links to X's page. a-node is-built only when X is
+   *   a-navigable concept (own page) and has ≥1 OTHER place (drops naming-only wholes).
+   *   to remove: delete this function and its call after fTocTreeCreate().
+   */
+  async function fTocRelationsAdd() {
+    // wait for the-TOC tree to be in the-DOM (the-containers are inserted after this is kicked off)
+    let oTri = null
+    for (let n = 0; n < 60 && !oTri; n++) { oTri = document.getElementById('idTocTri'); if (!oTri) await new Promise(r => setTimeout(r, 50)) }
+    if (!oTri) return
+    const
+      sSelfFile = location.pathname.split('/').pop() || '',
+      // name-index urls are worldview-root-relative; make them absolute (fNameUrl is already absolute)
+      fAbs = s => /^(https?:)?\/\//.test(s) || s.charAt(0) === '/' ? s : sPathSite + sWorldview + '/' + s,
+      oCacheX = new Map() // X -> { sXHref, aoPlace:[{nNum,sInformal,sHref}] }, computed once
+    function fTocChild(oUlIn, sHrefIn, sTextIn) {
+      const oLiC = document.createElement('li'), oI = document.createElement('i'), oA = document.createElement('a')
+      oI.className = 'clsFa clsFaCircle'
+      oA.className = 'clsPreview'; oA.setAttribute('href', fAbs(sHrefIn)); oA.textContent = sTextIn
+      oLiC.appendChild(oI); oLiC.appendChild(oA); oUlIn.appendChild(oLiC); fEvtLink(oA)
+    }
+    // X's own page-url + its NUMBERED places (one per target-concept), from the-name-index; cached per X
+    async function fPlacesX(sX) {
+      if (oCacheX.has(sX)) return oCacheX.get(sX)
+      const sXUrl = await fNameUrl(sX + ':generic')
+      let sXHref = ''
+      if (sXUrl) { const sF = sXUrl.split('#')[0], sId = sXUrl.includes('#') ? sXUrl.split('#')[1].replace(/gntr$/, '') : ''; sXHref = sF + (sId ? '#' + sId : '') }
+      let aaRow = []
+      try { aaRow = await fSearchName(sX + "'", 'lagEngl') } catch (oErr) { console.warn(oErr) }
+      const oByRef = new Map()
+      aaRow.forEach(function (aR) {
+        const sName = aR[0], sUrl = aR[1]
+        if (!sName.startsWith(sX + "'")) return
+        let sChild = sName.slice(sX.length + 1)
+        const nR = sChild.search(/!(⇒|=|~|⇨)/); if (nR >= 0) sChild = sChild.slice(0, nR)
+        sChild = sChild.trim()
+        const aNum = sChild.match(/^(\d+)_/)
+        if (!aNum || sChild.indexOf('.') >= 0 || /^\d+_last/.test(sChild)) return // numbered argument-places only
+        if (!oByRef.has(sUrl)) oByRef.set(sUrl, { nNum: Number(aNum[1]), sInformal: sX + "'" + sChild, sHref: sUrl })
+      })
+      const oOut = { sXHref: sXHref, aoPlace: [...oByRef.values()].sort((oA, oB) => oA.nNum - oB.nNum) }
+      oCacheX.set(sX, oOut)
+      return oOut
+    }
+    // one collapsed relation-node LI, or null when X is junk (not navigable, or no OTHER place).
+    //   sSelfHash: THIS concept's '#id'; bSelfFile: also drop the-file itself (the-overview is a-file-concept)
+    async function fBuildNode(sX, sPlaceThis, sSelfHash, bSelfFile) {
+      const oX = await fPlacesX(sX)
+      // the-relation's OWN page is THIS page (eg 'doing' on the-doing-page): the-node would only
+      //   point back here, so skip it — show a-relation only when it lives on ANOTHER page (eg
+      //   RltnMapping, from the-model-page).
+      if (oX.sXHref && oX.sXHref.split('#')[0].split('/').pop() === sSelfFile) return null
+      const aoOther = oX.aoPlace.filter(oPl => !((sSelfHash && oPl.sHref.includes(sSelfHash)) ||
+        (bSelfFile && oPl.sHref.indexOf('#') < 0 && oPl.sHref.split('/').pop() === sSelfFile)))
+      if (!oX.sXHref || !aoOther.length) return null
+      const oLi = document.createElement('li'), oUl = document.createElement('ul')
+      oLi.className = 'clsTocRelation'
+      oLi.style.marginTop = '3px'
+      oLi.innerHTML = '<a class="clsPreview" href="' + fAbs(oX.sXHref) + '">' + sX + " — '" + sPlaceThis.replace(/^\d+_/, '') + "' place</a>"
+      const oAnchorHdr = oLi.querySelector('a')
+      // the-green bar AFTER the-circle (on the-label, not the-row) so the-tree's vertical guides stay intact
+      oAnchorHdr.style.borderLeft = '3px solid #6aa84f'; oAnchorHdr.style.paddingLeft = '4px'
+      fEvtLink(oAnchorHdr)
+      oUl.className = 'clsTreeUl'
+      fTocChild(oUl, oX.sXHref, sX) // the-relation itself (the-hub)
+      aoOther.forEach(oPl => fTocChild(oUl, oPl.sHref, oPl.sInformal))
+      oLi.appendChild(oUl)
+      const oI = document.createElement('i'); oI.className = 'clsFa clsFaCircleCol'
+      oI.addEventListener('click', function () { oTreeUl.fTreeUlToggleLi(oLi) })
+      oLi.insertBefore(oI, oLi.firstChild)
+      return oLi
+    }
+    // the-sub-UL under a-concept's TOC-li (where its children live); created when the-li is a-leaf,
+    //   turning the-leaf-circle into a-toggle so the-nested relation-node can be opened/closed.
+    function fEnsureChildUl(oLiIn) {
+      let oUl = oLiIn.querySelector(':scope > ul')
+      if (oUl) return oUl
+      oUl = document.createElement('ul'); oUl.className = 'clsTreeUl'
+      oLiIn.appendChild(oUl)
+      const oI = oLiIn.querySelector(':scope > i')
+      if (oI) {
+        oI.className = 'clsFa clsFaCircleCol'
+        oI.addEventListener('click', function () { oTreeUl.fTreeUlToggleLi(oLiIn) })
+      }
+      oTreeUl.fTreeUlToggleLi(oLiIn) // start collapsed (display none + ▶ icon)
+      return oUl
+    }
+    // EVERY concept-section: the-section and its OWN name:: (the-first name:: whose nearest section is it)
+    const aoSect = []
+    document.querySelectorAll('section[id]').forEach(function (oSect) {
+      const oNamP = [...oSect.querySelectorAll('p')].find(oP => /^\s*name::/.test(oP.textContent) && oP.closest('section') === oSect)
+      if (oNamP) aoSect.push({ sId: oSect.id, oNamP: oNamP })
+    })
+    for (const oItem of aoSect) {
+      const sId = oItem.sId, sSelfHash = '#' + sId, bOverview = sId === 'idOverview'
+      // memberships '* McshEngl.<X>'<place>!⇒...' in THIS concept's name::, by X (prefer a-numbered place)
+      const oByX = new Map(), rAlias = /McshEngl\.([^\s'’!,]+)'([^\s!,]+)!⇒/g
+      let aM
+      while ((aM = rAlias.exec(oItem.oNamP.textContent))) {
+        const sX = aM[1], sPlace = aM[2]
+        // relations only: X is a-relation concept — Rltn…, plus the-predicate families
+        //   BodyNo, Dong(doing)/Actg(acting)/Fctg(functing), in Fmmn or verb form
+        if (!/^(Rltn|BodyNo|bodyNo|Dong|doing|Actg|acting|Fctg|functing)/.test(sX)) continue
+        const sPrev = oByX.get(sX)
+        if (sPrev === undefined || (/^\d+_/.test(sPlace) && !/^\d+_/.test(sPrev))) oByX.set(sX, sPlace)
+      }
+      if (!oByX.size) continue
+      // the-TOC entry (li) of THIS concept. a-concept with NO visible TOC entry (a-deep
+      //   sub-section) is skipped, not dumped at the-top.
+      //   - a-FILE-concept (the-overview): the-node sits at the-H1 level (the-title's child-list),
+      //     right AFTER the-overview entry, so the-page's own relation shows at the-top.
+      //   - a-SECTION-concept: the-node NESTS inside its entry, at its own level.
+      const oA = oTri.querySelector('a[href="#' + sId + '"]')
+      if (!oA) continue
+      const oLiSect = oA.closest('li')
+      let oAfter = bOverview ? oLiSect : null
+      const oUlSect = bOverview ? null : fEnsureChildUl(oLiSect)
+      const oBefore = oUlSect ? oUlSect.firstElementChild : null // before the-concept's OWN children
+      for (const [sX, sPlaceThis] of oByX) {
+        const oNode = await fBuildNode(sX, sPlaceThis, sSelfHash, bOverview)
+        if (!oNode) continue
+        if (bOverview) { oAfter.after(oNode); oAfter = oNode } // H1-level sibling after the-overview
+        else oUlSect.insertBefore(oNode, oBefore) // nested under the-section-concept
+        oTreeUl.fTreeUlToggleLi(oNode) // collapsed state (display none + ▶ icon)
+      }
+    }
   }
 
   // navigate to the-remembered concept-url and hide the-preview. For a-same-file
