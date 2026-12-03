@@ -1,3 +1,5 @@
-inheritEdit rename McshCor000012#idMdl034att019
-  RENAME  McshCor000012:1090 "10_mapping_unit_system (LAST_OWN) of modelSyst" → decoding_unit_system
-  RENAME  McshLag000003:1402 "10_mapping_unit_system (view) of Brninfwview" → decoding_unit_system
+inheritEdit rename McshCor000005#idRlnMpgipln
+  RENAME  McshCor000005:1880 "08_implementation of RltnMapping" → implementing
+  RENAME  McshLag000007:31367 "08_implementation of Hnmdlago" → implementing
+  RENAME  McshTchInf000005:514 "08_implementation of Cmprlago" → implementing
+  RENAME  McshTchInf000011:5139 "08_JavaScript_engine of appBrowser" → implementing

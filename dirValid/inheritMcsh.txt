@@ -1,7 +1,7 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  INHERITANCE SYNC — dry run: ../dirMcsh
+  INHERITANCE SYNC — dry run: C:/dirNodews/dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  258 files · 30769 sections · 5404 specifics under a-numbered generic · 4270 of their attributes · 1422 match a-numbered generic-attribute
+  258 files · 30769 sections · 5404 specifics under a-numbered generic · 4271 of their attributes · 1423 match a-numbered generic-attribute
   Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;
         a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.
 
@@ -219,19 +219,19 @@ SUMMARY
   McshCor000009:293  "ActgNaming of RltnGenericSpecific"  → 05_  (last 04_ ← RltnDialectic'04_complement_Argt@McshCor000005#idRlnDcascpltarg)
   McshCor000009:99  "specific of generic"  → 03_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
   McshCor000011:245  "node_relation of system"  → 03_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
-  McshCor000013:2093  "conceptMindBio of FctgConceptingBio"  → 10_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
-  McshCor000013:2037  "preconcept of FctgPreconceptingBio"  → 10_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
-  McshCor000013:1856  "needBio of needingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
-  McshCor000013:1798  "satisfierBio of FctgWantingBio"  → 15_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
-  McshCor000013:1774  "wantBio of FctgWantingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
-  McshCor000013:1310  "love of FctgLovingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
-  McshCor000013:1177  "displeasure of FctgPleasingNo"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
-  McshCor000013:1131  "pleasure of FctgPleasingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
-  McshCor000013:768  "image of FctgSeeingBio"  → 11_  (last 10_ ← FctgSensingBio'10_relation@McshCor000013#idBrngSnsgrln)
-  McshCor000013:702  "stimulus of FctgHearingBio"  → 12_  (last 10_ ← FctgSensingBio'10_relation@McshCor000013#idBrngSnsgrln)
-  McshCor000013:685  "sensation of FctgHearingBio"  → 11_  (last 10_ ← FctgSensingBio'10_relation@McshCor000013#idBrngSnsgrln)
-  McshCor000013:516  "stimulus of FctgSensingBio"  → 12_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
-  McshCor000013:492  "sensation of FctgSensingBio"  → 11_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
+  McshCor000013:2094  "conceptMindBio of FctgConceptingBio"  → 10_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
+  McshCor000013:2038  "preconcept of FctgPreconceptingBio"  → 10_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
+  McshCor000013:1857  "needBio of needingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
+  McshCor000013:1799  "satisfierBio of FctgWantingBio"  → 15_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
+  McshCor000013:1775  "wantBio of FctgWantingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
+  McshCor000013:1311  "love of FctgLovingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
+  McshCor000013:1178  "displeasure of FctgPleasingNo"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
+  McshCor000013:1132  "pleasure of FctgPleasingBio"  → 14_  (last 13_ ← FctgEmotingBio'13_stimulus@McshCor000013#idBrngEmtgstml)
+  McshCor000013:769  "image of FctgSeeingBio"  → 11_  (last 10_ ← FctgSensingBio'10_relation@McshCor000013#idBrngSnsgrln)
+  McshCor000013:703  "stimulus of FctgHearingBio"  → 12_  (last 10_ ← FctgSensingBio'10_relation@McshCor000013#idBrngSnsgrln)
+  McshCor000013:686  "sensation of FctgHearingBio"  → 11_  (last 10_ ← FctgSensingBio'10_relation@McshCor000013#idBrngSnsgrln)
+  McshCor000013:517  "stimulus of FctgSensingBio"  → 12_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
+  McshCor000013:493  "sensation of FctgSensingBio"  → 11_  (last 09_ ← FctgBrainingBio'09_brain_entity@McshCor000013#idBrngent)
   McshCor000014:389  "protocol of netCmpr"  → 17_  (last 16_ ← SystNet'16_connector@McshCor000014#idNetatt003)
   McshCor000018:4816  "structure of FctgMemorizing"  → 13_  (last 08_ ← FctgBraining'08_sleeping_relation@McshCor000018#idBrngHmnFctslprn)
   McshCor000018:4740  "retrieval of FctgMemorizing"  → 12_  (last 08_ ← FctgBraining'08_sleeping_relation@McshCor000018#idBrngHmnFctslprn)
@@ -1590,7 +1590,7 @@ SUMMARY
 === INH-JOINOWN (24) — a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
   Mcsh000000:20  "overview of Mws"  own 15_ 16_ 17_ 18_ 19_ 20_ 21_ ≤ last inherited Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 43_)
   McshCor000002:3245  "25_world_view of Mcs"  own 23_ ≤ last inherited Mcs'24_dir_view@McshCor000002#idMcsvDir (joined as 36_)
-  McshCor000012:977  "model.medium.system"  own 09_ 10_ ≤ last inherited whole'04_environment@McshCor000008#idWhlenvt (joined as 19_)
+  McshCor000012:917  "model.medium.system"  own 09_ 10_ ≤ last inherited whole'04_environment@McshCor000008#idWhlenvt (joined as 19_)
   McshCor000018:183  "06_FctgBraining.FctgSensing_003 of Humnbody"  own 11_ 12_ 13_ 14_ ≤ last inherited FctgBrainingBio'08_archetype@McshCor000013#idBrnginfarch (joined as 17_)
   McshHlth000003:20  "overview of OganBrain"  own 11_ 12_ 13_ 14_ 15_ 16_ 17_ 18_ ≤ last inherited whole'04_environment@McshCor000008#idWhlenvt (joined as 25_)
   McshHlth000004:20  "overview of Hbcell"  own 15_ 16_ 17_ 18_ 19_ ≤ last inherited entity'02_expression@McshCor000003#idEntexrn (joined as 21_)
@@ -1748,7 +1748,7 @@ SUMMARY
   info_resource of science@McshEdu000002  ×9  McshEdu000002:1620 McshEdu000005:5486 McshEdu000009:89 McshEdu000010:1971 McshEdu000014:242 McshEdu000014:867 McshEdu000014:999 McshEdu000014:1116 …
   structure of entity@McshCor000003  ×9  McshHlth000002:150 McshHlth000002:4220 McshHlth000002:4334 McshHlth000002:4487 McshHlth000002:4625 McshHlth000002:4780 McshHlth000002:8715 McshHlth000002:10647 …
   doing of entity@McshCor000003  ×8  McshCor000008:379 McshCor000012:250 McshHlth000002:1251 McshHlth000002:1703 McshHlth000002:4310 McshHlth000002:4608 McshNtr000003:343 McshStn000010:574
-  evoluting of entity@McshCor000003  ×8  McshCor000008:392 McshCor000009:1310 McshCor000012:393 McshHlth000002:1293 McshNtr000003:356 McshNtr000014:139 McshOgm000011:72 McshStn000010:1485
+  evoluting of entity@McshCor000003  ×8  McshCor000008:392 McshCor000009:1310 McshCor000012:332 McshHlth000002:1293 McshNtr000003:356 McshNtr000014:139 McshOgm000011:72 McshStn000010:1485
   doing of Hbcell@McshHlth000004  ×8  McshHlth000004:1632 McshHlth000004:1713 McshHlth000004:2077 McshHlth000004:2221 McshHlth000004:2503 McshHlth000004:2698 McshHlth000019:3686 McshHlth000019:4267
   structure of Hbsenssyst@McshHlth000019  ×8  McshHlth000019:2087 McshHlth000019:2148 McshHlth000019:2221 McshHlth000019:2320 McshHlth000019:2492 McshHlth000019:2575 McshHlth000019:2622 McshHlth000019:2677
   evoluting of Prgmlago@McshTchInf000006  ×8  McshTchInf000006:3699 McshTchInf000006:3862 McshTchInf000010:7495 McshTchInf000014:6414 McshTchInf000018:9550 McshTchInf000030:4478 McshTchInf000031:2907 McshTchInf000039:16816
@@ -1859,8 +1859,8 @@ SUMMARY
      17  society'40_economic_view@McshStn000009#idSocHumnatt007
      16  AgntBkcn'30_blockchain@McshTchInf000016#idDbcdat (joined as 29_)
      13  entity'01_attribute@McshCor000003#idEntatt
+     12  doing'03_argument@McshCor000004#idDngatt001
      12  food'20_evaluation@McshHlth000013#idFoodHmneval
-     11  doing'03_argument@McshCor000004#idDngatt001
      11  Hbsyst'04_organ@McshHlth000002#idSysOgnHmnatt001
      11  disease'07_stats@McshHlth000011#idDssHmnatt008
      11  Algonet'22_governance_system@McshTchInf000015#idAlgntgov

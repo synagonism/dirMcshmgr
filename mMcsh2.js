@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-25-0.2026-12-03: dblclick on a-name:: relation-place alias "McshEngl.X\'place!⇒self" pivots to X: lists X itself + its OTHER NUMBERED places (this place dropped), so the-relation shows from ANY place (fSptrInsert pivot)',
     'mMcsh2.js.27-24-0.2026-12-01: dblclick on X\'NN_last_inherited lists ONLY the-inherited attributes; on X\'NN_last_own (and the-old X\'NN_last) all, own + inherited, then the-others',
     'mMcsh2.js.27-23-0.2026-12-01: dblclick on X\'NN_last (X\'attribute) lists the-number-space as inheritMcsh: a-join shows ALL it inherits, renumbered "21 ← model\'03_archetype" (fSpaceOf, fAttrFlat)',
     'mMcsh2.js.27-22-0.2026-11-29: Mmn → Fmmn (formal main-mind-name) in names and comments',
@@ -1621,7 +1622,7 @@ let fContainersInsert = function () {
   async function fSptrInsert() {
     const oSel = window.getSelection()
     if (!oSel || oSel.rangeCount === 0) return false
-    const oNode = oSel.getRangeAt(0).startContainer
+    const oRange = oSel.getRangeAt(0), oNode = oRange.startContainer
     if (oNode.nodeType !== Node.TEXT_NODE) return false
     const oP = oNode.parentElement.closest('p')
     if (!oP || !oP.id) return false // any relation-paragraph; the-trigger-word below decides
@@ -1640,7 +1641,8 @@ let fContainersInsert = function () {
         { sWord: 'parent', sMark: ';;' },
         { sWord: 'child', sMark: ';' }
       ]
-    let sFmmn = '', sMark = '.', sWord = 'specific', bHoldOpp = false, aM = null
+    let sFmmn = '', sMark = '.', sWord = 'specific', bHoldOpp = false, aM = null,
+      bPivot = false, sPivotSelfId = '', sPivotRole = ''
     // a-trigger-line is '* <Fmmn><mark><word>,' (a-legacy 'McshEngl.' prefix is-optional)
     for (let n = 0; n < aoRel.length; n++) {
       // a-trailing '!' is excluded: '<word>!@<ref>' is a-reference-line (preview), not a-trigger
@@ -1654,6 +1656,22 @@ let fContainersInsert = function () {
     //   X'NN_last_inherited gives ONLY the-inherited ones; the-head gives X'attributeChain
     if (aLast) { sFmmn = aLast[1]; sMark = "'"; sWord = aLast[2] === '_inherited' ? 'attributeInherited' : 'attribute'; bHoldOpp = true }
     else if (sWord === 'generic' && /\*\s*McshEngl\./.test(sTxt) && oP.id.endsWith('gntr')) sWord = 'attributeChain'
+    // PIVOT (relation-place): on a-member, a name:: redirect-alias
+    //   '* McshEngl.<X>'<place>!⇒<self>,' declares THIS concept is the-<place> of relation <X>.
+    //   a-double-click on the-alias (the part before '!⇒') lists X itself and its OTHER places as
+    //   preview-links (this place dropped), so the-same relation is-shown from ANY of its places.
+    //   created: {2026-12-03}
+    if (!sFmmn) {
+      const
+        nRedir = sTxt.indexOf('!⇒'),
+        aPvt = sTxt.match(/\*\s*McshEngl\.([^\s'’!,]+)'([^\s!,]+)!⇒/)
+      // only when the-click is on the-alias (before '!⇒'), not on the-target-name after it
+      if (aPvt && nRedir >= 0 && oRange.startOffset <= nRedir) {
+        bPivot = true; sFmmn = aPvt[1]; sMark = "'"; sWord = 'relationPlaces'; sPivotRole = aPvt[2]
+        const oSect = oP.closest('section')
+        sPivotSelfId = oSect && oSect.id ? oSect.id : ''
+      }
+    }
     if (!sFmmn) return false
     const
       // '* X:generic,' is a-generic: insert the-generics of ITS generic-tree;
@@ -2095,7 +2113,29 @@ let fContainersInsert = function () {
     if (sWord === 'attribute') aGeneric = await fAttrFlat(sFmmn)
     if (sWord === 'attributeInherited') aGeneric = await fAttrFlat(sFmmn, true)
     if (sWord === 'generic' && !bGeneric) aGeneric = await fGenericOwn(oP)
-    const aoSpec = (bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited') ? [] :
+    // the-relation X itself plus its OTHER NUMBERED places (this place dropped): X's numbered
+    //   attribute-family only (the-'NN_' argument-places, not doing/trees/aggregates), each a-
+    //   preview-link, headed by X. the-same relation renders from ANY of its places.
+    if (bPivot) {
+      const
+        aFam = await fAttrFlat(sFmmn),
+        rSelf = sPivotSelfId ? new RegExp('#' + sPivotSelfId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[,\\s]|$)') : null,
+        // keep only a-numbered place "<Fmmn>'NN_..."; drop THIS place (its #id)
+        aPlaces = aFam.filter(sL => /'\d+_/.test(sL) && !(rSelf && rSelf.test(sL)))
+      // a-preview-link to X itself (its generic-tree anchor minus 'gntr' = its concept)
+      let aHub = []
+      const sXUrl = await fNameUrl(sFmmn + ':generic')
+      if (sXUrl) {
+        const
+          sXFile = sXUrl.split('#')[0],
+          sXStem = sXFile.slice(sXFile.lastIndexOf('/') + 1).replace(/\.last\.html$/, ''),
+          sXId = sXUrl.includes('#') ? sXUrl.split('#')[1].replace(/gntr$/, '') : ''
+        aHub = ['* ' + sFmmn + '!@' + sXStem + '.last.html' + (sXId ? '#' + sXId : '') + ',']
+      }
+      aGeneric = ['=== ' + sFmmn + " seen from its '" + sPivotRole + "' place:"]
+        .concat(aHub, aPlaces, ['==='])
+    }
+    const aoSpec = (bPivot || bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited') ? [] :
       await fSpecNamidx(sFmmn, sMark, sWord, bHoldOpp)
     aoSpec.sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)) // alphabetical
     // build the-findings-list and insert it right under THIS trigger-line, below a-'---'
