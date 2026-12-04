@@ -328,6 +328,47 @@ function fActivate(context) {
       await fRevealSource(vscode.Uri.file(sPath), nLine);   // nLine 0 → opens at top
     })
   );
+  // Ctrl+Q in a-Mcsh source: the-selection (else the-word at the-cursor) is queried in the-English
+  // name-index; its FIRST find opens in the-source, like the-'!@' double-click
+  // (the-browser and the-visual Ctrl+Q preview the-same first find).
+  context.subscriptions.push(
+    vscode.commands.registerTextEditorCommand('mcshv.querySelection', (oEd) => {
+      const oDoc = oEd.document, oSel = oEd.selection, sCur = oDoc.uri.fsPath;
+      if (oDoc.uri.scheme !== 'file' || !/^Mcsh.*\.last\.html$/i.test(path.basename(sCur))) {
+        vscode.window.setStatusBarMessage('Mcsh query: not a Mcsh source file.', 4000);
+        return;
+      }
+      const sRaw = !oSel.isEmpty && oSel.isSingleLine ? oDoc.getText(oSel).trim()
+        : omRelInsert.fWordAt(oDoc.lineAt(oSel.active.line).text, oSel.active.character);
+      // an-'!@' reference ("@McshCor000002.last.html#idX"): its concept, as the-'!@' double-click
+      const aRef = sRaw.match(/^@?((?:Mcsh|Mcs|Hitp)[A-Za-z]*\d+(?:\.last\.html)?(?:#\w+)?)$/);
+      if (aRef) {
+        const { sPath, nLine } = fResolveCode(aRef[1], sCur, path.basename(sCur).replace(/\.last\.html$/i, ''));
+        if (sPath) setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 0);
+        return;
+      }
+      const sTerm = omRelInsert.fQueryClean(sRaw);
+      if (!sTerm) { vscode.window.setStatusBarMessage('Mcsh query: select a name (or put the cursor on one).', 4000); return; }
+      if (/^https?:\/\//i.test(sTerm)) { vscode.env.openExternal(vscode.Uri.parse(sTerm)); return; }
+      let sRoot = path.dirname(sCur);
+      while (!fs.existsSync(path.join(sRoot, 'dirNamidx'))) {
+        const sUp = path.dirname(sRoot);
+        if (sUp === sRoot) { vscode.window.showWarningMessage('Mcsh query: no dirNamidx above this file.'); return; }
+        sRoot = sUp;
+      }
+      let oFind;
+      try { oFind = omRelInsert.fQueryFirst(sRoot, sTerm); } catch (oErr) {
+        vscode.window.showWarningMessage('Mcsh query: name-index read failed: ' + oErr.message);
+        return;
+      }
+      if (!oFind) { vscode.window.setStatusBarMessage('Mcsh query: no name “' + sTerm + '” in the name-index.', 5000); return; }
+      // the-index link is relative to the-worldview root: "dirCor/McshCor000002.last.html#idX"
+      const { sPath, nLine } = fResolveHref(oFind.sUrl, path.join(sRoot, 'index.html'), '');
+      if (!sPath) return;
+      vscode.window.setStatusBarMessage('Mcsh query: ' + oFind.sName + ' → ' + oFind.sUrl.split('/').pop().replace('.last.html', ''), 6000);
+      setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 0);
+    })
+  );
   // Ctrl+Alt+V F F from a-source tab or the-visual's chrome: the-same as Valid → Validate-current.
   context.subscriptions.push(
     vscode.commands.registerCommand('mcshv.insertParaDsnNam', fInsertParaDsnNam),

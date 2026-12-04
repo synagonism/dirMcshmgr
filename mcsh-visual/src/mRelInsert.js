@@ -425,6 +425,57 @@ function fSearchLines(sRootIn, sTermIn) {
   return aOut.length ? aOut : ['* ?? (no finding)'];
 }
 
+/**
+ * DOING: it cleans a-selection to query, like the-browser's fSelectionModify (mMcsh2.js):
+ *   the-end marks "-_'.:/;@+," go, a-leading "McshEngl." | "the-" | "a-" | "see_by_dbclick:" | "_" goes,
+ *   "cpt…" → "concept…".
+ * OUTPUT: the-term ('' none)
+ */
+function fQueryClean(sIn) {
+  let s = String(sIn ?? '').trim().replace(/[-_'.:/;@+,]*$/, '');
+  // a-name-line "McshEngl.X": the-index has X
+  s = s.replace(/^Mcsh[A-Z][a-z]{3}\./, '');
+  if (s.startsWith('the-')) s = s.slice(4);
+  else if (s.startsWith('a-')) s = s.slice(2);
+  if (s.startsWith('see_by_dbclick:')) s = s.slice(15);
+  if (s.startsWith('_')) s = s.slice(1);
+  if (s.startsWith('cpt')) s = 'concept' + s.slice(3);
+  return s;
+}
+
+/**
+ * DOING: it finds the-FIRST name of the-English name-index for sTermIn, like the-browser's
+ *   Ctrl+Q (exact mode): in index order, the-name sTermIn itself, or sTermIn followed by one of
+ *   ' . : / ; ! - @ (attribute, specific, generic, part, child, info, other-worldview, many-words).
+ * OUTPUT: { sName, sUrl: 'dirCor/McshCor000002.last.html#idX' } or null
+ */
+function fQueryFirst(sRootIn, sTermIn) {
+  const sTerm = String(sTermIn ?? '');
+  if (!sTerm) return null;
+  const aNu = fSearchName(sRootIn, fEsc(sTerm), 'lagEngl').find(a => a[0] === sTerm ||
+    (a[0].startsWith(sTerm) && "'.:/;!-@".includes(a[0].charAt(sTerm.length))));
+  return aNu ? { sName: aNu[0], sUrl: aNu[1] } : null;
+}
+
+/**
+ * DOING: it finds the-word at the-cursor, like the-browser's double-click: letters, digits and
+ *   - _ ' . : / ; @ # +
+ * INPUT: nCharIn: the-0-based column
+ * OUTPUT: the-word ('' none)
+ */
+function fWordAt(sLineIn, nCharIn) {
+  const fIsWord = sCh => !!sCh && (/[\p{L}\p{N}]/u.test(sCh) || "-_'.:/;@#+".includes(sCh));
+  const aCh = Array.from(sLineIn);
+  // the-column in code points
+  let nAt = Array.from(sLineIn.slice(0, nCharIn)).length;
+  if (!fIsWord(aCh[nAt]) && fIsWord(aCh[nAt - 1])) nAt--;
+  if (!fIsWord(aCh[nAt])) return '';
+  let nB = nAt, nE = nAt;
+  while (nB > 0 && fIsWord(aCh[nB - 1])) nB--;
+  while (nE + 1 < aCh.length && fIsWord(aCh[nE + 1])) nE++;
+  return aCh.slice(nB, nE + 1).join('');
+}
+
 function fReadJson(sPathIn) {
   return JSON.parse(fs.readFileSync(sPathIn, 'utf8'));
 }
@@ -539,4 +590,4 @@ function fFormatLines(aoIn, sIndentIn) {
   return ['---'].concat(aBody).map(s => sIndentIn + '<br>' + s);
 }
 
-module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fFindRelated, fFormatLines };
+module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fFindRelated, fFormatLines };

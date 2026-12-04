@@ -872,6 +872,12 @@
   "key": "ctrl+alt+p o o",
   "command": "mcshv.openByCodeOnly"
 },
+// ctrl+q:: Query the-selection (else the-word at the-cursor) in the-name-index, open its first find in the-source (like !@); the-visual keeps its own Ctrl+Q
+{
+  "key": "ctrl+q",
+  "command": "mcshv.querySelection",
+  "when": "editorTextFocus && resourceFilename =~ /^Mcsh.*\\.last\\.html$/"
+},
 
 // p p :: hitP insert Paragraph
 // p p a :: hitP insert Paragraph Address
