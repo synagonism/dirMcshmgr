@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-34-0.2026-12-05: the-attribute lists show a-COUNT on the-separator: X\'NN_last_inherited "--- 27 inherited", X\'NN_last_own "--- 27 inherited, 5 own" (a-join: own numbers in between are NOT inherited)',
     'mMcsh2.js.27-33-0.2026-12-05: SLASH-RULE: a-closed pair "/…/" before !,_ or end is a-pronunciation, removed before reading "/" as whole/part (Hnmdsent/séntence/ is NOT a-part; day/morning/mórning/ is day/morning)',
     'mMcsh2.js.27-32-0.2026-12-05: dblclick on "X/partTree" inserts the-RECURSIVE whole-part-tree of X (X/part names, followed through their !⇒ Fmmn), indented; ↻ = a-part that repeats an-ancestor (recursion), ↑ = already expanded above',
     'mMcsh2.js.27-31-0.2026-12-05: SUB-NUMBERS X\'09a_argu_name: the-attribute lists (dblclick on X\'NN_last_inherited, X\'NN_last_own, X\'attributeChain) order 09 < 09a < 10; X\'19c_last_own is a-trigger',
@@ -2139,11 +2140,15 @@ let fContainersInsert = function () {
       const fNum = n => String(n).padStart(2, '0')
       const fLineSpace = oA => '* ' + (!oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ','
       const aoSpace = sUrl ? await fSpaceOf(sFmmnIn) : []
+      // the-count header: inherited = the-number-space (a-join included, own numbers in between do not count)
       if (bInhOnlyIn) {
-        return aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace)
+        return (sUrl ? ['--- ' + aoSpace.length + ' inherited'] : [])
+          .concat(aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace))
           .concat(sUrl ? (aoSpace.length ? [] : ['* (nothing inherited)']) : ['* ?? (no generic-tree for ' + sFmmnIn + ')'])
       }
       const aoOwn = await fAttrKeyOf(sFmmnIn), oSetKeyOwn = new Set(), oSetNumOwn = new Set(aoOwn.map(oA => oA.nNum))
+      // own = a-numbered own section that is NOT an-inherited one written here (no number or key of the-space)
+      const nOwn = aoOwn.filter(oA => !aoSpace.some(oE => oE.nNum === oA.nNum || fKeyHit(oE.oSetKey, oA.oSetKey))).length
       aoOwn.forEach(oA => oA.oSetKey.forEach(sK => oSetKeyOwn.add(sK)))
       const aoNum = aoOwn.map(oA => Object.assign({}, oA, { bOwn: true }))
         .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !fKeyHit(oE.oSetKey, oSetKeyOwn)))
@@ -2152,7 +2157,7 @@ let fContainersInsert = function () {
       const aoOther = (await fSpecNamidx(sFmmnIn, "'", 'attribute', true))
         .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last|last_inherited|last_own)$/.test(oA.sInformal))
         .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal))
-      return aoNum.map(fLineSpace)
+      return ['--- ' + aoSpace.length + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace))
         .concat(sUrl ? [] : ['* ?? (no generic-tree for ' + sFmmnIn + ')'], aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
     }
 
@@ -2228,7 +2233,9 @@ let fContainersInsert = function () {
     oSpan.style.fontStyle = 'italic'
     oSpan.style.opacity = '0.8'
     oSpan.appendChild(document.createElement('br'))
-    oSpan.insertAdjacentHTML('beforeend', '---') // separator under the-trigger
+    // separator under the-trigger; a-first line '--- <count>' (the-attribute lists) IS the-separator
+    const bSepOwn = aGeneric.length > 0 && aGeneric[0].startsWith('--- ')
+    oSpan.insertAdjacentHTML('beforeend', bSepOwn ? aGeneric.shift() : '---')
     if (aGeneric.length > 0) {
       aGeneric.forEach(function (sLine) {
         oSpan.appendChild(document.createElement('br'))

@@ -1,4 +1,6 @@
-inheritEdit number-generic McshLag000018#idLZhonsmscpt
-  NUMBER  McshLag000018:255 "21_semu_concept of ZhonviewSemu" → 10_
-  NAME    McshLag000018:255 "10_semu_concept of ZhonviewSemu": renamed ZhonviewSemu'21_semu_concept → ZhonviewSemu'10_semu_concept
-  LAST    McshLag000018:235 "input3 (Semuview) of Zhoninptview": ZhonviewSemu'36_last_inherited
+inheritEdit specialize-join McshLag000007#idLHnmdipt3
+  WRITE   McshLag000007 #idLHnmdipt3att006 "34_encoding_unit_system of Hnmdsmvw" (from Mapgarcosyst'10_encoding_unit_system)
+  WRITE   McshLag000007 #idLHnmdipt3att003 "35_encoder of Hnmdsmvw" (from Mapgarcosyst'13_encoder)
+  WRITE   McshLag000007 #idLHnmdipt3att004S "36_encoding of Hnmdsmvw" (from Mapgarcosyst'14_encoding)
+  WRITE   McshLag000007 #idLHnmdipt3att005S "37_encoding_evaluation of Hnmdsmvw" (from Mapgarcosyst'15_encoding_evaluation)
+  MARK    McshLag000007:253 "input3 (Semuview) of Hnmdinptview": "37_encoding_evaluation of Hnmdsmvw" gets (LAST_INHERITED)

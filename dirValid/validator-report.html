@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Report 07:59:16</title>
+<title>Report 16:16:52</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
   h1 { font-size: 1.4rem; }
@@ -21,9 +21,9 @@
 </head>
 <body>
 <h1>Hitp|Mcsh Consistency Report</h1>
-<p>Generated: 12/5/2026, 7:59:16 AM</p>
-<pre class="log">📄 Single-file mode: McshCor000012.last.html
-🎯 Concept: #idMdlatt019 (lines 197-435)
+<p>Generated: 12/5/2026, 4:16:52 PM</p>
+<pre class="log">📄 Single-file mode: McshLag000007.last.html
+🎯 Concept: #idLHnmdipt3 (lines 253-15838)
 🔍 Running Hitp checks...
    Hvre01    Duplicate ids... 0 issues
    Hvre02/Hvre03/Hvre04 Missing ids... 0 issues
@@ -68,12 +68,12 @@
    MvrwFmmn07_Attrbase_line Fmmn attrbase_line... 0 issues
    MvrwFmmn08_need Fmmn fmmn_attr... 0 issues
    MvrwFmmn09_human Fmmn human_fmmn... 0 issues
-   MvrwFmmn10_attribute Fmmn attribute... 0 issues
+   MvrwFmmn10_attribute Fmmn attribute... 3 issues
    MvrwFmmn11_line Fmmn line... 0 issues
    MvrwName01_formal Names formal... 0 issues</pre>
 <div class="summary">
   <span style="color:#c00">🔴 0 errors</span>
-  <span style="color:#c60">🔶 0 warnings</span>
+  <span style="color:#c60">🔶 3 warnings</span>
   <span style="color:#069">🔵 0 info</span>
 </div>
 <input type="text" id="filter" placeholder="Filter by file or message..." oninput="filterRows(this.value)">
@@ -82,7 +82,27 @@
     <tr><th>Level</th><th>Code</th><th>File:line</th><th>Message</th><th>Concept</th></tr>
   </thead>
   <tbody id="tbody">
-    
+    <tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwFmmn10_attribute</td>
+        <td>McshLag000007:494</td>
+        <td>attribute: "Semucnpt.Semuargu" (idLHnmdsmsondo) of "Hnmdsmvw": title is not "x of Hnmdsmvw" (attribute), "Hnmdsmvw.x" (specific), or "Hnmdsmvw//x" "Hnmdsmvw/x" "Hnmdsmvw;;x" "Hnmdsmvw;x" (whole, part, parent, child)</td>
+        <td>Semucnpt.Semuargu</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwFmmn10_attribute</td>
+        <td>McshLag000007:1801</td>
+        <td>attribute: "Semucnpt.Semuverb" (idLHnmdsmsvrb) of "Hnmdsmvw": title is not "x of Hnmdsmvw" (attribute), "Hnmdsmvw.x" (specific), or "Hnmdsmvw//x" "Hnmdsmvw/x" "Hnmdsmvw;;x" "Hnmdsmvw;x" (whole, part, parent, child)</td>
+        <td>Semucnpt.Semuverb</td>
+      </tr>
+<tr class="wrn">
+        <td>🔶WARN</td>
+        <td>MvrwFmmn10_attribute</td>
+        <td>McshLag000007:14014</td>
+        <td>attribute: "Semucnpt.Semuconj" (idLHnmdsmscnj) of "Hnmdsmvw": title is not "x of Hnmdsmvw" (attribute), "Hnmdsmvw.x" (specific), or "Hnmdsmvw//x" "Hnmdsmvw/x" "Hnmdsmvw;;x" "Hnmdsmvw;x" (whole, part, parent, child)</td>
+        <td>Semucnpt.Semuconj</td>
+      </tr>
   </tbody>
 </table>
 <script>
@@ -95,43 +115,51 @@ function filterRows(q) {
 </script>
 <h2 id="idFix">the fix: createMcsh.txt</h2>
 <pre class="log">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  createMcsh --auto --file McshCor000012 --fix: C:\dirNodews\dirMcsh
+  createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  0 files written · MvrwGstr03_inherited_attr 11 · 0 skipped
+  0 files written · MvrwGstr03_inherited_attr 11 · 7 skipped
   written, no backup: see git diff
 
-=== NOISSUE (25) — the-rule has no issue in the-file
-  McshCor000012  MvrwId01_char: nothing to fix
-  McshCor000012  MvrwId02_suffix_dong: nothing to fix
-  McshCor000012  MvrwId04_suffix_eval: nothing to fix
-  McshCor000012  MvrwId05_suffix_evog: nothing to fix
-  McshCor000012  MvrwId06_suffix_irsc: nothing to fix
-  McshCor000012  MvrwId07_suffix_pntr: nothing to fix
-  McshCor000012  MvrwId08_suffix_chtr: nothing to fix
-  McshCor000012  MvrwId09_suffix_wltr: nothing to fix
-  McshCor000012  MvrwId10_suffix_prtr: nothing to fix
-  McshCor000012  MvrwId11_suffix_gntr: nothing to fix
-  McshCor000012  MvrwId12_suffix_sptr: nothing to fix
-  McshCor000012  Hvre05: nothing to fix
-  McshCor000012  Hvre06: nothing to fix
-  McshCor000012  MvrwFmmn01_Attrbase: nothing to fix
-  McshCor000012  MvrwFmmn02_evolg: nothing to fix
-  McshCor000012  MvrwFmmn03_eval: nothing to fix
-  McshCor000012  MvrwFmmn04_doing: nothing to fix
-  McshCor000012  MvrwFmmn05_infrsc: nothing to fix
-  McshCor000012  MvrwFmmn06_srtr: nothing to fix
-  McshCor000012  MvrwFmmn07_Attrbase_line: nothing to fix
-  McshCor000012  MvrwName01_formal: nothing to fix
-  McshCor000012  MvrwSect04_name_empty: nothing to fix
-  McshCor000012  MvrwMisc01_date: nothing to fix
-  McshCor000012  MvrwGstr03_inherited_attr: nothing to fix
-  McshCor000012  MvrwFmmn11_line: nothing to fix
+=== SKIP (7) — skipped, with why: fix by hand
+  McshLag000007:494  #idLHnmdsmsondo "Semucnpt.Semuargu": not "X'y", "X.y" or "x of X" with X a-name of Hnmdsmvw: by hand
+  McshLag000007:1797  #idLHnmdsmsvrb "Semucnpt.Semuverb": not "X'y", "X.y" or "x of X" with X a-name of Hnmdsmvw: by hand
+  McshLag000007:14010  #idLHnmdsmscnj "Semucnpt.Semuconj": not "X'y", "X.y" or "x of X" with X a-name of Hnmdsmvw: by hand
+  McshLag000007:957  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:962  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:15391  #idDngatt001Drnstr in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:15458  #idDngatt001With in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
+
+=== NOISSUE (24) — the-rule has no issue in the-file
+  McshLag000007  MvrwId01_char: nothing to fix
+  McshLag000007  MvrwId02_suffix_dong: nothing to fix
+  McshLag000007  MvrwId04_suffix_eval: nothing to fix
+  McshLag000007  MvrwId05_suffix_evog: nothing to fix
+  McshLag000007  MvrwId06_suffix_irsc: nothing to fix
+  McshLag000007  MvrwId07_suffix_pntr: nothing to fix
+  McshLag000007  MvrwId08_suffix_chtr: nothing to fix
+  McshLag000007  MvrwId09_suffix_wltr: nothing to fix
+  McshLag000007  MvrwId10_suffix_prtr: nothing to fix
+  McshLag000007  MvrwId11_suffix_gntr: nothing to fix
+  McshLag000007  MvrwId12_suffix_sptr: nothing to fix
+  McshLag000007  Hvre05: nothing to fix
+  McshLag000007  MvrwFmmn01_Attrbase: nothing to fix
+  McshLag000007  MvrwFmmn02_evolg: nothing to fix
+  McshLag000007  MvrwFmmn03_eval: nothing to fix
+  McshLag000007  MvrwFmmn04_doing: nothing to fix
+  McshLag000007  MvrwFmmn05_infrsc: nothing to fix
+  McshLag000007  MvrwFmmn06_srtr: nothing to fix
+  McshLag000007  MvrwFmmn07_Attrbase_line: nothing to fix
+  McshLag000007  MvrwName01_formal: nothing to fix
+  McshLag000007  MvrwSect04_name_empty: nothing to fix
+  McshLag000007  MvrwMisc01_date: nothing to fix
+  McshLag000007  MvrwGstr03_inherited_attr: nothing to fix
+  McshLag000007  MvrwFmmn11_line: nothing to fix
 
 === INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 0
-  name:: paragraphs changed: 0
-  NN_last names changed: 1
-  (LAST_INHERITED) (LAST_OWN) markers changed: 0
+  titles changed: 3
+  name:: paragraphs changed: 3
+  NN_last names changed: 20
+  (LAST_INHERITED) (LAST_OWN) markers changed: 2
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
