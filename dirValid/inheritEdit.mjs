@@ -33,6 +33,14 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-11-8.2026-12-05: the-plan of specialize: titles only, "generic title" → "new title"',
+    'inheritEdit.mjs.0-11-7.2026-12-05: the-plan of last-update: a-marker change is "old title" → "new title" (fMarkChange)',
+    'inheritEdit.mjs.0-11-6.2026-12-05: the-plan of delete-empty shows the-title of the-generic attribute too',
+    'inheritEdit.mjs.0-11-5.2026-12-05: the-plan of specialize-join: "generic title" (G\'NN_word) → "new title"',
+    'inheritEdit.mjs.0-11-4.2026-12-05: the-plan of generalize: "old title" → "new title" copied to G',
+    'inheritEdit.mjs.0-11-3.2026-12-05: specialize shows the-title of the-generic attribute (the-plan; show gives sTitleGen)',
+    'inheritEdit.mjs.0-11-2.2026-12-05: the-plan of reorder shows the-titles of the-sections that move (was their numbers)',
+    'inheritEdit.mjs.0-11-1.2026-12-05: the-plans of renumber, number-own, number-generic, reorder show the-old title and the-new one ("user of X" → "23_user of X")',
     'inheritEdit.mjs.0-11-0.2026-12-02: rename: a-follower is an-attribute whose OWN match leads to the-renamed one (NOT one of a-nearer generic with the-same word: Sngulagu 12_evaluation is Hnmdlago\'s); a-follower with another word gets only its names X\'old → X\'new',
     'inheritEdit.mjs.0-10-0.2026-12-02: rename of an-inherited attribute asks --scope: origin (the-same word only: from the-generic, the-whole tree) or here (this concept and its specifics, it keeps X\'old as a-name to still match); a-name line made twice is removed',
     'inheritEdit.mjs.0-9-0.2026-12-02: rename of an-inherited attribute with the-SAME word as its generic\'s goes up to the-origin of the-word and renames there and in every specific (from any specific); another word is still refused; numbered titles get "_"',
@@ -52,6 +60,32 @@ const
   sDirScript = moPath.dirname(fileURLToPath(import.meta.url))
 
 const fNum2 = nIn => String(nIn).padStart(2, '0');
+// a-plan line: the-old title and the-new one with its new NN_ ("user of X" → "23_user of X")
+const fChangeNum = (sTitleIn, sNumNewIn) => `"${sTitleIn}" → "${sNumNewIn}_${sTitleIn.replace(/^\d{2,3}_/, '')}"`;
+// a-title with its marker (LAST_INHERITED) (LAST_OWN) (OWN) added or removed, as fApplyLastInh edits it
+const fTitleMark = (sTitleIn, sMarkIn, bAddIn) => {
+  const rStrip = sMarkIn === 'LAST_OWN' ? /\s\(LAST_OWN\)/g : sMarkIn === 'OWN' ? /\s\(OWN\)/g : /\s\((?:last_inherited|LAST_INHERITED)\)/g;
+  const sOut = sTitleIn.replace(rStrip, '');
+  return bAddIn ? sOut.replace(/^(\s*\d{2,3}_[^\s(<]+)/, `$1 (${sMarkIn})`) : sOut;
+};
+// the-plan lines of a-marker issue (INH-LASTINH, INH-LASTOWN): "old title" → "new title", a-stub added or deleted
+function fMarkChange(oIssueIn) {
+  const sMark = oIssueIn.sMark ?? 'LAST_INHERITED';
+  const aOut = [];
+  const oStub = oIssueIn.oStub;
+  for (const oM of oIssueIn.aoDel) {
+    if (oM.bLastInhStub && sMark === 'LAST_INHERITED') {
+      if (!oStub) aOut.push(`delete the link-stub "${oM.sTitle}"`);
+    } else aOut.push(`"${oM.sTitle}" → "${fTitleMark(oM.sTitle, sMark, false)}"`);
+  }
+  if (oIssueIn.oSpec) aOut.push(`"${oIssueIn.oSpec.sTitle}" → "${fTitleMark(oIssueIn.oSpec.sTitle, sMark, true)}"`);
+  if (oStub) {
+    const oOld = oIssueIn.aoDel.find(oM => oM.bLastInhStub);
+    const sWhere = `${oStub.oBefore ? 'before' : 'after'} "${(oStub.oBefore ?? oStub.oAfter).sTitle}"`;
+    aOut.push(oOld ? `the link-stub "${oOld.sTitle}" → "${oStub.sTitle}" ${sWhere}` : `add the link-stub "${oStub.sTitle}" ${sWhere}`);
+  }
+  return aOut.length ? aOut : [oIssueIn.sLabel];
+}
 // a-formal-name has "_" for space and hyphen (MvrwName01_formal), NOT inside {…} (…)
 const fFormal = sIn => String(sIn).trim().split(/(\{[^}]*\}|\([^)]*\))/)
   .map((sPart, nI) => nI % 2 ? sPart : sPart.replace(/&#32;|\s+/g, '_').replace(/-/g, '_')).join('');
@@ -106,7 +140,7 @@ function fShow(oW, oNodeIn) {
     const oOwn = oC.aoChild.find(oA => oA.bAttr && !oA.bTree && oW.oRes.fMatchAttr(oA, [{ oGen, oGenAttr }]));
     if (oOwn) oSetOwnMatched.add(oOwn);
     return { sNum, sWord: oGenAttr.sAttrWord, sGen: oGen.sFmmn || oGen.sTitle,
-      sPathGen: fPath(oGenAttr), sIdGen: oGenAttr.sId,
+      sPathGen: fPath(oGenAttr), sIdGen: oGenAttr.sId, sTitleGen: oGenAttr.sTitle,
       sPathOwn: oOwn ? fPath(oOwn) : '', sIdOwn: oOwn ? oOwn.sId : '', sTitleOwn: oOwn ? oOwn.sTitle : '' };
   });
   // the-own attributes of the-concept, NOT inherited
@@ -239,7 +273,7 @@ function fRenumber(sRootIn, oW, oNodeIn, sToIn, bWriteIn) {
   if (oPlan.sWhy) return { bOk: false, sWhy: oPlan.sWhy };
   const oC = oPlan.oConcept, sName = oC.sFmmn || oC.sTitle;
   const aoWrite = oPlan.aoWrite ?? [];
-  const aChange = [...oPlan.aoShift.map(oS => `"${oS.oAttr.sTitle}" → ${oS.sNumNew}_`),
+  const aChange = [...oPlan.aoShift.map(oS => fChangeNum(oS.oAttr.sTitle, oS.sNumNew)),
     ...aoWrite.map(oW2 => `"${oW2.sNumNew}_${oW2.oE.oGenAttr.sAttrWord.trim()} of ${sName}" written (inherited ${oW2.oE.oGen.sFmmn || oW2.oE.oGen.sTitle}'${oW2.oE.oGenAttr.sNum}_${oW2.oE.oGenAttr.sAttrWord.trim()}, was ${oW2.oE.sNum}_ here)`)];
   if (!bWriteIn) return { bOk: true, sConcept: sName, aChange };
   const oMoved = new Map(oPlan.aoShift.map(oS => [oS.oAttr.sKey, oS.oAttr.sNum]));
@@ -361,7 +395,7 @@ function fGeneralize(sRootIn, oW, oNodeIn, sGenIn, bWriteIn) {
   const { oAttr, oSpec, oGen, sNum } = oPlan;
   const sFmmnS = oSpec.sFmmn || oSpec.sTitle;
   const aChange = [
-    `"${oAttr.sTitle}" is copied to ${oGen.sFmmn} (${oGen.sNameShort}) as "${sNum}_${oAttr.sAttrWord} of ${oGen.sFmmn}"`,
+    `"${oAttr.sTitle}" → "${sNum}_${oAttr.sAttrWord} of ${oGen.sFmmn}" copied to ${oGen.sFmmn} (${oGen.sNameShort})`,
     `${sFmmnS} keeps it, numbered ${sNum}_ (and every specific of ${oGen.sFmmn} with the same attribute)`,
     `the own numbers ${sNum}.. of the specifics of ${oGen.sFmmn} shift up`];
   if (!bWriteIn) return { bOk: true, sGen: oGen.sFmmn, sNum, aChange };
@@ -440,7 +474,7 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
   if (ooNumIssue[sOpIn]) {
     const aoIssue = ooNumIssue[sOpIn](oW, sK);
     if (!aoIssue.length) return { bOk: false, sWhy: `${sName}: nothing to number (${sOpIn})` };
-    if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: aoIssue.map(oI => `"${oI.oAttr.sTitle}" → ${oI.sNumNew}_`) };
+    if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: aoIssue.map(oI => fChangeNum(oI.oAttr.sTitle, oI.sNumNew)) };
     const oMoved = new Map(), oSetTouch = new Set([sK]), aLine = [];
     let oWNow = oW;
     for (let nPass = 0; nPass < 8; nPass++) {
@@ -463,7 +497,7 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
     if (!aoIssue.length && !aoMark.length) return { bOk: false, sWhy: `${sName}: its NN_last and its (LAST_INHERITED) (LAST_OWN) are right` };
     if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: [
       ...aoIssue.map(oI => `${oI.aLastNow.join(', ') || '(none)'} → ${oI.sLastNew || '(removed)'}`),
-      ...aoMark.map(oI => oI.sLabel)] };
+      ...aoMark.flatMap(fMarkChange)] };
     const aLine = aoIssue.map(oI => `LAST    ${fLabelNode(oI.oAttr)}: ${oI.sLastNew}`);
     let oWNow = oW;
     if (aoIssue.length) { fApplyLast(oWNow.aoFile, aoIssue); oWNow = fRead(sRootIn); }
@@ -488,10 +522,17 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
       return { bOk: false, sWhy: `${sName}: its attributes are in order, numbered without gaps, named by their titles` };
     }
     if (!bWriteIn) {
-      const aChange = aoShift.map(oS => `"${oS.oAttr.sTitle}" → ${oS.sNumNew}_`);
+      const aChange = aoShift.map(oS => fChangeNum(oS.oAttr.sTitle, oS.sNumNew));
       if (!aoShift.length) {
         aChange.push(...aoName.map(oP => `"${oP.oNode.sTitle}": ${oP.aChange.join('; ')}`));
-        if (aoOrder.length) aChange.push(`the order ${aoOrder[0].sLabel} → by number`);
+        if (aoOrder.length) {
+          // the-sections that move: their titles, in the-order now and by number
+          const aoNow = aoOrder[0].aoOrder;
+          const aoSort = aoNow.slice().sort((oX, oY) => Number(oX.sNum) - Number(oY.sNum));
+          const aoMove = aoNow.filter((oO, nI) => aoSort[nI] !== oO);
+          aChange.push(`the order now: ${aoMove.map(oO => `"${oO.oAttr.sTitle}"`).join(', ')}`,
+            `the order by number: ${aoSort.filter(oO => aoMove.includes(oO)).map(oO => `"${oO.oAttr.sTitle}"`).join(', ')}`);
+        }
         aChange.push(...aoLast.map(oI => `${oI.aLastNow.join(', ') || '(no NN_last)'} → ${oI.sLastNew || '(removed)'}`));
       } else {
         aChange.push('then: the names of the renumbered, the order by number, the specifics that follow, the NN_last');
@@ -530,7 +571,11 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
   if (sOpIn === 'delete-empty') {
     const aoIssue = fIssueAttr(oW, 'INH-EMPTY', sK);
     if (!aoIssue.length) return { bOk: false, sWhy: `${sName}: no empty inherited attribute` };
-    if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: aoIssue.map(oI => `delete "${oI.oAttr.sTitle}" (says nothing, inherited from ${oI.sLabel.split('@')[0]})`) };
+    if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: aoIssue.map(oI => {
+      // the-generic attribute it repeats: its title, and G'NN_word
+      const sTitleGen = fNodeByKey(oW, oI.sKeyGen)?.sTitle;
+      return `delete "${oI.oAttr.sTitle}" (says nothing, inherited from ${sTitleGen ? `"${sTitleGen}" (${oI.sLabel.split('@')[0]})` : oI.sLabel.split('@')[0]})`;
+    }) };
     const { aoDeleted, aoKept } = fDeleteEmpty(oW.aoFile, aoIssue);
     return { bOk: true, aLine: [...aoDeleted.map(oI => `DELETE  ${fLabelNode(oI.oAttr)}`),
       ...aoKept.map(oI => `KEEP    ${fLabelNode(oI.oAttr)}: ${oI.sKeep}`)] };
@@ -554,7 +599,7 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   const { oGen, oGenAttr } = oSpace;
   const sNum = sNumIn || oSpace.sNum, sWord = oGenAttr.sAttrWord.trim();
   const sTitle = `${sNum}_${sWord} of ${oC.sFmmn}`;
-  if (!bWriteIn) return { bOk: true, sConcept: oC.sFmmn, aChange: [`"${sTitle}" written into ${oC.sFmmn} (${oC.sNameShort}), from ${oGen.sFmmn}'${oGenAttr.sNum}_${sWord}`] };
+  if (!bWriteIn) return { bOk: true, sConcept: oC.sFmmn, aChange: [`"${oGenAttr.sTitle}" → "${sTitle}" written into ${oC.sFmmn} (${oC.sNameShort})`] };
   const oFile = oW.ooFile[oC.sNameShort];
   const sText = oFile.sText;
   // the-id: the-stem of C + the-ending of G's attribute id (idRlnMpgmthd → idLOgsmmthd), unique
@@ -616,8 +661,8 @@ function fSpecializeJoin(sRootIn, oW, oNodeIn, bWriteIn) {
   if (!aoTodo.length) return { bOk: false, sWhy: `${sName} writes every renumbered attribute of its join` };
   const aKeyGen = aoTodo.map(oE => oE.oGenAttr.sKey);
   if (!bWriteIn) return { bOk: true, sConcept: sName, aChange: [...aoTodo.map(oE =>
-    `"${oE.sNum}_${oE.oGenAttr.sAttrWord.trim()} of ${sName}" from ${oE.oGen.sFmmn || oE.oGen.sTitle}'${oE.sNumGen}_${oE.oGenAttr.sAttrWord.trim()}`),
-    `${sName}'NN_last updated`] };
+    `"${oE.oGenAttr.sTitle}" (${oE.oGen.sFmmn || oE.oGen.sTitle}'${oE.sNumGen}_${oE.oGenAttr.sAttrWord.trim()}) → "${oE.sNum}_${oE.oGenAttr.sAttrWord.trim()} of ${sName}"`),
+    `${sName}'NN_last_inherited, ${sName}'NN_last_own and the markers updated`] };
   const aLine = [];
   let oWNow = oW, sIdFirst = '', sPath = '';
   for (const sKeyGen of aKeyGen) {

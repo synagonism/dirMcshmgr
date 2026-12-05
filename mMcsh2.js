@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-30-0.2026-12-05: Ctrl+Q (Query-Selection) without selection: the-word at the-caret (as in the-source), else the-search box',
     'mMcsh2.js.27-29-0.2026-12-03: TOC relation-node - show a-relation ONLY when it lives on ANOTHER page (its own page ≠ this page): drops the-self-referential nodes on a-relation\'s own page (eg every "doing — …" on the-doing-page), keeps cross-page ones (eg RltnMapping from the-model-page)',
     'mMcsh2.js.27-28-0.2026-12-03: TOC relation-node - a-FILE-concept (the-overview) node sits at the-H1 level (the-title\'s child-list, after the-overview entry), not nested inside the-overview; section-concepts still nest inside their entry',
     'mMcsh2.js.27-27-0.2026-12-03: TOC relation-node refinements - the-node NESTS under its concept (at its level, not a-sibling); the-green bar moved AFTER the-circle (on the-label) so the-tree-guides stay; the-relation families broadened beyond Rltn to BodyNo + Dong/Actg/Fctg (doing/acting/functing)',
@@ -561,8 +562,27 @@ let fContainersInsert = function () {
   const oEltCmdSrchUl = document.createElement('ul')
   oEltCmdSrch.appendChild(oEltCmdSrchUl)
   // query selection and preview
+  // the-word at the-caret (a-click without selection), as Ctrl+Q in the-source: letters, numbers and
+  //   the-symbols - _ ' . : / ; @ # +; '' when none
+  function fWordAtCaret() {
+    const oSel = getSelection()
+    if (!oSel || oSel.rangeCount === 0 || !oSel.isCollapsed) return ''
+    const oRange = oSel.getRangeAt(0)
+    const oNode = oRange.startContainer
+    if (!oNode || oNode.nodeType !== Node.TEXT_NODE) return ''
+    const sText = oNode.textContent
+    const fIsWord = sCh => !!sCh && (/[\p{L}\p{N}]/u.test(sCh) || "-_'.:/;@#+".includes(sCh))
+    let nAt = oRange.startOffset
+    if (!fIsWord(sText[nAt]) && fIsWord(sText[nAt - 1])) nAt--
+    if (!fIsWord(sText[nAt])) return ''
+    let nB = nAt, nE = nAt
+    while (nB > 0 && fIsWord(sText[nB - 1])) nB--
+    while (nE + 1 < sText.length && fIsWord(sText[nE + 1])) nE++
+    return sText.slice(nB, nE + 1)
+  }
   async function fCmdQuerySelection(){
-    let sSelection = getSelection().toString().trim()
+    // the-selection, else the-word at the-caret
+    let sSelection = getSelection().toString().trim() || fWordAtCaret().trim()
     fCnrOntopRemove()
     if (sSelection !== '')  {
       sSelection = fSelectionModify(sSelection)

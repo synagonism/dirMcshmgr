@@ -1,5 +1,2 @@
-inheritEdit rename McshCor000005#idRlnMpgipln
-  RENAME  McshCor000005:1880 "08_implementation of RltnMapping" → implementing
-  RENAME  McshLag000007:31367 "08_implementation of Hnmdlago" → implementing
-  RENAME  McshTchInf000005:514 "08_implementation of Cmprlago" → implementing
-  RENAME  McshTchInf000011:5139 "08_JavaScript_engine of appBrowser" → implementing
+inheritEdit specialize McshLag000007#idLHnmdotpt
+  WRITE   McshLag000007 #idLHnmdotptatt001 "03_archetype of Hnmdlogo" (from Mapgmodelsyst'03_archetype)

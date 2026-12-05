@@ -2458,15 +2458,21 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
 
   // ── edits: the-input they need, the-plan, "Write", the-edit ──
   let aArgOp = [];
+  // the-title of the-section sId: "NN_word (MARK) of Fmmn"
+  const fTitleOfSect = () => {
+    const aHead = new RegExp(`<h[1-6]\\b[^>]*\\bid="${sId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}H[1-6]"[^>]*>([^\\n<]*)`).exec(oDocIn.getText());
+    return aHead ? aHead[1].trim() : '';
+  };
   if (sOpIn === 'renumber') {
-    const sTo = await fInputClickValid({ prompt: 'renumber: the new number (NN) of this attribute; the others shift', value: '' });
+    // the-existing attribute: its title shown, its number given to edit
+    const sTitleNum = fTitleOfSect();
+    const aNumOld = sTitleNum.match(/^(\d{2,3})_/);
+    const sTo = await fInputClickValid({ prompt: `renumber: the new number (NN) of this attribute; the others shift; now: ${sTitleNum || '?'}`, value: aNumOld ? aNumOld[1] : '' });
     if (!sTo) return;
     aArgOp = ['--to', String(sTo).trim().padStart(2, '0')];
   } else if (sOpIn === 'rename') {
     // the-old name: the-word of its title "NN_word of Fmmn", shown and given to edit
-    const sTextRen = oDocIn.getText();
-    const aHeadRen = new RegExp(`<h[1-6]\\b[^>]*\\bid="${sId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}H[1-6]"[^>]*>([^\\n<]*)`).exec(sTextRen);
-    const sTitleOld = aHeadRen ? aHeadRen[1].trim() : '';
+    const sTitleOld = fTitleOfSect();
     const aWordOld = sTitleOld.match(/^\d{2,3}_(\S+?)(?:\s\([A-Za-z_]+\))*\s+of\s/);
     const sOld = aWordOld ? aWordOld[1] : sTitleOld;
     const sWord = await fInputClickValid({ prompt: `rename: the new name of this attribute (here and in its specifics); old: ${sOld || '?'}${sTitleOld ? ' — ' + sTitleOld : ''}`, value: sOld });
@@ -2478,7 +2484,7 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
     if (!oShow.bOk) return fWarn(oShow.sWhy);
     const aoFree = oShow.aoItem.filter((oI) => oI.sGen && !oI.sIdOwn);
     if (!aoFree.length) return fWarn(`${oShow.sConcept} writes every attribute it inherits`);
-    const oPick = await vscode.window.showQuickPick(aoFree.map((oI) => ({ label: `${oI.sNum} ${oI.sWord}`, description: '← ' + oI.sGen, oI })),
+    const oPick = await vscode.window.showQuickPick(aoFree.map((oI) => ({ label: oI.sTitleGen || `${oI.sNum}_${oI.sWord} of ${oI.sGen}`, oI })),
       { placeHolder: `specialize: which inherited attribute to write into ${oShow.sConcept}?` });
     if (!oPick) return;
     aArgOp = ['--gen', path.basename(oPick.oI.sPathGen).replace(/\.last\.html$/, '') + '#' + oPick.oI.sIdGen];
@@ -2486,7 +2492,7 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
   let oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-' + sOpIn, ...aArgId, ...aArgOp]);
   if (sOpIn === 'generalize' && oPlan.bOk && oPlan.aoGen) {
     const oGen = await vscode.window.showQuickPick(oPlan.aoGen.map((oG) => ({ label: oG.sFmmn, description: oG.sFile, oG })),
-      { placeHolder: 'generalize: to which generic?' });
+      { placeHolder: `generalize "${fTitleOfSect() || sId}": to which generic?` });
     if (!oGen) return;
     aArgOp = ['--gen', oGen.oG.sKey];
     oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-generalize', ...aArgId, ...aArgOp]);
@@ -2497,14 +2503,17 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
       ...(oPlan.bSameWord ? [{ label: 'from the generic', description: `${oPlan.sGen} and every specific with this word`, sScope: 'origin' }] : []),
       { label: 'this concept and its specifics', description: `same number; it keeps the old word as a name, so it still matches ${oPlan.sGen}`, sScope: 'here' }
     ];
-    const oScope = await vscode.window.showQuickPick(aoScope, { placeHolder: `rename: inherited from ${oPlan.sGen} — where?` });
+    const oScope = await vscode.window.showQuickPick(aoScope, { placeHolder: `rename "${fTitleOfSect() || sId}" → ${aArgOp[1]}: inherited from ${oPlan.sGen} — where?` });
     if (!oScope) return;
     aArgOp = [...aArgOp, '--scope', oScope.sScope];
     oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-rename', ...aArgId, ...aArgOp]);
   }
   if (!oPlan.bOk) return fWarn(oPlan.sWhy);
   const sYes = 'Write';
-  const sAnswer = await vscode.window.showInformationMessage(sLabel + ':', {
+  // the-old title of the-section, and the-new number or word asked
+  const sTitleWrite = fTitleOfSect();
+  const sTo = sOpIn === 'renumber' || sOpIn === 'rename' ? ' → ' + aArgOp[1] : '';
+  const sAnswer = await vscode.window.showInformationMessage(sLabel + (sTitleWrite ? ` "${sTitleWrite}"` + sTo : '') + ':', {
     modal: true, detail: oPlan.aChange.join('\n') + (ooInhOp[sOpIn].sNote ? '\n\n' + ooInhOp[sOpIn].sNote : '')
   }, sYes);
   if (sAnswer !== sYes) return;
