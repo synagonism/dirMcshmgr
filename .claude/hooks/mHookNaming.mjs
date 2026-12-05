@@ -13,9 +13,9 @@
 import moFs from 'fs'
 
 const
-  // prefix: s a o n b f r, nested ao/oo (array/object of objects), mo (module object),
-  // or a bare prefix letter as scratch name (n, s, a)
-  rPrefix = /^((?:[ao]*[saonbfr]|mo)[A-Z0-9_]|[saonbfr]$)/,
+  // prefix: s a o n b f r, nested ao/oo (array/object of objects), m / mo (module, module object),
+  // or a bare prefix letter as scratch name (n, s, a, m)
+  rPrefix = /^((?:[ao]*[saonbfr]|mo?)[A-Z0-9_]|[saonbfrm]$)/,
   // Mcs domain tokens kept verbatim
   rDomain = /^(Mcs|lag|id)[A-Z]/,
   oSetExempt = new Set(['i', 'j', 'k', '_']),
@@ -61,7 +61,7 @@ function fMain() {
   let sMsg = `Naming convention (CLAUDE.md) violations in ${sFile}:\n`
   if (aBad.length) sMsg += aBad.join('\n') + '\n'
     + '  -> use a type prefix: s string, a array, ao array-of-objects, o object/Map,'
-    + ' n number, b boolean, f function, r regex (e.g. sName, aoItem, fRead).\n'
+    + ' n number, b boolean, f function, r regex, m module (e.g. sName, aoItem, fRead, mFs).\n'
   if (bClass) sMsg += '  -> "class" is used; the project writes JavaScript without class.\n'
   process.stderr.write(sMsg)
   process.exit(2)

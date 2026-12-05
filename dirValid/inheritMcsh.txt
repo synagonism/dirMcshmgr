@@ -1,49 +1,44 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   INHERITANCE SYNC — dry run: C:/dirNodews/dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  258 files · 30801 sections · 5433 specifics under a-numbered generic · 4303 of their attributes · 1451 match a-numbered generic-attribute
+  258 files · 30800 sections · 5433 specifics under a-numbered generic · 4303 of their attributes · 1451 match a-numbered generic-attribute
   Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;
         a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.
 
 SUMMARY
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
-  INH-WRONGNUM     11  its NN_ differs from the-generic-attribute (own numbering? by hand)
+  INH-WRONGNUM      6  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM       10  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
   INH-OWNNONUM   1405  an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
-  INH-LAST        114  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
+  INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   INH-EMPTY       138  an-inherited attribute that says nothing new (no info, no link): delete?
-  INH-GENDUP        1  a-numbered generic gives the-same NN_ to two attributes: renumber
+  INH-GENDUP        0  a-numbered generic gives the-same NN_ to two attributes: renumber
   INH-LOCAL       109  an-attribute in 3+ specifics, not in the-generic: lift it up?
   INH-REFBROKEN    22  a-text-reference name!@File#id whose file or id does NOT exist
   INH-GNTRTEXT     86  a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
   INH-HYPHEN        0  a-numbered attribute with "-" in its title: "_" (26_relation_to_logo) (--fix-hyphen, --fix)
-  INH-LASTINH      57  a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)
-  INH-LASTOWN       9  a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
+  INH-LASTINH      53  a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)
+  INH-LASTOWN       7  a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
   INH-JOINOWN      26  a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
-  INH-SUBNUM        0  a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
+  INH-SUBNUM        7  a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
   INH-TITLENAME     0  a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
   INH-TITLEHAND     0  a-numbered attribute whose title-name needs a-hand
 
 === INH-NONUM (0) — matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
 
-=== INH-WRONGNUM (11) — its NN_ differs from the-generic-attribute (own numbering? by hand)
-  McshCor000011:1810  "05_node of Treesyst"  → 03_  ← system'03_part@McshCor000011#idSystpart
-  McshHmn000002:5315  "35_name of HumnIdvl"  → 59_  ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
-  McshLag000007:1048  "24_logo_relation (LAST_INHERITED) of Hnmdsemuargu"  → 32_  ← Hnmdsemuview'32_relation_to_logo@McshLag000007#idLHnmdsmsedrn
-  McshLag000007:837  "11_senso_mind_relation of Hnmdsemuargu"  → 31_  ← Hnmdsemuview'31_relation_to__senso_mind@McshLag000007#idLHnmdsmssmdrn
-  McshLag000007:369  "06_node (Semunode) of Hnmdsemuview"  → 05_  ← Mapgmodelsyst'05_node@McshCor000012#idMdl034att005
-  McshLag000010:199  "21_semu_concept of SnguviewSemu"  → 10_  ← Hnmdsemuview'10_decoding_unit@McshLag000007#idLHnmdsmscpt
-  McshLag000012:142  "21_semu_concept of EspoviewSemu"  → 10_  ← Hnmdsemuview'10_decoding_unit@McshLag000007#idLHnmdsmscpt
-  McshLag000018:254  "21_semu_concept of ZhonviewSemu"  → 10_  ← Hnmdsemuview'10_decoding_unit@McshLag000007#idLHnmdsmscpt
-  McshStn000021:522  "80_organization of SoctGlbl"  → 97_  ← Humnlago'13_organization@McshLag000005#idLHumnogzn (joined as 97_)
-  McshStn000021:357  "78_node_governance of SoctGlbl"  → 95_  ← Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 95_)
-  McshStn000021:272  "77_node_of_humans of SoctGlbl"  → 94_  ← Sctn'34_node_of_humans@McshStn000002#idStnHmnatt002 (joined as 94_)
+=== INH-WRONGNUM (6) — its NN_ differs from the-generic-attribute (own numbering? by hand)
+  McshHmn000002:5316  "35_name of HumnIdvl"  → 60_  ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
+  McshLag000007:1049  "24_logo_relation (LAST_INHERITED) of Hnmdsemuargu"  → 32_  ← Hnmdsemuview'32_relation_to_logo@McshLag000007#idLHnmdsmsedrn
+  McshLag000007:838  "11_senso_mind_relation of Hnmdsemuargu"  → 31_  ← Hnmdsemuview'31_relation_to__senso_mind@McshLag000007#idLHnmdsmssmdrn
+  McshStn000021:523  "80_organization of SoctGlbl"  → 98_  ← Humnlago'13_organization@McshLag000005#idLHumnogzn (joined as 98_)
+  McshStn000021:358  "78_node_governance of SoctGlbl"  → 96_  ← Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 96_)
+  McshStn000021:273  "77_node_of_humans of SoctGlbl"  → 95_  ← Sctn'34_node_of_humans@McshStn000002#idStnHmnatt002 (joined as 95_)
 
 === INH-EMPTY (138) — an-inherited attribute that says nothing new (no info, no link): delete?
   McshEdu000005:2150  "21_scientist of SciMath"  ← science'21_scientist@McshEdu000002#idSciatt005
-  McshLag000007:26587  "16_decoding_evaluation of Hnmdlogo"  ← Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval
-  McshLag000007:837  "11_senso_mind_relation of Hnmdsemuargu"  ← Hnmdsemuview'31_relation_to__senso_mind@McshLag000007#idLHnmdsmssmdrn
+  McshLag000007:30149  "16_decoding_evaluation of Hnmdlogo"  ← Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval
+  McshLag000007:838  "11_senso_mind_relation of Hnmdsemuargu"  ← Hnmdsemuview'31_relation_to__senso_mind@McshLag000007#idLHnmdsmssmdrn
   McshLag000008:72  "01_ATTRIBUTE of Alfalago"  ← entity'01_attribute@McshCor000003#idEntatt
   McshLag000018:525  "14_logo_relation of Zhonsemuverb"  ← Hnmdsemuverb'14_logo_relation@McshLag000007#idLHnmdsmsvrblgrn
   McshLag000018:512  "13_senso_mind_relation of Zhonsemuverb"  ← Hnmdsemuverb'13_senso_mind_relation@McshLag000007#idLHnmdsmsvrbsmdrn
@@ -181,132 +176,18 @@ SUMMARY
   McshTchPrgm000002:100  "10_license of Cmprprgm"  ← Pgmlalgo'10_license@McshTchInf000006#idLPrgmalglcs
 
 === INH-OWNNUM (10) — an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
-  McshHlth000008:1315  "51_compensation (LAST_OWN) of WrkrDoctor"  last 59_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
-  McshHmn000002:5423  "51_sociality (LAST_OWN) of HumnAdultFemale"  last 59_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
-  McshLag000010:367  "37_Conj_cnpt (LAST_OWN) of SnguviewSemu"  last 36_ ← Mapgarco'08_encoding_evaluation@McshCor000012#idMdlatt001att005 (joined as 36_)
+  McshHlth000008:1315  "51_compensation (LAST_OWN) of WrkrDoctor"  last 60_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
+  McshHmn000002:5424  "51_sociality (LAST_OWN) of HumnAdultFemale"  last 60_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
+  McshLag000010:362  "37_Conj_cnpt (LAST_OWN) of SnguviewSemu"  last 36_ ← Mapgarco'08_encoding_evaluation@McshCor000012#idMdlatt001att005 (joined as 36_)
   McshLag000010:328  "23_Semuverb of SnguviewSemu"  last 36_ ← Mapgarco'08_encoding_evaluation@McshCor000012#idMdlatt001att005 (joined as 36_)
   McshLag000010:255  "22_Semuargu of SnguviewSemu"  last 36_ ← Mapgarco'08_encoding_evaluation@McshCor000012#idMdlatt001att005 (joined as 36_)
   McshLag000018:437  "25_semu_attribute (LAST_OWN) of Zhonsemuargu"  last 36_ ← Mapgarco'08_encoding_evaluation@McshCor000012#idMdlatt001att005 (joined as 36_)
-  McshStn000009:9047  "93_economy (LAST_OWN) of SoctCptl"  last 108_ ← satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 108_)
-  McshStn000009:8884  "93_industrial_revolution (LAST_OWN) of SoctIndu"  last 108_ ← satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 108_)
-  McshStn000020:160  "52_obligation (LAST_OWN) of Euhmbr"  last 59_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
-  McshStn000020:146  "51_right of Euhmbr"  last 59_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
+  McshStn000009:9047  "93_economy (LAST_OWN) of SoctCptl"  last 109_ ← satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 109_)
+  McshStn000009:8884  "93_industrial_revolution (LAST_OWN) of SoctIndu"  last 109_ ← satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 109_)
+  McshStn000020:160  "52_obligation (LAST_OWN) of Euhmbr"  last 60_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
+  McshStn000020:146  "51_right of Euhmbr"  last 60_ ← Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
 
-=== INH-LAST (114) — a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
-  McshHlth000008:1395  "WrkrHealth.nurse"  WrkrNurse'50_last_inherited → WrkrNurse'59_last_inherited
-  McshHlth000008:1274  "WrkrHealth.physician"  WrkrDoctor'50_last_inherited WrkrDoctor'51_last_own → WrkrDoctor'59_last_inherited WrkrDoctor'51_last_own
-  McshHlth000008:1181  "humanHlth.worker"  WrkrHealth'50_last_inherited → WrkrHealth'59_last_inherited
-  McshHlth000008:1165  "HumnPatient.clinical"  HumnPatientClinical'50_last_inherited → HumnPatientClinical'59_last_inherited
-  McshHlth000008:1150  "HumnPatient.outpatient"  HumnPatientOut'50_last_inherited → HumnPatientOut'59_last_inherited
-  McshHlth000008:1126  "humanHlth.patient"  HumnPatient'50_last_inherited → HumnPatient'59_last_inherited
-  McshHlth000008:1108  "Hlthhuman.healthy"  HlthHumnHealthy'50_last_inherited → HlthHumnHealthy'59_last_inherited
-  McshHlth000008:1087  "12_human of health"  Hlthhuman'50_last_inherited → Hlthhuman'59_last_inherited
-  McshHmn000002:5778  "human.criminal"  HumnCriminal'50_last_inherited → HumnCriminal'59_last_inherited
-  McshHmn000002:5719  "human.age.100plus"  Humncentenarian'50_last_inherited → Humncentenarian'59_last_inherited
-  McshHmn000002:5616  "human.citizenship.stateless"  HumnStateless'50_last_inherited → HumnStateless'59_last_inherited
-  McshHmn000002:5573  "human.citizenship.state"  HumnCitizen'50_last_inherited → HumnCitizen'59_last_inherited
-  McshHmn000002:5538  "human.intelligence.stupid"  HumnStupid'50_last_inherited → HumnStupid'59_last_inherited
-  McshHmn000002:5517  "human.grumpy"  HumnGrumpy'50_last_inherited → HumnGrumpy'59_last_inherited
-  McshHmn000002:5500  "human.extravert"  HumnExtravert'50_last_inherited → HumnExtravert'59_last_inherited
-  McshHmn000002:5483  "human.introvert"  HumnIntrovert'50_last_inherited → HumnIntrovert'59_last_inherited
-  McshHmn000002:5458  "human.HbsystReproductive.manwoman"  HumnManwoman'50_last_inherited → HumnManwoman'59_last_inherited
-  McshHmn000002:5397  "human.HbsystReproductive.female"  HumnFemale'50_last_inherited HumnFemale'51_last_own → HumnFemale'59_last_inherited HumnFemale'51_last_own
-  McshHmn000002:5376  "human.HbsystReproductive.male"  HumnMale'50_last_inherited → HumnMale'59_last_inherited
-  McshHmn000002:5298  "human.individual"  HumnIdvl'50_last_inherited → HumnIdvl'59_last_inherited HumnIdvl'35_last_own
-  McshHmn000002:5280  "human.set"  HumnGnc'50_last_inherited → HumnGnc'59_last_inherited
-  McshHmn000002:5250  "human.definiteNo.oneNo"  HumnDefNoOneNo'50_last_inherited → HumnDefNoOneNo'59_last_inherited
-  McshHmn000002:5216  "human.definiteNo.one"  HumnDefNoOne'50_last_inherited → HumnDefNoOne'59_last_inherited
-  McshHmn000002:5167  "human.definite.quantity_all"  HumnDefAll'50_last_inherited → HumnDefAll'59_last_inherited
-  McshHmn000002:5142  "human.definite.quantity_none"  HumnDefNone'50_last_inherited → HumnDefNone'59_last_inherited
-  McshHmn000002:5106  "human.reference.interrogativeNo"  HumnDeictic'50_last_inherited → HumnDeictic'59_last_inherited
-  McshHmn000002:5079  "HumnAsk.interrogative_object"  HumnWhom'50_last_inherited → HumnWhom'59_last_inherited
-  McshHmn000002:5052  "HumnAsk.interrogative_possesive"  HumnWhose'50_last_inherited → HumnWhose'59_last_inherited
-  McshHmn000002:5003  "human.reference.interrogative"  HumnAsk'50_last_inherited → HumnAsk'59_last_inherited
-  McshHmn000002:20  "overview of human"  human'26_last_own human'50_last_inherited → human'59_last_inherited human'26_last_own
-  McshLag000007:1769  "Hnmdsemuargu.relation_entity"  SemuarguRelation'24_last_inherited → SemuarguRelation'36_last_inherited
-  McshLag000007:1746  "Hnmdsemuargu.doing_entity"  SemarguDoing'24_last_inherited → SemarguDoing'36_last_inherited
-  McshLag000007:1723  "Hnmdsemuargu.body_entity"  SemuarguBody'24_last_inherited → SemuarguBody'36_last_inherited
-  McshLag000007:1649  "personLago.third"  personLagoC'24_last_inherited → personLagoC'36_last_inherited
-  McshLag000007:1578  "personLago.second"  personLagoB'24_last_inherited → personLagoB'36_last_inherited
-  McshLag000007:1391  "personLagoA.1_deictic"  personLagA1'24_last_inherited → personLagA1'36_last_inherited
-  McshLag000007:1347  "personLago.first"  personLagoA'24_last_inherited → personLagoA'36_last_inherited
-  McshLag000007:1295  "Hnmdsemuargu.person"  personLago'24_last_inherited → personLago'36_last_inherited
-  McshLag000007:1263  "SemuarguDeictic.esophoric"  EsophoricArgoCnpt'24_last_inherited → EsophoricArgoCnpt'36_last_inherited
-  McshLag000007:1237  "SemuarguDeictic.exophoric"  ExophoricArgoCnpt'24_last_inherited → ExophoricArgoCnpt'36_last_inherited
-  McshLag000007:1195  "ReferenceArgoCnpt.interrogativeNo"  SemuarguDeictic'24_last_inherited → SemuarguDeictic'36_last_inherited
-  McshLag000007:1171  "ReferenceArgoCnpt.interrogative"  AskArgoCnpt'24_last_inherited → AskArgoCnpt'36_last_inherited
-  McshLag000007:1125  "Hnmdsemuargu.reference"  ReferenceArgoCnpt'24_last_inherited → ReferenceArgoCnpt'36_last_inherited
-  McshLag000007:751  "degreeSemu.4_comparative_minus"  comparative_minus_degree'24_last_inherited → comparative_minus_degree'36_last_inherited
-  McshLag000007:733  "degreeSemu.3_superlative_plus"  degreeSemu3Plus'24_last_inherited → degreeSemu3Plus'36_last_inherited
-  McshLag000007:715  "degreeSemu.2_comparative_plus"  degreeSemu2Plus'24_last_inherited → degreeSemu2Plus'36_last_inherited
-  McshLag000007:698  "degreeSemu.1_positive"  degreeSemu1'24_last_inherited → degreeSemu1'36_last_inherited
-  McshLag000007:645  "Hnmdsmagatt.comparativeness"  degreeSemu'24_last_inherited → degreeSemu'36_last_inherited
-  McshLag000007:491  "Semucnpt.Semuargu"  Hnmdsemuargu'24_last_inherited → Hnmdsemuargu'36_last_inherited Hnmdsemuargu'24_last_own
-  McshLag000010:255  "22_Semuargu of SnguviewSemu"  Sngusemuargu'24_last_inherited → Sngusemuargu'38_last_inherited
-  McshLag000011:306  "Englsmagmb.main"  EnglsmagmbMain'24_last_inherited → EnglsmagmbMain'36_last_inherited
-  McshLag000011:228  "Semuargu of EnglviewSemu"  Englsemuargu'24_last_inherited → Englsemuargu'36_last_inherited
-  McshLag000012:284  "Esposemuargu.relation"  Esperanto_semoattributive_argu'24_last_inherited → Esperanto_semoattributive_argu'38_last_inherited
-  McshLag000012:259  "Esposemuargu.main"  ondoSmsEspoMain'24_last_inherited → ondoSmsEspoMain'38_last_inherited
-  McshLag000012:195  "Esposemucnpt.argu"  Esposemuargu'24_last_inherited → Esposemuargu'38_last_inherited
-  McshLag000012:124  "input3 (Semuview) of Espoinptview"  EspoviewSemu'36_last_inherited → EspoviewSemu'36_last_inherited EspoviewSemu'21_last_own
-  McshLag000018:363  "Zhonsmagmb.main"  ArgoStxvmbrMainZhon'25_last_inherited → ArgoStxvmbrMainZhon'36_last_inherited
-  McshLag000018:297  "Zhonsemucnpt.argu"  Zhonsemuargu'24_last_inherited Zhonsemuargu'25_last_own → Zhonsemuargu'36_last_inherited Zhonsemuargu'25_last_own
-  McshLag000018:235  "input3 (Semuview) of Zhoninptview"  ZhonviewSemu'36_last_inherited → ZhonviewSemu'36_last_inherited ZhonviewSemu'21_last_own
-  McshStn000009:11866  "society.Thailand"  SoctThaa'92_last_inherited → SoctThaa'108_last_inherited
-  McshStn000009:11825  "society.hypocrite"  SoctHypocrite'92_last_inherited → SoctHypocrite'108_last_inherited
-  McshStn000009:11798  "society.instanceNo"  SoctGeneric'92_last_inherited → SoctGeneric'108_last_inherited
-  McshStn000009:11783  "society.instance"  SoctInstance'92_last_inherited → SoctInstance'108_last_inherited
-  McshStn000009:11254  "society.code.4_letter"  soc4'92_last_inherited → soc4'108_last_inherited
-  McshStn000009:10729  "society.code.3_letter"  soc3'92_last_inherited → soc3'108_last_inherited
-  McshStn000009:10214  "society.code.2_letter"  soc2'92_last_inherited → soc2'108_last_inherited
-  McshStn000009:10054  "society.Acp"  SoctAcp'92_last_inherited → SoctAcp'108_last_inherited
-  McshStn000009:10006  "society.indigenous"  indigenous'92_last_inherited → indigenous'108_last_inherited
-  McshStn000009:9972  "society.complexNo"  complexNo'92_last_inherited → complexNo'108_last_inherited
-  McshStn000009:9945  "society.complex"  SoctComplex'92_last_inherited → SoctComplex'108_last_inherited
-  McshStn000009:9910  "society.aliveNo"  SoctFormer'92_last_inherited → SoctFormer'108_last_inherited
-  McshStn000009:9879  "society.alive"  SoctAlive'92_last_inherited → SoctAlive'108_last_inherited
-  McshStn000009:9797  "society.iron"  SoctIron'92_last_inherited → SoctIron'108_last_inherited
-  McshStn000009:9716  "society.bronze"  SoctBronze'92_last_inherited → SoctBronze'108_last_inherited
-  McshStn000009:9633  "society.copper"  SoctCopper'92_last_inherited → SoctCopper'108_last_inherited
-  McshStn000009:9583  "society.stone"  SoctStone'92_last_inherited → SoctStone'108_last_inherited
-  McshStn000009:9507  "society.network"  SoctNet'92_last_inherited → SoctNet'108_last_inherited
-  McshStn000009:9480  "SoctKnlg.information"  SoctInfo'92_last_inherited → SoctInfo'108_last_inherited
-  McshStn000009:9445  "SoctKnlg.digital"  SoctDigital'92_last_inherited → SoctDigital'108_last_inherited
-  McshStn000009:9361  "society.knowledge"  SoctKnlg'92_last_inherited → SoctKnlg'108_last_inherited
-  McshStn000009:9229  "society.capitalism.after"  SoctCptlAftr'92_last_inherited → SoctCptlAftr'108_last_inherited
-  McshStn000009:9197  "society.capitalism.before"  SoctCptlBefr'92_last_inherited → SoctCptlBefr'108_last_inherited
-  McshStn000009:8934  "society.capitalism"  SoctCptl'92_last_inherited SoctCptl'93_last_own → SoctCptl'108_last_inherited SoctCptl'93_last_own
-  McshStn000009:8908  "society.industrial.after"  SoctInduAftr'92_last_inherited → SoctInduAftr'108_last_inherited
-  McshStn000009:8890  "society.industrial.before"  SoctInduBefr'92_last_inherited → SoctInduBefr'108_last_inherited
-  McshStn000009:8859  "society.industrial"  SoctIndu'92_last_inherited SoctIndu'93_last_own → SoctIndu'108_last_inherited SoctIndu'93_last_own
-  McshStn000009:8783  "society.commodityNo"  SoctCmdtNo'92_last_inherited → SoctCmdtNo'108_last_inherited
-  McshStn000009:8742  "society.commodity"  SoctCmdt'92_last_inherited → SoctCmdt'108_last_inherited
-  McshStn000009:8701  "society.pastoral"  SoctPastoral'92_last_inherited → SoctPastoral'108_last_inherited
-  McshStn000009:8683  "society.agricultural"  SoctAgri'92_last_inherited → SoctAgri'108_last_inherited
-  McshStn000009:8591  "society.hunter_gatherer"  SoctHrgr'92_last_inherited → SoctHrgr'108_last_inherited
-  McshStn000009:20  "overview of society"  society'41_last_own society'92_last_inherited → society'108_last_inherited society'41_last_own
-  McshStn000019:985  "SoctAlgo.intelligent"  SoctSmart'102_last_inherited → SoctSmart'114_last_inherited
-  McshStn000019:20  "overview of SoctAlgo"  SoctAlgo'102_last_own SoctAlgo'93_last_inherited → SoctAlgo'114_last_inherited SoctAlgo'102_last_own
-  McshStn000020:189  "Euhmbr.Greek"  HumnElln'52_last_inherited → HumnElln'59_last_inherited
-  McshStn000020:117  "member-human of Euhmns"  Euhmbr'50_last_inherited Euhmbr'52_last_own → Euhmbr'59_last_inherited Euhmbr'52_last_own
-  McshStn000021:20  "overview of SoctGlbl"  SoctGlbl'92_last_inherited → SoctGlbl'108_last_inherited SoctGlbl'80_last_own
-  McshStn000031:20  "overview of SoctChna"  SoctChna'92_last_inherited → SoctChna'108_last_inherited
-  McshStn000035:20  "overview of SoctItla"  SoctItla'92_last_inherited → SoctItla'108_last_inherited
-  McshStn000036:20  "overview of SoctDeut"  SoctDeut'92_last_inherited → SoctDeut'108_last_inherited
-  McshStn000037:20  "overview of SoctFrac"  SoctFrac'92_last_inherited → SoctFrac'108_last_inherited
-  McshStn000038:20  "overview of SoctBgra"  SoctBgra'92_last_inherited → SoctBgra'108_last_inherited
-  McshStn000039:20  "overview of SoctAlba"  SoctAlba'92_last_inherited → SoctAlba'108_last_inherited
-  McshStn000040:20  "overview of SoctNmkd"  SoctNmkd'92_last_inherited → SoctNmkd'108_last_inherited
-  McshStn000041:20  "overview of SoctSvna"  SoctSvna'92_last_inherited → SoctSvna'108_last_inherited
-  McshStn000043:20  "overview of SoctRusa"  SoctRusa'92_last_inherited → SoctRusa'108_last_inherited
-  McshStn000044:20  "overview of SoctRoua"  SoctRoua'92_last_inherited → SoctRoua'108_last_inherited
-  McshStn000045:20  "overview of SoctBiha"  SoctBiha'92_last_inherited → SoctBiha'108_last_inherited
-  McshStn000046:20  "overview of SoctMnea"  SoctMnea'92_last_inherited → SoctMnea'108_last_inherited
-  McshStn000047:20  "overview of SoctHrva"  SoctHrva'92_last_inherited → SoctHrva'108_last_inherited
-  McshStn000048:20  "overview of SoctJpna"  SoctJpna'92_last_inherited → SoctJpna'108_last_inherited
-  McshStn000049:20  "overview of SoctKors"  SoctKors'92_last_inherited → SoctKors'108_last_inherited
-  McshStn000050:20  "overview of SoctKhma"  SoctKhma'92_last_inherited → SoctKhma'108_last_inherited
-  McshStn000051:20  "overview of SoctSgpr"  SoctSgpr'92_last_inherited → SoctSgpr'108_last_inherited
+=== INH-LAST (0) — a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
 
 === INH-OWNNONUM (1405) — an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
   McshCor000004:1056  "relation of FctgSpeeding"  → 06_  (last 05_ ← Dongargt'05_syntax@McshCor000004#idDngstx)
@@ -866,18 +747,18 @@ SUMMARY
   McshHmn000002:547  "relation.know of Humnwv"  → 23_  (last 20_ ← Brninfwview'20_management_tool@McshLag000003#idWldvatt002)
   McshHmn000002:533  "interested-in-concept of Humnwv"  → 22_  (last 20_ ← Brninfwview'20_management_tool@McshLag000003#idWldvatt002)
   McshHmn000002:502  "mindset of Humnwv"  → 21_  (last 20_ ← Brninfwview'20_management_tool@McshLag000003#idWldvatt002)
-  McshLag000008:490  "unicode-block of alphabet"  → 06_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
-  McshLag000008:478  "people of alphabet"  → 05_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
-  McshLag000008:466  "language of alphabet"  → 04_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
-  McshLag000008:442  "size of alphabet"  → 03_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
-  McshLag000008:356  "diacritic-mark of Hnmdletr"  → 04_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
-  McshLag000008:344  "notation of Hnmdletr"  → 03_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
+  McshLag000008:548  "unicode-block of alphabet"  → 06_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
+  McshLag000008:536  "people of alphabet"  → 05_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
+  McshLag000008:524  "language of alphabet"  → 04_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
+  McshLag000008:500  "size of alphabet"  → 03_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
+  McshLag000008:414  "diacritic-mark of Hnmdletr"  → 04_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
+  McshLag000008:402  "notation of Hnmdletr"  → 03_  (last 02_ ← entity'02_expression@McshCor000003#idEntexrn)
   McshLag000008:219  "unit-structure of AlfaviewText"  → 42_  (last 41_ ← Infrsc'08_licence@McshLag000013#idInflcs (joined as 41_))
   McshLag000009:4153  "stress of Spchword"  → 14_  (last 13_ ← word'13_science@McshLag000007#idLHnmdwrdsci)
   McshLag000009:4108  "unit-structure of speech"  → 41_  (last 39_ ← Infrsc'08_licence@McshLag000013#idInflcs (joined as 39_))
   McshLag000009:179  "utterance of speech"  → 40_  (last 39_ ← Infrsc'08_licence@McshLag000013#idInflcs (joined as 39_))
-  McshLag000010:2405  "WordCreator of Sngu_word"  → 15_  (last 13_ ← word'13_science@McshLag000007#idLHnmdwrdsci)
-  McshLag000010:2371  "stress of Sngu_word"  → 14_  (last 13_ ← word'13_science@McshLag000007#idLHnmdwrdsci)
+  McshLag000010:2400  "WordCreator of Sngu_word"  → 15_  (last 13_ ← word'13_science@McshLag000007#idLHnmdwrdsci)
+  McshLag000010:2366  "stress of Sngu_word"  → 14_  (last 13_ ← word'13_science@McshLag000007#idLHnmdwrdsci)
   McshLag000012:1802  "stress of wordEspo"  → 14_  (last 13_ ← word'13_science@McshLag000007#idLHnmdwrdsci)
   McshLag000018:21859  "Small-Seal-Script of Zhon_textlago"  → 17_  (last 15_ ← Textlago'15_writing@McshLag000007#idLTextwrtg)
   McshLag000018:21805  "TTS of Zhon_textlago"  → 16_  (last 15_ ← Textlago'15_writing@McshLag000007#idLTextwrtg)
@@ -1719,7 +1600,7 @@ SUMMARY
 
 === INH-HYPHEN (0) — a-numbered attribute with "-" in its title: "_" (26_relation_to_logo) (--fix-hyphen, --fix)
 
-=== INH-LASTINH (57) — a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)
+=== INH-LASTINH (53) — a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)
   Mcsh000000:20  "overview of Mws"  renew "43_mind_name (LAST_INHERITED) of Mws" after "21_humanocentrism (LAST_OWN) of Mws"
   McshCor000002:6028  "McsHtml.MediaWiki {2011}"  renew "32_notation (LAST_INHERITED) of McsWiki" after "31_manager of McsWiki"
   McshCor000002:5999  "McsHtml.crxToc {2011}"  renew "32_notation (LAST_INHERITED) of McsCrxToc" after "31_manager of McsCrxToc"
@@ -1740,49 +1621,43 @@ SUMMARY
   McshCor000002:1359  "Mcsattr.generic"  renew "33_relation (LAST_INHERITED) of McsattGeneric" before "34_generic_chain (LAST_OWN) of McsattGeneric"
   McshCor000002:319  "Mcsattr.division"  renew "33_relation (LAST_INHERITED) of McsattDivision" before "34_complement_of_att (LAST_OWN) of McsattDivision"
   McshCor000002:124  "01_attribute of Mcs"  renew "32_notation (LAST_INHERITED) of Mcsattr" before "33_relation (LAST_OWN) of Mcsattr"
-  McshCor000011:1786  "system.tree"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshHlth000008:1274  "WrkrHealth.physician"  NO inherited numbered attributes: remove (LAST_INHERITED)
-  McshHmn000002:5397  "human.HbsystReproductive.female"  NO inherited numbered attributes: remove (LAST_INHERITED)
+  McshHmn000002:5398  "human.HbsystReproductive.female"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshHmn000002:5298  "human.individual"  NO inherited numbered attributes: remove (LAST_INHERITED)
-  McshHmn000002:20  "overview of human"  renew "59_mind_name (LAST_INHERITED) of human" after "26_qualification (LAST_OWN) of human"
+  McshHmn000002:20  "overview of human"  renew "60_mind_name (LAST_INHERITED) of human" after "26_qualification (LAST_OWN) of human"
   McshLag000007:491  "Semucnpt.Semuargu"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshLag000010:255  "22_Semuargu of SnguviewSemu"  renew "38_language (LAST_INHERITED) of Sngusemuargu" after "01_attribute of Sngusemuargu"
-  McshLag000010:178  "input3 (Semuview) of Snguinptview"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshLag000011:228  "Semuargu of EnglviewSemu"  renew "36_encoding_evaluation (LAST_INHERITED) of Englsemuargu" after "22_member of Englsemuargu"
   McshLag000012:195  "Esposemucnpt.argu"  renew "38_language (LAST_INHERITED) of Esposemuargu" after "01_sms_attribute of Esposemuargu"
-  McshLag000012:124  "input3 (Semuview) of Espoinptview"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshLag000018:297  "Zhonsemucnpt.argu"  NO inherited numbered attributes: remove (LAST_INHERITED)
-  McshLag000018:235  "input3 (Semuview) of Zhoninptview"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshStn000009:8934  "society.capitalism"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshStn000009:8859  "society.industrial"  NO inherited numbered attributes: remove (LAST_INHERITED)
-  McshStn000009:20  "overview of society"  renew "108_excludability (LAST_INHERITED) of society" after "41_name.individual (LAST_OWN) of society"
-  McshStn000019:20  "overview of SoctAlgo"  renew "114_human (LAST_INHERITED) of SoctAlgo" after "102_algo_house (LAST_OWN) of SoctAlgo"
-  McshStn000020:189  "Euhmbr.Greek"  renew "59_mind_name (LAST_INHERITED) of HumnElln" after "24_identification of HumnElln"
+  McshStn000009:20  "overview of society"  renew "109_excludability (LAST_INHERITED) of society" after "41_name.individual (LAST_OWN) of society"
+  McshStn000019:20  "overview of SoctAlgo"  renew "114_implementing (LAST_INHERITED) of SoctAlgo" after "102_algo_house (LAST_OWN) of SoctAlgo"
+  McshStn000020:189  "Euhmbr.Greek"  renew "60_mind_name (LAST_INHERITED) of HumnElln" after "24_identification of HumnElln"
   McshStn000020:117  "member-human of Euhmns"  NO inherited numbered attributes: remove (LAST_INHERITED)
   McshStn000021:20  "overview of SoctGlbl"  NO inherited numbered attributes: remove (LAST_INHERITED)
-  McshStn000031:20  "overview of SoctChna"  renew "108_excludability (LAST_INHERITED) of SoctChna" after "40_economic_view of SoctChna"
-  McshStn000035:20  "overview of SoctItla"  renew "108_excludability (LAST_INHERITED) of SoctItla" after "40_economic_view of SoctItla"
-  McshStn000036:20  "overview of SoctDeut"  renew "108_excludability (LAST_INHERITED) of SoctDeut" after "40_economic_view of SoctDeut"
-  McshStn000037:20  "overview of SoctFrac"  renew "108_excludability (LAST_INHERITED) of SoctFrac" after "40_economic_view of SoctFrac"
-  McshStn000038:20  "overview of SoctBgra"  renew "108_excludability (LAST_INHERITED) of SoctBgra" after "40_economic_view of SoctBgra"
-  McshStn000039:20  "overview of SoctAlba"  renew "108_excludability (LAST_INHERITED) of SoctAlba" after "40_economic_view of SoctAlba"
-  McshStn000040:20  "overview of SoctNmkd"  renew "108_excludability (LAST_INHERITED) of SoctNmkd" after "40_economic_view of SoctNmkd"
-  McshStn000041:20  "overview of SoctSvna"  renew "108_excludability (LAST_INHERITED) of SoctSvna" after "40_economic_view of SoctSvna"
-  McshStn000043:20  "overview of SoctRusa"  renew "108_excludability (LAST_INHERITED) of SoctRusa" after "40_economic_view of SoctRusa"
-  McshStn000044:20  "overview of SoctRoua"  renew "108_excludability (LAST_INHERITED) of SoctRoua" after "40_economic_view of SoctRoua"
-  McshStn000045:20  "overview of SoctBiha"  renew "108_excludability (LAST_INHERITED) of SoctBiha" after "40_economic_view of SoctBiha"
-  McshStn000046:20  "overview of SoctMnea"  renew "108_excludability (LAST_INHERITED) of SoctMnea" after "40_economic_view of SoctMnea"
-  McshStn000047:20  "overview of SoctHrva"  renew "108_excludability (LAST_INHERITED) of SoctHrva" after "40_economic_view of SoctHrva"
-  McshStn000048:20  "overview of SoctJpna"  renew "108_excludability (LAST_INHERITED) of SoctJpna" after "40_economic_view of SoctJpna"
-  McshStn000049:20  "overview of SoctKors"  renew "108_excludability (LAST_INHERITED) of SoctKors" after "40_economic_view of SoctKors"
-  McshStn000050:20  "overview of SoctKhma"  renew "108_excludability (LAST_INHERITED) of SoctKhma" after "40_economic_view of SoctKhma"
-  McshStn000051:20  "overview of SoctSgpr"  renew "108_excludability (LAST_INHERITED) of SoctSgpr" after "40_economic_view of SoctSgpr"
+  McshStn000031:20  "overview of SoctChna"  renew "109_excludability (LAST_INHERITED) of SoctChna" after "40_economic_view of SoctChna"
+  McshStn000035:20  "overview of SoctItla"  renew "109_excludability (LAST_INHERITED) of SoctItla" after "40_economic_view of SoctItla"
+  McshStn000036:20  "overview of SoctDeut"  renew "109_excludability (LAST_INHERITED) of SoctDeut" after "40_economic_view of SoctDeut"
+  McshStn000037:20  "overview of SoctFrac"  renew "109_excludability (LAST_INHERITED) of SoctFrac" after "40_economic_view of SoctFrac"
+  McshStn000038:20  "overview of SoctBgra"  renew "109_excludability (LAST_INHERITED) of SoctBgra" after "40_economic_view of SoctBgra"
+  McshStn000039:20  "overview of SoctAlba"  renew "109_excludability (LAST_INHERITED) of SoctAlba" after "40_economic_view of SoctAlba"
+  McshStn000040:20  "overview of SoctNmkd"  renew "109_excludability (LAST_INHERITED) of SoctNmkd" after "40_economic_view of SoctNmkd"
+  McshStn000041:20  "overview of SoctSvna"  renew "109_excludability (LAST_INHERITED) of SoctSvna" after "40_economic_view of SoctSvna"
+  McshStn000043:20  "overview of SoctRusa"  renew "109_excludability (LAST_INHERITED) of SoctRusa" after "40_economic_view of SoctRusa"
+  McshStn000044:20  "overview of SoctRoua"  renew "109_excludability (LAST_INHERITED) of SoctRoua" after "40_economic_view of SoctRoua"
+  McshStn000045:20  "overview of SoctBiha"  renew "109_excludability (LAST_INHERITED) of SoctBiha" after "40_economic_view of SoctBiha"
+  McshStn000046:20  "overview of SoctMnea"  renew "109_excludability (LAST_INHERITED) of SoctMnea" after "40_economic_view of SoctMnea"
+  McshStn000047:20  "overview of SoctHrva"  renew "109_excludability (LAST_INHERITED) of SoctHrva" after "40_economic_view of SoctHrva"
+  McshStn000048:20  "overview of SoctJpna"  renew "109_excludability (LAST_INHERITED) of SoctJpna" after "40_economic_view of SoctJpna"
+  McshStn000049:20  "overview of SoctKors"  renew "109_excludability (LAST_INHERITED) of SoctKors" after "40_economic_view of SoctKors"
+  McshStn000050:20  "overview of SoctKhma"  renew "109_excludability (LAST_INHERITED) of SoctKhma" after "40_economic_view of SoctKhma"
+  McshStn000051:20  "overview of SoctSgpr"  renew "109_excludability (LAST_INHERITED) of SoctSgpr" after "40_economic_view of SoctSgpr"
 
-=== INH-LASTOWN (9) — a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
+=== INH-LASTOWN (7) — a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
   McshHmn000002:5298  "human.individual"  "35_name of HumnIdvl" gets (LAST_OWN)
   McshLag000007:491  "Semucnpt.Semuargu"  "24_logo_relation (LAST_INHERITED) of Hnmdsemuargu" gets (LAST_OWN)
-  McshLag000012:124  "input3 (Semuview) of Espoinptview"  "21_semu_concept of EspoviewSemu" gets (LAST_OWN)
-  McshLag000018:235  "input3 (Semuview) of Zhoninptview"  "21_semu_concept of ZhonviewSemu" gets (LAST_OWN)
   McshStn000019:20  "overview of SoctAlgo"  "98_prerequisite of SoctAlgo" gets (OWN)
   McshStn000019:20  "overview of SoctAlgo"  "99_algo_administration of SoctAlgo" gets (OWN)
   McshStn000019:20  "overview of SoctAlgo"  "100_algo_city of SoctAlgo" gets (OWN)
@@ -1799,25 +1674,32 @@ SUMMARY
   McshHlth000004:20  "overview of Hbcell"  own 15_ 16_ 17_ 18_ 19_ ≤ last inherited entity'02_expression@McshCor000003#idEntexrn (joined as 21_)
   McshHlth000013:20  "overview of food"  own 20_ 21_ 22_ 23_ 24_ 26_ 27_ ≤ last inherited MtrlSysMols'03_intermolecular_force@McshNtr000005#idSysMolsatt003 (joined as 39_)
   McshHlth000019:20  "overview of Hbnrvssyst"  own 11_ 12_ 13_ 14_ 15_ 16_ 17_ 18_ 19_ ≤ last inherited whole'04_environment@McshCor000008#idWhlenvt (joined as 22_)
-  McshHmn000002:20  "overview of human"  own 16_ 17_ 18_ 19_ 20_ 21_ 22_ 23_ 24_ 25_ 26_ ≤ last inherited Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
-  McshLag000007:1793  "Semucnpt.Semuverb"  own 15_ 16_ ≤ last inherited Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval (joined as 28_)
+  McshHmn000002:20  "overview of human"  own 16_ 17_ 18_ 19_ 20_ 21_ 22_ 23_ 24_ 25_ 26_ ≤ last inherited Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
+  McshLag000007:1794  "Semucnpt.Semuverb"  own 15_ 16_ ≤ last inherited Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval (joined as 28_)
   McshLag000007:251  "input3 (Semuview) of Hnmdinptview"  own 26_ 27_ 28_ 29_ 30_ ≤ last inherited Mapgarco'08_encoding_evaluation@McshCor000012#idMdlatt001att005 (joined as 36_)
   McshNtr000002:20  "overview of material"  own 09_ 10_ 11_ 12_ 13_ 14_ 15_ ≤ last inherited system'09_science@McshCor000011#idSyssci (joined as 16_)
   McshOgm000002:20  "overview of bio"  own 18_ 19_ 20_ 21_ 22_ 23_ ≤ last inherited material'09_mass@McshNtr000002#idMtrlatt006 (joined as 29_)
   McshStn000005:20  "overview of groupOgsm"  own 28_ ≤ last inherited doing'05_risk@McshCor000004#idDngatt004 (joined as 60_)
   McshStn000007:20  "overview of societyOgsm"  own 28_ 29_ 30_ 31_ ≤ last inherited material'09_mass@McshNtr000002#idMtrlatt006 (joined as 38_)
   McshStn000008:20  "overview of Ogzn"  own 33_ 34_ 35_ ≤ last inherited OgznOgsm'35_governance_system@McshStn000006#idOznOgmatt002 (joined as 44_)
-  McshStn000009:20  "overview of society"  own 36_ 37_ 38_ 39_ 41_ ≤ last inherited satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 108_)
+  McshStn000009:20  "overview of society"  own 36_ 37_ 38_ 39_ 41_ ≤ last inherited satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 109_)
   McshStn000014:20  "overview of OgznCsmg"  own 36_ 37_ 38_ 39_ 41_ 42_ 43_ 44_ ≤ last inherited MtrlSysMols'01_molecule@McshNtr000005#idSysMolsatt001 (joined as 51_)
   McshStn000015:20  "overview of OgznPrdg"  own 36_ 37_ 38_ 39_ 40_ ≤ last inherited Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 49_)
-  McshStn000019:20  "overview of SoctAlgo"  own 98_ 99_ 100_ 101_ 102_ ≤ last inherited satisfier'03_human@McshStn000010#idSfrHmnatt008 (joined as 114_)
+  McshStn000019:20  "overview of SoctAlgo"  own 98_ 99_ 100_ 101_ 102_ ≤ last inherited RltnMapping'08_implementing@McshCor000005#idRlnMpgipln (joined as 114_)
   McshTchInf000007:2276  "Cnptlago.XML"  own 16_ ≤ last inherited Cnptlago'07_user@McshTchInf000007#idLCnptuser (joined as 19_)
   McshTchInf000008:20  "overview of Hitplago"  own 14_ 15_ 16_ ≤ last inherited Tdoclago'07_implementor@McshTchInf000005#idLCmpr007iplr (joined as 21_)
   McshTchInf000010:20  "overview of Jsgnlago"  own 17_ ≤ last inherited Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval (joined as 32_)
   McshTchInf000018:20  "overview of AgntEthr"  own 30_ ≤ last inherited SystNet'16_connector@McshCor000014#idNetatt003 (joined as 34_)
   McshTchInf000030:20  "overview of Rustlago"  own 18_ 19_ 20_ 21_ ≤ last inherited Cmprlago'12_manager@McshTchInf000005#idLCmprmngr (joined as 22_)
 
-=== INH-SUBNUM (0) — a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
+=== INH-SUBNUM (7) — a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
+  McshLag000007:30033  "10g_root_node (LAST_OWN) of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
+  McshLag000007:29965  "10f_title_sentence_system (section) of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
+  McshLag000007:29861  "10e_titless_sentence_system of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
+  McshLag000007:28488  "10d_sentence of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
+  McshLag000007:28460  "10c_Conj_phrase of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
+  McshLag000007:26769  "10b_verb_argument of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
+  McshLag000007:26499  "10a_argu_phrase of Hnmdlogo"  NOT a-specific of "10_decoding_unit_system of Hnmdlogo": name it in its specific-tree::
 
 === INH-GNTRTEXT (86) — a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
   McshCor000003:5050  #idEntgstr  none (plain name): not defined; 2 concepts named none
@@ -1849,7 +1731,7 @@ SUMMARY
   McshHlth000014:554  #idMedHmnogn  drug-organization (plain name): not defined, no concept named drug-organization
   McshHlth000019:3383  #idSysNrvsatt076att005nrtmr  signaling-molecule-of-cell (plain name): not defined, no concept named signaling-molecule-of-cell
   McshLag000006:119  #iidChargstr  written-language-attribute (plain name): not defined, no concept named written-language-attribute
-  McshLag000010:2350  #idL0014sylbn  lagoHmnm-syllabication (plain name): not defined, no concept named lagoHmnm-syllabication
+  McshLag000010:2345  #idL0014sylbn  lagoHmnm-syllabication (plain name): not defined, no concept named lagoHmnm-syllabication
   McshLag000011:2530  #idLEnglsylbatt001  lagoHmnm-syllabication (plain name): not defined, no concept named lagoHmnm-syllabication
   McshLag000012:1773  #idLEspowrdsylbn  lagoHmnm-syllabication (plain name): not defined, no concept named lagoHmnm-syllabication
   McshLag000018:728  #idLZhonuntNamegstr  Hnmdlago-name-unit (plain name): not defined, no concept named Hnmdlago-name-unit
@@ -1877,7 +1759,7 @@ SUMMARY
   McshStn000019:956  #idSocAlgogstr  classless-society (plain name): not defined, no concept named classless-society
   McshStn000019:956  #idSocAlgogstr  metacapitalist-society (plain name): not defined, no concept named metacapitalist-society
   McshStn000019:956  #idSocAlgogstr  info-network-society (plain name): not defined, no concept named info-network-society
-  McshStn000021:730  #idSocGlblgstr  material-body--systemMcshCor000011#idSys004 (plain name): not defined, no concept named material-body--systemMcshCor000011#idSys004
+  McshStn000021:731  #idSocGlblgstr  material-body--systemMcshCor000011#idSys004 (plain name): not defined, no concept named material-body--systemMcshCor000011#idSys004
   McshTchInf000003:890  #idCmrgstr  info-machine (plain name): not defined, no concept named info-machine
   McshTchInf000005:1444  #idLCmpr007otptgstr  digital-document (plain name): not defined, no concept named digital-document
   McshTchInf000010:5401  #idLJsgndefRefgstr  Definition-sentence (plain name): not defined, no concept named Definition-sentence
@@ -1935,17 +1817,16 @@ SUMMARY
   McshTchInf000021:2974  "!@McshTchInf000016.last.html#idDbddat"  no #idDbddat in McshTchInf000016
   McshTchInf000028:368  "!@McshTchInf000015.last.html#idAlgntprlFT"  no #idAlgntprlFT in McshTchInf000015
 
-=== INH-GENDUP (1) — a-numbered generic gives the-same NN_ to two attributes: renumber
-  McshLag000007:369  "06_node (Semunode) of Hnmdsemuview"  06_ also "06_part (Semuinfo) of Hnmdsemuview" :326
+=== INH-GENDUP (0) — a-numbered generic gives the-same NN_ to two attributes: renumber
 
 === INH-LOCAL (109) — an-attribute in 3+ specifics, not in the-generic: lift it up?
-  info_resource of Hnmdlago@McshLag000007  ×34  McshLag000007:33109 McshLag000007:33890 McshLag000009:4377 McshLag000018:17695 McshLag000020:12985 McshLag000027:7221 McshLag000028:1415 McshLag000028:1683 …
+  info_resource of Hnmdlago@McshLag000007  ×34  McshLag000007:33112 McshLag000007:33893 McshLag000009:4377 McshLag000018:17695 McshLag000020:12985 McshLag000027:7221 McshLag000028:1415 McshLag000028:1683 …
   structure of Hborgan@McshHlth000002  ×33  McshHlth000002:2040 McshHlth000002:2304 McshHlth000002:2440 McshHlth000002:2675 McshHlth000002:2819 McshHlth000002:3170 McshHlth000002:3314 McshHlth000002:3460 …
-  evoluting of Hnmdlago@McshLag000007  ×33  McshLag000007:33160 McshLag000009:4486 McshLag000018:17843 McshLag000018:18342 McshLag000018:19175 McshLag000020:13028 McshLag000027:7971 McshLag000028:1441 …
+  evoluting of Hnmdlago@McshLag000007  ×33  McshLag000007:33163 McshLag000009:4486 McshLag000018:17843 McshLag000018:18342 McshLag000018:19175 McshLag000020:13028 McshLag000027:7971 McshLag000028:1441 …
   info_resource of AgntBkcn@McshTchInf000016  ×29  McshTchInf000016:3701 McshTchInf000016:6224 McshTchInf000016:6505 McshTchInf000016:7498 McshTchInf000016:8407 McshTchInf000016:8531 McshTchInf000016:8753 McshTchInf000016:9117 …
   doing of Hborgan@McshHlth000002  ×27  McshHlth000002:2056 McshHlth000002:2692 McshHlth000002:2789 McshHlth000002:3670 McshHlth000002:3751 McshHlth000002:7327 McshHlth000002:8353 McshHlth000002:8892 …
   doing of BodyHumn_product@McshOgm000005  ×27  McshOgm000005:940 McshOgm000005:1187 McshOgm000005:1466 McshOgm000005:1860 McshOgm000005:1923 McshOgm000005:1974 McshOgm000005:2032 McshOgm000005:2079 …
-  evoluting of society@McshStn000009  ×25  McshStn000009:8642 McshStn000009:9413 McshStn000009:9604 McshStn000009:9667 McshStn000009:9744 McshStn000009:9811 McshStn000019:830 McshStn000021:582 …
+  evoluting of society@McshStn000009  ×25  McshStn000009:8642 McshStn000009:9413 McshStn000009:9604 McshStn000009:9667 McshStn000009:9744 McshStn000009:9811 McshStn000019:830 McshStn000021:583 …
   structure of OganBone@McshHlth000005  ×18  McshHlth000005:3648 McshHlth000005:3985 McshHlth000005:4534 McshHlth000005:4595 McshHlth000005:5240 McshHlth000005:5851 McshHlth000005:4029 McshHlth000005:4070 …
   secretory_product of Hborgan@McshHlth000002  ×17  McshHlth000002:1995 McshHlth000002:2194 McshHlth000002:2270 McshHlth000002:2663 McshHlth000002:2804 McshHlth000002:2906 McshHlth000002:2951 McshHlth000002:3158 …
   evoluting of SciMath@McshEdu000005  ×15  McshEdu000005:5950 McshEdu000005:6176 McshEdu000005:6697 McshEdu000005:6856 McshEdu000005:7039 McshEdu000005:7185 McshEdu000005:7420 McshEdu000005:7489 …
@@ -1973,12 +1854,12 @@ SUMMARY
   disease of BodyHumn_product@McshOgm000005  ×7  McshOgm000005:1069 McshOgm000005:1417 McshOgm000005:1843 McshOgm000005:2227 McshOgm000005:2735 McshOgm000005:2880 McshOgm000005:3285
   doing of AgntBkcn@McshTchInf000016  ×7  McshTchInf000016:12992 McshTchInf000016:14403 McshTchInf000016:14835 McshTchInf000017:9312 McshTchInf000018:13050 McshTchInf000021:3279 McshTchInf000024:4251
   info_resource of Cmprprgm@McshTchPrgm000002  ×7  McshTchInf000038:1125 McshTchInf000038:1188 McshTchPrgm000002:407 McshTchPrgm000002:774 McshTchPrgm000002:2659 McshTchPrgm000002:2692 McshTchPrgm000005:748
-  info_resource of system@McshCor000011  ×6  McshCor000011:2277 McshCor000011:2786 McshCor000011:2904 McshCor000023:130 McshNtr000008:60 McshNtr000010:191
+  info_resource of system@McshCor000011  ×6  McshCor000011:2276 McshCor000011:2785 McshCor000011:2903 McshCor000023:130 McshNtr000008:60 McshNtr000010:191
   doing of Hbsyst@McshHlth000002  ×6  McshHlth000002:8434 McshHlth000002:10035 McshHlth000002:12446 McshHlth000002:12572 McshHlth000005:3154 McshHlth000019:5554
   evoluting of Hbcell@McshHlth000004  ×6  McshHlth000004:1934 McshHlth000004:2094 McshHlth000004:2252 McshHlth000004:2383 McshHlth000004:2441 McshHlth000004:2520
   preconcept of Hbsenssyst@McshHlth000019  ×6  McshHlth000019:2137 McshHlth000019:2210 McshHlth000019:2307 McshHlth000019:2481 McshHlth000019:2564 McshHlth000019:2665
   doing of Hnmdlago@McshLag000007  ×6  McshLag000009:4389 McshLag000020:13015 McshLag000027:7958 McshLag000028:1428 McshLag000029:70 McshLag000031:171
-  info_resource of society@McshStn000009  ×6  McshStn000009:9052 McshStn000009:9271 McshStn000009:9541 McshStn000019:795 McshStn000021:532 McshStn000031:13163
+  info_resource of society@McshStn000009  ×6  McshStn000009:9052 McshStn000009:9271 McshStn000009:9541 McshStn000019:795 McshStn000021:533 McshStn000031:13163
   info_resource of Cmprlago@McshTchInf000005  ×6  McshTchInf000005:1710 McshTchInf000006:1363 McshTchInf000029:564 McshTchInf000029:745 McshTchInf000029:1929 McshTchInf000039:3120
   info_resource of Prgmlago@McshTchInf000006  ×6  McshTchInf000006:3381 McshTchInf000014:6235 McshTchInf000018:9527 McshTchInf000030:4147 McshTchInf000031:2856 McshTchInf000039:16799
   evoluting of Knlglago@McshTchInf000039  ×6  McshTchInf000007:1195 McshTchInf000039:5076 McshTchInf000039:8408 McshTchInf000039:10947 McshTchInf000039:12029 McshTchInf000039:16947
@@ -1997,7 +1878,7 @@ SUMMARY
   scope of Humn1959Sinagu@McshHmn000003  ×5  McshTchInf000010:566 McshTchInf000010:2389 McshTchInf000010:3228 McshTchInf000010:3583 McshTchInf000011:1077
   info_resource of OgznDao@McshTchInf000019  ×5  McshTchInf000019:1398 McshTchInf000019:1591 McshTchInf000019:2733 McshTchInf000019:4366 McshTchInf000019:6278
   evoluting of doing@McshCor000004  ×4  McshCor000004:7709 McshCor000018:967 McshHlth000002:14822 McshNtr000013:92
-  evoluting of system@McshCor000011  ×4  McshCor000011:2305 McshCor000023:200 McshNtr000010:207 McshNtr000010:336
+  evoluting of system@McshCor000011  ×4  McshCor000011:2304 McshCor000023:200 McshNtr000010:207 McshNtr000010:336
   doing of OganVessel@McshHlth000002  ×4  McshHlth000002:7831 McshHlth000002:7910 McshHlth000002:8109 McshHlth000003:3274
   info_resource of Hborgan@McshHlth000002  ×4  McshHlth000002:10410 McshHlth000002:13047 McshHlth000003:3567 McshHlth000019:2904
   doing of medication@McshHlth000014  ×4  McshHlth000014:787 McshHlth000014:2176 McshHlth000014:2547 McshOgm000005:3173
@@ -2013,7 +1894,7 @@ SUMMARY
   info_resource of DAOstack@McshTchInf000019  ×4  McshTchInf000019:4475 McshTchInf000019:4530 McshTchInf000019:4561 McshTchInf000019:4592
   info_resource of techAI@McshTchInf000036  ×4  McshTchInf000036:4127 McshTchInf000036:5369 McshTchInf000036:5460 McshTchInf000036:6149
   actgnaming of Dongargt@McshCor000004  ×3  McshCor000004:343 McshCor000004:520 McshCor000004:889
-  doing of system@McshCor000011  ×3  McshCor000011:2291 McshCor000023:180 McshNtr000010:202
+  doing of system@McshCor000011  ×3  McshCor000011:2290 McshCor000023:180 McshNtr000010:202
   evoluting of FctgSensing@McshCor000018  ×3  McshCor000018:485 McshCor000018:658 McshCor000018:726
   evoluting of Hnmdsci@McshEdu000010  ×3  McshEdu000010:2287 McshEdu000010:2451 McshEdu000010:3054
   disease of entity@McshCor000003  ×3  McshHlth000002:138 McshHlth000002:4078 McshHlth000005:3044
@@ -2021,7 +1902,7 @@ SUMMARY
   info_resource of Hbsyst@McshHlth000002  ×3  McshHlth000002:12406 McshHlth000005:6007 McshHlth000005:3116
   time of foodCooked@McshHlth000013  ×3  McshHlth000013:8738 McshHlth000013:8876 McshHlth000013:11857
   evoluting of therapy@McshHlth000016  ×3  McshHlth000016:953 McshHlth000016:1601 McshHlth000018:137
-  stress of word@McshLag000007  ×3  McshLag000009:4153 McshLag000010:2371 McshLag000012:1802
+  stress of word@McshLag000007  ×3  McshLag000009:4153 McshLag000010:2366 McshLag000012:1802
   doing of word@McshLag000007  ×3  McshLag000023:709 McshLag000024:6377 McshLag000025:415
   unit of Hnmdlago@McshLag000007  ×3  McshLag000028:1646 McshLag000028:2005 McshLag000028:2061
   phoneme of Hnmdlago@McshLag000007  ×3  McshLag000036:3301 McshLag000036:3422 McshLag000039:1628
@@ -2033,7 +1914,7 @@ SUMMARY
   info_resource of Socadmn@McshStn000009  ×3  McshStn000009:3530 McshStn000020:18761 McshStn000020:19146
   evaluation of SoctEcon@McshStn000012  ×3  McshStn000012:3224 McshStn000012:3296 McshStn000012:3611
   info_resource of SoctEcon@McshStn000012  ×3  McshStn000012:3685 McshStn000012:4402 McshStn000012:4464
-  doing of society@McshStn000009  ×3  McshStn000019:812 McshStn000021:550 McshStn000031:13198
+  doing of society@McshStn000009  ×3  McshStn000019:812 McshStn000021:551 McshStn000031:13198
   info_resource of law@McshStnlaw000002  ×3  McshStnlaw000002:2078 McshStnlaw000002:2419 McshTchInf000015:13455
   celex_sector_number of Eulaw@McshStnlaw000003  ×3  McshStnlaw000003:2654 McshStnlaw000003:3009 McshStnlaw000003:3131
   info_resource of Cnptlago@McshTchInf000007  ×3  McshTchInf000007:1729 McshTchInf000007:3309 McshTchInf000009:5973
@@ -2084,9 +1965,9 @@ SUMMARY
       8  Prgmlago'04_input@McshTchInf000006#idLPrgmarch
       7  Mcs'31_manager@McshCor000002#idMcsm (joined as 24_)
       7  system'08_structure@McshCor000011#idSyssrtr
+      7  system'05_node@McshCor000011#idSystnode
       7  Knlglago'05_output@McshTchInf000039#idLKnlgotpt
       7  Prgmlago'09_evaluation@McshTchInf000006#idLPrgmeval (joined as 12_)
-      6  system'05_node@McshCor000011#idSystnode
       6  Hnmdlago'07_implementor@McshLag000007#idLHnmdiplr
       6  Cmprlago'04_input@McshTchInf000005#idLCmpript
       6  Cmprlago'05_output@McshTchInf000005#idLCmpropt
@@ -2095,7 +1976,6 @@ SUMMARY
       6  AgntBkcn'21_asset@McshTchInf000016#idDbcevu
       6  AgntBkcn'17_evaluation@McshTchInf000016#idDbceval
       5  Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval
-      5  system'03_part@McshCor000011#idSystpart
       5  FctgBraining'03_argument@McshCor000018#idBrngHmnFctarg
       5  FctgEmoting'12_emotion@McshCor000018#idBrngHmnFct004emn
       5  Mapgmodelsyst'06_structure@McshCor000012#idMdl034srtr
@@ -2104,6 +1984,7 @@ SUMMARY
       5  Prgmlago'15_tool@McshTchInf000006#idLPrgmtool
       5  AgntBkcn'26_statistics@McshTchInf000016#idDbcstat
       4  system'09_science@McshCor000011#idSyssci
+      4  system'03_part@McshCor000011#idSystpart (joined as 04_)
       4  whole'04_environment@McshCor000008#idWhlenvt (joined as 17_)
       4  Mapgmodelsyst'11_decoding_relation@McshCor000012#idMdl034att010
       4  Hborgan'09_shape@McshHlth000002#idOgnHmnatt008
@@ -2215,9 +2096,9 @@ SUMMARY
       2  Hnmdlogo'05_node@McshLag000007#idLHnmdnode
       2  Hnmdlogo'06_structure@McshLag000007#idLHnmdsxtr
       2  Hnmdlogo'09_decoding_unit@McshLag000007#idLHnmdname
-      2  Hnmdlogo'23_sentence@McshLag000007#idLHnmdsntc
-      2  Hnmdlogo'25_title_sentence_system@McshLag000007#idLHnmdsctn
-      2  Hnmdlogo'26_root_node@McshLag000007#idLHnmdroot
+      2  Hnmdlogo'10d_sentence@McshLag000007#idLHnmdsntc
+      2  Hnmdlogo'10f_title_sentence_system@McshLag000007#idLHnmdsctn
+      2  Hnmdlogo'10g_root_node@McshLag000007#idLHnmdroot
       2  word'07_syllable@McshLag000007#idLHnmdwrdsylb
       2  word'08_syllabication@McshLag000007#idLHnmdwrdslbn
       2  word'12_creating@McshLag000007#idLHnmdwrdcrtg
@@ -2352,7 +2233,7 @@ SUMMARY
       1  Hbsenssyst'01_disease@McshHlth000019#idSysNrvsatt016disease
       1  Hbcell'06_disease@McshHlth000004#idCellHmnatt001
       1  Brninfwview'09_decoding_unit@McshLag000003#idWldvatt003
-      1  Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 59_)
+      1  Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm (joined as 60_)
       1  Bioinfo'15_medium@McshNtr000011#idInfBioatt004
       1  info'03_referent@McshLag000003#idInfHmnatt001
       1  BiobraininfoInsd'20_language@McshLag000002#idInfBrnBiolag
@@ -2431,7 +2312,7 @@ SUMMARY
       1  human'24_identification@McshHmn000002#idHmnatt010
       1  society'05_node@McshStn000009#idSocHumnatt020
       1  societyOgsm'16_health@McshStn000007#idSoctOgsmatt003
-      1  Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 95_)
+      1  Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 96_)
       1  society'31_admin_system@McshStn000009#idSocadmn
       1  Eulaw'05_time_in_force@McshStnlaw000003#idLawEuzzatt011
       1  Eulaw'02_jurisdiction@McshStnlaw000003#idLawEuzzatt004

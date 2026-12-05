@@ -58,6 +58,8 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-33-0.2026-12-05: SLASH-RULE: a-closed pair "/…/" before !,_ or end is a-pronunciation, removed before reading "/" as whole/part (Hnmdsent/séntence/ is NOT a-part; day/morning/mórning/ is day/morning)',
+    'mMcsh2.js.27-32-0.2026-12-05: dblclick on "X/partTree" inserts the-RECURSIVE whole-part-tree of X (X/part names, followed through their !⇒ Fmmn), indented; ↻ = a-part that repeats an-ancestor (recursion), ↑ = already expanded above',
     'mMcsh2.js.27-31-0.2026-12-05: SUB-NUMBERS X\'09a_argu_name: the-attribute lists (dblclick on X\'NN_last_inherited, X\'NN_last_own, X\'attributeChain) order 09 < 09a < 10; X\'19c_last_own is a-trigger',
     'mMcsh2.js.27-30-0.2026-12-05: Ctrl+Q (Query-Selection) without selection: the-word at the-caret (as in the-source), else the-search box',
     'mMcsh2.js.27-29-0.2026-12-03: TOC relation-node - show a-relation ONLY when it lives on ANOTHER page (its own page ≠ this page): drops the-self-referential nodes on a-relation\'s own page (eg every "doing — …" on the-doing-page), keeps cross-page ones (eg RltnMapping from the-model-page)',
@@ -1640,7 +1642,8 @@ let fContainersInsert = function () {
    *   '<Fmmn>/part' (/), '<Fmmn>//whole' (//), '<Fmmn>;child' (;), '<Fmmn>;;parent' (;;)
    *   find from the-English name-index. "<Fmmn>'attributeChain" lists the-own attributes
    *   and, per generic up to entity, the-inherited ones (fAttrChain); the-head "McshEngl.X:generic"
-   *   of generic-tree:: does the-same. "X'NN_last" of name:: gives "X'attribute". Attribute-opposites (open/openNo) that point
+   *   of generic-tree:: does the-same. "<Fmmn>/partTree" lists the-parts recursively (fPartTree).
+   *   "X'NN_last" of name:: gives "X'attribute". Attribute-opposites (open/openNo) that point
    *   the-same concept are-both kept.
    *   A-second double-click on the-line removes the-inserted list.
    * OUTPUT: promise of true if it handled the-double-click, else false (caller searches)
@@ -1663,6 +1666,8 @@ let fContainersInsert = function () {
         { sWord: 'attribute', sMark: "'", bHoldOpp: true }, // opposites (open/openNo) kept
         { sWord: 'generic', sMark: ':' },
         { sWord: 'whole', sMark: '//' },
+        // BEFORE 'part': '<Fmmn>/partTree' lists the-parts recursively (fPartTree)
+        { sWord: 'partTree', sMark: '/' },
         { sWord: 'part', sMark: '/' },
         { sWord: 'parent', sMark: ';;' },
         { sWord: 'child', sMark: ';' }
@@ -1723,6 +1728,19 @@ let fContainersInsert = function () {
     // skipped in results. bHoldOppIn: keep a-positive and a-'No'-negated value per
     // target-concept, so an X/XNo pair (open/openNo) survives while same-concept aliases collapse.
     // bKeepNumIn: keep the-leading NN_ of the-child (attributeChain shows the-numbers)
+    // slash-rule: '/' is whole/part AND pronunciation. a-pronunciation is a-CLOSED pair '/…/' (no '/'
+    //   inside) before '!', ',', '_' or the-end; the-LAST such pair of the-name (before its first '!')
+    //   is-removed, so 'Hnmdsent/séntence/!⇒Hnmdsent' is NOT a-part and 'day/morning/mórning/' is day/morning
+    function fNameNoPron(sNameIn) {
+      const
+        nBang = sNameIn.indexOf('!'),
+        sHead = nBang >= 0 ? sNameIn.slice(0, nBang) : sNameIn,
+        sTail = nBang >= 0 ? sNameIn.slice(nBang) : '',
+        aoPair = [...sHead.matchAll(/\/[^/\s,]+\/(?=[,_]|$)/g)]
+      if (!aoPair.length) return sNameIn
+      const oPair = aoPair[aoPair.length - 1]
+      return sHead.slice(0, oPair.index) + sHead.slice(oPair.index + oPair[0].length) + sTail
+    }
     async function fSpecNamidx(sFmmnIn, sMarkIn, sWordIn, bHoldOppIn, bKeepNumIn) {
       const
         fEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
@@ -1735,13 +1753,13 @@ let fContainersInsert = function () {
         rSep = new RegExp('^[' + ".'/:;@".replace(sMarkChar, '') + ']'),
         oByKey = new Map() // sKey -> { sInformal, sRef, bOpp }: one entry per target-concept
       aaNu.forEach(function (aNu) {
-        const sName = aNu[0], sUrl = aNu[1]
+        const sName = fNameNoPron(aNu[0]), sUrl = aNu[1]
         if (!sName.startsWith(sPrefix)) return
         let sChild = sName.slice(sPrefix.length)
         const nR = sChild.search(/!(⇒|=|~|⇨)/) // cut at main-name/translation/pos/other-main
         if (nR >= 0) sChild = sChild.slice(0, nR)
         sChild = sChild.trim()
-        if (!sChild || sChild === sWordIn) return
+        if (!sChild || sChild === sWordIn || sChild === sWordIn + 'Tree') return // the-triggers X/part, X/partTree
         if (sChild.indexOf(sMarkChar) >= 0) return // deeper / nested variant (// or ;;)
         if (rSep.test(sChild)) return              // starts with another relation-marker
         const
@@ -1763,9 +1781,11 @@ let fContainersInsert = function () {
         // with bKeepNumIn, among same-concept aliases the-numbered one (X'03_y) beats the-plain one (X'y)
         const bNumBetter = bKeepNumIn && oPrev && bOpp === oPrev.bOpp &&
           /^\d+_/.test(sChild) && !/^\d+_/.test(oPrev.sInformal.slice(sPrefix.length))
-        if (!oPrev || (bOpp && !oPrev.bOpp) || bNumBetter) oByKey.set(sKey, { sInformal: sClean, sRef: sRef, bOpp: bOpp })
+        // the-Fmmn the-name points to ('X/y!⇒Fmmn'), '' when none (fPartTree follows it)
+        const aTarget = /!⇒([^\s,!]+)/.exec(sName)
+        if (!oPrev || (bOpp && !oPrev.bOpp) || bNumBetter) oByKey.set(sKey, { sInformal: sClean, sRef: sRef, bOpp: bOpp, sTarget: aTarget ? aTarget[1] : '' })
       })
-      return [...oByKey.values()].map(oV => ({ sInformal: oV.sInformal, sRef: oV.sRef }))
+      return [...oByKey.values()].map(oV => ({ sInformal: oV.sInformal, sRef: oV.sRef, sTarget: oV.sTarget }))
     }
 
     // lists the-direct-generics of a-generic-tree (the-lines after the-first '===', up to a-labeled
@@ -2136,6 +2156,41 @@ let fContainersInsert = function () {
         .concat(sUrl ? [] : ['* ?? (no generic-tree for ' + sFmmnIn + ')'], aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
     }
 
+    /**
+     * created: {2026-12-05}
+     * DOING: the-lines of '<Fmmn>/partTree': the-parts of Fmmn (its 'Fmmn/y!⇒P' names), then
+     *   the-parts of each P, recursively, indented per level. a-part that repeats an-ancestor
+     *   is-marked ↻ (the-recursion: a-section has sections) and NOT walked again; a-part already
+     *   expanded elsewhere is-marked ↑; a-part without '!⇒' is a-leaf.
+     * OUTPUT: promise of array of lines
+     */
+    async function fPartTree(sFmmnIn) {
+      const
+        nDepthMax = 12,
+        sIndent = '&nbsp;&nbsp;&nbsp;&nbsp;',
+        oMapNPart = new Map(), // Fmmn -> number of its parts, for the-Fmmns already expanded
+        aOut = []
+      async function fWalk(sWholeIn, aAncestorIn) {
+        const aoPart = (await fSpecNamidx(sWholeIn, '/', 'part', false))
+          .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal))
+        oMapNPart.set(sWholeIn, aoPart.length)
+        for (const oPart of aoPart) {
+          const
+            nDepth = aAncestorIn.length,
+            sPart = oPart.sTarget,
+            bRepeat = !!sPart && (sPart === sWholeIn || aAncestorIn.includes(sPart)),
+            bDone = !!sPart && !bRepeat && oMapNPart.has(sPart),
+            bAbove = bDone && oMapNPart.get(sPart) > 0, // ↑ only when it HAS parts (a-leaf needs no mark)
+            sMarkLine = bRepeat ? '↻ ' : (bAbove ? '↑ ' : '')
+          aOut.push(sIndent.repeat(nDepth) + '* ' + sMarkLine + oPart.sInformal + '!@' + oPart.sRef + ',' + (sPart && sPart !== oPart.sInformal ? ' (' + sPart + ')' : ''))
+          if (sPart && !bRepeat && !bDone && nDepth + 1 < nDepthMax) await fWalk(sPart, aAncestorIn.concat(sWholeIn))
+        }
+      }
+      await fWalk(sFmmnIn, [])
+      return aOut.length ? aOut : ['* ?? (no ' + sFmmnIn + '/part names)']
+    }
+
+    if (sWord === 'partTree') aGeneric = await fPartTree(sFmmn)
     if (sWord === 'attributeChain') aGeneric = await fAttrChain(sFmmn)
     // Fmmn'NN_last_own: the-numbered ones (own + inherited, by the-number-space of inheritMcsh) 01, 02, ..,
     //   then the-others; Fmmn'NN_last_inherited: only the-inherited
@@ -2164,7 +2219,7 @@ let fContainersInsert = function () {
       aGeneric = ['=== ' + sFmmn + " seen from its '" + sPivotRole + "' place:"]
         .concat(aHub, aPlaces, ['==='])
     }
-    const aoSpec = (bPivot || bGeneric || sWord === 'generic' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited') ? [] :
+    const aoSpec = (bPivot || bGeneric || sWord === 'generic' || sWord === 'partTree' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited') ? [] :
       await fSpecNamidx(sFmmn, sMark, sWord, bHoldOpp)
     aoSpec.sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)) // alphabetical
     // build the-findings-list and insert it right under THIS trigger-line, below a-'---'

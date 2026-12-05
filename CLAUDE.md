@@ -16,6 +16,7 @@ identifier**.
 | `b`    | boolean       | `bIsCnptSect`, `bInOwnSection`, `bIsClose` |
 | `f`    | function      | `fStrip_tags`, `fReadSection`, `fBuildMapLine` |
 | `r`    | regex         | `rId`, `rHref`, `rP`, `rSectTag` |
+| `m`    | module        | `m`, `mFs`, `moPath` (`mo` = module object) |
 
 Additional rules:
 

@@ -1,33 +1,4 @@
-inheritEdit renumber McshLag000007#idLHnmdconj --to 09c
-  NUMBER  McshLag000007:26631 "21_argu_phrase of Hnmdlogo" → 20_
-  NUMBER  McshLag000007:26901 "22_verb_argument of Hnmdlogo" → 21_
-  NUMBER  McshLag000007:28592 "23_Conj_phrase of Hnmdlogo" → 22_
-  NUMBER  McshLag000007:28620 "24_sentence of Hnmdlogo" → 23_
-  NUMBER  McshLag000007:29993 "25_titless_sentence_system of Hnmdlogo" → 24_
-  NUMBER  McshLag000007:30097 "26_title_sentence_system (section) of Hnmdlogo" → 25_
-  NUMBER  McshLag000007:30164 "27_root_node (LAST_OWN) of Hnmdlogo" → 26_
-  NUMBER  McshLag000007:24842 "20_Conj_name of Hnmdlogo" → 09c_
-  FOLLOW  McshLag000008:729 "24_sentence of AlfaviewText" → 23_
-  FOLLOW  McshLag000008:749 "26_section of AlfaviewText" → 25_
-  FOLLOW  McshLag000008:768 "27_root_node of AlfaviewText" → 26_
-  ORDER   McshLag000007:15833 "05_output (Logoview) of Hnmdlago": 03 04 05 06 07 08 09 09a 09b 09c 10 11 12 13 14 15 16 18 19 20 21 22 23 24 25 26
-  NAME    McshLag000007:24696 "09c_Conj_name of Hnmdlogo": renamed Hnmdlogo'20_Conj_name → Hnmdlogo'09c_Conj_name
-  NAME    McshLag000007:26631 "20_argu_phrase of Hnmdlogo": renamed Hnmdlogo'21_argu_phrase → Hnmdlogo'20_argu_phrase
-  NAME    McshLag000007:26901 "21_verb_argument of Hnmdlogo": renamed Hnmdlogo'22_verb_argument → Hnmdlogo'21_verb_argument
-  NAME    McshLag000007:28592 "22_Conj_phrase of Hnmdlogo": renamed Hnmdlogo'23_Conj_phrase → Hnmdlogo'22_Conj_phrase
-  NAME    McshLag000007:28620 "23_sentence of Hnmdlogo": renamed Hnmdlogo'24_sentence → Hnmdlogo'23_sentence
-  NAME    McshLag000007:29993 "24_titless_sentence_system of Hnmdlogo": renamed Hnmdlogo'25_titless_sentence_system → Hnmdlogo'24_titless_sentence_system
-  NAME    McshLag000007:30097 "25_title_sentence_system (section) of Hnmdlogo": renamed Hnmdlogo'26_title_sentence_system → Hnmdlogo'25_title_sentence_system
-  NAME    McshLag000007:30164 "26_root_node (LAST_OWN) of Hnmdlogo": renamed Hnmdlogo'27_root_node → Hnmdlogo'26_root_node
-  NAME    McshLag000008:729 "23_sentence of AlfaviewText": renamed AlfaviewText'24_sentence → AlfaviewText'23_sentence
-  NAME    McshLag000008:749 "25_section of AlfaviewText": renamed AlfaviewText'26_section → AlfaviewText'25_section
-  NAME    McshLag000008:768 "26_root_node of AlfaviewText": renamed AlfaviewText'27_root_node → AlfaviewText'26_root_node
-  LAST    McshLag000007:15833 "05_output (Logoview) of Hnmdlago": Hnmdlogo'19_last_inherited Hnmdlogo'26_last_own
-  LAST    McshLag000007:30250 "Hnmdlogo.figure_of_speech": HnmdFigure'26_last_inherited
-  LAST    McshLag000007:30359 "Hnmdlogo.monosemousNo": HnmdlogoPolysemous'26_last_inherited
-  LAST    McshLag000007:30342 "Hnmdlogo.monosemous": HnmdlogoMonosemous'26_last_inherited
-  LAST    McshLag000007:30413 "Hnmdlogo.vague": HnmdlogoVague'26_last_inherited
-  LAST    McshLag000007:30273 "HnmdFigure.metaphor": metaphor_Hmnm_figu'26_last_inherited
-  LAST    McshLag000007:30290 "HnmdFigure.simile": simile_Hmnm_figu'26_last_inherited
-  LAST    McshLag000007:30307 "HnmdFigure.personification": personification_Hmnm_figu'26_last_inherited
-  LAST    McshLag000007:30324 "HnmdFigure.hyperbole": hyperbole_Hmnm_figu'26_last_inherited
+inheritEdit number-generic McshLag000018#idLZhonsmscpt
+  NUMBER  McshLag000018:255 "21_semu_concept of ZhonviewSemu" → 10_
+  NAME    McshLag000018:255 "10_semu_concept of ZhonviewSemu": renamed ZhonviewSemu'21_semu_concept → ZhonviewSemu'10_semu_concept
+  LAST    McshLag000018:235 "input3 (Semuview) of Zhoninptview": ZhonviewSemu'36_last_inherited
