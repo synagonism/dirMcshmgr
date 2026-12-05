@@ -29,10 +29,11 @@ import moFs from 'fs'
 import moPath from 'path'
 import { fileURLToPath } from 'url'
 import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, fApplyLast, fApplyLastInh, fDeleteEmpty,
-  fCheckTitleName, fApplyTitleName, fFindBlock } from './inheritMcsh.mjs'
+  fCheckTitleName, fApplyTitleName, fFindBlock, fNumKey, fIsSub } from './inheritMcsh.mjs'
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-12-0.2026-12-05: SUB-NUMBERS: renumber --to 09a puts an-own attribute right after 09 (and back to NN); renumber and reorder number the-own ones in groups (fOwnGroup, fNumberOwnGroup): plain NN after the-chain, a, b, c .. per base, a-moved base takes its subs; a-join has none',
     'inheritEdit.mjs.0-11-8.2026-12-05: the-plan of specialize: titles only, "generic title" → "new title"',
     'inheritEdit.mjs.0-11-7.2026-12-05: the-plan of last-update: a-marker change is "old title" → "new title" (fMarkChange)',
     'inheritEdit.mjs.0-11-6.2026-12-05: the-plan of delete-empty shows the-title of the-generic attribute too',
@@ -61,12 +62,12 @@ const
 
 const fNum2 = nIn => String(nIn).padStart(2, '0');
 // a-plan line: the-old title and the-new one with its new NN_ ("user of X" → "23_user of X")
-const fChangeNum = (sTitleIn, sNumNewIn) => `"${sTitleIn}" → "${sNumNewIn}_${sTitleIn.replace(/^\d{2,3}_/, '')}"`;
+const fChangeNum = (sTitleIn, sNumNewIn) => `"${sTitleIn}" → "${sNumNewIn}_${sTitleIn.replace(/^\d{2,3}[a-z]?_/, '')}"`;
 // a-title with its marker (LAST_INHERITED) (LAST_OWN) (OWN) added or removed, as fApplyLastInh edits it
 const fTitleMark = (sTitleIn, sMarkIn, bAddIn) => {
   const rStrip = sMarkIn === 'LAST_OWN' ? /\s\(LAST_OWN\)/g : sMarkIn === 'OWN' ? /\s\(OWN\)/g : /\s\((?:last_inherited|LAST_INHERITED)\)/g;
   const sOut = sTitleIn.replace(rStrip, '');
-  return bAddIn ? sOut.replace(/^(\s*\d{2,3}_[^\s(<]+)/, `$1 (${sMarkIn})`) : sOut;
+  return bAddIn ? sOut.replace(/^(\s*\d{2,3}[a-z]?_[^\s(<]+)/, `$1 (${sMarkIn})`) : sOut;
 };
 // the-plan lines of a-marker issue (INH-LASTINH, INH-LASTOWN): "old title" → "new title", a-stub added or deleted
 function fMarkChange(oIssueIn) {
@@ -163,26 +164,79 @@ function fPlanRenumber(oW, oNodeIn, sToIn) {
   if (!oAttr || !oAttr.sNum) return { sWhy: 'no numbered attribute "NN_x of M" here' };
   const oC = oAttr.oWholeNode;
   const aoSpace = oW.oRes.fFindNumSpace(oC);
-  if (aoSpace.bJoin) return fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn);
+  if (aoSpace.bJoin) {
+    if (fIsSub(oAttr.sNum) || /[a-z]$/i.test(String(sToIn).trim())) return { sWhy: `${oC.sFmmn || oC.sTitle} is a join: it numbers its attributes itself, no sub-numbers` };
+    return fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn);
+  }
   const oInh = oW.oRes.fMatchAttr(oAttr, aoSpace);
   if (oInh) return { sWhy: `"${oAttr.sTitle}" is inherited: its number is of ${oInh.oGen.sFmmn || oInh.oGen.sTitle}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord} (${oInh.oGenAttr.sNameShort}): renumber it there` };
-  const nChainLast = Math.max(0, ...aoSpace.map(oS => Number(oS.sNum)));
-  // the-own numbered attributes: NOT the-inherited ones
-  const aoNum = oC.aoChild.filter(oA => fNumbered(oA) && !oW.oRes.fMatchAttr(oA, aoSpace));
-  const nMax = Math.max(...aoNum.map(oA => Number(oA.sNum)));
-  const nFrom = Number(oAttr.sNum), nTo = Number(sToIn);
-  if (!(nTo > nChainLast && nTo <= Math.max(nMax, 1))) {
-    return { sWhy: `the-number must be ${fNum2(nChainLast + 1)}..${fNum2(nMax)}` + (nChainLast ? ` (01..${fNum2(nChainLast)} are inherited)` : '') };
+  const aTo = /^(\d{1,3})([a-z]?)$/.exec(String(sToIn).trim().toLowerCase());
+  if (!aTo) return { sWhy: `"${sToIn}": a number NN, or a sub-number NNa` };
+  const sTo = fNum2(Number(aTo[1])) + aTo[2];
+  if (sTo === oAttr.sNum) return { sWhy: `"${oAttr.sTitle}" has ${sTo} already` };
+  const oG = fOwnGroup(oW, oC, aoSpace);
+  // out of its group
+  const aoFrom = fIsSub(oAttr.sNum) ? oG.ooSub[oAttr.sNum.slice(0, -1)] : oG.aoPlain;
+  aoFrom.splice(aoFrom.indexOf(oAttr), 1);
+  if (aTo[2]) {
+    // into the-sub-numbers of a-base: an-inherited number, or an-own plain one (NOT itself)
+    const sBase = sTo.slice(0, -1);
+    const bBase = aoSpace.some(oE => oE.sNum === sBase) || oG.aoPlain.some(oA => oA.sNum === sBase);
+    if (!bBase) return { sWhy: `no attribute ${sBase}_ in ${oC.sFmmn || oC.sTitle} (inherited or own) to put ${sTo} after` };
+    if (Object.keys(oG.ooSub).includes(oAttr.sNum) && oG.ooSub[oAttr.sNum].length) {
+      return { sWhy: `"${oAttr.sTitle}" has sub-numbers ${oG.ooSub[oAttr.sNum].map(oA => oA.sNum).join(' ')}: move them first` };
+    }
+    const aoTo = oG.ooSub[sBase] ??= [];
+    const nAt = aTo[2].charCodeAt(0) - 97;
+    if (nAt > aoTo.length) return { sWhy: `the sub-number must be ${sBase}a..${sBase}${String.fromCharCode(97 + aoTo.length)}` };
+    aoTo.splice(nAt, 0, oAttr);
+  } else {
+    const nAt = Number(aTo[1]) - oG.nChainLast - 1;
+    if (!(nAt >= 0 && nAt <= oG.aoPlain.length)) {
+      return { sWhy: `the-number must be ${fNum2(oG.nChainLast + 1)}..${fNum2(oG.nChainLast + oG.aoPlain.length + 1)}` +
+        (oG.nChainLast ? ` (01..${fNum2(oG.nChainLast)} are inherited), or a sub-number NNa` : '') };
+    }
+    oG.aoPlain.splice(nAt, 0, oAttr);
   }
-  if (nTo === nFrom) return { sWhy: `"${oAttr.sTitle}" has ${fNum2(nTo)} already` };
-  const aoShift = [{ oAttr, sNumNew: fNum2(nTo) }];
-  for (const oA of aoNum) {
-    if (oA === oAttr) continue;
-    const nN = Number(oA.sNum);
-    if (nTo < nFrom && nN >= nTo && nN < nFrom) aoShift.push({ oAttr: oA, sNumNew: fNum2(nN + 1) });
-    if (nTo > nFrom && nN > nFrom && nN <= nTo) aoShift.push({ oAttr: oA, sNumNew: fNum2(nN - 1) });
-  }
+  const aoShift = fNumberOwnGroup(oG);
+  if (!aoShift.length) return { sWhy: `"${oAttr.sTitle}" has its place already` };
   return { oAttr, oConcept: oC, aoShift };
+}
+
+/**
+ * OUTPUT: the-own numbered attributes of a-concept (NOT a-join), in groups:
+ *   { nChainLast, aoPlain: the-own NN after the-chain, by number; ooSub: base → its sub-numbers 09a 09b, by number;
+ *     oBaseOld: an-own plain attribute → its number now (its subs follow it) }
+ */
+function fOwnGroup(oW, oCIn, aoSpaceIn) {
+  const nChainLast = Math.floor(Math.max(0, ...aoSpaceIn.map(oS => fNumKey(oS.sNum))));
+  const aoOwn = oCIn.aoChild.filter(oA => fNumbered(oA) && !oW.oRes.fMatchAttr(oA, aoSpaceIn))
+    .map((oA, nI) => ({ oA, nI })).sort((oX, oY) => fNumKey(oX.oA.sNum) - fNumKey(oY.oA.sNum) || oX.nI - oY.nI).map(oX => oX.oA);
+  const aoPlain = aoOwn.filter(oA => !fIsSub(oA.sNum));
+  const ooSub = {};
+  for (const oA of aoOwn.filter(oA2 => fIsSub(oA2.sNum))) (ooSub[oA.sNum.slice(0, -1)] ??= []).push(oA);
+  return { nChainLast, aoPlain, ooSub, oBaseOld: new Map(aoPlain.map(oA => [oA, oA.sNum])) };
+}
+
+/**
+ * OUTPUT: [{ oAttr, sNumNew }]: the-own plain numbers chain-last+1, +2, .. in their group order; the-subs of
+ *   a-base a, b, c .. in their order, their base renumbered with it (21a follows 21 → 22: 22a).
+ */
+function fNumberOwnGroup(oGIn) {
+  const aoShift = [];
+  const fSet = (oA, sNew) => { if (oA.sNum !== sNew) aoShift.push({ oAttr: oA, sNumNew: sNew }); };
+  const oBaseNew = new Map();
+  oGIn.aoPlain.forEach((oA, nI) => {
+    const sNew = fNum2(oGIn.nChainLast + 1 + nI);
+    oBaseNew.set(oGIn.oBaseOld.get(oA) ?? oA.sNum, sNew);
+    fSet(oA, sNew);
+  });
+  for (const [sBase, aoSub] of Object.entries(oGIn.ooSub)) {
+    // an-own plain base moves its subs with it; a-base that was NOT an-own plain number (inherited) stays
+    const sBaseNew = [...oGIn.oBaseOld.values()].includes(sBase) ? oBaseNew.get(sBase) ?? sBase : sBase;
+    aoSub.forEach((oA, nI) => fSet(oA, sBaseNew + String.fromCharCode(97 + nI)));
+  }
+  return aoShift;
 }
 
 /**
@@ -193,7 +247,7 @@ function fPlanRenumber(oW, oNodeIn, sToIn) {
 function fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn) {
   const fWritten = oE => oC.aoChild.find(oA => fNumbered(oA) && oW.oRes.fMatchAttr(oA, [oE]));
   // the-numbers of the-join: its numbered attributes, and the-inherited ones it does NOT write
-  const aoItem = oC.aoChild.filter(fNumbered).map(oA => ({ oA, nNum: Number(oA.sNum) }));
+  const aoItem = oC.aoChild.filter(oA => fNumbered(oA) && !fIsSub(oA.sNum)).map(oA => ({ oA, nNum: Number(oA.sNum) }));
   for (const oE of aoSpace) if (!fWritten(oE)) aoItem.push({ oE, nNum: Number(oE.sNum) });
   const nLast = Math.max(...aoItem.map(oI => oI.nNum));
   const nFrom = Number(oAttr.sNum), nTo = Number(sToIn);
@@ -248,8 +302,10 @@ function fFollow(sRootIn, oMovedIn, oSetTouchIn, fExtraIn = () => []) {
     for (const oP of aoPlan) aLine.push(`NAME    ${fLabelNode(oP.oNode)}: ${oP.aChange.join('; ')}`);
     oW = fRead(sRootIn);
   }
-  // NN_last of the-touched concepts
-  const aoLast = oW.oRes.ooIssue['INH-LAST'].filter(oI => oSetTouchIn.has(oI.oAttr.sKey));
+  // NN_last of the-touched concepts, and of their specifics (they inherit the-moved numbers even when they
+  //   write none of them: Hnmdlogo.vague'29_last_inherited → 26 {2026-12-05})
+  const fTouchedOrSpec = oN => oSetTouchIn.has(oN.sKey) || oW.oRes.fFindChain(oN).some(oG => oSetTouchIn.has(oG.sKey));
+  const aoLast = oW.oRes.ooIssue['INH-LAST'].filter(oI => fTouchedOrSpec(oI.oAttr));
   if (aoLast.length) {
     fApplyLast(oW.aoFile, aoLast);
     for (const oI of aoLast) aLine.push(`LAST    ${fLabelNode(oI.oAttr)}: ${oI.sLastNew}`);
@@ -307,8 +363,8 @@ function fPlanGeneralize(oW, oNodeIn, sGenIn) {
   if (!oGen) return { aoGen };
   if (!oGen.sFmmn) return { sWhy: `the generic "${oGen.sTitle}" has no Fmmn` };
   // the-next number of G: after its own numbers and its chain's
-  const nOwn = Math.max(0, ...oGen.aoChild.filter(fNumbered).map(oA => Number(oA.sNum)));
-  const nChain = Math.max(0, ...oW.oRes.fFindNumSpace(oGen).map(oS => Number(oS.sNum)));
+  const nOwn = Math.floor(Math.max(0, ...oGen.aoChild.filter(fNumbered).map(oA => fNumKey(oA.sNum))));
+  const nChain = Math.floor(Math.max(0, ...oW.oRes.fFindNumSpace(oGen).map(oS => fNumKey(oS.sNum))));
   return { oAttr, oSpec, oGen, sNum: fNum2(Math.max(nOwn, nChain) + 1) };
 }
 
@@ -378,7 +434,7 @@ function fFindPlaceInGen(oW, oGenIn) {
   const oFileG = oW.ooFile[oGenIn.sNameShort];
   const aoAttr = oGenIn.aoChild.filter(oA => oA.bAttr && !oA.bTree);
   const aoNum = aoAttr.filter(oA => oA.sNum);
-  const oAfter = aoNum.length ? aoNum.reduce((oM, oA) => Number(oA.sNum) > Number(oM.sNum) ? oA : oM) : null;
+  const oAfter = aoNum.length ? aoNum.reduce((oM, oA) => fNumKey(oA.sNum) > fNumKey(oM.sNum) ? oA : oM) : null;
   if (oAfter) return fFindBlock(oFileG.sText, oAfter).nTo;
   // no numbered attribute: before G's first sub-section, else before its </section>
   if (oGenIn.aoChild.length) return fFindBlock(oFileG.sText, oGenIn.aoChild[0]).nFrom;
@@ -445,22 +501,19 @@ const ooNumIssue = {
  */
 function fPlanReorderNum(oW, oCIn) {
   const aoSpace = oW.oRes.fFindNumSpace(oCIn);
-  const aoNum = oCIn.aoChild.filter(fNumbered)
-    .map((oA, nI) => ({ oA, nI })).sort((oX, oY) => Number(oX.oA.sNum) - Number(oY.oA.sNum) || oX.nI - oY.nI)
+  if (!aoSpace.bJoin) return fNumberOwnGroup(fOwnGroup(oW, oCIn, aoSpace));
+  // a-join: its plain numbers (a-join has NO sub-numbers)
+  const aoNum = oCIn.aoChild.filter(oA => fNumbered(oA) && !fIsSub(oA.sNum))
+    .map((oA, nI) => ({ oA, nI })).sort((oX, oY) => fNumKey(oX.oA.sNum) - fNumKey(oY.oA.sNum) || oX.nI - oY.nI)
     .map(oX => oX.oA);
   const aoShift = [];
   const fSet = (oA, nNew) => { if (Number(oA.sNum) !== nNew) aoShift.push({ oAttr: oA, sNumNew: fNum2(nNew) }); };
-  if (aoSpace.bJoin) {
-    const oSetFixed = new Set(aoSpace.filter(oE => !aoNum.some(oA => oW.oRes.fMatchAttr(oA, [oE]))).map(oE => Number(oE.sNum)));
-    let nNext = 1;
-    for (const oA of aoNum) {
-      while (oSetFixed.has(nNext)) nNext++;
-      fSet(oA, nNext++);
-    }
-    return aoShift;
+  const oSetFixed = new Set(aoSpace.filter(oE => !aoNum.some(oA => oW.oRes.fMatchAttr(oA, [oE]))).map(oE => Number(oE.sNum)));
+  let nNext = 1;
+  for (const oA of aoNum) {
+    while (oSetFixed.has(nNext)) nNext++;
+    fSet(oA, nNext++);
   }
-  let nNext = Math.max(0, ...aoSpace.map(oS => Number(oS.sNum))) + 1;
-  for (const oA of aoNum) if (!oW.oRes.fMatchAttr(oA, aoSpace)) fSet(oA, nNext++);
   return aoShift;
 }
 
@@ -528,7 +581,7 @@ function fFixConcept(sRootIn, oW, oNodeIn, sOpIn, bWriteIn) {
         if (aoOrder.length) {
           // the-sections that move: their titles, in the-order now and by number
           const aoNow = aoOrder[0].aoOrder;
-          const aoSort = aoNow.slice().sort((oX, oY) => Number(oX.sNum) - Number(oY.sNum));
+          const aoSort = aoNow.slice().sort((oX, oY) => fNumKey(oX.sNum) - fNumKey(oY.sNum));
           const aoMove = aoNow.filter((oO, nI) => aoSort[nI] !== oO);
           aChange.push(`the order now: ${aoMove.map(oO => `"${oO.oAttr.sTitle}"`).join(', ')}`,
             `the order by number: ${aoSort.filter(oO => aoMove.includes(oO)).map(oO => `"${oO.oAttr.sTitle}"`).join(', ')}`);
@@ -624,8 +677,8 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
     '  </section>', '', ''].join('\n');
   // its place: before the-first numbered attribute with a-bigger number, else after the-last numbered one
   const aoNum = oC.aoChild.filter(fNumbered);
-  const oBefore = aoNum.find(oA => Number(oA.sNum) > Number(sNum));
-  const oAfter = aoNum.filter(oA => Number(oA.sNum) < Number(sNum)).pop();
+  const oBefore = aoNum.find(oA => fNumKey(oA.sNum) > fNumKey(sNum));
+  const oAfter = aoNum.filter(oA => fNumKey(oA.sNum) < fNumKey(sNum)).pop();
   const nAt = oBefore ? fFindBlock(sText, oBefore).nFrom
     : oAfter ? fFindBlock(sText, oAfter).nTo
     : oC.aoChild.length ? fFindBlock(sText, oC.aoChild[0]).nFrom
@@ -751,10 +804,10 @@ function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn, sScopeIn) {
       const nSub = sSect.indexOf('<section', 1);
       let sOwn = nSub > 0 ? sSect.slice(0, nSub) : sSect;
       // the-title: the-word after its NN_
-      if (fSame(oN)) sOwn = sOwn.replace(new RegExp(`(<h[1-6]\\b[^>]*>(?:\\d{2,3}_)?)${fEsc(sWordOld)}`, 'i'), `$1${fWordTitle(oN)}`);
+      if (fSame(oN)) sOwn = sOwn.replace(new RegExp(`(<h[1-6]\\b[^>]*>(?:\\d{2,3}[a-z]?_)?)${fEsc(sWordOld)}`, 'i'), `$1${fWordTitle(oN)}`);
       // the-names: X'NN_old, X'old (and as targets !⇒, !=)
       sOwn = sOwn.replace(/<p\b[^>]*>name::[\s\S]*?<\/p>/, sPara => {
-        let sP = sPara.replace(new RegExp(`'(\\d{2,3}_)?${sOldF}(?=[,!\\s<])`, 'gi'), `'$1${sNewF}`);
+        let sP = sPara.replace(new RegExp(`'(\\d{2,3}[a-z]?_)?${sOldF}(?=[,!\\s<])`, 'gi'), `'$1${sNewF}`);
         // a-name line the-rename made twice (X'old!⇒M and X'new!⇒M were both there): once
         const oSetLine = new Set();
         sP = sP.replace(/(\r?\n[ \t]*)(<br>\*\s*McshEngl\.[^\n]*)/g, (s0, sNl, sLine) => {
@@ -765,7 +818,7 @@ function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn, sScopeIn) {
         // 'here': the-clicked one keeps "X'old," after its LAST renamed name line (the-Fmmn pair stays first)
         if (bKeepOld && oN === oAttrIn) {
           const sOldName = `${oN.oWholeNode.sFmmn}'${fFormal(sWordOld)}`;
-          const aoL = [...sP.matchAll(new RegExp(`(\\r?\\n)([ \\t]*)<br>\\*\\s*McshEngl\\.[^\\n]*'(?:\\d{2,3}_)?${fEsc(sNewF)}[,!][^\\n]*`, 'g'))];
+          const aoL = [...sP.matchAll(new RegExp(`(\\r?\\n)([ \\t]*)<br>\\*\\s*McshEngl\\.[^\\n]*'(?:\\d{2,3}[a-z]?_)?${fEsc(sNewF)}[,!][^\\n]*`, 'g'))];
           const aL = aoL[aoL.length - 1];
           if (aL && !sP.includes(`McshEngl.${sOldName},`)) {
             const nAt = aL.index + aL[0].length;

@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-31-0.2026-12-05: SUB-NUMBERS X\'09a_argu_name: the-attribute lists (dblclick on X\'NN_last_inherited, X\'NN_last_own, X\'attributeChain) order 09 < 09a < 10; X\'19c_last_own is a-trigger',
     'mMcsh2.js.27-30-0.2026-12-05: Ctrl+Q (Query-Selection) without selection: the-word at the-caret (as in the-source), else the-search box',
     'mMcsh2.js.27-29-0.2026-12-03: TOC relation-node - show a-relation ONLY when it lives on ANOTHER page (its own page ≠ this page): drops the-self-referential nodes on a-relation\'s own page (eg every "doing — …" on the-doing-page), keeps cross-page ones (eg RltnMapping from the-model-page)',
     'mMcsh2.js.27-28-0.2026-12-03: TOC relation-node - a-FILE-concept (the-overview) node sits at the-H1 level (the-title\'s child-list, after the-overview entry), not nested inside the-overview; section-concepts still nest inside their entry',
@@ -1676,7 +1677,7 @@ let fContainersInsert = function () {
     }
     // "* McshEngl.X'NN_last," (name:: of a-generic) and the-head "* McshEngl.X:generic," of a-generic-tree::
     //   are triggers too (X'attribute, X'attributeChain): every section-concept has them, NOT an-attribute:: para
-    const aLast = sTxt.match(/\*\s*(?:McshEngl\.)?(.+?)'\d{2,3}_last(_inherited|_own)?(?=[,\s]|$)/)
+    const aLast = sTxt.match(/\*\s*(?:McshEngl\.)?(.+?)'\d{2,3}[a-z]?_last(_inherited|_own)?(?=[,\s]|$)/)
     // X'NN_last_own (and the-old X'NN_last) gives X'attribute (numbered own + inherited, then the-others);
     //   X'NN_last_inherited gives ONLY the-inherited ones; the-head gives X'attributeChain
     if (aLast) { sFmmn = aLast[1]; sMark = "'"; sWord = aLast[2] === '_inherited' ? 'attributeInherited' : 'attribute'; bHoldOpp = true }
@@ -1822,12 +1823,14 @@ let fContainersInsert = function () {
         return (await fSpecNamidx(sNameIn, "'", 'attribute', true, true))
           .map(function (oA) {
             // the-number NN_; NOT attNNN_ (entity'att001_id): that mirrors the-id, it is-not an-order
-            const sChild = oA.sInformal.slice(sPrefix.length), aN = sChild.match(/^(\d+)_/)
-            return { sInformal: oA.sInformal, sRef: oA.sRef, sChild: sChild, nNum: aN ? Number(aN[1]) : NaN }
+            // a-sub-number 09a orders right after 09: 9.01
+            const sChild = oA.sInformal.slice(sPrefix.length), aN = sChild.match(/^(\d+)([a-z]?)_/)
+            return { sInformal: oA.sInformal, sRef: oA.sRef, sChild: sChild,
+              nNum: aN ? Number(aN[1]) + (aN[2] ? (aN[2].charCodeAt(0) - 96) / 100 : 0) : NaN }
           })
           // X'y.z is a-specific of the-attribute X'y, NOT a-direct attribute; only numbered ones inherit
           // X'NN_last is the-marker of the-last number, NOT an-attribute: it neither overrides nor inherits
-          .filter(oA => oA.sChild.indexOf('.') < 0 && !isNaN(oA.nNum) && !/^\d+_last(_inherited|_own)?$/.test(oA.sChild))
+          .filter(oA => oA.sChild.indexOf('.') < 0 && !isNaN(oA.nNum) && !/^\d+[a-z]?_last(_inherited|_own)?$/.test(oA.sChild))
           .sort((oA, oB) => oA.nNum - oB.nNum || oA.sInformal.localeCompare(oB.sInformal))
       }
       // a-level shows the-numbers it adds, and its attributes a-nearer level overrides (oBy);
@@ -1949,16 +1952,17 @@ let fContainersInsert = function () {
         if (nR >= 0) sChild = sChild.slice(0, nR)
         sChild = sChild.trim()
         // X'y.z is a-specific of an-attribute; X'NN_last is the-marker of the-last number
-        if (!sChild || /[.'\/:;@]/.test(sChild) || /^\d+_last(_inherited|_own)?$/.test(sChild)) return
+        if (!sChild || /[.'\/:;@]/.test(sChild) || /^\d+[a-z]?_last(_inherited|_own)?$/.test(sChild)) return
         const
           sHash = sUrl.indexOf('#') >= 0 ? sUrl.slice(sUrl.indexOf('#')) : '',
           sFile = sUrl.split('#')[0],
           sRef = sFile.slice(sFile.lastIndexOf('/') + 1).replace(/\.last\.html$/, '') + '.last.html' + sHash,
-          aN = sChild.match(/^(\d+)_(.+)$/)
+          // a-sub-number 09a: aN[2] the-letter
+          aN = sChild.match(/^(\d+)([a-z]?)_(.+)$/)
         let oA = oByRef.get(sRef)
         if (!oA) { oA = { nNum: NaN, sInformal: '', sRef: sRef, oSetKey: new Set() }; oByRef.set(sRef, oA) }
-        oA.oSetKey.add((aN ? aN[2] : sChild).toLowerCase().replace(/-/g, '_'))
-        if (aN && isNaN(oA.nNum)) { oA.nNum = Number(aN[1]); oA.sInformal = sPrefix + sChild }
+        oA.oSetKey.add((aN ? aN[3] : sChild).toLowerCase().replace(/-/g, '_'))
+        if (aN && isNaN(oA.nNum)) { oA.nNum = Number(aN[1]) + (aN[2] ? (aN[2].charCodeAt(0) - 96) / 100 : 0); oA.sInformal = sPrefix + sChild }
       })
       const aoOut = [...oByRef.values()].filter(oA => !isNaN(oA.nNum)).sort((oA, oB) => oA.nNum - oB.nNum)
       oMapAttrKey.set(sNameIn, aoOut)
@@ -2096,7 +2100,7 @@ let fContainersInsert = function () {
           oSetUsed.add(oE.nNum); aoOut[nI] = Object.assign({}, oE)
         })
         // 3. the-next after the-last inherited, skipping the-used
-        let nNext = Math.max(0, ...aoOut.filter(Boolean).map(oO => oO.nNum))
+        let nNext = Math.floor(Math.max(0, ...aoOut.filter(Boolean).map(oO => oO.nNum)))
         aoUnion.forEach(function (oE, nI) {
           if (aoOut[nI]) return
           do nNext++; while (oSetUsed.has(nNext))

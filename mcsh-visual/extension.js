@@ -2466,14 +2466,14 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
   if (sOpIn === 'renumber') {
     // the-existing attribute: its title shown, its number given to edit
     const sTitleNum = fTitleOfSect();
-    const aNumOld = sTitleNum.match(/^(\d{2,3})_/);
-    const sTo = await fInputClickValid({ prompt: `renumber: the new number (NN) of this attribute; the others shift; now: ${sTitleNum || '?'}`, value: aNumOld ? aNumOld[1] : '' });
+    const aNumOld = sTitleNum.match(/^(\d{2,3}[a-z]?)_/);
+    const sTo = await fInputClickValid({ prompt: `renumber: the new number (NN, or NNa: right after NN, a specific of it) of this attribute; the others shift; now: ${sTitleNum || '?'}`, value: aNumOld ? aNumOld[1] : '' });
     if (!sTo) return;
-    aArgOp = ['--to', String(sTo).trim().padStart(2, '0')];
+    aArgOp = ['--to', String(sTo).trim()];
   } else if (sOpIn === 'rename') {
     // the-old name: the-word of its title "NN_word of Fmmn", shown and given to edit
     const sTitleOld = fTitleOfSect();
-    const aWordOld = sTitleOld.match(/^\d{2,3}_(\S+?)(?:\s\([A-Za-z_]+\))*\s+of\s/);
+    const aWordOld = sTitleOld.match(/^\d{2,3}[a-z]?_(\S+?)(?:\s\([A-Za-z_]+\))*\s+of\s/);
     const sOld = aWordOld ? aWordOld[1] : sTitleOld;
     const sWord = await fInputClickValid({ prompt: `rename: the new name of this attribute (here and in its specifics); old: ${sOld || '?'}${sTitleOld ? ' — ' + sTitleOld : ''}`, value: sOld });
     if (!sWord) return;
