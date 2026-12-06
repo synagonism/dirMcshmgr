@@ -1,0 +1,126 @@
+attribute-01-report {2026-12-06}
+the-attribute:: para of the-file-concepts moved into "01_attribute of X" (inherited from entity'01_attribute, McshCor000003#idEntatt)
+inheritMcsh.mjs 0-38-0: a-concept whose generic-tree:: has "...entity:generic" and NO other generic gets entity as generic
+
+=== RENUMBERED (--fix-num --fix-name): own numbers now after entity'02_expression
+  Mathgrph
+  SciSophy
+  Humnbody
+  Hbcell
+  healthBio
+  DissOgsm
+  disease
+  therapy
+  Humn1959Sinagu
+  Infrsc
+  MtrlSysMols
+  ChmcElry
+  SystMolsOgsm
+  Ogsmcell
+  OgsmCellNo
+  OgsmAnimal
+  Wrkr
+  SoctEcon
+  Eulaw
+  disorderBio
+  disorderBio (McshHlth000006:102) was the-root of the-clash of DissOgsm, disease: its 01_symptom..07_stats → 03..09
+  McshExml (McshCor000015:99): 01_att1 IS its attribute section (McshExml'01_attribute): attribute:: moved into it, no renumber
+
+=== STILL OPEN: own numbers 01/02 against entity'01_attribute, 02_expression (INH-OWNNUM)
+  McshHlth000003:2955  "04_medulla_oblongata (LAST_OWN) of brainstem"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000003:2909  "03_pons of brainstem"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000003:2865  "02_midbrain of brainstem"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000003:2507  "01_diencephalon of brainstem"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000007:107  "04_material of healthOgsm"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000007:93  "03_disorderNo of healthOgsm"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000007:75  "02_disorder of healthOgsm"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000019:3642  "27_neurite (LAST_OWN) of cellNeuron"  last 23_ ← entity'02_expression@McshCor000003#idEntexrn (joined as 23_)
+  McshHlth000019:3600  "26_soma of cellNeuron"  last 23_ ← entity'02_expression@McshCor000003#idEntexrn (joined as 23_)
+  McshHlth000019:3586  "25_number of cellNeuron"  last 23_ ← entity'02_expression@McshCor000003#idEntexrn (joined as 23_)
+  McshHlth000019:3516  "24_synapse of cellNeuron"  last 23_ ← entity'02_expression@McshCor000003#idEntexrn (joined as 23_)
+  McshHlth000019:3474  "23_dendrite of cellNeuron"  last 23_ ← entity'02_expression@McshCor000003#idEntexrn (joined as 23_)
+  McshHlth000019:3306  "22_axon of cellNeuron"  last 23_ ← entity'02_expression@McshCor000003#idEntexrn (joined as 23_)
+  McshHlth000019:1978  "06_stimulus of Hbsenssyst"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000019:1973  "05_sensation of Hbsenssyst"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000019:1961  "04_receptor of Hbsenssyst"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000019:1956  "03_sensory_cortex of Hbsenssyst"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000019:251  "02_organSense of Hbsenssyst"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshHlth000019:246  "01_disease of Hbsenssyst"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000004:138  "04_channel (LAST_OWN) of lagoCmnr"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000004:125  "03_output of lagoCmnr"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000004:112  "02_input of lagoCmnr"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000004:69  "01_communicator of lagoCmnr"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17327  "13_science (LAST_OWN) of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17290  "12_creating of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17285  "11_semiword of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17280  "10_affix of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17250  "09_stem of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17195  "08_syllabication of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17190  "07_syllable of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17176  "06_name_entirety of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17123  "05_member of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17048  "03_pronunciation of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17034  "02_meaning of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000007:17015  "01_functionality of word"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshLag000009:1015  "10_∅_aspirated (LAST_OWN) of HnmdphnmVowl"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000004:975  "03_balance (LAST_OWN) of budget"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000004:962  "02_output of budget"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000004:948  "01_input of budget"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000009:9057  "93_economy (LAST_OWN) of SoctCptl"  last 95_ ← satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 95_)
+  McshStn000009:8894  "93_industrial_revolution (LAST_OWN) of SoctIndu"  last 95_ ← satisfier'10_excludability@McshStn000010#idSfrHmnatt013 (joined as 95_)
+  McshStn000011:960  "10_hard_soft_attribute (LAST_OWN) of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:930  "09_sponsor of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:900  "08_safety of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:847  "07_organization of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:820  "06_work_life of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:802  "05_working_hours of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:785  "04_security of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:764  "03_compensation of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:746  "02_qualification of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000011:731  "01_title of job"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000013:113  "04_governance_node (LAST_OWN) of project"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000013:100  "03_satisfier of project"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000013:87  "02_member of project"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000013:73  "01_node of project"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000020:19246  "05_health (LAST_OWN) of SoctEuzz"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000020:1767  "04_admin_system of SoctEuzz"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000020:871  "03_economic_system of SoctEuzz"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000020:90  "02_humans_system of SoctEuzz"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshStn000020:75  "01_node of SoctEuzz"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:901  "16_developing (LAST_OWN) of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:873  "15_using of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:861  "14_installing of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:843  "13_service of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:717  "12_evaluation of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:705  "11_human of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:690  "10_license of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:676  "09_root_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:605  "08_section_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:577  "07_sentence_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:550  "06_phrase_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:362  "05_semantic_unit_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:287  "04_word_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:256  "03_unit_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:214  "02_node of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000006:198  "01_code of Pgmlalgo"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000015:7576  "06_evaluation of Agntdapp"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000015:7513  "05_human of Agntdapp"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000015:7482  "04_license of Agntdapp"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000015:7468  "03_lagPrograming of Agntdapp"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchInf000015:7453  "02_node of Agntdapp"  last 02_ ← entity'02_expression@McshCor000003#idEntexrn
+  McshTchPrgm000002:258  "19_structure (LAST_OWN) of Cmprprgm"  last 16_ ← Pgmlalgo'16_developing@McshTchInf000006#idLPrgmalgdvpg
+  McshTchPrgm000002:243  "18_lagPrograming of Cmprprgm"  last 16_ ← Pgmlalgo'16_developing@McshTchInf000006#idLPrgmalgdvpg
+  McshTchPrgm000002:215  "17_machine of Cmprprgm"  last 16_ ← Pgmlalgo'16_developing@McshTchInf000006#idLPrgmalgdvpg
+  McshTchPrgm000002:58  "01_attribute of Cmprprgm"  last 16_ ← Pgmlalgo'16_developing@McshTchInf000006#idLPrgmalgdvpg
+
+=== inheritMcsh counts: before → after
+  INH-NONUM          0 → 33
+  INH-OWNNUM         2 → 85
+  INH-OWNNONUM    1405 → 3232
+  INH-LAST          92 → 3482
+  INH-ORDER          0 → 3
+  INH-EMPTY        138 → 159
+  INH-LOCAL        109 → 198
+  INH-LASTINH       49 → 419
+  INH-LASTOWN        2 → 44
+  INH-JOINOWN       24 → 26

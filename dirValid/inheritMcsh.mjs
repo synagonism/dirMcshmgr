@@ -51,6 +51,8 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-38-0.2026-12-06: EVERY concept is an-entity: a-concept whose generic-tree:: ends in "...entity:generic" with NO other generic gets entity as generic (its 01_attribute, 02_expression are inherited)',
+    'inheritMcsh.mjs.0-37-0.2026-12-05: a-link-stub to a-SIBLING attribute of the-same whole (33_encoding_unit (link) → 10_decoding_unit: one concept, two roles) keeps only its title-key, not the-sibling\'s keys; INH-TITLENAME keeps the-stub\'s title-name X\'33_encoding_unit at its target (NOT an-old number)',
     'inheritMcsh.mjs.0-36-0.2026-12-05: SUB-NUMBERS 09a_argu_name: an-own attribute right after 09, a-specific of its concept (INH-SUBNUM checks it); fNumKey orders 09 < 09a < 09b < 10; NOT in INH-OWNNUM, own-numbering, (OWN); X\'19c_last_own',
     'inheritMcsh.mjs.0-35-0.2026-12-02: (OWN) in the-title of every own attribute of a-join INSIDE its inherited numbers, except the-last own (LAST_OWN): 09_decoding_unit (OWN) of modelSyst',
     'inheritMcsh.mjs.0-34-0.2026-12-02: a-join with own numbers below its last inherited (INH-JOINOWN, modelSyst own 09 10, last 19) gets (LAST_INHERITED) too; a-stub goes before the-first numbered attribute above the-last inherited',
@@ -379,6 +381,15 @@ function fCheck(aoFileIn, nLocalMinIn) {
     if (!aHref) continue;
     const oNodeT = aoFileIn.find(oF => oF.sNameShort === (aHref[1] ?? oNode.sNameShort))?.oNodeById[aHref[2]];
     if (!oNodeT) continue;
+    // a-stub to a-SIBLING attribute of the-same whole ("33_encoding_unit of Hnmdsmvw (link)" → 10_decoding_unit,
+    //   one concept in two roles): its title is its key; the-sibling's own keys (decoding_unit) would steal its number
+    //   and the-target holds the-stub's names (Hnmdsmvw'decoding_unit) FOR the-stub: NOT its own keys, so
+    //   "10_encoding_unit (Semucnpt)" is matched by encoding_unit only, the-stub 17_decoding_unit by decoding_unit
+    if (oNodeT.bAttr && oNodeT.oWholeNode === oNode.oWholeNode) {
+      const sKeyOwnT = fNormAttr(oNodeT.sAttrWord ?? '');
+      for (const sKey of oNode.oSetAttrKey) if (sKey !== sKeyOwnT) oNodeT.oSetAttrKey.delete(sKey);
+      continue;
+    }
     const sPre = oNode.oWholeNode.sFmmn + "'";
     for (const sName of oNodeT.aName) {
       if (!sName.startsWith(sPre) || rNameLast.test(sName)) continue;
@@ -457,6 +468,17 @@ function fCheck(aoFileIn, nLocalMinIn) {
         // an-attribute "X of M" is a-part, NOT a-specific of M
         if (oSpec && !oSpec.bAttr) fAddGeneric(oSpec, oOwner);
       }
+    }
+  }
+  // EVERY concept is an-entity: "* ...entity:generic," closes a-chain; a-concept with it and NO other
+  //   generic (the-top of its chain) gets entity, so entity'01_attribute and 02_expression are inherited
+  const oEntity = fResolveGntr('entity:generic').oNode;
+  if (oEntity) {
+    for (const oNode of aoNodeAll) {
+      // the-generic-tree:: is in the-GENERIC-SPECIFIC-TREE section: its owner is the-concept
+      if (!/<br>\*\s*\.\.\.entity:generic,/.test(oNode.sGenericTree)) continue;
+      const oOwner = fOwner(oNode);
+      if (oOwner && oOwner !== oEntity && oOwner.aoGeneric.length === 0) fAddGeneric(oOwner, oEntity, true);
     }
   }
 
@@ -1277,6 +1299,14 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
   const rLine = /<br>\*\s*McshEngl\.([^\n,]+),/g;
   const fEsc = sIn => sIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const aoPlan = [], aoHand = [];
+  // "Stem#idTarget|NN" of every link-stub: its title-name X'NN_word lives at its target, so there it is
+  //   NOT an-old number (10_decoding_unit holds Hnmdsmvw'33_encoding_unit for the-stub 33_encoding_unit (link))
+  const oSetStubAt = new Set();
+  for (const oFile of aoFileIn) for (const oNode of oFile.aoNode) {
+    if (!oNode.bLinkStub || !oNode.sNum) continue;
+    const aHref = (oNode.sHrefStub ?? '').match(/^(?:.*?\/)?(?:([^/#]+)\.last\.html)?#([^#]+)$/);
+    if (aHref) oSetStubAt.add(`${aHref[1] ?? oFile.sNameShort}#${aHref[2]}|${oNode.sNum}`);
+  }
   // the-name:: plan at the-target of a-link-stub: null (nothing to do), { sWhy } (by hand), or a-plan
   const fStubName = (oNodeIn, sTnIn, sOfIn, sWordIn, sPlainIn) => {
     const aHref = (oNodeIn.sHrefStub ?? '').match(/^(?:.*?\/)?(?:([^/#]+)\.last\.html)?#([^#]+)$/);
@@ -1371,6 +1401,7 @@ function fCheckTitleName(aoFileIn, fInFileIn) {
         const aOld = oL.sBase.match(rOldOther);
         // NOT a-double number: title "01_05_skill of recipe" has the-names recipe'05_skill, foodCooked'01_00_recipe
         if (!aOld || aOld[1] === oNode.sNum || oL.sBase === sTn || oL.sBase === sPlain || /^\d{2,3}[a-z]?_/.test(aOld[2])) continue;
+        if (oSetStubAt.has(`${oFile.sNameShort}#${oNode.sId}|${aOld[1]}`)) continue; // a-stub's title-name, NOT old
         const sNoNum = `${sOfF}'${aOld[2]}`;
         if (fLines().some(oL2 => oL2.sBase === sNoNum)) {
           const nAt = sPara.indexOf(oL.sRaw);

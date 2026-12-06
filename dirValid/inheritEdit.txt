@@ -1,6 +1,6 @@
-inheritEdit specialize-join McshLag000007#idLHnmdipt3
-  WRITE   McshLag000007 #idLHnmdipt3att006 "34_encoding_unit_system of Hnmdsmvw" (from Mapgarcosyst'10_encoding_unit_system)
-  WRITE   McshLag000007 #idLHnmdipt3att003 "35_encoder of Hnmdsmvw" (from Mapgarcosyst'13_encoder)
-  WRITE   McshLag000007 #idLHnmdipt3att004S "36_encoding of Hnmdsmvw" (from Mapgarcosyst'14_encoding)
-  WRITE   McshLag000007 #idLHnmdipt3att005S "37_encoding_evaluation of Hnmdsmvw" (from Mapgarcosyst'15_encoding_evaluation)
-  MARK    McshLag000007:253 "input3 (Semuview) of Hnmdinptview": "37_encoding_evaluation of Hnmdsmvw" gets (LAST_INHERITED)
+inheritEdit renumber McshLag000007#idLHnmdsmsinf --to 05
+  NUMBER  McshLag000007:383 "06_part (Semuinfo) of Hnmdsmvw" → 05_
+  NUMBER  McshLag000007:329 "05_node (Semunode) of Hnmdsmvw" → 06_
+  ORDER   McshLag000007:253 "input3 (Semuview) of Hnmdinptview": 03 04 05 06 07 08 09 10 10a 10b 10c 11 11a 11b 11c 11d 11e 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+  NAME    McshLag000007:329 "05_part (Semuinfo) of Hnmdsmvw": renamed Hnmdsmvw'06_part → Hnmdsmvw'05_part
+  NAME    McshLag000007:372 "06_node (Semunode) of Hnmdsmvw": renamed Hnmdsmvw'05_node → Hnmdsmvw'06_node

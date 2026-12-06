@@ -1,19 +1,16 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  0 files written · MvrwGstr03_inherited_attr 11 · 7 skipped
+  0 files written · MvrwGstr03_inherited_attr 11 · 4 skipped
   written, no backup: see git diff
 
-=== SKIP (7) — skipped, with why: fix by hand
-  McshLag000007:494  #idLHnmdsmsondo "Semucnpt.Semuargu": not "X'y", "X.y" or "x of X" with X a-name of Hnmdsmvw: by hand
-  McshLag000007:1797  #idLHnmdsmsvrb "Semucnpt.Semuverb": not "X'y", "X.y" or "x of X" with X a-name of Hnmdsmvw: by hand
-  McshLag000007:14010  #idLHnmdsmscnj "Semucnpt.Semuconj": not "X'y", "X.y" or "x of X" with X a-name of Hnmdsmvw: by hand
-  McshLag000007:957  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:962  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:15391  #idDngatt001Drnstr in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:15458  #idDngatt001With in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
+=== SKIP (4) — skipped, with why: fix by hand
+  McshLag000007:1340  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:1345  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:15293  #idDngatt001Drnstr in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:15360  #idDngatt001With in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
 
-=== NOISSUE (24) — the-rule has no issue in the-file
+=== NOISSUE (23) — the-rule has no issue in the-file
   McshLag000007  MvrwId01_char: nothing to fix
   McshLag000007  MvrwId02_suffix_dong: nothing to fix
   McshLag000007  MvrwId04_suffix_eval: nothing to fix
@@ -36,18 +33,20 @@
   McshLag000007  MvrwName01_formal: nothing to fix
   McshLag000007  MvrwSect04_name_empty: nothing to fix
   McshLag000007  MvrwMisc01_date: nothing to fix
-  McshLag000007  MvrwGstr03_inherited_attr: nothing to fix
   McshLag000007  MvrwFmmn11_line: nothing to fix
 
 === INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 3
-  name:: paragraphs changed: 3
-  NN_last names changed: 20
-  (LAST_INHERITED) (LAST_OWN) markers changed: 2
+  titles changed: 0
+  name:: paragraphs changed: 0
+  NN_last names changed: 0
+  (LAST_INHERITED) (LAST_OWN) markers changed: 0
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
-  INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
+  INH-WRONGNUM      1  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
   INH-OWNNONUM      0  an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
   INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   written: see dirValid/inheritMcsh.txt
+
+=== NOFIX (1) — no automatic fix for this rule: it needs you
+  McshLag000007  MvrwGstr03_inherited_attr (1): left by hand: own numbering, NN taken, a-title that is NOT a-name, no name::
