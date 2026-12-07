@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-13-0.2026-12-07: --op reorder-file | plan-reorder-file --file X: the-reorder of EVERY concept of the-file with numbered attributes (validate-file fix fills the-gaps)',
     'inheritEdit.mjs.0-12-0.2026-12-05: SUB-NUMBERS: renumber --to 09a puts an-own attribute right after 09 (and back to NN); renumber and reorder number the-own ones in groups (fOwnGroup, fNumberOwnGroup): plain NN after the-chain, a, b, c .. per base, a-moved base takes its subs; a-join has none',
     'inheritEdit.mjs.0-11-8.2026-12-05: the-plan of specialize: titles only, "generic title" → "new title"',
     'inheritEdit.mjs.0-11-7.2026-12-05: the-plan of last-update: a-marker change is "old title" → "new title" (fMarkChange)',
@@ -877,6 +878,40 @@ function fGo(oW, oNodeIn, sOpIn) {
   return { bOk: true, aoTarget };
 }
 
+/**
+ * created: {2026-12-07}
+ * DOING: reorder-file: the-reorder of EVERY concept of a-file that has numbered attributes (validate-file fix):
+ *   its numbers without gaps or duplicates, names, order, NN_last; the-specifics follow. a-concept is-written
+ *   only when its plan has changes; the-worldview is-read again after each write.
+ * OUTPUT: { bOk, aLine, nConcept } (nConcept: the-concepts reordered), or { bOk: false, sWhy }
+ */
+function fReorderFile(sRootIn, sFileIn, bWriteIn) {
+  const sStem = String(sFileIn).replace(/\.last\.html$/, '');
+  let oW = fRead(sRootIn);
+  if (!oW.ooFile[sStem]) return { bOk: false, sWhy: `no file ${sFileIn}` };
+  // the-concepts in document order: a-node with numbered attributes, as its concept
+  const aKey = [];
+  for (const oN of oW.ooFile[sStem].aoNode) {
+    if (!oN.aoChild.some(fNumbered)) continue;
+    const oC = fFindConcept(oN);
+    if (oC && oC.sNameShort === sStem && !aKey.includes(oC.sKey)) aKey.push(oC.sKey);
+  }
+  const aLine = [], aPlan = [];
+  let nConcept = 0;
+  for (const sKey of aKey) {
+    const oC = oW.ooFile[sStem].aoNode.find(oN => oN.sKey === sKey);
+    if (!oC) continue;
+    const oPlan = fFixConcept(sRootIn, oW, oC, 'reorder', false);
+    if (!oPlan.bOk) continue;
+    nConcept++;
+    if (!bWriteIn) { aPlan.push(`${oPlan.sConcept}: ${oPlan.aChange.join('; ')}`); continue; }
+    const oDone = fFixConcept(sRootIn, oW, oC, 'reorder', true);
+    if (oDone.aLine) aLine.push(...oDone.aLine);
+    oW = fRead(sRootIn);
+  }
+  return bWriteIn ? { bOk: true, nConcept, aLine } : { bOk: true, nConcept, aChange: aPlan };
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 function fMain() {
   const aArg = process.argv.slice(2);
@@ -887,6 +922,13 @@ function fMain() {
     console.log('inheritEdit.mjs - ' + aVersion[0]);
     console.log('USAGE: node dirValid/inheritEdit.mjs <sNameDir> --op show|plan-renumber|renumber|plan-generalize|generalize --file McshDir000000 --id idX [--to NN] [--gen file#id]');
     process.exit(1);
+  }
+  if (sOp === 'reorder-file' || sOp === 'plan-reorder-file') {
+    const oOutFile = fReorderFile(sRoot, fArg('--file'), sOp === 'reorder-file');
+    if (oOutFile.aLine) moFs.writeFileSync(moPath.join(sDirScript, 'inheritEdit.txt'),
+      `inheritEdit ${sOp} ${fArg('--file')}\n` + oOutFile.aLine.map(sL => '  ' + sL).join('\n') + '\n');
+    process.stdout.write(JSON.stringify(oOutFile) + '\n');
+    return;
   }
   const oW = fRead(sRoot);
   const oNode = fFindNode(oW.ooFile, fArg('--file'), fArg('--id'));

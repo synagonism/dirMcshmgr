@@ -1720,7 +1720,8 @@ async function fRunValidCurrent(fStatusIn) {
  *   dirLag/McshLag000005.last.html#idX; any other as validate-file, with its #id), then as
  *   validate-file, ONLY for that concept (its section | paragraph):
  *   a) report: validatorMcsh --id,
- *   b) fix: createMcsh --auto --id (the-unambiguous fixes inside it), then report.
+ *   b) fix: createMcsh --auto --id (the-unambiguous fixes inside it), then inheritEdit --op reorder
+ *      (its numbers without gaps or duplicates, the-specifics follow), then report.
  *   No #id, or #idOverview: the-same as validate-file.
  * INPUT: fStatusIn: it shows a-message.
  */
@@ -1778,7 +1779,8 @@ async function fConceptIdAtCursor(sRootIn, oEdIn) {
 
 /**
  * DOING: it validates sFileIn, or only its concept sIdIn ('' = the-whole file): it asks
- *   report | fix, saves the-file, fixes (createMcsh --auto [--id]) and reports (validatorMcsh [--id]).
+ *   report | fix, saves the-file, fixes (createMcsh --auto [--id], then the-gaps: inheritEdit
+ *   --op reorder --id | --op reorder-file) and reports (validatorMcsh [--id]).
  */
 async function fRunValidFile(fStatusIn, sRootIn, sFileIn, sIdIn) {
   const sBase = path.basename(sFileIn);
@@ -1786,7 +1788,7 @@ async function fRunValidFile(fStatusIn, sRootIn, sFileIn, sIdIn) {
   const sCmd = sIdIn ? 'validate-concept' : 'validate-file';
   const oPick = await vscode.window.showQuickPick([
     { label: 'report', description: 'only report' + (sIdIn ? ' the concept' : ''), sMode: 'report' },
-    { label: 'fix', description: sIdIn ? 'fix unambiguous inside #' + sIdIn + ', then report' : 'fix unambiguous, then report', sMode: 'fix' }
+    { label: 'fix', description: (sIdIn ? 'fix unambiguous inside #' + sIdIn : 'fix unambiguous') + ', fill the number gaps (reorder), then report', sMode: 'fix' }
   ], { placeHolder: sCmd + ': ' + sWhat });
   if (!oPick) return;                                     // Escape: nothing
   const oDoc = vscode.workspace.textDocuments.find((oIn) => oIn.isDirty && oIn.uri.fsPath.toLowerCase() === sFileIn.toLowerCase());
@@ -1795,14 +1797,22 @@ async function fRunValidFile(fStatusIn, sRootIn, sFileIn, sIdIn) {
   const aArgId = sIdIn ? ['--id', sIdIn] : [];
 
   if (oPick.sMode === 'fix') {
-    // the-arguments of the-task 'fix current-FILE', for any file (and concept)
+    // 1. the-numbers without gaps or duplicates (inheritance/reorder): consecutive, the-specifics follow;
+    //   validate-concept: its concept; validate-file: every concept of the-file (reorder-file).
+    //   BEFORE createMcsh: its inheritance fix then renews the-markers (LAST_INHERITED) the-reorder left in the-file
+    let sReorder = '';
+    const oRe = await fRunInheritEdit(sFileIn, sIdIn ? ['--op', 'reorder', '--id', sIdIn] : ['--op', 'reorder-file']);
+    const nNum = oRe.bOk ? (oRe.aLine || []).filter((sL) => /^(NUMBER|FOLLOW) /.test(sL)).length : 0;
+    if (oRe.bOk) sReorder = ' · reorder: ' + nNum + ' renumbered' + (sIdIn ? '' : ' in ' + (oRe.nConcept || 0) + ' concepts');
+    else sReorder = /without gaps/.test(oRe.sWhy || '') ? ' · reorder: no gaps' : ' · reorder: ' + (oRe.sWhy || 'not done');
+    // 2. the-arguments of the-task 'fix current-FILE', for any file (and concept)
     const nExit = await fRunShellWait('fix ' + sWhat,
       ['../dirMcshmgr/dirValid/createMcsh.mjs', sRootIn, '--auto', '--file', sBase, ...aArgId, '--fix'], sRootIn);
-    if (nExit !== 0) return fStatusIn('fix failed, see the terminal');
+    if (nExit !== 0) return fStatusIn('fix failed, see the terminal' + sReorder);
     // createMcsh.txt line 4: "  N files written · dupname 3 · nest 0 · …"
     let sTotal = '';
     try { sTotal = fs.readFileSync(path.join(sDirValid, 'createMcsh.txt'), 'utf8').split('\n')[3].trim(); } catch (oErr) { /* no report */ }
-    fStatusIn('fix: ' + (sTotal || 'done') + ' (createMcsh.txt)');
+    fStatusIn('fix: ' + (sTotal || 'done') + ' (createMcsh.txt)' + sReorder);
   }
 
   const nStart = Date.now();
