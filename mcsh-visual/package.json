@@ -2,7 +2,7 @@
   "name": "mcsh-visual",
   "displayName": "Mcsh-visual-manager",
   "description": "Visual-editor for dirMcsh Mcs*/Hitp*.last.html files. Renders the live local-server page, lets you edit the whole page, and on Save re-serializes the WHOLE document to the canonical 2/4-space Mcsh format.",
-  "version": "0.27.0",
+  "version": "0.27.2",
   "date": "2026-11-28",
   "publisher": "synagonism",
   "private": true,
@@ -122,6 +122,11 @@
       {
         "command": "mcshv.insertAttribute",
         "title": "insert-concept-attribute: an attribute (asked: own-numbered | unnumbered | specific, and its name) of the cursor's concept: after its last numbered, in its MISC-ATTRIBUTE, or at its end",
+        "category": "Mcs"
+      },
+      {
+        "command": "mcshv.insertAttribute01",
+        "title": "insert-concept-01_attribute: 01_attribute of the cursor's concept, as in a file concept (id Xattr, description:: attributeChain … child, name::)",
         "category": "Mcs"
       },
       {

@@ -394,7 +394,8 @@ function fActivate(context) {
     vscode.commands.registerCommand('mcshv.insertAudio', fInsertAudio),
     vscode.commands.registerCommand('mcshv.insertLineKeyValue', () => fInsertLine('× ')),
     vscode.commands.registerCommand('mcshv.insertLineSentence', () => fInsertLine('· ')),
-    vscode.commands.registerCommand('mcshv.insertAttribute', fInsertAttrSource),
+    vscode.commands.registerCommand('mcshv.insertAttribute', () => fInsertAttrSource()),
+    vscode.commands.registerCommand('mcshv.insertAttribute01', () => fInsertAttrSource('att01')),
     vscode.commands.registerCommand('mcshv.insertGeneric', () => fInsertGenSpeSource('gen')),
     vscode.commands.registerCommand('mcshv.insertSpecific', () => fInsertGenSpeSource('spe')),
     vscode.commands.registerCommand('mcshv.insertWhole', () => fInsertGenSpeSource('whl')),
@@ -890,7 +891,7 @@ function fCreateProvider(context) {
             }
             if (nOffAttr == null) { vscode.window.showWarningMessage('Mcs insert-attribute: click a line of the concept first'); break; }
             try {
-              const oAttr = await fBuildAttrAt(oActiveDoc, nOffAttr);
+              const oAttr = await fBuildAttrAt(oActiveDoc, nOffAttr, msg.sKind);
               if (!oAttr) break;
               const oWe = new vscode.WorkspaceEdit();
               for (const oE of oAttr.aoEdit) oWe.replace(oActiveDoc.uri, new vscode.Range(oActiveDoc.positionAt(oE.nStart), oActiveDoc.positionAt(oE.nEnd)), oE.sText);
@@ -1267,6 +1268,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem clsHasSub">concept<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
                   <div class="clsItem" title="an attribute (asked: own-numbered | unnumbered | specific, and its name) of the clicked line's concept: after its last numbered, in its MISC-ATTRIBUTE, or at its end" data-cmd="cmdInsertAttribute">attribute<span class="clsKbd">CA+P C A</span></div>
+                  <div class="clsItem" title="01_attribute of the clicked line's concept, as in a file concept: its first sub-section, id Xattr, description:: the attributeChain … child list, name::" data-cmd="cmdInsertAttribute01">01_attribute<span class="clsKbd">CA+P C 1</span></div>
                   <div class="clsItem" title="a generic (asked: McshX#idY) of the clicked line's concept: in its generic-tree, or × generic of a para-concept" data-cmd="cmdInsertGeneric">generic<span class="clsKbd">CA+P C G</span></div>
                   <div class="clsItem" title="a specific (asked: McshX#idY) of the clicked line's concept: in its specific-tree, or × specific of a para-concept" data-cmd="cmdInsertSpecific">specific<span class="clsKbd">CA+P C S</span></div>
                   <div class="clsItem" title="a whole (asked: McshX#idY) of the clicked line's concept: in its whole-tree, or × whole of a para-concept" data-cmd="cmdInsertWhole">whole<span class="clsKbd">CA+P C W</span></div>
@@ -2303,7 +2305,14 @@ let sLastAttrKind = 'num';                                    // the-last kind o
  *   and the-name, and builds the-edits for the-concept at nOffIn of oDocIn (omModel.fBuildAttr).
  * OUTPUT: { aoEdit, sIdNew, sHow }, or null (Escape, or a-message shown).
  */
-async function fBuildAttrAt(oDocIn, nOffIn) {
+async function fBuildAttrAt(oDocIn, nOffIn, sKindIn) {
+  // edit/insert/concept/01_attribute: nothing to ask
+  if (sKindIn === 'att01') {
+    const oOut01 = omModel.fBuildAttr(oDocIn.getText(), nOffIn, 'att01', 'attribute', fDateToday(),
+      path.basename(oDocIn.uri.fsPath).replace(/.last.html$/i, ''));
+    if (oOut01.sWhy) { vscode.window.showWarningMessage('Mcs insert-01_attribute: ' + oOut01.sWhy); return null; }
+    return oOut01;
+  }
   const aoPick = [
     { label: 'own-numbered', description: 'NN_word of Fmmn: after its last numbered attribute; NN = its NN_last + 1', sKind: 'num' },
     { label: 'unnumbered', description: 'word of Fmmn: at the end of its MISC-ATTRIBUTE (created if missing)', sKind: 'misc' },
@@ -2321,11 +2330,11 @@ async function fBuildAttrAt(oDocIn, nOffIn) {
 }
 
 /** DOING: edit/insert/concept/attribute in a-source tab: the-concept of the-cursor; the-cursor after the-"<br>· " of the-new description. */
-async function fInsertAttrSource() {
+async function fInsertAttrSource(sKindIn) {
   const oEd = vscode.window.activeTextEditor;
   if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
   const oDoc = oEd.document;
-  const oAttr = await fBuildAttrAt(oDoc, oDoc.offsetAt(oEd.selection.active));
+  const oAttr = await fBuildAttrAt(oDoc, oDoc.offsetAt(oEd.selection.active), sKindIn);
   if (!oAttr) return;
   const bOk = await oEd.edit((oBuilder) => {
     for (const oE of oAttr.aoEdit) oBuilder.replace(new vscode.Range(oDoc.positionAt(oE.nStart), oDoc.positionAt(oE.nEnd)), oE.sText);
@@ -2333,10 +2342,15 @@ async function fInsertAttrSource() {
   if (!bOk) return;
   const sMark = oAttr.bNum ? await fMarkLastAfterAttr(oDoc, oAttr.sIdNew) : '';
   const sText = oDoc.getText();
+  // the-cursor in the-new section: after the-"<br>· " of its description, else (01_attribute) at the-end of its date line
   const nDsn = sText.indexOf(`id="${oAttr.sIdNew}dsn"`);
+  const nDsnEnd = nDsn < 0 ? -1 : sText.indexOf('</p>', nDsn);
   const nDot = nDsn < 0 ? -1 : sText.indexOf('<br>· ', nDsn);
-  if (nDot >= 0) {
-    const oPos = oDoc.positionAt(nDot + '<br>· '.length);
+  const nDate = nDsn < 0 ? -1 : sText.indexOf('<br>× Mcsh-creation:', nDsn);
+  const nCur = nDot >= 0 && nDot < nDsnEnd ? nDot + '<br>· '.length
+    : nDate >= 0 && nDate < nDsnEnd ? sText.indexOf('}', nDate) + 1 : -1;
+  if (nCur > 0) {
+    const oPos = oDoc.positionAt(nCur);
     oEd.selection = new vscode.Selection(oPos, oPos);
     oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
   }

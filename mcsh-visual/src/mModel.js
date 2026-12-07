@@ -919,7 +919,30 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
   const aoEdit = [];
   let sIdNew, sHow;
 
-  if (sKindIn === 'num') {
+  if (sKindIn === 'att01') {
+    // edit/insert/concept/01_attribute: "01_attribute of Fmmn" as in a-file concept, its first sub-section,
+    //   id Xattr; its description:: the-list attributeChain, attribute, generic, specific, whole, part, parent, child
+    if (aoNum.some((oC) => /^01_/.test(oC.sTitle))) return { sWhy: `${sFmmn} has an 01_ attribute already` };
+    sIdNew = sBase + 'attr';
+    const aDsn = ["'attributeChain", "'attribute", ':generic', '.specific', '//whole', '/part', ';;parent', ';child'];
+    const aLine = [
+      `  <section id="${sIdNew}">`,
+      `  <h${nLevelSub} id="${sIdNew}H${nLevelSub}">01_attribute of ${sFmmn}`,
+      `    </h${nLevelSub}>`,
+      `  <p id="${sIdNew}dsn">description::`,
+      `    <br>× Mcsh-creation: {${sDateIn}}`,
+      ...aDsn.flatMap((sD) => ['    <br>===', `    <br>* ${sFmmn}${sD},`]),
+      `    <a class="clsHide" href="#${sIdNew}dsn"></a></p>`,
+      `  <p id="${sIdNew}nam">name::`,
+      `    <br>* McshEngl.${sFmmn}'01_attribute,`,
+      `    <br>* McshEngl.${sFmmn}'attribute,`,
+      `    <a class="clsHide" href="#${sIdNew}nam"></a></p>`,
+      '  </section>'
+    ];
+    const nAt01 = aoChild.length ? aoChild[0].nStart : nEndScope;
+    aoEdit.push({ nStart: nAt01, nEnd: nAt01, sText: fPlace(nAt01, aLine.join('\n') + '\n') });
+    sHow = `#${sIdNew}: 01_attribute of ${sFmmn}`;
+  } else if (sKindIn === 'num') {
     const aNam = /<p\b[^>]*>name::[\s\S]*?<\/p>/.exec(oCnpt.sOwn);
     const nNam = oCnpt.nOpen + aNam.index;
     // Fmmn'NN_last_inherited (its chain), Fmmn'NN_last_own (its own), the-old Fmmn'NN_last: NN = the-biggest + 1

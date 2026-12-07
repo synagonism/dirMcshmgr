@@ -228,6 +228,8 @@ export function fInitMcshv_bridge() {
     cmdInhShow: function () { fInherit('show'); },
     cmdInsertTreeGenSpe: function () { fInsertTree('gs'); },
     cmdInsertAttribute: function () { fPost({ type: 'insertAttr', id: oLastSpan ? oLastSpan.dataset.id : '', ord: oLastSpan ? +oLastSpan.dataset.ord : 0 }); },
+    // edit/insert/concept/01_attribute (Ctrl+Alt+P C 1): 01_attribute of the-clicked line's concept
+    cmdInsertAttribute01: function () { fPost({ type: 'insertAttr', sKind: 'att01', id: oLastSpan ? oLastSpan.dataset.id : '', ord: oLastSpan ? +oLastSpan.dataset.ord : 0 }); },
     cmdInsertGeneric: function () { fPost({ type: 'insertGeneric', sKind: 'gen', id: oLastSpan ? oLastSpan.dataset.id : '', ord: oLastSpan ? +oLastSpan.dataset.ord : 0 }); },
     cmdInsertChild: function () { fPost({ type: 'insertGeneric', sKind: 'chd', id: oLastSpan ? oLastSpan.dataset.id : '', ord: oLastSpan ? +oLastSpan.dataset.ord : 0 }); },
     cmdInsertParent: function () { fPost({ type: 'insertGeneric', sKind: 'prn', id: oLastSpan ? oLastSpan.dataset.id : '', ord: oLastSpan ? +oLastSpan.dataset.ord : 0 }); },
@@ -331,7 +333,7 @@ export function fInitMcshv_bridge() {
     oChordCmds = o;
   }
   // Ctrl+Alt+P P P, T G|W|P: runCommands keybindings in VS Code, here the-viewer's commands
-  var oLocalChords = { 'ctrl+alt+p p p': 'cmdInsertParaDsnNam', 'ctrl+alt+p p g': 'cmdInsertParaGeneric', 'ctrl+alt+p t g': 'cmdInsertTreeGenSpe', 'ctrl+alt+p c a': 'cmdInsertAttribute', 'ctrl+alt+p c g': 'cmdInsertGeneric', 'ctrl+alt+p c s': 'cmdInsertSpecific', 'ctrl+alt+p c w': 'cmdInsertWhole', 'ctrl+alt+p c p': 'cmdInsertPart', 'ctrl+alt+p c n': 'cmdInsertParent', 'ctrl+alt+p c c': 'cmdInsertChild',
+  var oLocalChords = { 'ctrl+alt+p p p': 'cmdInsertParaDsnNam', 'ctrl+alt+p p g': 'cmdInsertParaGeneric', 'ctrl+alt+p t g': 'cmdInsertTreeGenSpe', 'ctrl+alt+p c a': 'cmdInsertAttribute', 'ctrl+alt+p c 1': 'cmdInsertAttribute01', 'ctrl+alt+p c g': 'cmdInsertGeneric', 'ctrl+alt+p c s': 'cmdInsertSpecific', 'ctrl+alt+p c w': 'cmdInsertWhole', 'ctrl+alt+p c p': 'cmdInsertPart', 'ctrl+alt+p c n': 'cmdInsertParent', 'ctrl+alt+p c c': 'cmdInsertChild',
     'ctrl+alt+p t w': 'cmdInsertTreeWholePart', 'ctrl+alt+p t p': 'cmdInsertTreeParentChild', 'ctrl+alt+p t d': 'cmdInsertDoing',
     'ctrl+alt+p e a': 'cmdInsertAudio', 'ctrl+alt+l b': 'cmdInsertLineBreak', 'ctrl+alt+l k': 'cmdInsertLineKeyValue', 'ctrl+alt+l s': 'cmdInsertLineSentence',
     'ctrl+alt+p i n r': 'cmdInhRenumber', 'ctrl+alt+p i n w': 'cmdInhNumberOwn', 'ctrl+alt+p i n f': 'cmdInhNumberGen',
