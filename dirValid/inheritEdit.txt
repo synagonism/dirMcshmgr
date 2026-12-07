@@ -1,6 +1,2 @@
-inheritEdit renumber McshLag000007#idLHnmdsmsinf --to 05
-  NUMBER  McshLag000007:383 "06_part (Semuinfo) of Hnmdsmvw" → 05_
-  NUMBER  McshLag000007:329 "05_node (Semunode) of Hnmdsmvw" → 06_
-  ORDER   McshLag000007:253 "input3 (Semuview) of Hnmdinptview": 03 04 05 06 07 08 09 10 10a 10b 10c 11 11a 11b 11c 11d 11e 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
-  NAME    McshLag000007:329 "05_part (Semuinfo) of Hnmdsmvw": renamed Hnmdsmvw'06_part → Hnmdsmvw'05_part
-  NAME    McshLag000007:372 "06_node (Semunode) of Hnmdsmvw": renamed Hnmdsmvw'05_node → Hnmdsmvw'06_node
+inheritEdit specialize McshLag000005#idLHumn
+  WRITE   McshLag000005 #idLHumnRlnexrn "02_expression of Humnlago" (from relation'02_expression)

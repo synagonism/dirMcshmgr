@@ -309,7 +309,7 @@ s =
   '  <p id="' + sNameId + 'gntr">generic-tree::\n' +
   '    <br>* McshEngl.' + sNameMain + ':generic,\n' +
   '    <br>===\n' +
-  '    <br>* ...entity:generic,\n' +
+  '    <br>* ...entity:genericChain,\n' +
   '    <a class="clsHide" href="#' + sNameId + 'gntr"></a></p>\n' +
   '  <p id="' + sNameId + 'sptr">specific-tree::\n' +
   '    <br>* McshEngl.' + sNameMain + '_Sptr,\n' +

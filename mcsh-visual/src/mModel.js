@@ -125,14 +125,14 @@ const oMarkerRe = /^([×·*•∇⇔])[ \t]?/;
 function fGetLineContext(text, offset) {
   const oDoc = parse5.parse(text, { sourceCodeLocationInfo: true });
   let oFound = null;
-  (function fWalk(node, parent) {
+  (function fWalk(oNodeIn, oParentIn) {
     if (oFound) return;
-    if (node.nodeName === '#text') {
-      const oLoc = node.sourceCodeLocation;
-      if (oLoc && offset >= oLoc.startOffset && offset <= oLoc.endOffset && parent) oFound = { node, parent };
+    if (oNodeIn.nodeName === '#text') {
+      const oLoc = oNodeIn.sourceCodeLocation;
+      if (oLoc && offset >= oLoc.startOffset && offset <= oLoc.endOffset && oParentIn) oFound = { node: oNodeIn, parent: oParentIn };
       return;
     }
-    for (const k of node.childNodes || []) fWalk(k, node);
+    for (const oK of oNodeIn.childNodes || []) fWalk(oK, oNodeIn);
   })(oDoc, null);
   if (!oFound) return null;
 
@@ -301,7 +301,7 @@ function fBuildParaDsnNam(sTextIn, nOffLineIn, sDateIn) {
 // the-3 tree sections of a-concept X with Fmmn M (edit/insert/sect/tree-…); as the-worldview's
 const ooTreeKind = {
   gs: { sSect: 'gstr', sTitle: 'GENERIC-SPECIFIC-TREE', sName: 'generic_specific_tree', aoPara: [
-    { sId: 'gntr', sLabel: 'generic-tree', sFirst: ':generic', aRest: ['* ...entity:generic,'] },
+    { sId: 'gntr', sLabel: 'generic-tree', sFirst: ':generic', aRest: ['* ...entity:genericChain,'] },
     { sId: 'sptr', sLabel: 'specific-tree', sFirst: '.specific', aRest: [] }] },
   wp: { sSect: 'wptr', sTitle: 'WHOLE-PART-TREE', sName: 'whole_part_tree', aoPara: [
     { sId: 'wltr', sLabel: 'whole-tree', sFirst: '//whole', aRest: ['* ...sympan//whole,'] },
@@ -371,7 +371,7 @@ function fFindFmmn(sOwnIn) {
  *   true (the-visual editor) = among the-concept's sub-sections: parent-child, whole-part, gen-spe, in this
  *   order, before the-first specific "N.y" (N a-name of the-concept), else before its </section>.
  *   gen-spe of a-specific "Gen.spe" inside its whole Gen (system.sequence in system), with sCodeIn: the-whole
- *   is in its generic-tree::, before "...entity:generic": "* DESCR!@CODE.last.html#ID," (DESCR its
+ *   is in its generic-tree::, before "...entity:genericChain": "* DESCR!@CODE.last.html#ID," (DESCR its
  *   descriptive-main-name, as edit/insert/concept/generic writes it).
  * INPUT: sKindIn: 'gs' | 'wp' | 'pc'; sDateIn: YYYY-MM-DD; sCodeIn: the-file code McshCor000011 ('' = no whole line).
  * OUTPUT: { nAt, sInsert, nCursor (in sInsert: the-end of the-first "<br>===" line) }
@@ -483,7 +483,7 @@ function fFindWholeGenLine(sTextIn, oCnptIn, sCodeIn) {
 /**
  * DOING: edit/insert/para/generic (Ctrl+Alt+P P G): a-generic-tree:: para of the-concept at nOffIn, AFTER the-para
  *   that holds nOffIn:
- *     <p id="Xgntr">generic-tree:: <br>* McshEngl.Fmmn:generic, <br>=== [the-whole of a-"Gen.spe"] <br>* ...entity:generic,
+ *     <p id="Xgntr">generic-tree:: <br>* McshEngl.Fmmn:generic, <br>=== [the-whole of a-"Gen.spe"] <br>* ...entity:genericChain,
  *   X the-concept id, Fmmn its Fmmn.
  * OUTPUT: { nAt, sInsert, nCursor (in sInsert: the-end of its "<br>===" line) } | { nAtExist } | { sWhy }.
  */
@@ -512,7 +512,7 @@ function fBuildParaGeneric(sTextIn, nOffIn, sCodeIn) {
     `    <br>* McshEngl.${sFmmn}:generic,`,
     '    <br>===',
     ...(sWhole ? [`    <br>${sWhole}`] : []),
-    '    <br>* ...entity:generic,',
+    '    <br>* ...entity:genericChain,',
     `    <a class="clsHide" href="#${sId}"></a></p>`];
   const sInsert = aLine.join('\n') + '\n';
   const nCursor = sInsert.indexOf('<br>===') + '<br>==='.length;
@@ -921,10 +921,11 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
 
   if (sKindIn === 'att01') {
     // edit/insert/concept/01_attribute: "01_attribute of Fmmn" as in a-file concept, its first sub-section,
-    //   id Xattr; its description:: the-list attributeChain, attribute, generic, specific, whole, part, parent, child
+    //   id Xattr; its description:: the-computations attributeChain, attributeInherited, attributeOwn, genericChain,
+    //   then generic, specific, whole, part, parent, child
     if (aoNum.some((oC) => /^01_/.test(oC.sTitle))) return { sWhy: `${sFmmn} has an 01_ attribute already` };
     sIdNew = sBase + 'attr';
-    const aDsn = ["'attributeChain", "'attribute", ':generic', '.specific', '//whole', '/part', ';;parent', ';child'];
+    const aDsn = ["'attributeChain", "'attributeInherited", "'attributeOwn", ':genericChain', ':generic', '.specific', '//whole', '/part', ';;parent', ';child'];
     const aLine = [
       `  <section id="${sIdNew}">`,
       `  <h${nLevelSub} id="${sIdNew}H${nLevelSub}">01_attribute of ${sFmmn}`,

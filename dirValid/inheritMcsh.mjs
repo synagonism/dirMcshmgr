@@ -51,6 +51,7 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-38-1.2026-12-07: "...entity:genericChain" closes a-chain as the-old "...entity:generic"',
     'inheritMcsh.mjs.0-38-0.2026-12-06: EVERY concept is an-entity: a-concept whose generic-tree:: ends in "...entity:generic" with NO other generic gets entity as generic (its 01_attribute, 02_expression are inherited)',
     'inheritMcsh.mjs.0-37-0.2026-12-05: a-link-stub to a-SIBLING attribute of the-same whole (33_encoding_unit (link) → 10_decoding_unit: one concept, two roles) keeps only its title-key, not the-sibling\'s keys; INH-TITLENAME keeps the-stub\'s title-name X\'33_encoding_unit at its target (NOT an-old number)',
     'inheritMcsh.mjs.0-36-0.2026-12-05: SUB-NUMBERS 09a_argu_name: an-own attribute right after 09, a-specific of its concept (INH-SUBNUM checks it); fNumKey orders 09 < 09a < 09b < 10; NOT in INH-OWNNUM, own-numbering, (OWN); X\'19c_last_own',
@@ -129,7 +130,7 @@ const
   rRef = /!@(Mcsh[A-Za-z]*\d{6})?(?:\.last\.html)?#(id[^\s,<"':]+)/g,
   // the-name of a-generic-tree, in its own generic-tree::  "<br>* McshEngl.system:generic,"
   rGntrDef = /<br>\*\s*McshEngl\.([^\s,<!]+:generic)[,!]/g,
-  // a-text-entry of a-generic: "<br>* system:generic,"; NOT "McshEngl.…", NOT "...entity:generic"
+  // a-text-entry of a-generic: "<br>* system:generic,"; NOT "McshEngl.…", NOT "...entity:genericChain"
   rGntrUse = /<br>\*\s*(?!McshEngl\.|\.\.\.)([^\s,<!*]+:generic),/g,
   // a-plain-name entry of a-generic: "<br>* head-of-vertebrate,"; NOT a-link, NOT !@, NOT ⧺cpt..⧺
   rGntrPlain = /<br>\*\s*(?!McshEngl\.|\.\.\.)([^\s,<!*:⧺?]+),/g
@@ -470,13 +471,13 @@ function fCheck(aoFileIn, nLocalMinIn) {
       }
     }
   }
-  // EVERY concept is an-entity: "* ...entity:generic," closes a-chain; a-concept with it and NO other
+  // EVERY concept is an-entity: "* ...entity:genericChain," (the-old "...entity:generic,") closes a-chain; a-concept with it and NO other
   //   generic (the-top of its chain) gets entity, so entity'01_attribute and 02_expression are inherited
   const oEntity = fResolveGntr('entity:generic').oNode;
   if (oEntity) {
     for (const oNode of aoNodeAll) {
       // the-generic-tree:: is in the-GENERIC-SPECIFIC-TREE section: its owner is the-concept
-      if (!/<br>\*\s*\.\.\.entity:generic,/.test(oNode.sGenericTree)) continue;
+      if (!/<br>\*\s*\.\.\.entity:generic(Chain)?,/.test(oNode.sGenericTree)) continue;
       const oOwner = fOwner(oNode);
       if (oOwner && oOwner !== oEntity && oOwner.aoGeneric.length === 0) fAddGeneric(oOwner, oEntity, true);
     }

@@ -9,16 +9,21 @@
  * into the-source (each line with <br> in front) instead of into the-page.
  */
 
-const fs = require('fs');
-const path = require('path');
+const mFs = require('fs');
+const mPath = require('path');
 
 const fEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const aoRel = [
   // BEFORE 'attribute': '<Fmmn>'attributeChain' lists own + inherited attributes
   { sWord: 'attributeChain', sMark: "'" },
+  // 01_attribute: "<Fmmn>'attributeInherited" (only the-inherited), "<Fmmn>'attributeOwn" (as 'attribute')
+  { sWord: 'attributeInherited', sMark: "'" },
+  { sWord: 'attributeOwn', sMark: "'", bHoldOpp: true },
   { sWord: 'specific', sMark: '.' },
   { sWord: 'attribute', sMark: "'", bHoldOpp: true }, // opposites (open/openNo) kept
+  // BEFORE 'generic': '<Fmmn>:genericChain' lists the-generics up to entity (fGenericChain)
+  { sWord: 'genericChain', sMark: ':' },
   { sWord: 'generic', sMark: ':' },
   { sWord: 'whole', sMark: '//' },
   { sWord: 'part', sMark: '/' },
@@ -34,11 +39,14 @@ const aoRel = [
  * OUTPUT: { sFmmn, sMark, sWord, bHoldOpp } or null
  */
 function fTrigger(sLineIn, sParaIdIn = '') {
-  const aLast = sLineIn.match(/^\s*(?:<br>)?\s*\*\s*(?:McshEngl\.)?(.+?)'\d{2}_last(?=[,\s]|$)/);
-  if (aLast) return { sFmmn: aLast[1], sMark: "'", sWord: 'attribute', bHoldOpp: true };
+  // X'NN_last_own (and the-old X'NN_last) gives X'attribute; X'NN_last_inherited only the-inherited
+  const aLast = sLineIn.match(/^\s*(?:<br>)?\s*\*\s*(?:McshEngl\.)?(.+?)'\d{2,3}[a-z]?_last(_inherited|_own)?(?=[,\s]|$)/);
+  if (aLast) return { sFmmn: aLast[1], sMark: "'", sWord: aLast[2] === '_inherited' ? 'attributeInherited' : 'attribute', bHoldOpp: true };
   for (const oRel of aoRel) {
     const aM = sLineIn.match(new RegExp('^\\s*(?:<br>)?\\s*\\*\\s*(?:McshEngl\\.)?(.+?)' + fEsc(oRel.sMark) + oRel.sWord + '(?=[,!\\s]|$)'));
     if (!aM) continue;
+    if (oRel.sWord === 'attributeOwn') return { sFmmn: aM[1], sMark: "'", sWord: 'attribute', bHoldOpp: true };
+    if (oRel.sWord === 'genericChain') return { sFmmn: aM[1].replace(/^\.\.\./, ''), sMark: ':', sWord: 'genericChain', bHoldOpp: false };
     const bHead = oRel.sWord === 'generic' && /^\s*(?:<br>)?\s*\*\s*McshEngl\./.test(sLineIn) && sParaIdIn.endsWith('gntr');
     if (bHead) return { sFmmn: aM[1], sMark: "'", sWord: 'attributeChain', bHoldOpp: false };
     return { sFmmn: aM[1], sMark: oRel.sMark, sWord: oRel.sWord, bHoldOpp: !!oRel.bHoldOpp };
@@ -137,9 +145,9 @@ function fParaLines(sTextIn, sIdIn) {
 function fPageMap(sRootIn) {
   const oOut = {};
   (function fWalk(sDir) {
-    for (const oE of fs.readdirSync(sDir, { withFileTypes: true })) {
-      if (oE.isDirectory()) { if (!/^(\.git|dirNamidx)$|\.files$/.test(oE.name)) fWalk(path.join(sDir, oE.name)); }
-      else if (/^Mcsh.*\.last\.html$/.test(oE.name)) oOut[oE.name.replace(/\.last\.html$/, '')] = path.join(sDir, oE.name);
+    for (const oE of mFs.readdirSync(sDir, { withFileTypes: true })) {
+      if (oE.isDirectory()) { if (!/^(\.git|dirNamidx)$|\.files$/.test(oE.name)) fWalk(mPath.join(sDir, oE.name)); }
+      else if (/^Mcsh.*\.last\.html$/.test(oE.name)) oOut[oE.name.replace(/\.last\.html$/, '')] = mPath.join(sDir, oE.name);
     }
   })(sRootIn);
   return oOut;
@@ -245,7 +253,7 @@ function fGntrChain(sRootIn, sStemIn, aLineIn, nLineIn, fTextIn) {
     { fGntrOfLine } = fGntrFinder(sRootIn, fTextIn),
     fClean = s => s.replace(/^\*\s*/, '').replace(/,\s*$/, ''),
     // 'entity' ALONE ('entity,', 'entity!@..', '...entity:generic'), NOT 'entity.model!@..' (mMcsh2.js.27-12-0)
-    fIsEntity = s => /^\*\s*(\.\.\.\s*)?entity(:generic)?(?=[,!\s]|$)/.test(s),
+    fIsEntity = fIsEnt,
     oSeen = new Set([sStemIn + '#' + aMP[1]]),
     aOut = ['* ==='];
   const fAdd = s => aOut.push('* ' + s + ',');
@@ -280,6 +288,71 @@ function fGntrChain(sRootIn, sStemIn, aLineIn, nLineIn, fTextIn) {
   return aOut;
 }
 
+// the-first generic line of EVERY '===' group of a-gntr; a-labeled '=== sibling..:' group ends them
+function fGroups(aLineGntrIn) {
+  const aOut = [];
+  let bInGroup = false;
+  for (const sL of aLineGntrIn.map(s => s.replace(/<a class="clsHide"[\s\S]*$/, '').trim())) {
+    if (sL.startsWith('===')) { if (sL !== '===') break; bInGroup = true; continue; }
+    if (bInGroup && sL.startsWith('*')) { aOut.push(sL); bInGroup = false; }
+  }
+  return aOut;
+}
+// 'entity' ALONE ('entity,', 'entity!@..', '...entity:generic', '...entity:genericChain'), NOT 'entity.bodyNo!@..'
+const fIsEnt = sL => /^\*\s*(\.\.\.\s*)?entity(:generic(Chain)?)?(?=[,!\s]|$)/.test(sL);
+
+/**
+ * created: {2026-12-07}
+ * DOING: the-lines of "<Fmmn>:genericChain" (01_attribute): Node port of fGenericChain of mMcsh2.js.
+ *   the-generics of Fmmn breadth-first over ALL its generic-chains, a-'=== level N:' group per
+ *   distance, each '* X:generic!@ref,'; a-generic reached twice is shown once; entity is LAST.
+ * INPUT: sRootIn: worldview-root, sFmmnIn: 'relation', fTextIn: path -> text of a-page
+ * OUTPUT: array of lines without indent and <br> (under a-'---' the-caller writes)
+ */
+function fGenericChain(sRootIn, sFmmnIn, fTextIn) {
+  const
+    { fPageText, fGntrOfRef, fGntrOfLine } = fGntrFinder(sRootIn, fTextIn),
+    aOut = [], aTail = [];
+  const fGntrOfName = (sNameIn) => {
+    const sRef = fNameRef(sRootIn, sNameIn);
+    if (!sRef) return null;
+    const aR = sRef.split('#');
+    return fGntrOfRef(aR[0], aR[1] || 'idOverview');
+  };
+  // '* X:generic!@stem.last.html#id,': the-gntr id minus 'gntr', or idOverview (a-file-concept)
+  function fLineOfGntr(oGIn) {
+    const
+      aN = ((oGIn.aLine || []).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+?):generic/),
+      sId = oGIn.sId.replace(/gntr$/, ''), sText = fPageText(oGIn.sStem) || '';
+    return '* ' + (aN ? aN[1] : oGIn.sId) + ':generic!@' + oGIn.sStem + '.last.html' +
+      (sId && sText.indexOf('id="' + sId + '"') >= 0 ? '#' + sId : '#idOverview') + ',';
+  }
+  const oStart = fGntrOfName(sFmmnIn + ':generic');
+  if (!oStart) return ['* ?? (no generic-tree for ' + sFmmnIn + ')'];
+  const oSetSeen = new Set([oStart.sStem + '#' + oStart.sId]);
+  let aoCurrent = fGroups(oStart.aLine || []).map(sL => ({ sLine: sL, sStemBase: oStart.sStem })), bEntity = false;
+  for (let n = 0; n < 30 && aoCurrent.length; n++) {
+    const aoNext = [], aLevel = [];
+    for (const oItem of aoCurrent) {
+      if (fIsEnt(oItem.sLine)) { bEntity = true; continue; }
+      const oG = fGntrOfLine(oItem.sLine, oItem.sStemBase);
+      if (!oG) { aTail.push('* ?? (no generic-tree for ' + oItem.sLine.replace(/^\*\s*/, '').replace(/,\s*$/, '') + ')'); continue; }
+      const sKey = oG.sStem + '#' + oG.sId;
+      if (oSetSeen.has(sKey)) continue;
+      oSetSeen.add(sKey);
+      aLevel.push(fLineOfGntr(oG));
+      fGroups(oG.aLine || []).forEach(sL => aoNext.push({ sLine: sL, sStemBase: oG.sStem }));
+    }
+    if (aLevel.length) aOut.push('=== level ' + (n + 1) + ':', ...aLevel);
+    aoCurrent = aoNext;
+  }
+  if (bEntity) {
+    const oEnt = fGntrOfName('entity:generic');
+    if (oEnt && !oSetSeen.has(oEnt.sStem + '#' + oEnt.sId)) aOut.push('=== the-most-generic:', fLineOfGntr(oEnt));
+  }
+  return aOut.concat(aTail, ['===']);
+}
+
 /**
  * DOING: the-lines of "<Fmmn>'attributeChain" (bFlatIn false) or of "<Fmmn>'attribute" (bFlatIn true):
  *   Node port of fAttrChain of mMcsh2.js. Per generic up ALL its generic-chains (every '==='
@@ -290,10 +363,11 @@ function fGntrChain(sRootIn, sStemIn, aLineIn, nLineIn, fTextIn) {
  *   - X'y.z (a-specific of an-attribute), unnumbered attributes and X'NN_last are-not listed.
  *   bFlatIn: ONE list of the-numbered attributes, own and inherited, 01, 02, .. (nearer wins),
  *   then the-other own attributes, alphabetical.
+ *   bInhOnlyIn ("<Fmmn>'attributeInherited", X'NN_last_inherited): ONLY the-inherited numbered ones.
  * INPUT: sRootIn: worldview-root, sFmmnIn: 'Mindview', fTextIn: path -> text of a-page
  * OUTPUT: array of lines without indent and <br> (under a-'---' the-caller writes)
  */
-function fAttrChain(sRootIn, sFmmnIn, bFlatIn, fTextIn) {
+function fAttrChain(sRootIn, sFmmnIn, bFlatIn, fTextIn, bInhOnlyIn = false) {
   const
     { fPageText, fGntrOfRef, fGntrOfLine } = fGntrFinder(sRootIn, fTextIn),
     aoLevel = [],          // { sHead, aoAttr: [{ sInformal, sRef, sChild, nNum, oBy }] }
@@ -308,7 +382,7 @@ function fAttrChain(sRootIn, sFmmnIn, bFlatIn, fTextIn) {
         const sChild = oA.sInformal.slice(sPrefix.length), aN = sChild.match(/^(\d+)_/);
         return { sInformal: oA.sInformal, sRef: oA.sRef, sChild, nNum: aN ? Number(aN[1]) : NaN };
       })
-      .filter(oA => oA.sChild.indexOf('.') < 0 && !isNaN(oA.nNum) && !/^\d+_last$/.test(oA.sChild))
+      .filter(oA => oA.sChild.indexOf('.') < 0 && !isNaN(oA.nNum) && !/^\d+[a-z]?_last(_inherited|_own)?$/.test(oA.sChild))
       .sort((oA, oB) => oA.nNum - oB.nNum || oA.sInformal.localeCompare(oB.sInformal));
   }
   // a-level shows the-numbers it adds, and its attributes a-nearer level overrides (oBy)
@@ -328,18 +402,6 @@ function fAttrChain(sRootIn, sFmmnIn, bFlatIn, fTextIn) {
     const sId = oGIn.sId.replace(/gntr$/, ''), sText = fPageText(oGIn.sStem) || '';
     return oGIn.sStem + '.last.html' + (sId && sText.indexOf('id="' + sId + '"') >= 0 ? '#' + sId : '#idOverview');
   }
-  // the-first generic line of EVERY '===' group; a-labeled '=== sibling..:' group ends them
-  function fGroups(aLineGntrIn) {
-    const aOut = [];
-    let bInGroup = false;
-    for (const sL of aLineGntrIn.map(s => s.replace(/<a class="clsHide"[\s\S]*$/, '').trim())) {
-      if (sL.startsWith('===')) { if (sL !== '===') break; bInGroup = true; continue; }
-      if (bInGroup && sL.startsWith('*')) { aOut.push(sL); bInGroup = false; }
-    }
-    return aOut;
-  }
-  // 'entity' ALONE ('entity,', 'entity!@..', '...entity:generic'), NOT 'entity.bodyNo!@..'
-  const fIsEnt = sL => /^\*\s*(\.\.\.\s*)?entity(:generic)?(?=[,!\s]|$)/.test(sL);
   // the-level of a-reached generic-tree: its name is its first line '* McshEngl.X:generic,'
   function fAddGntr(oGIn) {
     const aN = ((oGIn.aLine || []).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+):generic/);
@@ -382,6 +444,14 @@ function fAttrChain(sRootIn, sFmmnIn, bFlatIn, fTextIn) {
   }
 
   const fLine = oA => '* ' + oA.sInformal + '!@' + oA.sRef + ',';
+  if (bInhOnlyIn) {
+    // X'attributeInherited (X'NN_last_inherited): ONLY the-numbers its generics give (an-own one that
+    //   refines it is inherited too), each by the-nearest generic; a-count on the-separator
+    const oMapInh = new Map();
+    aoLevel.forEach(oL => oL.aoAttr.forEach(oA => { if (!oMapInh.has(oA.nNum)) oMapInh.set(oA.nNum, oA); }));
+    const aoInh = [...oMapInh.values()].sort((oA, oB) => oA.nNum - oB.nNum);
+    return ['--- ' + aoInh.length + ' inherited'].concat(aoInh.length ? aoInh.map(fLine) : ['* (nothing inherited)'], aTail);
+  }
   if (bFlatIn) {
     const
       aoNum = [...oMapNum.values()].sort((oA, oB) => oA.nNum - oB.nNum),
@@ -477,11 +547,11 @@ function fWordAt(sLineIn, nCharIn) {
 }
 
 function fReadJson(sPathIn) {
-  return JSON.parse(fs.readFileSync(sPathIn, 'utf8'));
+  return JSON.parse(mFs.readFileSync(sPathIn, 'utf8'));
 }
 
 function fNamidxfileFull(sRootIn, sIdxfileIn) {
-  return path.join(sRootIn, 'dirNamidx', 'dirL' + sIdxfileIn.substring(1, 7), 'namidx.' + sIdxfileIn + '.json');
+  return mPath.join(sRootIn, 'dirNamidx', 'dirL' + sIdxfileIn.substring(1, 7), 'namidx.' + sIdxfileIn + '.json');
 }
 
 /**
@@ -528,7 +598,7 @@ function fFindNamidxfile(sRootIn, sNameIn, sLagIn, aaNamidxIdxIn) {
  */
 function fSearchName(sRootIn, sNameIn, sLagIn) {
   const
-    aaRoot = fReadJson(path.join(sRootIn, 'dirNamidx', 'namidx.lagRoot.json')),
+    aaRoot = fReadJson(mPath.join(sRootIn, 'dirNamidx', 'namidx.lagRoot.json')),
     aJson = fReadJson(fNamidxfileFull(sRootIn, fFindNamidxfile(sRootIn, sNameIn, sLagIn, aaRoot))),
     rName = new RegExp('^' + sNameIn, 'i');
   return aJson.slice(1).filter(a => rName.test(a[0]));
@@ -590,4 +660,4 @@ function fFormatLines(aoIn, sIndentIn) {
   return ['---'].concat(aBody).map(s => sIndentIn + '<br>' + s);
 }
 
-module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fFindRelated, fFormatLines };
+module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fGenericChain, fFindRelated, fFormatLines };

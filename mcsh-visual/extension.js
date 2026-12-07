@@ -20,10 +20,10 @@ const fs = require('fs');
 const http = require('http');
 const os = require('os');
 const path = require('path');
-const omModel = require('./src/mModel');
-const omFormat = require('./src/mFormat');
-const omRelInsert = require('./src/mRelInsert');
-const fFormat = omFormat.fFormat;
+const moModel = require('./src/mModel');
+const moFormat = require('./src/mFormat');
+const moRelInsert = require('./src/mRelInsert');
+const fFormat = moFormat.fFormat;
 
 const sViewType = 'mcshv.editorVisual';
 /** Uris that currently have a Mcsh-visual-manager editor open (so we reformat on save). */
@@ -151,7 +151,7 @@ function fActivate(context) {
     const oLine = oDoc.lineAt(oSel.start.line);
     const sEol = oDoc.eol === vscode.EndOfLine.CRLF ? '\r\n' : '\n';
     // 'search_for:X.': insert '===' and the-names that begin with X
-    const sTerm = omRelInsert.fSearchFor(oLine.text);
+    const sTerm = moRelInsert.fSearchFor(oLine.text);
     if (sTerm) {
       if (oLine.lineNumber + 1 < oDoc.lineCount && /^\s*<br>===/.test(oDoc.lineAt(oLine.lineNumber + 1).text)) {
         vscode.window.setStatusBarMessage('Mcsh: search results are already under this line.', 4000);
@@ -164,7 +164,7 @@ function fActivate(context) {
         sRootS = sUp;
       }
       let aFound;
-      try { aFound = omRelInsert.fSearchLines(sRootS, sTerm); } catch (oErr) {
+      try { aFound = moRelInsert.fSearchLines(sRootS, sTerm); } catch (oErr) {
         vscode.window.showWarningMessage('Mcsh: name-index read failed: ' + oErr.message);
         return;
       }
@@ -173,7 +173,7 @@ function fActivate(context) {
       return;
     }
     // a '!@' reference-line goes to its target, like openByCodeOnly
-    const sRef = omRelInsert.fRefOfLine(oLine.text);
+    const sRef = moRelInsert.fRefOfLine(oLine.text);
     if (sRef) {
       const sCur = oDoc.uri.fsPath;
       const { sPath, nLine } = fResolveCode(sRef, sCur, path.basename(sCur).replace(/\.last\.html$/i, ''));
@@ -182,17 +182,17 @@ function fActivate(context) {
       return;
     }
     // a-link '<a href="../dirX/McshX.last.html#idY">' under the-cursor goes to its concept, like '!@'
-    const sHref = omRelInsert.fLinkAt(oLine.text, oSel.start.character);
+    const sHref = moRelInsert.fLinkAt(oLine.text, oSel.start.character);
     if (sHref) {
       const { sPath, nLine } = fResolveHref(sHref, oDoc.uri.fsPath, oDoc.getText());
       if (sPath) setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 300);
       return;
     }
     // the-paragraph: the-head 'McshEngl.X:generic' of a-generic-tree:: gives X'attributeChain
-    const sParaId = omRelInsert.fParaIdAt(oDoc.getText().split(/\r?\n/), oLine.lineNumber);
-    const oTrig = omRelInsert.fTrigger(oLine.text, sParaId);
+    const sParaId = moRelInsert.fParaIdAt(oDoc.getText().split(/\r?\n/), oLine.lineNumber);
+    const oTrig = moRelInsert.fTrigger(oLine.text, sParaId);
     if (!oTrig) return;
-    const sGeneric = omRelInsert.fGenericName(oLine.text);
+    const sGeneric = moRelInsert.fGenericName(oLine.text);
     if (oLine.lineNumber + 1 < oDoc.lineCount && /^\s*<br>(---|\* ===)/.test(oDoc.lineAt(oLine.lineNumber + 1).text)) {
       vscode.window.setStatusBarMessage('Mcsh: findings are already under this line.', 4000);
       return;
@@ -211,31 +211,38 @@ function fActivate(context) {
     };
     let aLine;
     try {
-      // '...entity:generic' of a-generic-tree: the-generic-chain up to entity
-      const aChain = /\*\s*\.\.\.entity:generic\b/.test(oLine.text)
-        ? omRelInsert.fGntrChain(sRoot, path.basename(oDoc.uri.fsPath).replace(/\.last\.html$/i, ''),
+      // '...entity:genericChain' (the-old '...entity:generic') of a-generic-tree: the-generic-chain up to entity
+      const aChain = /\*\s*\.\.\.entity:generic(Chain)?\b/.test(oLine.text)
+        ? moRelInsert.fGntrChain(sRoot, path.basename(oDoc.uri.fsPath).replace(/\.last\.html$/i, ''),
             oDoc.getText().split(/\r?\n/), oLine.lineNumber, fPageText)
         : null;
       if (aChain) {
         aLine = aChain.map(s => sIndent + '<br>' + s);
-      } else if (oTrig.sWord === 'attributeChain' || oTrig.sWord === 'attribute') {
+      } else if (oTrig.sWord === 'genericChain') {
+        // X:genericChain (01_attribute): the-generics breadth-first up to entity
+        const aBody = moRelInsert.fGenericChain(sRoot, oTrig.sFmmn, fPageText);
+        aLine = ['---'].concat(aBody).map(s => sIndent + '<br>' + s);
+      } else if (oTrig.sWord === 'attributeChain' || oTrig.sWord === 'attribute' || oTrig.sWord === 'attributeInherited') {
         // X'attributeChain (and the-head of generic-tree::): own + inherited per generic up to entity;
-        // X'attribute (and X'NN_last of name::): the-numbered ones 01, 02, .., then the-others
-        const aBody = omRelInsert.fAttrChain(sRoot, oTrig.sFmmn, oTrig.sWord === 'attribute', fPageText);
-        aLine = ['---'].concat(aBody.length ? aBody : ['* ?? (no finding)']).map(s => sIndent + '<br>' + s);
+        // X'attribute, X'attributeOwn (and X'NN_last_own of name::): the-numbered ones 01, 02, .., then the-others;
+        // X'attributeInherited (and X'NN_last_inherited): only the-inherited ones
+        const aBody = moRelInsert.fAttrChain(sRoot, oTrig.sFmmn, oTrig.sWord === 'attribute', fPageText, oTrig.sWord === 'attributeInherited');
+        // a-first line '--- N inherited' IS the-separator
+        const aHead = aBody.length && aBody[0].startsWith('--- ') ? [] : ['---'];
+        aLine = aHead.concat(aBody.length ? aBody : ['* ?? (no finding)']).map(s => sIndent + '<br>' + s);
       } else if (sGeneric) {
         // '* X:generic,' is a-generic: insert the-generics of its generic-tree;
         // only the-head 'McshEngl.X:generic' lists from the-name-index
-        const sTarget = omRelInsert.fNameRef(sRoot, sGeneric);
+        const sTarget = moRelInsert.fNameRef(sRoot, sGeneric);
         if (!sTarget) { vscode.window.showWarningMessage('Mcsh: name “' + sGeneric + '” is not in the name-index.'); return; }
         const [sCode, sId] = sTarget.split('#');
         const sCur = oDoc.uri.fsPath;
         const { sPath } = fResolveCode(sCode, sCur, path.basename(sCur).replace(/\.last\.html$/i, ''));
         if (!sPath) return;
-        const aBody = omRelInsert.fGenericsOfTree(fPageText(sPath), sId);
+        const aBody = moRelInsert.fGenericsOfTree(fPageText(sPath), sId);
         aLine = ['---'].concat(aBody.length ? aBody : ['* ?? (no finding)']).map(s => sIndent + '<br>' + s);
       } else {
-        aLine = omRelInsert.fFormatLines(omRelInsert.fFindRelated(sRoot, oTrig), sIndent);
+        aLine = moRelInsert.fFormatLines(moRelInsert.fFindRelated(sRoot, oTrig), sIndent);
       }
     } catch (oErr) {
       vscode.window.showWarningMessage('Mcsh: name-index read failed: ' + oErr.message);
@@ -339,7 +346,7 @@ function fActivate(context) {
         return;
       }
       const sRaw = !oSel.isEmpty && oSel.isSingleLine ? oDoc.getText(oSel).trim()
-        : omRelInsert.fWordAt(oDoc.lineAt(oSel.active.line).text, oSel.active.character);
+        : moRelInsert.fWordAt(oDoc.lineAt(oSel.active.line).text, oSel.active.character);
       // an-'!@' reference ("@McshCor000002.last.html#idX"): its concept, as the-'!@' double-click
       const aRef = sRaw.match(/^@?((?:Mcsh|Mcs|Hitp)[A-Za-z]*\d+(?:\.last\.html)?(?:#\w+)?)$/);
       if (aRef) {
@@ -347,7 +354,7 @@ function fActivate(context) {
         if (sPath) setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 0);
         return;
       }
-      const sTerm = omRelInsert.fQueryClean(sRaw);
+      const sTerm = moRelInsert.fQueryClean(sRaw);
       if (!sTerm) { vscode.window.setStatusBarMessage('Mcsh query: select a name (or put the cursor on one).', 4000); return; }
       if (/^https?:\/\//i.test(sTerm)) { vscode.env.openExternal(vscode.Uri.parse(sTerm)); return; }
       let sRoot = path.dirname(sCur);
@@ -357,7 +364,7 @@ function fActivate(context) {
         sRoot = sUp;
       }
       let oFind;
-      try { oFind = omRelInsert.fQueryFirst(sRoot, sTerm); } catch (oErr) {
+      try { oFind = moRelInsert.fQueryFirst(sRoot, sTerm); } catch (oErr) {
         vscode.window.showWarningMessage('Mcsh query: name-index read failed: ' + oErr.message);
         return;
       }
@@ -495,7 +502,7 @@ function fCreateProvider(context) {
     let bSelfEditing = false;
 
     const fToChrome = (m) => oWebview.postMessage(Object.assign({ source: 'mcshv-host' }, m));
-    const fSendIds = () => fToChrome({ type: 'ids', ids: oActiveDoc ? omModel.fCollectIds(oActiveDoc.getText()) : [] });
+    const fSendIds = () => fToChrome({ type: 'ids', ids: oActiveDoc ? moModel.fCollectIds(oActiveDoc.getText()) : [] });
     const fStatus = (m) => fToChrome({ type: 'status', message: m });
     const fReloadFrame = () => fToChrome({ type: 'reload' });
     // Tell the chrome which file-kind is showing, so it shows/hides kind-tagged
@@ -528,13 +535,13 @@ function fCreateProvider(context) {
       const sBase = path.basename(sFs);
       const nHash = sHrefCurrent.indexOf('#');
       const sId = nHash < 0 ? '' : decodeURIComponent(sHrefCurrent.slice(nHash + 1));
-      const oSect = omModel.fFindSectConcept(oActiveDoc.getText(), sId);
+      const oSect = moModel.fFindSectConcept(oActiveDoc.getText(), sId);
       if (oSect.sWhy) return fReport(oSect.sWhy + '.');
       const sDir = path.basename(path.dirname(sFs));
       if (!/^Mcsh/.test(sBase) || !/^dir./.test(sDir)) return fReport(sBase + ' is not a Mcsh file of a dir<Cat>.');
       if (oActiveDoc.isDirty) await oActiveDoc.save();
 
-      const oName = omModel.fParseNameFirst(oSect.sNameFirst);
+      const oName = moModel.fParseNameFirst(oSect.sNameFirst);
       const fAsk = (sPrompt, sValue, bPassword) => vscode.window.showInputBox({ prompt: sPrompt, value: sValue, password: !!bPassword, ignoreFocusOut: true });
       const sInformal = oName.sInformal || await fAsk('Informal title, e.g. Ethereum--blockchain-net', oSect.sNameFirst.split('!')[0].trim());
       if (!sInformal) return;
@@ -580,7 +587,7 @@ function fCreateProvider(context) {
     let oCoresCache = { version: -1, list: [] };
     const fCoresList = () => {
       if (oActiveDoc && oCoresCache.version !== oActiveDoc.version) {
-        oCoresCache = { version: oActiveDoc.version, list: omModel.fFlattenCores(oActiveDoc.getText()) };
+        oCoresCache = { version: oActiveDoc.version, list: moModel.fFlattenCores(oActiveDoc.getText()) };
       }
       return oCoresCache.list;
     };
@@ -605,7 +612,7 @@ function fCreateProvider(context) {
     // Mirror a bridge-reported change into the active document (unsaved). Returns ok.
     const fApplyReplace = async (msg, newText) => {
       if (!oActiveDoc) return false;
-      const oLoc = omModel.fLocate(oActiveDoc.getText(), msg);
+      const oLoc = moModel.fLocate(oActiveDoc.getText(), msg);
       if (!oLoc) return false;
       if (newText === oActiveDoc.getText().slice(oLoc.s, oLoc.e)) return true;
       const oRange = new vscode.Range(oActiveDoc.positionAt(oLoc.s), oActiveDoc.positionAt(oLoc.e));
@@ -677,27 +684,27 @@ function fCreateProvider(context) {
     const fApplyStructure = async (msg) => {
       if (!oActiveDoc) return false;
       const sText = oActiveDoc.getText();
-      const nOff = omModel.fCoreStart(sText, msg);
+      const nOff = moModel.fCoreStart(sText, msg);
       if (nOff == null) return false;
       let oEdit = null;
       if (msg.op === 'lineAfter') {
-        const r = omModel.fBuildLineAfter(sText, nOff, msg.placeholder, msg.sMark);
+        const r = moModel.fBuildLineAfter(sText, nOff, msg.placeholder, msg.sMark);
         if (r) oEdit = { s: r.insertAt, e: r.insertAt, text: r.text };
       } else if (msg.op === 'audio') {
-        const r = omModel.fBuildAudioAfter(sText, nOff);
+        const r = moModel.fBuildAudioAfter(sText, nOff);
         if (r) oEdit = { s: r.insertAt, e: r.insertAt, text: r.text };
       } else if (msg.op === 'lineDelete') {
-        const r = omModel.fBuildLineDelete(sText, nOff);
+        const r = moModel.fBuildLineDelete(sText, nOff);
         if (r) oEdit = { s: r.removeS, e: r.removeE, text: '' };
       } else if (msg.op === 'paraDsnNam') {
         // before the-line of the-clicked line's <p>
         const nP = sText.lastIndexOf('<p', nOff);
-        const oPara = omModel.fBuildParaDsnNam(sText, sText.lastIndexOf('\n', nP) + 1, fDateToday());
+        const oPara = moModel.fBuildParaDsnNam(sText, sText.lastIndexOf('\n', nP) + 1, fDateToday());
         if (!oPara) { fStatus('no section above the clicked line'); return 'none'; }
         oEdit = { s: oPara.nAt, e: oPara.nAt, text: oPara.sInsert };
       } else if (msg.op === 'paraGeneric') {
-        // after the-para of the-clicked line (omModel.fBuildParaGeneric)
-        const oGen = omModel.fBuildParaGeneric(sText, nOff, path.basename(oActiveDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
+        // after the-para of the-clicked line (moModel.fBuildParaGeneric)
+        const oGen = moModel.fBuildParaGeneric(sText, nOff, path.basename(oActiveDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
         if (oGen.sWhy) { fStatus(oGen.sWhy); return 'none'; }
         if (oGen.nAtExist != null) {
           fStatus('the generic-tree:: para exists');
@@ -706,8 +713,8 @@ function fCreateProvider(context) {
         }
         oEdit = { s: oGen.nAt, e: oGen.nAt, text: oGen.sInsert };
       } else if (msg.op === 'tree') {
-        // the-automatic place in the-clicked line's concept (omModel.fBuildTree)
-        const oTree = omModel.fBuildTree(sText, nOff, msg.sKind, fDateToday(), true,
+        // the-automatic place in the-clicked line's concept (moModel.fBuildTree)
+        const oTree = moModel.fBuildTree(sText, nOff, msg.sKind, fDateToday(), true,
           path.basename(oActiveDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
         if (oTree.sWhy) { fStatus(oTree.sWhy); return 'none'; }
         if (oTree.nAtExist != null) {
@@ -718,8 +725,8 @@ function fCreateProvider(context) {
         }
         oEdit = { s: oTree.nAt, e: oTree.nAt, text: oTree.sInsert };
       } else if (msg.op === 'doing') {
-        // the-DOING section of the-clicked line's concept (omModel.fBuildDoing)
-        const oDoing = omModel.fBuildDoing(sText, nOff, fDateToday());
+        // the-DOING section of the-clicked line's concept (moModel.fBuildDoing)
+        const oDoing = moModel.fBuildDoing(sText, nOff, fDateToday());
         if (oDoing.sWhy) { fStatus(oDoing.sWhy); return 'none'; }
         if (oDoing.nAtExist != null) {
           const sIdExist = (sText.slice(oDoing.nAtExist).match(/id="([^"]+)"/) || [])[1];
@@ -767,7 +774,7 @@ function fCreateProvider(context) {
       const nOff = oActiveDoc.offsetAt(e.selections[0].active);
       if (oSyncTimer) clearTimeout(oSyncTimer);
       oSyncTimer = setTimeout(() => {
-        const oHit = omModel.fCoreAtOffset(fCoresList(), nOff);
+        const oHit = moModel.fCoreAtOffset(fCoresList(), nOff);
         if (oHit) fToChrome({ type: 'syncTo', id: oHit.id, ord: oHit.ord });
       }, 100);
     });
@@ -828,7 +835,7 @@ function fCreateProvider(context) {
 
           case 'edit': {
             const sPlain = String(msg.text == null ? '' : msg.text).replace(/\r?\n/g, ' ');
-            const bOk = await fApplyReplace(msg, omModel.fEscapeText(sPlain));
+            const bOk = await fApplyReplace(msg, moModel.fEscapeText(sPlain));
             if (!bOk) { fStatus('edit out of sync — reloading'); fReloadFrame(); }
             else fStatus('edited · unsaved');
             break;
@@ -842,7 +849,7 @@ function fCreateProvider(context) {
           case 'inherit': {            // edit/inheritance/… from the-visual: the-clicked line, else the-URL bar's #id
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs inheritance: the visual shows no editable file'); break; }
             const sTextInh = oActiveDoc.getText();
-            let nOffInh = msg.id ? omModel.fCoreStart(sTextInh, msg) : null;
+            let nOffInh = msg.id ? moModel.fCoreStart(sTextInh, msg) : null;
             // no clicked line: the-#id of the-URL bar; an-address ending .last.html (no #id) = the-file concept, idOverview
             if (nOffInh == null) {
               const nAtHash = sTextInh.indexOf(`id="${sHashVisual || 'idOverview'}"`);
@@ -856,7 +863,7 @@ function fCreateProvider(context) {
           case 'insertGeneric': {      // edit/insert/concept/generic | specific (msg.sKind) from the-visual: the-clicked line, else the-URL bar's #id
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs insert-generic: the visual shows no editable file'); break; }
             const sTextGen = oActiveDoc.getText();
-            let nOffGen = msg.id ? omModel.fCoreStart(sTextGen, msg) : null;
+            let nOffGen = msg.id ? moModel.fCoreStart(sTextGen, msg) : null;
             // no clicked line: the-#id of the-URL bar; an-address ending .last.html (no #id) = the-file concept, idOverview
             if (nOffGen == null) {
               const nAtHash = sTextGen.indexOf(`id="${sHashVisual || 'idOverview'}"`);
@@ -881,7 +888,7 @@ function fCreateProvider(context) {
           case 'insertAttr': {         // edit/insert/concept/attribute from the-visual: the-clicked line, else the-URL bar's #id
             if (!oActiveDoc) { vscode.window.showWarningMessage('Mcs insert-attribute: the visual shows no editable file'); break; }
             const sTextAttr = oActiveDoc.getText();
-            let nOffAttr = msg.id ? omModel.fCoreStart(sTextAttr, msg) : null;
+            let nOffAttr = msg.id ? moModel.fCoreStart(sTextAttr, msg) : null;
             // no clicked line: the-#id of the-URL bar; NO concept in the-address (no #id, an-#id not in the-file)
             //   = the-file concept, idOverview
             if (nOffAttr == null) {
@@ -915,7 +922,7 @@ function fCreateProvider(context) {
             break;
           }
           case 'sync': {                       // visual click -> move source caret + select line
-            const oLoc = oActiveDoc && omModel.fLocate(oActiveDoc.getText(), msg);
+            const oLoc = oActiveDoc && moModel.fLocate(oActiveDoc.getText(), msg);
             if (!oLoc) break;
             let oEd = fSourceEditor();
             if (!oEd) oEd = await vscode.window.showTextDocument(oActiveDoc.uri, { viewColumn: vscode.ViewColumn.One, preserveFocus: true, preview: false });
@@ -1268,7 +1275,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem clsHasSub">concept<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
                   <div class="clsItem" title="an attribute (asked: own-numbered | unnumbered | specific, and its name) of the clicked line's concept: after its last numbered, in its MISC-ATTRIBUTE, or at its end" data-cmd="cmdInsertAttribute">attribute<span class="clsKbd">CA+P C A</span></div>
-                  <div class="clsItem" title="01_attribute of the clicked line's concept, as in a file concept: its first sub-section, id Xattr, description:: the attributeChain … child list, name::" data-cmd="cmdInsertAttribute01">01_attribute<span class="clsKbd">CA+P C 1</span></div>
+                  <div class="clsItem" title="01_attribute of the clicked line's concept, as in a file concept: its first sub-section, id Xattr, description:: the computations attributeChain, attributeInherited, attributeOwn, genericChain, then generic … child, name::" data-cmd="cmdInsertAttribute01">01_attribute<span class="clsKbd">CA+P C 1</span></div>
                   <div class="clsItem" title="a generic (asked: McshX#idY) of the clicked line's concept: in its generic-tree, or × generic of a para-concept" data-cmd="cmdInsertGeneric">generic<span class="clsKbd">CA+P C G</span></div>
                   <div class="clsItem" title="a specific (asked: McshX#idY) of the clicked line's concept: in its specific-tree, or × specific of a para-concept" data-cmd="cmdInsertSpecific">specific<span class="clsKbd">CA+P C S</span></div>
                   <div class="clsItem" title="a whole (asked: McshX#idY) of the clicked line's concept: in its whole-tree, or × whole of a para-concept" data-cmd="cmdInsertWhole">whole<span class="clsKbd">CA+P C W</span></div>
@@ -1279,7 +1286,7 @@ function fBuildShell(webview, url) {
               </div>
               <div class="clsItem clsHasSub">sect<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
-                  <div class="clsItem" title="the GENERIC-SPECIFIC-TREE section of the clicked line's concept, at its place; a specific Gen.spe: its whole Gen in its generic-tree, before ...entity:generic" data-cmd="cmdInsertTreeGenSpe">tree-gen-spe<span class="clsKbd">CA+P T G</span></div>
+                  <div class="clsItem" title="the GENERIC-SPECIFIC-TREE section of the clicked line's concept, at its place; a specific Gen.spe: its whole Gen in its generic-tree, before ...entity:genericChain" data-cmd="cmdInsertTreeGenSpe">tree-gen-spe<span class="clsKbd">CA+P T G</span></div>
                   <div class="clsItem" title="the WHOLE-PART-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeWholePart">tree-whole-part<span class="clsKbd">CA+P T W</span></div>
                   <div class="clsItem" title="the PARENT-CHILD-TREE section of the clicked line's concept, at its place" data-cmd="cmdInsertTreeParentChild">tree-parent-child<span class="clsKbd">CA+P T P</span></div>
                   <div class="clsItem" title="the DOING section of the clicked line's concept: after its info-resource, before its evoluting" data-cmd="cmdInsertDoing">doing<span class="clsKbd">CA+P T D</span></div>
@@ -1288,7 +1295,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem clsHasSub">para<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
                   <div class="clsItem" title="before the para of the clicked line: the description:: and name:: of its section" data-cmd="cmdInsertParaDsnNam">description-name<span class="clsKbd">CA+P P P</span></div>
-                  <div class="clsItem" title="after the para of the clicked line: the generic-tree:: para of its concept (Fmmn:generic, ...entity:generic)" data-cmd="cmdInsertParaGeneric">generic<span class="clsKbd">CA+P P G</span></div>
+                  <div class="clsItem" title="after the para of the clicked line: the generic-tree:: para of its concept (Fmmn:generic, ...entity:genericChain)" data-cmd="cmdInsertParaGeneric">generic<span class="clsKbd">CA+P P G</span></div>
                 </div>
               </div>
               <div class="clsItem clsHasSub">element<span class="clsCaret">&#9656;</span>
@@ -2067,7 +2074,7 @@ function fDateToday() {
 
 /**
  * DOING: edit/insert/para/description-and-name (Ctrl+Alt+P P P) in a-source tab: before the-cursor
- *   line, the-description:: and name:: paragraphs of its section (omModel.fBuildParaDsnNam), in one edit,
+ *   line, the-description:: and name:: paragraphs of its section (moModel.fBuildParaDsnNam), in one edit,
  *   no clipboard; the-cursor after "<br>· " to write the-description.
  *   The-visual editor does it by its bridge (structure op paraDsnNam).
  */
@@ -2076,7 +2083,7 @@ async function fInsertParaDsnNam() {
   if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
   const oDoc = oEd.document;
   const nOffLine = oDoc.offsetAt(new vscode.Position(oEd.selection.active.line, 0));
-  const oPara = omModel.fBuildParaDsnNam(oDoc.getText(), nOffLine, fDateToday());
+  const oPara = moModel.fBuildParaDsnNam(oDoc.getText(), nOffLine, fDateToday());
   if (!oPara) return vscode.window.setStatusBarMessage('Mcs: no section above the cursor', 4000);
   const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oDoc.positionAt(oPara.nAt), oPara.sInsert));
   if (!bOk) return;
@@ -2087,14 +2094,14 @@ async function fInsertParaDsnNam() {
 
 /**
  * DOING: edit/insert/para/generic (Ctrl+Alt+P P G) in a-source tab: AFTER the-para of the-cursor, the-generic-tree::
- *   para of its concept (omModel.fBuildParaGeneric); the-cursor at the-end of its "<br>===" line.
+ *   para of its concept (moModel.fBuildParaGeneric); the-cursor at the-end of its "<br>===" line.
  *   It exists: the-cursor goes to it.
  */
 async function fInsertParaGeneric() {
   const oEd = vscode.window.activeTextEditor;
   if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
   const oDoc = oEd.document;
-  const oGen = omModel.fBuildParaGeneric(oDoc.getText(), oDoc.offsetAt(oEd.selection.active),
+  const oGen = moModel.fBuildParaGeneric(oDoc.getText(), oDoc.offsetAt(oEd.selection.active),
     path.basename(oDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
   if (oGen.sWhy) return vscode.window.setStatusBarMessage('Mcs: ' + oGen.sWhy, 6000);
   const fGo = (nIn) => {
@@ -2112,7 +2119,7 @@ async function fInsertParaGeneric() {
 
 /**
  * DOING: edit/insert/sect/tree-gen-spe | tree-whole-part | tree-parent-child (Ctrl+Alt+P T G|W|P) in
- *   a-source tab: before the-cursor line, the-tree section of the-cursor's concept (omModel.fBuildTree),
+ *   a-source tab: before the-cursor line, the-tree section of the-cursor's concept (moModel.fBuildTree),
  *   in one edit, no clipboard; the-cursor at the-end of its first "<br>===" line.
  *   The-tree exists: the-cursor goes to it. No Fmmn: a-message, nothing inserted.
  *   The-visual editor does it by its bridge (structure op tree, the-automatic place).
@@ -2123,7 +2130,7 @@ async function fInsertTree(sKindIn) {
   if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
   const oDoc = oEd.document;
   const nOffLine = oDoc.offsetAt(new vscode.Position(oEd.selection.active.line, 0));
-  const oTree = omModel.fBuildTree(oDoc.getText(), nOffLine, sKindIn, fDateToday(), false,
+  const oTree = moModel.fBuildTree(oDoc.getText(), nOffLine, sKindIn, fDateToday(), false,
     path.basename(oDoc.uri.fsPath).replace(/\.last\.html$/i, ''));
   if (oTree.sWhy) return vscode.window.setStatusBarMessage('Mcs: ' + oTree.sWhy, 6000);
   const fGo = (nIn) => {
@@ -2152,10 +2159,10 @@ async function fInsertAudio() {
   const aIndent = oLine.text.match(/^([ \t]*)</);
   const sIndent = aIndent ? aIndent[1] : '    ';
   const sEol = oDoc.eol === vscode.EndOfLine.CRLF ? '\r\n' : '\n';
-  const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oLine.range.end, omModel.aAudioLine.map((sL) => sEol + sIndent + sL).join('')));
+  const bOk = await oEd.edit((oBuilder) => oBuilder.insert(oLine.range.end, moModel.aAudioLine.map((sL) => sEol + sIndent + sL).join('')));
   if (!bOk) return;
-  const nAudio = omModel.aAudioLine.findIndex((sL) => sL.startsWith(omModel.sAudioCursor));
-  const oPos = new vscode.Position(oLine.lineNumber + 1 + nAudio, sIndent.length + omModel.sAudioCursor.length);
+  const nAudio = moModel.aAudioLine.findIndex((sL) => sL.startsWith(moModel.sAudioCursor));
+  const oPos = new vscode.Position(oLine.lineNumber + 1 + nAudio, sIndent.length + moModel.sAudioCursor.length);
   oEd.selection = new vscode.Selection(oPos, oPos);
   oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
 }
@@ -2183,14 +2190,14 @@ async function fInsertLine(sMarkIn) {
 
 /**
  * DOING: edit/insert/sect/doing (Ctrl+Alt+P T D) in a-source tab: the-DOING section of the-cursor's concept,
- *   after its info-resource, before its evoluting (omModel.fBuildDoing); the-cursor at the-end of its date line.
+ *   after its info-resource, before its evoluting (moModel.fBuildDoing); the-cursor at the-end of its date line.
  *   It exists: the-cursor goes to it.
  */
 async function fInsertDoing() {
   const oEd = vscode.window.activeTextEditor;
   if (!oEd) return vscode.window.setStatusBarMessage('Mcs: no text editor', 4000);
   const oDoc = oEd.document;
-  const oDoing = omModel.fBuildDoing(oDoc.getText(), oDoc.offsetAt(oEd.selection.active), fDateToday());
+  const oDoing = moModel.fBuildDoing(oDoc.getText(), oDoc.offsetAt(oEd.selection.active), fDateToday());
   if (oDoing.sWhy) return vscode.window.setStatusBarMessage('Mcs: ' + oDoing.sWhy, 6000);
   const fGo = (nIn) => {
     const oPos = oDoc.positionAt(nIn);
@@ -2210,7 +2217,7 @@ const oLastGenSpe = { gen: '', spe: '', whl: '', prt: '', prn: '', chd: '' };   
 /**
  * DOING: edit/insert/concept/generic | specific (Ctrl+Alt+P C G | S): it asks the-generic | specific
  *   (McshTchInf000009#idLMcshuser, McshTchInf000009.last.html#idLMcshuser, dirTchInf/…, name!@file#id), reads its
- *   names (descriptive-main-name) and builds the-insert at nOffIn of oDocIn (omModel.fBuildGenSpe).
+ *   names (descriptive-main-name) and builds the-insert at nOffIn of oDocIn (moModel.fBuildGenSpe).
  * INPUT: sKindIn: 'gen' | 'spe' | 'whl' | 'prt' | 'prn' | 'chd'.
  * OUTPUT: { nAt, sInsert, nCursor, sHow }, or null (Escape, or a-message shown).
  */
@@ -2230,11 +2237,11 @@ async function fBuildGenSpeAt(oDocIn, nOffIn, sKindIn) {
   const sId = sIdIn || 'idOverview';                        // no #id: the-file concept
   const oDocGen = vscode.workspace.textDocuments.find((oIn) => oIn.uri.fsPath.toLowerCase() === sFile.toLowerCase());
   const sTextGen = oDocGen ? oDocGen.getText() : fs.readFileSync(sFile, 'utf8');
-  const { sName, sDescr, sWhy } = omModel.fFindNameOfConcept(sTextGen, sId);
+  const { sName, sDescr, sWhy } = moModel.fFindNameOfConcept(sTextGen, sId);
   if (sWhy) return fWarn(sWhy);
   const bSame = sFile.toLowerCase() === oDocIn.uri.fsPath.toLowerCase();
   const sHref = (bSame ? '' : path.relative(path.dirname(oDocIn.uri.fsPath), sFile).split(path.sep).join('/')) + '#' + sId;
-  const oGen = omModel.fBuildGenSpe(oDocIn.getText(), nOffIn,
+  const oGen = moModel.fBuildGenSpe(oDocIn.getText(), nOffIn,
     { sName, sDescr, sCode: path.basename(sFile).replace(/\.last\.html$/i, ''), sId, sHref }, fDateToday(), sKindIn);
   if (oGen.sWhy) return fWarn(oGen.sWhy);
   return { ...oGen, sFileOther: sFile, sIdOther: sId };
@@ -2250,7 +2257,7 @@ const ooReverseKind = {
 
 /**
  * DOING: after edit/insert/concept/…: the-current concept (its id from oGenIn.sHow "#id: …")
- *   is written as the-reverse relation (ooReverseKind) of the-other concept (omModel.fBuildGenSpe at its element); it is there
+ *   is written as the-reverse relation (ooReverseKind) of the-other concept (moModel.fBuildGenSpe at its element); it is there
  *   already: nothing. The-other in another file: that file is saved (unless it had unsaved changes before); in the-same file: not.
  * INPUT: oDocCurIn: the-current document, AFTER the-first insert; oGenIn: of fBuildGenSpeAt; sKindIn: a-key of ooReverseKind.
  * OUTPUT: a-message of what happened.
@@ -2262,7 +2269,7 @@ async function fAddReverseInOther(oDocCurIn, oGenIn, sKindIn) {
   const sFileCur = oDocCurIn.uri.fsPath;
   const sCodeOther = path.basename(oGenIn.sFileOther).replace(/\.last\.html$/i, '');
   const sWhere = sCodeOther + '#' + oGenIn.sIdOther;
-  const oName = omModel.fFindNameOfConcept(oDocCurIn.getText(), sIdCur);
+  const oName = moModel.fFindNameOfConcept(oDocCurIn.getText(), sIdCur);
   if (oName.sWhy) return 'not a ' + sWordRev + ' in ' + sWhere + ': ' + oName.sWhy;
   const bSame = oGenIn.sFileOther.toLowerCase() === sFileCur.toLowerCase();
   const oDocGen = bSame ? oDocCurIn : await vscode.workspace.openTextDocument(vscode.Uri.file(oGenIn.sFileOther));
@@ -2270,7 +2277,7 @@ async function fAddReverseInOther(oDocCurIn, oGenIn, sKindIn) {
   const nAtId = sTextGen.indexOf(`id="${oGenIn.sIdOther}"`);
   if (nAtId < 0) return 'not a ' + sWordRev + ': no #' + oGenIn.sIdOther + ' in ' + sCodeOther;
   const sHref = (bSame ? '' : path.relative(path.dirname(oGenIn.sFileOther), sFileCur).split(path.sep).join('/')) + '#' + sIdCur;
-  const oSpe = omModel.fBuildGenSpe(sTextGen, sTextGen.indexOf('>', nAtId) + 1,
+  const oSpe = moModel.fBuildGenSpe(sTextGen, sTextGen.indexOf('>', nAtId) + 1,
     { sName: oName.sName, sDescr: oName.sDescr, sCode: path.basename(sFileCur).replace(/\.last\.html$/i, ''), sId: sIdCur, sHref },
     fDateToday(), sKindRev);
   if (oSpe.sWhy) return /already/.test(oSpe.sWhy) ? 'already a ' + sWordRev + ' in ' + sWhere : 'not a ' + sWordRev + ' in ' + sWhere + ': ' + oSpe.sWhy;
@@ -2302,13 +2309,13 @@ let sLastAttrKind = 'num';                                    // the-last kind o
 
 /**
  * DOING: edit/insert/concept/attribute (Ctrl+Alt+P C A): it asks the-kind (own-numbered | unnumbered | specific)
- *   and the-name, and builds the-edits for the-concept at nOffIn of oDocIn (omModel.fBuildAttr).
+ *   and the-name, and builds the-edits for the-concept at nOffIn of oDocIn (moModel.fBuildAttr).
  * OUTPUT: { aoEdit, sIdNew, sHow }, or null (Escape, or a-message shown).
  */
 async function fBuildAttrAt(oDocIn, nOffIn, sKindIn) {
   // edit/insert/concept/01_attribute: nothing to ask
   if (sKindIn === 'att01') {
-    const oOut01 = omModel.fBuildAttr(oDocIn.getText(), nOffIn, 'att01', 'attribute', fDateToday(),
+    const oOut01 = moModel.fBuildAttr(oDocIn.getText(), nOffIn, 'att01', 'attribute', fDateToday(),
       path.basename(oDocIn.uri.fsPath).replace(/.last.html$/i, ''));
     if (oOut01.sWhy) { vscode.window.showWarningMessage('Mcs insert-01_attribute: ' + oOut01.sWhy); return null; }
     return oOut01;
@@ -2323,7 +2330,7 @@ async function fBuildAttrAt(oDocIn, nOffIn, sKindIn) {
   sLastAttrKind = oPick.sKind;
   const sWord = await vscode.window.showInputBox({ prompt: 'insert-attribute (' + oPick.label + '): its name, e.g. mapping relation' });
   if (!sWord || !sWord.trim()) return null;
-  const oOut = omModel.fBuildAttr(oDocIn.getText(), nOffIn, oPick.sKind, sWord, fDateToday(),
+  const oOut = moModel.fBuildAttr(oDocIn.getText(), nOffIn, oPick.sKind, sWord, fDateToday(),
     path.basename(oDocIn.uri.fsPath).replace(/\.last\.html$/i, ''));
   if (oOut.sWhy) { vscode.window.showWarningMessage('Mcs insert-attribute: ' + oOut.sWhy); return null; }
   return oOut;
@@ -2434,7 +2441,7 @@ const ooInhOp = {
 async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
   const sLabel = ooInhOp[sOpIn].sLabel;
   const fWarn = (sIn) => vscode.window.showWarningMessage(`${sLabel}: ${sIn}`);
-  const sId = omModel.fFindSectIdAt(oDocIn.getText(), nOffIn);
+  const sId = moModel.fFindSectIdAt(oDocIn.getText(), nOffIn);
   if (!sId) return fWarn('no section here');
   if (oDocIn.isDirty) await oDocIn.save();
   const sFile = oDocIn.uri.fsPath;

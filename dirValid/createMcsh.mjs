@@ -80,11 +80,11 @@
  *   that needs you (MvreFile01_overview, MvrwSect02_description_empty) gets NOFIX with why. A-rule
  *   with its own mode runs it (--code MvreName01_duplicate_line = --dupname).
  *   --code MvrwGstr01_gnsp_then_spgn: a-specific S WITHOUT generic-tree:: that HAS a-Fmmn M (one !⇒ target
- *   in its name::) gets the-para {S}gntr "McshEngl.M:generic, === G:generic, ...entity:generic"
+ *   in its name::) gets the-para {S}gntr "McshEngl.M:generic, === G:generic, ...entity:genericChain"
  *   right after its name::, in S's file (any file); G = the-generic whose specific-tree lists S.
  *   The-worldview is checked ONCE (S can be in another file). "does not list it": S's generic-tree::
- *   gets G: a-tree with no generic yet ("=== ...entity:generic") gets G before ...entity:generic,
- *   a-tree with generics gets a-new group "=== G:generic, ...entity:generic" at its end.
+ *   gets G: a-tree with no generic yet ("=== ...entity:genericChain") gets G before ...entity:genericChain,
+ *   a-tree with generics gets a-new group "=== G:generic, ...entity:genericChain" at its end.
  *   --code MvrwGstr02_spgn_then_gnsp: a-generic G (X:generic, the-first item of a-"===" group of S's generic-tree::)
  *   lists S as "G.S!@file#id" (a-dotted S itself, without NNN_): a-new "===" group at the-end of
  *   G's specific-tree::, or a-new {G}sptr para "McshEngl.G.specific, ===" right after G's generic-tree::.
@@ -122,6 +122,7 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-51-0.2026-12-07: the-closer of generic-tree:: is "...entity:genericChain" (written); the-old "...entity:generic" is still read',
     'createMcsh.mjs.0-50-0.2026-12-02: --code MvreFmmn01_char (was MvreMain01_char, which no longer matched the-validator MvreMain01_Fmmn), MvrwFmmn01..11 (was MvrwMain01..11)',
     'createMcsh.mjs.0-49-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments; reads the-new messages of structuralMcsh 0-89-0',
     'createMcsh.mjs.0-48-0.2026-11-29: --code MvrwGstr04_vicious_circle: NOFIX, a-choice by hand',
@@ -2120,8 +2121,8 @@ function fFindFmmnOfSect(aLineIn, sIdSectIn) {
 
 /**
  * DOING: MvrwGstr01_gnsp_then_spgn "does not list it": S's generic-tree:: (oJobIn.sIdGntr) gets its generics G
- *   (user {2026-11-05}): a-tree with NO generic yet ("=== ...entity:generic") gets G in that group,
- *   before "...entity:generic"; a-tree WITH a-generic gets a-new group "=== G:generic, ...entity:generic"
+ *   (user {2026-11-05}): a-tree with NO generic yet ("=== ...entity:genericChain") gets G in that group,
+ *   before "...entity:genericChain"; a-tree WITH a-generic gets a-new group "=== G:generic, ...entity:genericChain"
  *   at its end, before a-"=== label:" group (not generics).
  */
 function fPlanGntrList(aLineIn, sNameShortIn, oJobIn, sFromIn, aoEditIn, aoNoteIn, oSetHeadIn) {
@@ -2143,27 +2144,27 @@ function fPlanGntrList(aLineIn, sNameShortIn, oJobIn, sFromIn, aoEditIn, aoNoteI
   let nLast = nEnd;
   for (let nL = nOpen + 2; nL < nEnd; nL++) if (/^\s*<br>===\s*[^=\s]/.test(aLineIn[nL])) { nLast = nL; break; }
   const aBody = aLineIn.slice(nOpen + 2, nLast).map(s => s.trim());
-  const bEntityOnly = aBody.every(s => /^<br>(===\s*|\*\s*\.\.\.entity:generic,?)$/.test(s) || s === '');
-  const nEntity = aLineIn.findIndex((sLine, nL) => nL > nOpen && nL < nLast && /^\s*<br>\*\s*\.\.\.entity:generic,?\s*$/.test(sLine));
+  const bEntityOnly = aBody.every(s => /^<br>(===\s*|\*\s*\.\.\.entity:generic(Chain)?,?)$/.test(s) || s === '');
+  const nEntity = aLineIn.findIndex((sLine, nL) => nL > nOpen && nL < nLast && /^\s*<br>\*\s*\.\.\.entity:generic(Chain)?,?\s*$/.test(sLine));
   if (bEntityOnly) {
-    // "=== ...entity:generic": G in that group, before ...entity:generic (or at the-group's end)
+    // "=== ...entity:genericChain" (the-old "...entity:generic" too): G in that group, before it (or at the-group's end)
     const nAt = nEntity === -1 ? nLast : nEntity;
-    const aIns = aItemG.flatMap((sG, nG) => [...(nG ? [`${sIn}<br>* ...entity:generic,`, `${sIn}<br>===`] : []), `${sIn}<br>* ${sG},`]);
+    const aIns = aItemG.flatMap((sG, nG) => [...(nG ? [`${sIn}<br>* ...entity:genericChain,`, `${sIn}<br>===`] : []), `${sIn}<br>* ${sG},`]);
     if (!aBody.some(s => /^<br>===\s*$/.test(s))) aIns.unshift(`${sIn}<br>===`);
-    if (nEntity === -1) aIns.push(`${sIn}<br>* ...entity:generic,`);
+    if (nEntity === -1) aIns.push(`${sIn}<br>* ...entity:genericChain,`);
     aoEditIn.push({ nAt, nDel: 0, aIns });
     aoNoteIn.push(`GNTRADD ${sNameShortIn}:${nOpen + 1}  #${oJobIn.sIdGntr}  ${aItemG.join(' === ')} in its first group  (from ${oJobIn.aFrom.join(', ')})`);
     return;
   }
   // a-tree with generics: a-new group per G at the-end of the-generic groups
-  aoEditIn.push({ nAt: nLast, nDel: 0, aIns: aItemG.flatMap(sG => [`${sIn}<br>===`, `${sIn}<br>* ${sG},`, `${sIn}<br>* ...entity:generic,`]) });
+  aoEditIn.push({ nAt: nLast, nDel: 0, aIns: aItemG.flatMap(sG => [`${sIn}<br>===`, `${sIn}<br>* ${sG},`, `${sIn}<br>* ...entity:genericChain,`]) });
   aoNoteIn.push(`GNTRADD ${sNameShortIn}:${nOpen + 1}  #${oJobIn.sIdGntr}  === ${aItemG.join(' === ')} as a-new group  (from ${oJobIn.aFrom.join(', ')})`);
 }
 
 /**
  * DOING: MvrwGstr01_gnsp_then_spgn: each specific S of ONE file (aoJobIn: { sIdS, aItemG, aFrom }) that has
  *   no generic-tree:: gets "{S}gntr" right after its name::-para:
- *     generic-tree::  McshEngl.M:generic,  ===  G:generic,  [===  G2:generic,]  ...entity:generic,
+ *     generic-tree::  McshEngl.M:generic,  ===  G:generic,  [===  G2:generic,]  ...entity:genericChain,
  *   M = S's Fmmn (the-ONE !⇒ target). It SKIPS: no name::, no or several Fmmns,
  *   the-id {S}gntr taken, the-name M:generic taken (oSetHeadIn).
  */
@@ -2192,7 +2193,7 @@ function fPlanGntrNew(sRawIn, sNameShortIn, aoJobIn, oSetHeadIn) {
       `${sIn}<br>* McshEngl.${sHead},`,
       `${sIn}<br>===`,
       ...aGroup,
-      `${sIn}<br>* ...entity:generic,`,
+      `${sIn}<br>* ...entity:genericChain,`,
       `${sIndent}  <a class="clsHide" href="#${sIdGntr}"></a></p>`
     ] });
     oSetHeadIn.add(sHead);

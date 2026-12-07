@@ -90,6 +90,8 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-91-1.2026-12-07: comments: the-closer "...entity:genericChain"',
+    'structuralMcsh.js.0-91-0.2026-12-07: MvrwFmmn01_Attrbase skips a-specific of the-concept (a-name "M.x", M its Fmmn)',
     'structuralMcsh.js.0-90-0.2026-12-02: rule codes MvreMain01_Fmmn → MvreFmmn01_char, MvrwMainNN → MvrwFmmnNN; tags X_main → X_fmmn (evolg_evoluting_fmmn … human_fmmn)',
     'structuralMcsh.js.0-89-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments',
     'structuralMcsh.js.0-88-0.2026-11-29: MvrwGstr04_vicious_circle: a-concept is NOT its own generic through its generic-trees',
@@ -937,6 +939,8 @@ function fCheckFmmnAttrbaseBegin(aoCnptFile) {
         if (!sFmmn || sFmmn.startsWith(sBase)) continue;
         // an-alias that begins with B ("Systsector!⇒sector_vs_system"): it keeps its own Fmmn
         if ((oSect.ooNameLago?.oLagoEngl?.aoName ?? []).some(o => (o.sName ?? '').startsWith(sBase))) continue;
+        // a-specific of the-concept ("McshEngl.Hnmdlago.syllabic!⇒Sylblago"): not an-attribute, it keeps its own Fmmn
+        if (sFmmnCnpt && (oSect.ooNameLago?.oLagoEngl?.aoName ?? []).some(o => (o.sName ?? '').startsWith(sFmmnCnpt + '.'))) continue;
         const bOwn = rFmmnPrefixOwn.test(sFmmn) && !(sFmmnCnpt && sFmmn.startsWith(sFmmnCnpt));
         // the-line of the-Fmmn inside the-name::-para
         const oParaName = fFindParaAll(oSect, 'name')[0];
@@ -1030,7 +1034,7 @@ function fIsNameHuman(sNameIn, sFmmnIn) {
 }
 /**
  * OUTPUT: the-generic of a-concept that is a-group of humans (Algonet'human), from its
- *   generic-tree:: (its items after "===", NOT its X:generic head | ...entity:generic), or ''.
+ *   generic-tree:: (its items after "===", NOT its X:generic head | ...entity:genericChain), or ''.
  */
 function fFindGenericHuman(oCnptIn, oCnptFileIn) {
   if (/GENERIC-SPECIFIC-TREE/i.test(oCnptIn.sNameTitle ?? '')) return '';
@@ -1471,7 +1475,7 @@ function fCheckGstrSpecificGeneric(aoCnptFile) {
 // 🔶 [MvrwGstr02_spgn_then_gnsp] spgn_then_gnsp: IF specific S has generic G (the-FIRST item of a-"===" group of S's
 //   "generic-tree::"; the-next items of the-group are its chain) THEN G has S in its "specific-tree::"
 //   (a-link to S, or a-text item = a-name of S), or S is a-part-section of G.
-//   Skipped: McshEngl head, "...entity:generic", a-"=== label:" group (addressWpg, sibling-of-X: ...), entity itself,
+//   Skipped: McshEngl head, "...entity:genericChain", a-"=== label:" group (addressWpg, sibling-of-X: ...), entity itself,
 //   a-first item that is NOT a-concept.
 function fCheckGstrGenericSpecific(aoCnptFile) {
   const aoIssue = [];
