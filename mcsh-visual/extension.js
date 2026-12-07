@@ -219,17 +219,19 @@ function fActivate(context) {
       if (aChain) {
         aLine = aChain.map(s => sIndent + '<br>' + s);
       } else if (oTrig.sWord === 'genericChain') {
-        // X:genericChain (01_attribute): the-generics breadth-first up to entity
+        // X:genericChain (01_attribute): the-chain up to entity per generic, as '...entity:genericChain'
         const aBody = moRelInsert.fGenericChain(sRoot, oTrig.sFmmn, fPageText);
         aLine = ['---'].concat(aBody).map(s => sIndent + '<br>' + s);
-      } else if (oTrig.sWord === 'attributeChain' || oTrig.sWord === 'attribute' || oTrig.sWord === 'attributeInherited') {
-        // X'attributeChain (and the-head of generic-tree::): own + inherited per generic up to entity;
-        // X'attribute, X'attributeOwn (and X'NN_last_own of name::): the-numbered ones 01, 02, .., then the-others;
-        // X'attributeInherited (and X'NN_last_inherited): only the-inherited ones
-        const aBody = moRelInsert.fAttrChain(sRoot, oTrig.sFmmn, oTrig.sWord === 'attribute', fPageText, oTrig.sWord === 'attributeInherited');
-        // a-first line '--- N inherited' IS the-separator
-        const aHead = aBody.length && aBody[0].startsWith('--- ') ? [] : ['---'];
-        aLine = aHead.concat(aBody.length ? aBody : ['* ?? (no finding)']).map(s => sIndent + '<br>' + s);
+      } else if (oTrig.sWord === 'attributeChain') {
+        // X'attributeChain (and the-head of generic-tree::): own + inherited per generic up to entity
+        const aBody = moRelInsert.fAttrChain(sRoot, oTrig.sFmmn, fPageText);
+        aLine = ['---'].concat(aBody.length ? aBody : ['* ?? (no finding)']).map(s => sIndent + '<br>' + s);
+      } else if (['attribute', 'attributeInherited', 'attributeOwn'].includes(oTrig.sWord)) {
+        // by the-number-space, as the-site: X'attribute (and X'NN_last_own): own + inherited, then the-others;
+        //   X'attributeInherited (and X'NN_last_inherited): only the-inherited; X'attributeOwn: only the-own,
+        //   "--- 19 join = 14 inherited, 5 own"; the-first line '--- ..' IS the-separator
+        const sMode = { attribute: '', attributeInherited: 'inh', attributeOwn: 'own' }[oTrig.sWord];
+        aLine = moRelInsert.fAttrFlat(sRoot, oTrig.sFmmn, fPageText, sMode).map(s => sIndent + '<br>' + s);
       } else if (sGeneric) {
         // '* X:generic,' is a-generic: insert the-generics of its generic-tree;
         // only the-head 'McshEngl.X:generic' lists from the-name-index
@@ -1275,7 +1277,7 @@ function fBuildShell(webview, url) {
               <div class="clsItem clsHasSub">concept<span class="clsCaret">&#9656;</span>
                 <div class="clsSubmenu">
                   <div class="clsItem" title="an attribute (asked: own-numbered | unnumbered | specific, and its name) of the clicked line's concept: after its last numbered, in its MISC-ATTRIBUTE, or at its end" data-cmd="cmdInsertAttribute">attribute<span class="clsKbd">CA+P C A</span></div>
-                  <div class="clsItem" title="01_attribute of the clicked line's concept, as in a file concept: its first sub-section, id Xattr, description:: the computations attributeChain, attributeInherited, attributeOwn, genericChain, then generic … child, name::" data-cmd="cmdInsertAttribute01">01_attribute<span class="clsKbd">CA+P C 1</span></div>
+                  <div class="clsItem" title="01_attribute of the clicked line's concept, as in a file concept: its first sub-section, id Xattr, description:: the computations attributeInherited, attributeOwn, attributeChain, generic, genericChain, then specific … child, name::" data-cmd="cmdInsertAttribute01">01_attribute<span class="clsKbd">CA+P C 1</span></div>
                   <div class="clsItem" title="a generic (asked: McshX#idY) of the clicked line's concept: in its generic-tree, or × generic of a para-concept" data-cmd="cmdInsertGeneric">generic<span class="clsKbd">CA+P C G</span></div>
                   <div class="clsItem" title="a specific (asked: McshX#idY) of the clicked line's concept: in its specific-tree, or × specific of a para-concept" data-cmd="cmdInsertSpecific">specific<span class="clsKbd">CA+P C S</span></div>
                   <div class="clsItem" title="a whole (asked: McshX#idY) of the clicked line's concept: in its whole-tree, or × whole of a para-concept" data-cmd="cmdInsertWhole">whole<span class="clsKbd">CA+P C W</span></div>

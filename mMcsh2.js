@@ -58,6 +58,13 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-42-0.2026-12-07: X\'attributeChain: each "=== inherited from G" level shows ALL the-numbered attributes of G (own + inherited, as G\'attribute), its head "(10 = 8 inherited, 2 own)"',
+    'mMcsh2.js.27-41-0.2026-12-07: X\'attributeChain of a-join: "* 13 ← G\'06_x" the-number the-join gives (no "→" then); a-generic "(see N)" is still walked hidden, so its numbers block the-farther generics',
+    'mMcsh2.js.27-40-0.2026-12-07: X\'attributeChain ordered as genericChain (nearest generic first, entity last); several generics: a-colored "====== N) generic: G" head per generic, its chain under it, a-generic already shown "(see N)"',
+    'mMcsh2.js.27-39-0.2026-12-07: X:genericChain and ...entity:genericChain: EVERY generic by its name (Humnlago:generic, the-first too), no "* ===" on top ("---" for the-closer); X:genericChain has "* ===" only BETWEEN the-chains of its generics',
+    'mMcsh2.js.27-38-0.2026-12-07: X\'attributeInherited (and X\'NN_last_inherited) shows the-count as X\'attributeOwn: "--- 19 join = 14 inherited, 5 own"',
+    'mMcsh2.js.27-37-0.2026-12-07: X\'attributeOwn lists ONLY the-own attributes, the-count "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own"; fGenOf reads the-closer ...entity:genericChain as entity',
+    'mMcsh2.js.27-36-0.2026-12-07: X:genericChain (01_attribute) shows the-chain as ...entity:genericChain does (fChainLines), one per generic, no levels',
     'mMcsh2.js.27-35-0.2026-12-07: 01_attribute triggers X\'attributeInherited (only the-inherited), X\'attributeOwn (as X\'attribute), X:genericChain (the-generics breadth-first up to entity); the-closer \'...entity:genericChain\' (the-old \'...entity:generic\' too)',
     'mMcsh2.js.27-34-0.2026-12-05: the-attribute lists show a-COUNT on the-separator: X\'NN_last_inherited "--- 27 inherited", X\'NN_last_own "--- 27 inherited, 5 own" (a-join: own numbers in between are NOT inherited)',
     'mMcsh2.js.27-33-0.2026-12-05: SLASH-RULE: a-closed pair "/…/" before !,_ or end is a-pronunciation, removed before reading "/" as whole/part (Hnmdsent/séntence/ is NOT a-part; day/morning/mórning/ is day/morning)',
@@ -1526,6 +1533,48 @@ let fContainersInsert = function () {
   }
 
   /**
+   * created: {2026-12-07} (from fGntrChainInsert)
+   * DOING: the-generic-chain from a-first generic line up to entity, as '...entity:genericChain' shows it:
+   *   that line, then the-name of each reached generic-tree (a-preview-link), then
+   *   'entity:generic (the-most-generic)'; a-'??' line where it breaks.
+   * INPUT: sLineIn '* system!@McshCor000011.last.html#idOverview,' ('===': the-generic is entity),
+   *   sUrlBaseIn the-url its link is relative to, oSetSeenIn the-gntr urls already walked (a-cycle)
+   * OUTPUT: promise of array of html, without '* ' and ','
+   */
+  //   bNameFirstIn (X:genericChain): the-first generic too by the-name of its generic-tree (Humnlago:generic)
+  async function fChainLines(sLineIn, sUrlBaseIn, oSetSeenIn, bNameFirstIn) {
+    const aOut = [], fClean = s => s.replace(/^\*\s*/, '').replace(/,\s*$/, '')
+    // 'entity' ALONE ('entity,', 'entity!@..', '...entity:generic(Chain)'), NOT 'entity.bodyNo!@..'
+    const fIsEntity = s => /^\*\s*(\.\.\.\s*)?entity(:generic(Chain)?)?(?=[,!\s]|$)/.test(s)
+    let sLine = sLineIn, sUrlBase = sUrlBaseIn
+    if (!bNameFirstIn && sLine.startsWith('*') && !fIsEntity(sLine)) aOut.push(fClean(sLine))
+    for (let n = 0; n < 30 && sLine.startsWith('*') && !fIsEntity(sLine); n++) {
+      if (!fClean(sLine)) {
+        aOut.push('?? (empty generic line in <a class="clsPreview" href="' + sUrlBase + '">' + sUrlBase.split('#')[1] + '</a>)')
+        break
+      }
+      const o = await fGntrOfLine(sLine, sUrlBase)
+      if (!o) {
+        // n === 0: the-line is already written
+        aOut.push((n > 0 || bNameFirstIn ? fClean(sLine) + ' ' : '') + '?? (no generic-tree found)')
+        break
+      }
+      if (oSetSeenIn.has(o.sUrl)) { aOut.push('?? cycle at ' + o.oGntr.id); break }
+      oSetSeenIn.add(o.sUrl)
+      if (n > 0 || bNameFirstIn) {
+        // the-name of the-reached gntr: its first line '* McshEngl.X:generic,'
+        const mN = (fLines(o.oGntr).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+:generic)/)
+        aOut.push('<a class="clsPreview" href="' + o.sUrl + '">' + (mN ? mN[1] : o.oGntr.id) + '</a>')
+      }
+      sLine = fLevel1(o.oGntr)
+      sUrlBase = o.sUrl
+    }
+    // reached entity ('===' above the-closer: the-generic is entity) -> it is the-last line
+    if (fIsEntity(sLine) || sLine === '===') aOut.push('entity:generic (the-most-generic)')
+    return aOut
+  }
+
+  /**
    * created: {2026-10-23}
    * DOING: on double-click on '...entity:generic' of a-generic-tree (p#id..gntr),
    *   shows after it '* ===', the-first generic of its group and the-chain computed from it
@@ -1537,7 +1586,6 @@ let fContainersInsert = function () {
   async function fGntrChainInsert() {
     const
       sEnt = '...entity:generic',
-      sEntTop = 'entity:generic (the-most-generic)',
       oSel = window.getSelection()
     if (!oSel || oSel.rangeCount === 0) return false
     const
@@ -1579,11 +1627,6 @@ let fContainersInsert = function () {
     oSpan.style.fontStyle = 'italic'
     oSpan.style.opacity = '0.8'
 
-    // the-entity line ends the-chain
-    function fIsEntity(sLineIn) {
-      // 'entity' ALONE ('entity,', 'entity!@..', '...entity:generic'), NOT 'entity.bodyNo!@..'
-      return /^\*\s*(\.\.\.\s*)?entity(:generic(Chain)?)?(?=[,!\s]|$)/.test(sLineIn)
-    }
     function fAddLine(sHtmlIn) {
       oSpan.appendChild(document.createElement('br'))
       oSpan.insertAdjacentHTML('beforeend', '* ' + sHtmlIn + (sHtmlIn === '===' ? '' : ','))
@@ -1601,35 +1644,13 @@ let fContainersInsert = function () {
       if (aL[n].includes(sEnt) && nK++ === k) { nEnt = n; break }
     }
     const nSep = aL.lastIndexOf('===', nEnt)
-    let
+    const
       sLine = nSep < 0 ? '' : (aL.slice(nSep + 1, nEnt).find(s => s.startsWith('*')) || '==='),
       sUrlBase = sUrlPage
-    fAddLine('===')
-    if (sLine.startsWith('*') && !fIsEntity(sLine)) fAddLine(sLine.replace(/^\*\s*/, '').replace(/,\s*$/, ''))
-    for (let n = 0; n < 30 && sLine.startsWith('*') && !fIsEntity(sLine); n++) {
-      if (!sLine.replace(/^\*\s*/, '').replace(/,\s*$/, '')) {
-        fAddLine('?? (empty generic line in <a class="clsPreview" href="' + sUrlBase + '">' + sUrlBase.split('#')[1] + '</a>)')
-        break
-      }
-      const o = await fGntrOfLine(sLine, sUrlBase)
-      if (!o) {
-        // n === 0: the-line is already on the-page
-        fAddLine((n > 0 ? sLine.replace(/^\*\s*/, '').replace(/,\s*$/, '') + ' ' : '') + '?? (no generic-tree found)')
-        break
-      }
-      if (oSetSeen.has(o.sUrl)) { fAddLine('?? cycle at ' + o.oGntr.id); break }
-      oSetSeen.add(o.sUrl)
-      if (n > 0) {
-        // the-name of the-reached gntr: its first line '* McshEngl.X:generic,'
-        const mN = (fLines(o.oGntr).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+:generic)/)
-        fAddLine('<a class="clsPreview" href="' + o.sUrl + '">' + (mN ? mN[1] : o.oGntr.id) + '</a>')
-      }
-      sLine = fLevel1(o.oGntr)
-      sUrlBase = o.sUrl
-    }
-    // reached entity ('===' above '...entity:generic': the-generic is entity) -> it is the-last line
-    const bEntTop = fIsEntity(sLine) || sLine === '==='
-    if (bEntTop) fAddLine(sEntTop)
+    // as X:genericChain: a-'---', then EVERY generic by its name (the-first too)
+    oSpan.appendChild(document.createElement('br'))
+    oSpan.insertAdjacentHTML('beforeend', '---')
+    ;(await fChainLines(sLine, sUrlBase, oSetSeen, true)).forEach(fAddLine)
     // insert after the-'...entity:generic,' text
     oNode.splitText(nIdx + nEntLen + (oNode.textContent[nIdx + nEntLen] === ',' ? 1 : 0))
     oNode.after(oSpan)
@@ -1695,7 +1716,6 @@ let fContainersInsert = function () {
     // X'NN_last_own (and the-old X'NN_last) gives X'attribute (numbered own + inherited, then the-others);
     //   X'NN_last_inherited gives ONLY the-inherited ones; the-head gives X'attributeChain
     if (aLast) { sFmmn = aLast[1]; sMark = "'"; sWord = aLast[2] === '_inherited' ? 'attributeInherited' : 'attribute'; bHoldOpp = true }
-    else if (sWord === 'attributeOwn') sWord = 'attribute'
     else if (sWord === 'genericChain') sFmmn = sFmmn.replace(/^\.\.\./, '')
     else if (sWord === 'generic' && /\*\s*McshEngl\./.test(sTxt) && oP.id.endsWith('gntr')) sWord = 'attributeChain'
     // PIVOT (relation-place): on a-member, a name:: redirect-alias
@@ -1847,46 +1867,23 @@ let fContainersInsert = function () {
 
     /**
      * created: {2026-12-07}
-     * DOING: the-lines of '<Fmmn>:genericChain' (01_attribute): the-generics of Fmmn breadth-first
-     *   over ALL its generic-chains (every '===' group of each generic-tree), a-'=== level N' group
-     *   per distance, each a-preview-link; a-generic reached twice is shown once; entity is LAST.
+     * DOING: the-lines of '<Fmmn>:genericChain' (01_attribute): as '...entity:genericChain' shows
+     *   it (fChainLines), one chain per '===' group of Fmmn's generic-tree, a-'* ===' BETWEEN them:
+     *   EVERY generic by its name (Humnlago:generic, the-first too), 'entity:generic (the-most-generic)'. No levels.
      * OUTPUT: promise of array of lines
      */
     async function fGenericChain(sFmmnIn) {
       const
         sUrlName = await fNameUrl(sFmmnIn + ':generic'),
         oStart = sUrlName ? await fGntrOfUrl(sUrlName) : null,
-        aOut = [], aTail = []
+        aOut = []
       if (!oStart) return ['* ?? (no generic-tree for ' + sFmmnIn + ')']
-      // the-link of a-reached generic-tree: its name is its first line '* McshEngl.X:generic,'
-      function fLink(oGIn) {
-        const aN = (fLines(oGIn.oGntr).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+?):generic/)
-        return '* <a class="clsPreview" href="' + oGIn.sUrl + '">' + (aN ? aN[1] : oGIn.oGntr.id) + ':generic</a>,'
+      // a-'* ===' only BETWEEN the-chains of its generics
+      for (const sL of fGroups(oStart.oGntr)) {
+        if (aOut.length) aOut.push('* ===')
+        ;(await fChainLines(sL, oStart.sUrl, new Set([oStart.sUrl]), true)).forEach(s => aOut.push('* ' + s + ','))
       }
-      const oSetSeen = new Set([oStart.sUrl])
-      let
-        aoCurrent = fGroups(oStart.oGntr).map(sL => ({ sLine: sL, sUrlBase: oStart.sUrl })),
-        bEntity = false
-      for (let n = 0; n < 30 && aoCurrent.length; n++) {
-        const aoNext = [], aLevel = []
-        for (const oItem of aoCurrent) {
-          if (fIsEnt(oItem.sLine)) { bEntity = true; continue }
-          const oG = await fGntrOfLine(oItem.sLine, oItem.sUrlBase)
-          if (!oG) { aTail.push('* ?? (no generic-tree for ' + oItem.sLine.replace(/^\*\s*/, '').replace(/,\s*$/, '') + ')'); continue }
-          if (oSetSeen.has(oG.sUrl)) continue
-          oSetSeen.add(oG.sUrl)
-          aLevel.push(fLink(oG))
-          fGroups(oG.oGntr).forEach(sL => aoNext.push({ sLine: sL, sUrlBase: oG.sUrl }))
-        }
-        if (aLevel.length) aOut.push('=== level ' + (n + 1) + ':', ...aLevel)
-        aoCurrent = aoNext
-      }
-      if (bEntity) {
-        const sUrlEnt = await fNameUrl('entity:generic')
-        const oEnt = sUrlEnt ? await fGntrOfUrl(sUrlEnt) : null
-        if (oEnt && !oSetSeen.has(oEnt.sUrl)) aOut.push('=== the-most-generic:', fLink(oEnt))
-      }
-      return aOut.concat(aTail, ['==='])
+      return aOut
     }
 
     /**
@@ -1901,6 +1898,11 @@ let fContainersInsert = function () {
      *     again, but shown as an-override '* G'NN_x!@ref → S'NN_y,' (the-renaming, or a-numbering
      *     that does-not really match, is visible);
      *   - X'y.z (a-specific of an-attribute) and unnumbered attributes are-not listed.
+     * {2026-12-07}: ordered as genericChain, the-nearest generic first, entity last; a-concept with
+     *   SEVERAL generics (a-join or not) gets a-colored '====== N) generic: G' head per generic and
+     *   its own chain under it; a-generic an-earlier chain shows is-named '(see N)', NOT repeated.
+     * {2026-12-07}: a-level shows ALL the-numbered attributes of its generic G (own + inherited, as
+     *   G'attribute numbers them, fAttrAll), NOT only what G adds; "NN ←" the-number a-join gives.
      */
     async function fAttrChain(sFmmnIn) {
       const
@@ -1937,61 +1939,108 @@ let fContainersInsert = function () {
       }
 
       // the-own numbers override, NOT shown
-      fAddLevel('', await fAttrOf(sFmmnIn))
-      // the-generic-chain, as fGntrChainInsert walks it
+      const aoOwn = await fAttrOf(sFmmnIn)
       const
         sUrlName = await fNameUrl(sFmmnIn + ':generic'),
         oStart = sUrlName ? await fGntrOfUrl(sUrlName) : null,
-        aTail = []           // a-'??' line that ends the-chain
-      // the-level of a-reached generic-tree: its name is its first line '* McshEngl.X:generic,'
-      async function fAddGntr(oGIn) {
+        aTail = [],          // a-'??' line that ends the-list
+        oMapShown = new Map(), // sUrl of a-shown generic-tree -> the-number of the-chain that shows it
+        aOut = []
+      // the-name of a-reached generic-tree: its first line '* McshEngl.X:generic,'
+      function fNameOf(oGIn) {
         const aN = (fLines(oGIn.oGntr).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+):generic/)
-        if (aN) {
-          fAddLevel('=== inherited from <a class="clsPreview" href="' + oGIn.sUrl + '">' + aN[1] + ':generic</a>',
-            await fAttrOf(aN[1]))
-        }
+        return aN ? aN[1] : ''
       }
-
-      if (!oStart) aTail.push('* ?? (no generic-tree for ' + sFmmnIn + ')')
-      else {
-        // breadth-first over ALL the-generics (every '===' group), so nearer levels come first and
-        //   win the-numbers; a-generic reached twice is shown once; entity is shown LAST
-        const oSetSeen = new Set([oStart.sUrl])
+      function fLink(oGIn, sNameIn) {
+        return '<a class="clsPreview" href="' + oGIn.sUrl + '">' + sNameIn + ':generic</a>'
+      }
+      // a-JOIN renumbers what it inherits: sRef -> the-number the-join gives it (fSpaceOf), shown as
+      //   "* 21 ← G'03_x" (as X'attributeInherited) when it differs from the-generic's number
+      const oMapJoinNum = new Map()
+      if (sUrlName && await fJoinOf(sFmmnIn)) (await fSpaceOf(sFmmnIn)).forEach(oE => oMapJoinNum.set(oE.sRef, oE.nNum))
+      const fNum = n => String(n).padStart(2, '0')
+      // a-level shows ALL the-numbered attributes of the-generic (its own + what it inherits, as G'attribute),
+      //   its head the-count "(10 = 8 inherited, 2 own)"
+      async function fFullLevel(sHeadIn, sNameIn) {
+        const oAll = await fAttrAll(sNameIn)
+        aoLevel.push({ sHead: sHeadIn + ' (' + oAll.aoNum.length + ' = ' + oAll.nInh + ' inherited, ' + oAll.nOwn + ' own)', aoAll: oAll.aoNum })
+      }
+      // ONE chain, nearest first, entity last: breadth-first from the-lines aLineIn. a-generic an-earlier
+      //   chain shows is-named '(see N)' and its attributes are-not repeated, BUT it and its generics are
+      //   still walked HIDDEN, so their numbers still block the-farther generics of this chain
+      async function fChain(aLineIn, nChainIn) {
+        aoLevel.length = 0
+        oMapNum.clear()
+        fAddLevel('', aoOwn)
         let
-          aoCurrent = fGroups(oStart.oGntr).map(sL => ({ sLine: sL, sUrlBase: oStart.sUrl })),
-          bEntity = false
+          aoCurrent = aLineIn.map(sL => ({ sLine: sL, sUrlBase: oStart.sUrl, bHide: false })),
+          bEntity = false,
+          bEntityShow = false
         for (let n = 0; n < 30 && aoCurrent.length; n++) {
           const aoNext = []
           for (const oItem of aoCurrent) {
-            if (fIsEnt(oItem.sLine)) { bEntity = true; continue }
+            if (fIsEnt(oItem.sLine)) { bEntity = true; if (!oItem.bHide) bEntityShow = true; continue }
             const oG = await fGntrOfLine(oItem.sLine, oItem.sUrlBase)
             if (!oG) { aTail.push('* ?? (no generic-tree for ' + oItem.sLine.replace(/^\*\s*/, '').replace(/,\s*$/, '') + ')'); continue }
             if (oSetSeen.has(oG.sUrl)) continue
             oSetSeen.add(oG.sUrl)
-            await fAddGntr(oG)
-            fGroups(oG.oGntr).forEach(sL => aoNext.push({ sLine: sL, sUrlBase: oG.sUrl }))
+            const sName = fNameOf(oG)
+            if (!sName) continue
+            let bHide = oItem.bHide
+            if (oMapShown.has(oG.sUrl)) {
+              // shown by an-earlier chain: its numbers count, its lines NOT shown
+              if (!bHide) aoLevel.push({ sHead: '=== inherited from ' + fLink(oG, sName) + ' (see ' + oMapShown.get(oG.sUrl) + ')', aoAttr: null })
+              fAddLevel('', await fAttrOf(sName))
+              bHide = true
+            } else {
+              oMapShown.set(oG.sUrl, nChainIn)
+              await fFullLevel('=== inherited from ' + fLink(oG, sName), sName)
+            }
+            fGroups(oG.oGntr).forEach(sL => aoNext.push({ sLine: sL, sUrlBase: oG.sUrl, bHide: bHide }))
           }
           aoCurrent = aoNext
         }
         if (bEntity) {
           const sUrlEnt = await fNameUrl('entity:generic')
           const oEnt = sUrlEnt ? await fGntrOfUrl(sUrlEnt) : null
-          if (oEnt && !oSetSeen.has(oEnt.sUrl)) await fAddGntr(oEnt)
+          if (oEnt && !oSetSeen.has(oEnt.sUrl)) {
+            oSetSeen.add(oEnt.sUrl)
+            if (!oMapShown.has(oEnt.sUrl)) { oMapShown.set(oEnt.sUrl, nChainIn); await fFullLevel('=== inherited from ' + fLink(oEnt, 'entity'), 'entity') }
+            else if (bEntityShow) aoLevel.push({ sHead: '=== inherited from ' + fLink(oEnt, 'entity') + ' (see ' + oMapShown.get(oEnt.sUrl) + ')', aoAttr: null })
+          }
+        }
+        // nearest first, as genericChain; each level by number
+        aoLevel.forEach(function (oL) {
+          aOut.push(oL.sHead)
+          if (!oL.aoAll) return
+          if (oL.aoAll.length === 0) aOut.push('* (no numbered attribute)')
+          oL.aoAll.forEach(function (oA) {
+            // "NN ←": the-number the-JOIN X gives it, else the-number a-join G gives it (as G'attribute)
+            const nJoin = oMapJoinNum.get(oA.sRef)
+            const sNum = nJoin !== undefined && nJoin !== oA.nNum ? fNum(nJoin) + ' ← '
+              : !oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : ''
+            aOut.push('* ' + sNum + oA.sInformal + '!@' + oA.sRef + ',')
+          })
+        })
+      }
+      let oSetSeen = new Set()
+      if (!oStart) aTail.push('* ?? (no generic-tree for ' + sFmmnIn + ')')
+      else {
+        const aGroup = fGroups(oStart.oGntr)
+        if (aGroup.length < 2) { oSetSeen = new Set([oStart.sUrl]); await fChain(aGroup, 1) }
+        else {
+          // SEVERAL generics (a-join or not): a-colored numbered head per generic, then its chain
+          const aColor = ['clsColorBlue', 'clsColorGreen', 'clsColorRed']
+          for (let n = 0; n < aGroup.length; n++) {
+            const oG = fIsEnt(aGroup[n]) ? null : await fGntrOfLine(aGroup[n], oStart.sUrl)
+            const sName = oG ? fNameOf(oG) : aGroup[n].replace(/^\*\s*(\.\.\.)?/, '').replace(/[,!].*$/, '').replace(/:generic(Chain)?$/, '')
+            aOut.push('<span class="' + aColor[n % aColor.length] + '">====== ' + (n + 1) + ') generic: ' +
+              (oG ? '<a class="clsPreview" href="' + oG.sUrl + '">' + sName + '</a>' : sName) + '</span>')
+            oSetSeen = new Set([oStart.sUrl])
+            await fChain([aGroup[n]], n + 1)
+          }
         }
       }
-
-      // ordered 01, 02, ..: the-generics from the-farthest (entity) to the-nearest, the-reverse of
-      //   the-walk (entity, bodyNo, relation); each level by number. a-closing '===' ends the-list
-      const aOut = []
-      aoLevel.slice().reverse().forEach(function (oL) {
-        aOut.push(oL.sHead)
-        if (oL.aoAttr.length === 0) aOut.push('* (nothing added)')
-        oL.aoAttr.forEach(function (oA) {
-          // the-arrow only when the-nearer one renames it (NOT for the-same NN_name: entity'03_expression, relation'03_expression)
-          const bRename = oA.oBy && oA.oBy.sChild !== oA.sChild
-          aOut.push('* ' + oA.sInformal + '!@' + oA.sRef + (bRename ? ' → ' + oA.oBy.sInformal : '') + ',')
-        })
-      })
       return aOut.concat(aTail, ['==='])
     }
 
@@ -2076,7 +2125,7 @@ let fContainersInsert = function () {
           if (sL.startsWith('===')) { if (sL !== '===') break; bInGroup = true; continue }
           if (!bInGroup || !sL.startsWith('*')) continue
           bInGroup = false
-          if (/^\*\s*(\.\.\.\s*)?entity(:generic)?(?=[,!\s]|$)/.test(sL)) { aOut.push('entity'); continue }
+          if (fIsEnt(sL)) { aOut.push('entity'); continue }
           const oGG = await fGntrOfLine(sL, oG.sUrl)
           const aN = oGG ? (fLines(oGG.oGntr).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+):generic/) : null
           if (aN && aN[1] !== sNameIn && !aOut.includes(aN[1])) aOut.push(aN[1])
@@ -2190,28 +2239,52 @@ let fContainersInsert = function () {
     // Fmmn'attribute: the-numbered ones 01, 02, .. (own, else inherited by the-number-space; one a-join
     //   renumbers shows "NN ← G'MM_x"), then the-other own attributes, alphabetical.
     //   bInhOnlyIn (Fmmn'NN_last_inherited): ONLY the-inherited ones, as its generics give them
-    async function fAttrFlat(sFmmnIn, bInhOnlyIn) {
+    //   bOwnOnlyIn (Fmmn'attributeOwn): ONLY the-own ones, the-count "--- 19 join = 14 inherited, 5 own"
+    // ALL the-numbered attributes of a-name, as Fmmn'attribute numbers them: its own (bOwn), then the-inherited
+    //   of its number-space NOT written by an-own one; by number. OUTPUT: { aoNum, nInh, nOwn }
+    async function fAttrAll(sNameIn) {
+      const sUrl = await fNameUrl(sNameIn + ':generic')
+      const aoSpace = sUrl ? await fSpaceOf(sNameIn) : []
+      const aoOwn = await fAttrKeyOf(sNameIn), oSetKeyOwn = new Set(), oSetNumOwn = new Set(aoOwn.map(oA => oA.nNum))
+      aoOwn.forEach(oA => oA.oSetKey.forEach(sK => oSetKeyOwn.add(sK)))
+      const aoNum = aoOwn.map(oA => Object.assign({}, oA, { bOwn: true }))
+        .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !fKeyHit(oE.oSetKey, oSetKeyOwn)))
+        .sort((oA, oB) => oA.nNum - oB.nNum)
+      return { aoNum: aoNum, nInh: aoNum.filter(oA => !oA.bOwn).length, nOwn: aoNum.filter(oA => oA.bOwn).length }
+    }
+    async function fAttrFlat(sFmmnIn, bInhOnlyIn, bOwnOnlyIn) {
       const sUrl = await fNameUrl(sFmmnIn + ':generic')
       const fNum = n => String(n).padStart(2, '0')
       const fLineSpace = oA => '* ' + (!oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ','
       const aoSpace = sUrl ? await fSpaceOf(sFmmnIn) : []
-      // the-count header: inherited = the-number-space (a-join included, own numbers in between do not count)
-      if (bInhOnlyIn) {
-        return (sUrl ? ['--- ' + aoSpace.length + ' inherited'] : [])
-          .concat(aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace))
-          .concat(sUrl ? (aoSpace.length ? [] : ['* (nothing inherited)']) : ['* ?? (no generic-tree for ' + sFmmnIn + ')'])
-      }
       const aoOwn = await fAttrKeyOf(sFmmnIn), oSetKeyOwn = new Set(), oSetNumOwn = new Set(aoOwn.map(oA => oA.nNum))
       // own = a-numbered own section that is NOT an-inherited one written here (no number or key of the-space)
       const nOwn = aoOwn.filter(oA => !aoSpace.some(oE => oE.nNum === oA.nNum || fKeyHit(oE.oSetKey, oA.oSetKey))).length
+      // the-count of X'attributeInherited, X'attributeOwn: "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own";
+      //   inherited = the-number-space (a-join included, own numbers in between do not count)
+      const sCount = '--- ' + (aoSpace.length + nOwn) + (sUrl && await fJoinOf(sFmmnIn) ? ' join' : '') + ' = ' + aoSpace.length + ' inherited, ' + nOwn + ' own'
+      if (bInhOnlyIn) {
+        return (sUrl ? [sCount] : [])
+          .concat(aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace))
+          .concat(sUrl ? (aoSpace.length ? [] : ['* (nothing inherited)']) : ['* ?? (no generic-tree for ' + sFmmnIn + ')'])
+      }
       aoOwn.forEach(oA => oA.oSetKey.forEach(sK => oSetKeyOwn.add(sK)))
       const aoNum = aoOwn.map(oA => Object.assign({}, oA, { bOwn: true }))
         .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !fKeyHit(oE.oSetKey, oSetKeyOwn)))
         .sort((oA, oB) => oA.nNum - oB.nNum)
       const oSetRefNum = new Set(aoNum.map(oA => oA.sRef))
       const aoOther = (await fSpecNamidx(sFmmnIn, "'", 'attribute', true))
-        .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|last|last_inherited|last_own)$/.test(oA.sInformal))
+        .filter(oA => !oSetRefNum.has(oA.sRef) && !/'(attributeChain|attributeInherited|attributeOwn|last|last_inherited|last_own)$/.test(oA.sInformal))
         .sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal))
+      if (bOwnOnlyIn) {
+        // Fmmn'attributeOwn: ONLY the-own ones: the-numbered own (not an-inherited one written here), then the-others;
+        //   the-count: "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own" (a-chain)
+        const aoOwnOnly = aoOwn.filter(oA => !aoSpace.some(oE => oE.nNum === oA.nNum || fKeyHit(oE.oSetKey, oA.oSetKey)))
+          .map(oA => Object.assign({}, oA, { bOwn: true })).sort((oA, oB) => oA.nNum - oB.nNum)
+        return [sCount]
+          .concat(aoOwnOnly.map(fLineSpace), aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
+          .concat(aoOwnOnly.length || aoOther.length ? [] : ['* (no own attribute)'])
+      }
       return ['--- ' + aoSpace.length + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace))
         .concat(sUrl ? [] : ['* ?? (no generic-tree for ' + sFmmnIn + ')'], aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
     }
@@ -2256,6 +2329,7 @@ let fContainersInsert = function () {
     //   then the-others; Fmmn'NN_last_inherited: only the-inherited
     if (sWord === 'attribute') aGeneric = await fAttrFlat(sFmmn)
     if (sWord === 'attributeInherited') aGeneric = await fAttrFlat(sFmmn, true)
+    if (sWord === 'attributeOwn') aGeneric = await fAttrFlat(sFmmn, false, true)
     if (sWord === 'genericChain') aGeneric = await fGenericChain(sFmmn)
     if (sWord === 'generic' && !bGeneric) aGeneric = await fGenericOwn(oP)
     // the-relation X itself plus its OTHER NUMBERED places (this place dropped): X's numbered
@@ -2280,7 +2354,7 @@ let fContainersInsert = function () {
       aGeneric = ['=== ' + sFmmn + " seen from its '" + sPivotRole + "' place:"]
         .concat(aHub, aPlaces, ['==='])
     }
-    const aoSpec = (bPivot || bGeneric || sWord === 'generic' || sWord === 'partTree' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited' || sWord === 'genericChain') ? [] :
+    const aoSpec = (bPivot || bGeneric || sWord === 'generic' || sWord === 'partTree' || sWord === 'attributeChain' || sWord === 'attribute' || sWord === 'attributeInherited' || sWord === 'attributeOwn' || sWord === 'genericChain') ? [] :
       await fSpecNamidx(sFmmn, sMark, sWord, bHoldOpp)
     aoSpec.sort((oA, oB) => oA.sInformal.localeCompare(oB.sInformal)) // alphabetical
     // build the-findings-list and insert it right under THIS trigger-line, below a-'---'

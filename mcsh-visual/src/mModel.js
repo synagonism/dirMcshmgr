@@ -921,11 +921,11 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
 
   if (sKindIn === 'att01') {
     // edit/insert/concept/01_attribute: "01_attribute of Fmmn" as in a-file concept, its first sub-section,
-    //   id Xattr; its description:: the-computations attributeChain, attributeInherited, attributeOwn, genericChain,
-    //   then generic, specific, whole, part, parent, child
+    //   id Xattr; its description:: the-computations attributeInherited, attributeOwn, attributeChain,
+    //   generic, genericChain, then specific, whole, part, parent, child
     if (aoNum.some((oC) => /^01_/.test(oC.sTitle))) return { sWhy: `${sFmmn} has an 01_ attribute already` };
     sIdNew = sBase + 'attr';
-    const aDsn = ["'attributeChain", "'attributeInherited", "'attributeOwn", ':genericChain', ':generic', '.specific', '//whole', '/part', ';;parent', ';child'];
+    const aDsn = ["'attributeInherited", "'attributeOwn", "'attributeChain", ':generic', ':genericChain', '.specific', '//whole', '/part', ';;parent', ';child'];
     const aLine = [
       `  <section id="${sIdNew}">`,
       `  <h${nLevelSub} id="${sIdNew}H${nLevelSub}">01_attribute of ${sFmmn}`,

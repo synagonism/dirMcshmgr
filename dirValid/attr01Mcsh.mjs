@@ -7,7 +7,7 @@
  *   (b) in every generic-tree:: the-closer "* ...entity:generic," becomes "* ...entity:genericChain,";
  *       a-"...entity:generic" outside a-generic-tree:: is reported, NOT changed.
  *   Only *.last.html are touched (never dirNamidx / dirNamurl json); each file keeps its CRLF / LF.
- * USAGE: node dirValid/attr01Mcsh.mjs <sNameDir> [--write] [--backup <dir>]
+ * USAGE: node dirValid/attr01Mcsh.mjs <sNameDir> [--order] [--write] [--backup <dir>]
  * OUTPUT: dirValid/dirReport/attr01-migration.txt
  */
 import * as mFs from 'fs';
@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url';
 const
   // contains the-versions of attr01Mcsh.mjs
   aVersion = [
+    'attr01Mcsh.mjs.0-2-0.2026-12-07: --order: the-01_attribute list in the-order attributeInherited, attributeOwn, attributeChain, generic, genericChain, specific, whole, part, parent, child',
     'attr01Mcsh.mjs.0-1-0.2026-12-07: 01_attribute gets attributeInherited, attributeOwn (was attribute), genericChain; generic-tree:: closer ...entity:genericChain'
   ];
 
@@ -56,6 +57,38 @@ function fFixAttr01(sTextIn, sEolIn) {
   return { sText, aDone, aSkip };
 }
 
+// the-order of the-01_attribute list (user {2026-12-07})
+const aOrder = ["'attributeInherited", "'attributeOwn", "'attributeChain", ':generic', ':genericChain', '.specific', '//whole', '/part', ';;parent', ';child'];
+
+/**
+ * DOING: (--order) the-01_attribute list of the-0-1-0 form in the-order aOrder: a-para whose
+ *   "<br>===" / "<br>* X<rel>," lines (after its × Mcsh-creation line) are EXACTLY the-10 of aOrder
+ *   is rewritten; any other line in between: reported, NOT changed.
+ * OUTPUT: { sText, aDone: [sId], aSkip: [sId: why] }
+ */
+function fOrderAttr01(sTextIn, sEolIn) {
+  const aDone = [], aSkip = [];
+  const sText = sTextIn.replace(/<p id="([^"]+)">description::[\s\S]*?<\/p>/g, function (sPara, sId) {
+    const aChain = sPara.match(/\n([ \t]*)<br>\*\s*([^\s'<]+)'attributeChain,[ \t]*\r?\n/);
+    if (!aChain) return sPara;
+    const sIn = aChain[1], sX = aChain[2];
+    const aLine = sPara.split(/\r?\n/);
+    const nFirst = aLine.findIndex((s) => s.trim() === '<br>===');
+    const aWant = aOrder.map((sR) => `<br>* ${sX}${sR},`);
+    // the-list ends at its last item; the-lines after it (a-"===", a-"· " text) are kept
+    let nClose = -1;
+    aLine.forEach((s, n) => { if (aWant.includes(s.trim())) nClose = n + 1; });
+    if (nFirst < 0 || nClose < nFirst) { aSkip.push(`${sId}: no list`); return sPara; }
+    const aItem = aLine.slice(nFirst, nClose).map((s) => s.trim()).filter((s) => s !== '<br>===');
+    if (aItem.length !== aWant.length || !aWant.every((s) => aItem.includes(s))) { aSkip.push(`${sId}: not the-10 lines of the-list`); return sPara; }
+    if (aItem.every((s, n) => s === aWant[n])) return sPara;
+    aDone.push(sId);
+    const aNew = aWant.flatMap((s) => [`${sIn}<br>===`, `${sIn}${s}`]);
+    return aLine.slice(0, nFirst).concat(aNew, aLine.slice(nClose)).join(sEolIn);
+  });
+  return { sText, aDone, aSkip };
+}
+
 /**
  * DOING: (b) the-closer of the-generic-tree:: paras.
  * OUTPUT: { sText, nDone, aOther: [line numbers of '...entity:generic' outside a-gntr] }
@@ -76,10 +109,10 @@ function fMain() {
   if (!sNameDir) {
     console.log('attr01Mcsh.mjs - 01_attribute computations, generic-tree:: closer ...entity:genericChain');
     console.log('  ' + aVersion[0]);
-    console.log('USAGE: node dirValid/attr01Mcsh.mjs <sNameDir> [--write] [--backup <dir>]');
+    console.log('USAGE: node dirValid/attr01Mcsh.mjs <sNameDir> [--order] [--write] [--backup <dir>]');
     process.exit(1);
   }
-  const bWrite = aArg.includes('--write');
+  const bWrite = aArg.includes('--write'), bOrder = aArg.includes('--order');
   const nBak = aArg.indexOf('--backup'), sDirBak = nBak >= 0 ? aArg[nBak + 1] : '';
   if (bWrite && !sDirBak) { console.log('--write needs --backup <dir>'); process.exit(1); }
   const sRoot = moPath.resolve(sNameDir);
@@ -88,8 +121,8 @@ function fMain() {
   for (const sPath of fListFiles(sRoot)) {
     const sOld = mFs.readFileSync(sPath, 'utf8');
     const sEol = sOld.includes('\r\n') ? '\r\n' : '\n';
-    const oA = fFixAttr01(sOld, sEol);
-    const oC = fFixCloser(oA.sText);
+    const oA = bOrder ? fOrderAttr01(sOld, sEol) : fFixAttr01(sOld, sEol);
+    const oC = bOrder ? { sText: oA.sText, nDone: 0, aOther: [] } : fFixCloser(oA.sText);
     const sRel = moPath.relative(sRoot, sPath).replace(/\\/g, '/');
     nAttr += oA.aDone.length; nCloser += oC.nDone; nSkip += oA.aSkip.length; nOther += oC.aOther.length;
     if (oA.aDone.length || oA.aSkip.length || oC.nDone || oC.aOther.length) aoFile.push({ sRel, oA, oC });
@@ -117,7 +150,7 @@ function fMain() {
   aoFile.forEach((oF) => oF.oC.aOther.forEach((nL) => aOut.push(`  ${oF.sRel}:${nL}`)));
   aOut.push('', '=== per file: 01_attribute changed, closers changed');
   aoFile.forEach((oF) => { if (oF.oA.aDone.length || oF.oC.nDone) aOut.push(`  ${oF.sRel}: ${oF.oA.aDone.length}, ${oF.oC.nDone}`); });
-  const sReport = moPath.join(moPath.dirname(fileURLToPath(import.meta.url)), 'dirReport', 'attr01-migration.txt');
+  const sReport = moPath.join(moPath.dirname(fileURLToPath(import.meta.url)), 'dirReport', bOrder ? 'attr01-order.txt' : 'attr01-migration.txt');
   mFs.writeFileSync(sReport, aOut.join('\n') + '\n');
   console.log(aOut.slice(0, 5).join('\n'));
   console.log('report: ' + sReport);
