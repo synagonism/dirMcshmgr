@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-13-1.2026-12-08: specialize of an-inherited 01_attribute: id Xattr, and the-attribute markers in its description:: (X\'attributeInherited … X;child), as edit/insert/concept/01_attribute',
     'inheritEdit.mjs.0-13-0.2026-12-07: --op reorder-file | plan-reorder-file --file X: the-reorder of EVERY concept of the-file with numbered attributes (validate-file fix fills the-gaps)',
     'inheritEdit.mjs.0-12-0.2026-12-05: SUB-NUMBERS: renumber --to 09a puts an-own attribute right after 09 (and back to NN); renumber and reorder number the-own ones in groups (fOwnGroup, fNumberOwnGroup): plain NN after the-chain, a, b, c .. per base, a-moved base takes its subs; a-join has none',
     'inheritEdit.mjs.0-11-8.2026-12-05: the-plan of specialize: titles only, "generic title" → "new title"',
@@ -658,18 +659,25 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   const sText = oFile.sText;
   // the-id: the-stem of C + the-ending of G's attribute id (idRlnMpgmthd → idLOgsmmthd), unique
   const sStemG = fFindStem(oGen), sStemC = fFindStem(oC);
-  let sId = sStemC + (oGenAttr.sId.startsWith(sStemG) ? oGenAttr.sId.slice(sStemG.length) : fFormal(sWord).replace(/\W/g, ''));
+  //   01_attribute: id Xattr, as edit/insert/concept/01_attribute
+  let sId = sStemC + (fFormal(sWord) === 'attribute' ? 'attr'
+    : oGenAttr.sId.startsWith(sStemG) ? oGenAttr.sId.slice(sStemG.length) : fFormal(sWord).replace(/\W/g, ''));
   while (oFile.oSetId.has(sId) || oFile.oSetId.has(sId + 'dsn')) sId += 'S';
   const nLevel = fFindAttrLevel(sText, oC);
   const sCm = fFormal(oC.sFmmn), sWm = fFormal(sWord);
   const sDate = new Date().toISOString().slice(0, 10);
+  // 01_attribute: its description:: has the-attribute markers (as edit/insert/concept/01_attribute, mModel.fBuildAttr 'att01'), NO "· " line
+  const aDsnMark = ["'attributeInherited", "'attributeOwn", "'attributeChain", ':generic', ':genericChain', '.specific', '//whole', '/part', ';;parent', ';child'];
+  const aDsnBody = sWm === 'attribute'
+    ? aDsnMark.flatMap(sD => ['    <br>===', `    <br>* ${sCm}${sD},`])
+    : ['    <br>· '];
   const sBlock = [
     `  <section id="${sId}">`,
     `  <h${nLevel} id="${sId}H${nLevel}">${sTitle}`,
     `    </h${nLevel}>`,
     `  <p id="${sId}dsn">description::`,
     `    <br>× Mcsh-creation: {${sDate}}`,
-    '    <br>· ',
+    ...aDsnBody,
     `    <a class="clsHide" href="#${sId}dsn"></a></p>`,
     `  <p id="${sId}nam">name::`,
     `    <br>* McshEngl.${sCm}'${sNum}_${sWm},`,

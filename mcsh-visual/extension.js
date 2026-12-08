@@ -2424,11 +2424,14 @@ async function fOpenAtId(sPathIn, sIdIn, bKeepFocusIn = false, bDescIn = false) 
   if (nAt < 0) return;
   let oPos = oDoc.positionAt(nAt);
   if (bDescIn) {
-    // the-line "    <br>· " after '<p id="<id>dsn">description::': the-cursor at its end
+    // the-line "    <br>· " after '<p id="<id>dsn">description::': the-cursor at its end;
+    //   none (01_attribute, its markers): at the-end of its "× Mcsh-creation:" date line
     const nDsn = sText.indexOf(`id="${sIdIn}dsn"`, nAt);
+    const nDsnEnd = nDsn < 0 ? -1 : sText.indexOf('</p>', nDsn);
     const nDot = nDsn < 0 ? -1 : sText.indexOf('<br>· ', nDsn);
-    const nEol = nDot < 0 ? -1 : sText.indexOf('\n', nDot);
-    if (nDot >= 0 && nEol >= 0 && nEol < sText.indexOf('</p>', nDsn)) oPos = oDoc.lineAt(oDoc.positionAt(nDot).line).range.end;
+    const nDate = nDsn < 0 ? -1 : sText.indexOf('<br>× Mcsh-creation:', nDsn);
+    const nLine = nDot >= 0 && nDot < nDsnEnd ? nDot : nDate >= 0 && nDate < nDsnEnd ? nDate : -1;
+    if (nLine >= 0) oPos = oDoc.lineAt(oDoc.positionAt(nLine).line).range.end;
   }
   oEd.selection = new vscode.Selection(oPos, oPos);
   oEd.revealRange(new vscode.Range(oPos, oPos), bDescIn ? vscode.TextEditorRevealType.InCenter : vscode.TextEditorRevealType.AtTop);
