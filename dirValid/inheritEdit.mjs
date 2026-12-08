@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-13-2.2026-12-08: fFollow: an-attribute inherited when the-follow starts is NOT shifted as own in a-pass in between (two generics with the-same number for a-moment: FctgEmotingWanting 11_human → 13_, now → 09_); an-attribute the-follow moved follows its WRONGNUM again',
     'inheritEdit.mjs.0-13-1.2026-12-08: specialize of an-inherited 01_attribute: id Xattr, and the-attribute markers in its description:: (X\'attributeInherited … X;child), as edit/insert/concept/01_attribute',
     'inheritEdit.mjs.0-13-0.2026-12-07: --op reorder-file | plan-reorder-file --file X: the-reorder of EVERY concept of the-file with numbered attributes (validate-file fix fills the-gaps)',
     'inheritEdit.mjs.0-12-0.2026-12-05: SUB-NUMBERS: renumber --to 09a puts an-own attribute right after 09 (and back to NN); renumber and reorder number the-own ones in groups (fOwnGroup, fNumberOwnGroup): plain NN after the-chain, a, b, c .. per base, a-moved base takes its subs; a-join has none',
@@ -277,12 +278,31 @@ function fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn) {
 function fFollow(sRootIn, oMovedIn, oSetTouchIn, fExtraIn = () => []) {
   const aLine = [];
   let oW = fRead(sRootIn);
+  // the-attributes this follow moved: a-later pass may move them again (WRONGNUM), even if their number is
+  //   no longer their generic's old one
+  const oSetFollowed = new Set();
+  // an-attribute INHERITED when the-follow starts is NOT shifted as own: in a-pass in between, two generics of
+  //   a-concept may give the-same number (FctgEmoting'09_human moved, FctgWantingBio'09_brain_entity NOT yet) and
+  //   the-farther one drops out of the-space; its attribute looks own (FctgEmotingWanting 11_human → 13_ {2026-12-08}).
+  //   the-own shift of its concept waits a-pass: the-WRONGNUM follow moves it when the-space settles
+  const oW0 = oW, oMapInh0 = new Map();
+  const fInh0 = oAttrIn => {
+    const sKey = oAttrIn.sNameShort + '#' + oAttrIn.sId;
+    if (!oMapInh0.has(sKey)) {
+      const oNode0 = oW0.ooFile[oAttrIn.sNameShort]?.oNodeById[oAttrIn.sId];
+      const oC0 = oNode0 && fFindConcept(oNode0);
+      oMapInh0.set(sKey, !!(oC0 && oC0 !== oNode0 && oW0.oRes.fMatchAttr(oNode0, oW0.oRes.fFindNumSpace(oC0))));
+    }
+    return oMapInh0.get(sKey);
+  };
   for (let nPass = 0; nPass < 8; nPass++) {
-    const aoFollow = oW.oRes.ooIssue['INH-WRONGNUM'].filter(oI => oMovedIn.get(oI.sKeyGen) === oI.oAttr.sNum);
-    const aoFollowOwn = [...new Set(oW.oRes.ooIssue['INH-OWNNUM'].filter(oI => oMovedIn.has(oI.sKeyGen)).flatMap(oI => oI.aoShift))];
+    const aoFollow = oW.oRes.ooIssue['INH-WRONGNUM'].filter(oI => oMovedIn.has(oI.sKeyGen)
+      && (oMovedIn.get(oI.sKeyGen) === oI.oAttr.sNum || oSetFollowed.has(oI.oAttr.sKey)));
+    const aoFollowOwn = [...new Set(oW.oRes.ooIssue['INH-OWNNUM'].filter(oI => oMovedIn.has(oI.sKeyGen)).map(oI => oI.aoShift))]
+      .filter(aoShift => !aoShift.some(oS => fInh0(oS.oAttr))).flat();
     const aoFix = fFixableNum([...aoFollow, ...aoFollowOwn, ...fExtraIn(oW)]);
     if (aoFix.length === 0) break;
-    for (const oI of aoFix) oMovedIn.set(oI.oAttr.sKey, oI.oAttr.sNum ?? '');
+    for (const oI of aoFix) { oMovedIn.set(oI.oAttr.sKey, oI.oAttr.sNum ?? ''); oSetFollowed.add(oI.oAttr.sKey); }
     if (fApplyFix(oW.aoFile, aoFix) === 0) break;
     for (const oI of aoFix.filter(oI2 => oI2.bApplied)) {
       aLine.push(`FOLLOW  ${fLabelNode(oI.oAttr)} → ${oI.sNumNew}_`);
