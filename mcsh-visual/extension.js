@@ -2410,15 +2410,28 @@ function fRunInheritEdit(sFileIn, aArgIn) {
     }));
 }
 
-/** DOING: it opens a-file in the-source column at the-element with id sIdIn (bKeepFocusIn: the-focus stays, on the-visual). */
-async function fOpenAtId(sPathIn, sIdIn, bKeepFocusIn = false) {
+/**
+ * DOING: it opens a-file in the-source column at the-element with id sIdIn (bKeepFocusIn: the-focus stays, on the-visual).
+ *   a-file just written on disk: an-open tab reloads it a-moment later, so it waits (≤3 s) for the-id.
+ *   bDescIn (a-new section, specialize): the-cursor at the-end of its description line "<br>· ", to write it.
+ */
+async function fOpenAtId(sPathIn, sIdIn, bKeepFocusIn = false, bDescIn = false) {
   const oDoc = await vscode.workspace.openTextDocument(vscode.Uri.file(sPathIn));
   const oEd = await vscode.window.showTextDocument(oDoc, { viewColumn: vscode.ViewColumn.One, preview: false, preserveFocus: bKeepFocusIn });
-  const nAt = oDoc.getText().indexOf(`id="${sIdIn}"`);
+  const sMark = `id="${sIdIn}"`;
+  for (let nI = 0; nI < 30 && oDoc.getText().indexOf(sMark) < 0; nI++) await new Promise((fRes) => setTimeout(fRes, 100));
+  const sText = oDoc.getText(), nAt = sText.indexOf(sMark);
   if (nAt < 0) return;
-  const oPos = oDoc.positionAt(nAt);
+  let oPos = oDoc.positionAt(nAt);
+  if (bDescIn) {
+    // the-line "    <br>· " after '<p id="<id>dsn">description::': the-cursor at its end
+    const nDsn = sText.indexOf(`id="${sIdIn}dsn"`, nAt);
+    const nDot = nDsn < 0 ? -1 : sText.indexOf('<br>· ', nDsn);
+    const nEol = nDot < 0 ? -1 : sText.indexOf('\n', nDot);
+    if (nDot >= 0 && nEol >= 0 && nEol < sText.indexOf('</p>', nDsn)) oPos = oDoc.lineAt(oDoc.positionAt(nDot).line).range.end;
+  }
   oEd.selection = new vscode.Selection(oPos, oPos);
-  oEd.revealRange(new vscode.Range(oPos, oPos), vscode.TextEditorRevealType.AtTop);
+  oEd.revealRange(new vscode.Range(oPos, oPos), bDescIn ? vscode.TextEditorRevealType.InCenter : vscode.TextEditorRevealType.AtTop);
 }
 
 // the-ops of edit/inheritance: the-op of inheritEdit.mjs, its menu label, what its confirmation adds
@@ -2459,11 +2472,12 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
   const sFile = oDocIn.uri.fsPath;
   const aArgId = ['--id', sId];
   // from the-visual: the-visual goes there too (as open-by-code), the-source pane follows; else the-source tab
-  const fGo = async (sPathIn, sIdIn) => {
+  // bDescIn: a-new section (specialize): the-cursor in its description, to write it
+  const fGo = async (sPathIn, sIdIn, bDescIn = false) => {
     const sPathAbs = path.isAbsolute(sPathIn) ? sPathIn : path.join(fFindWorldview(path.dirname(sFile)), sPathIn);
     const sUrlGo = bVisualIn && fNavigateVisual ? fDisplayUrlForPath(sPathAbs) : '';
     if (sUrlGo) fNavigateVisual(sUrlGo + '#' + sIdIn);
-    await fOpenAtId(sPathAbs, sIdIn, !!sUrlGo);
+    await fOpenAtId(sPathAbs, sIdIn, !!sUrlGo, bDescIn);
   };
 
   // ── go: list-inherited, go-generic, go-specific ──
@@ -2517,10 +2531,34 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
     if (!oShow.bOk) return fWarn(oShow.sWhy);
     const aoFree = oShow.aoItem.filter((oI) => oI.sGen && !oI.sIdOwn);
     if (!aoFree.length) return fWarn(`${oShow.sConcept} writes every attribute it inherits`);
-    const oPick = await vscode.window.showQuickPick(aoFree.map((oI) => ({ label: oI.sTitleGen || `${oI.sNum}_${oI.sWord} of ${oI.sGen}`, oI })),
-      { placeHolder: `specialize: which inherited attribute to write into ${oShow.sConcept}?` });
-    if (!oPick) return;
-    aArgOp = ['--gen', path.basename(oPick.oI.sPathGen).replace(/\.last\.html$/, '') + '#' + oPick.oI.sIdGen];
+    // one or MORE: the-checkboxes (click | Space toggles one, the-top box all)
+    const aoPick = await vscode.window.showQuickPick(aoFree.map((oI) => ({ label: oI.sTitleGen || `${oI.sNum}_${oI.sWord} of ${oI.sGen}`, oI })),
+      { placeHolder: `specialize: which inherited attributes to write into ${oShow.sConcept}? (click | Space: check; Enter: done)`, canPickMany: true });
+    if (!aoPick || !aoPick.length) return;
+    const fGenOf = (oIIn) => path.basename(oIIn.sPathGen).replace(/\.last\.html$/, '') + '#' + oIIn.sIdGen;
+    if (aoPick.length > 1) {
+      // MANY: one confirmation, then written one by one (each reads the-worldview again), by number
+      const aoSort = aoPick.slice().sort((oA, oB) => parseFloat(oA.oI.sNum) - parseFloat(oB.oI.sNum));
+      const sAnswerMany = await vscode.window.showInformationMessage(`specialize ${aoSort.length} attributes into ${oShow.sConcept}:`, {
+        modal: true, detail: aoSort.map((oP) => `"${oP.label}" → "${oP.oI.sNum}_${oP.oI.sWord} of ${oShow.sConcept}"`).join('\n')
+      }, 'Write');
+      if (sAnswerMany !== 'Write') return;
+      const aLineAll = [], aWhy = [];
+      let oFirst = null;
+      for (const oP of aoSort) {
+        const oOne = await fRunInheritEdit(sFile, ['--op', 'specialize', ...aArgId, '--gen', fGenOf(oP.oI)]);
+        if (!oOne.bOk) { aWhy.push(`${oP.label}: ${oOne.sWhy}`); continue; }
+        aLineAll.push(...(oOne.aLine || []));
+        if (!oFirst && oOne.sId) oFirst = oOne;
+      }
+      // the-cursor: in the-description of the-first written
+      if (oFirst) await fGo(oFirst.sPath, oFirst.sId, true);
+      else if (fReloadVisual) fReloadVisual();
+      if (aWhy.length) vscode.window.showWarningMessage(`specialize: ${aWhy.length} not written — ${aWhy.join('; ')}`);
+      vscode.window.showInformationMessage(`specialize: ${aLineAll.length} of ${aoSort.length} attributes written into ${oShow.sConcept}`);
+      return;
+    }
+    aArgOp = ['--gen', fGenOf(aoPick[0].oI)];
   }
   let oPlan = await fRunInheritEdit(sFile, ['--op', 'plan-' + sOpIn, ...aArgId, ...aArgOp]);
   if (sOpIn === 'generalize' && oPlan.bOk && oPlan.aoGen) {
@@ -2553,7 +2591,7 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
   const oOut = await fRunInheritEdit(sFile, ['--op', sOpIn, ...aArgId, ...aArgOp]);
   if (!oOut.bOk) return fWarn(oOut.sWhy);
   // specialize: to the-new section (a-load shows the-edit); else the-visual reloads: the-files changed on disk
-  if ((sOpIn === 'specialize' || sOpIn === 'specialize-join') && oOut.sId) await fGo(oOut.sPath, oOut.sId);
+  if ((sOpIn === 'specialize' || sOpIn === 'specialize-join') && oOut.sId) await fGo(oOut.sPath, oOut.sId, true);
   else if (fReloadVisual) fReloadVisual();
   const nFile = new Set((oOut.aLine || []).map((sL) => (sL.match(/\s(Mcsh\w+)[: ]/) || [])[1]).filter(Boolean)).size;
   const sOpen = 'Open the list';

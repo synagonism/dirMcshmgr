@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-43-0.2026-12-08: a-JOIN: every inherited line of X\'attribute, X\'attributeInherited, X\'attributeChain shows the-join\'s number "01 ← Mindcnpt\'01_attribute" (a-chain only when it differs); X\'attributeOwn its own numbered lines "19 ← X\'19_member"',
     'mMcsh2.js.27-42-0.2026-12-07: X\'attributeChain: each "=== inherited from G" level shows ALL the-numbered attributes of G (own + inherited, as G\'attribute), its head "(10 = 8 inherited, 2 own)"',
     'mMcsh2.js.27-41-0.2026-12-07: X\'attributeChain of a-join: "* 13 ← G\'06_x" the-number the-join gives (no "→" then); a-generic "(see N)" is still walked hidden, so its numbers block the-farther generics',
     'mMcsh2.js.27-40-0.2026-12-07: X\'attributeChain ordered as genericChain (nearest generic first, entity last); several generics: a-colored "====== N) generic: G" head per generic, its chain under it, a-generic already shown "(see N)"',
@@ -1955,7 +1956,7 @@ let fContainersInsert = function () {
         return '<a class="clsPreview" href="' + oGIn.sUrl + '">' + sNameIn + ':generic</a>'
       }
       // a-JOIN renumbers what it inherits: sRef -> the-number the-join gives it (fSpaceOf), shown as
-      //   "* 21 ← G'03_x" (as X'attributeInherited) when it differs from the-generic's number
+      //   "* 21 ← G'03_x" (as X'attributeInherited), on EVERY attribute the-join inherits
       const oMapJoinNum = new Map()
       if (sUrlName && await fJoinOf(sFmmnIn)) (await fSpaceOf(sFmmnIn)).forEach(oE => oMapJoinNum.set(oE.sRef, oE.nNum))
       const fNum = n => String(n).padStart(2, '0')
@@ -2015,9 +2016,10 @@ let fContainersInsert = function () {
           if (!oL.aoAll) return
           if (oL.aoAll.length === 0) aOut.push('* (no numbered attribute)')
           oL.aoAll.forEach(function (oA) {
-            // "NN ←": the-number the-JOIN X gives it, else the-number a-join G gives it (as G'attribute)
+            // "NN ←": the-number the-JOIN X gives it (ALWAYS, as X'attributeInherited), else the-number a-join G
+            //   gives it (as G'attribute)
             const nJoin = oMapJoinNum.get(oA.sRef)
-            const sNum = nJoin !== undefined && nJoin !== oA.nNum ? fNum(nJoin) + ' ← '
+            const sNum = nJoin !== undefined ? fNum(nJoin) + ' ← '
               : !oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : ''
             aOut.push('* ' + sNum + oA.sInformal + '!@' + oA.sRef + ',')
           })
@@ -2255,14 +2257,17 @@ let fContainersInsert = function () {
     async function fAttrFlat(sFmmnIn, bInhOnlyIn, bOwnOnlyIn) {
       const sUrl = await fNameUrl(sFmmnIn + ':generic')
       const fNum = n => String(n).padStart(2, '0')
-      const fLineSpace = oA => '* ' + (!oA.bOwn && oA.nNum !== oA.nNumGen ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ','
+      // a-join numbers its attributes itself: EVERY inherited line shows the-join's number, "04 ← G'03_x";
+      //   a-chain shows it only when it differs from the-generic's
+      const bJoin = !!(sUrl && await fJoinOf(sFmmnIn))
+      const fLineSpace = oA => '* ' + (!oA.bOwn && (bJoin || oA.nNum !== oA.nNumGen) ? fNum(oA.nNum) + ' ← ' : '') + oA.sInformal + '!@' + oA.sRef + ','
       const aoSpace = sUrl ? await fSpaceOf(sFmmnIn) : []
       const aoOwn = await fAttrKeyOf(sFmmnIn), oSetKeyOwn = new Set(), oSetNumOwn = new Set(aoOwn.map(oA => oA.nNum))
       // own = a-numbered own section that is NOT an-inherited one written here (no number or key of the-space)
       const nOwn = aoOwn.filter(oA => !aoSpace.some(oE => oE.nNum === oA.nNum || fKeyHit(oE.oSetKey, oA.oSetKey))).length
       // the-count of X'attributeInherited, X'attributeOwn: "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own";
       //   inherited = the-number-space (a-join included, own numbers in between do not count)
-      const sCount = '--- ' + (aoSpace.length + nOwn) + (sUrl && await fJoinOf(sFmmnIn) ? ' join' : '') + ' = ' + aoSpace.length + ' inherited, ' + nOwn + ' own'
+      const sCount = '--- ' + (aoSpace.length + nOwn) + (bJoin ? ' join' : '') + ' = ' + aoSpace.length + ' inherited, ' + nOwn + ' own'
       if (bInhOnlyIn) {
         return (sUrl ? [sCount] : [])
           .concat(aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace))
@@ -2281,8 +2286,10 @@ let fContainersInsert = function () {
         //   the-count: "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own" (a-chain)
         const aoOwnOnly = aoOwn.filter(oA => !aoSpace.some(oE => oE.nNum === oA.nNum || fKeyHit(oE.oSetKey, oA.oSetKey)))
           .map(oA => Object.assign({}, oA, { bOwn: true })).sort((oA, oB) => oA.nNum - oB.nNum)
+        // a-join: its own numbered lines show their number too, "19 ← X'19_member", as its inherited ones
+        const fLineOwn = oA => bJoin ? '* ' + fNum(oA.nNum) + ' ← ' + oA.sInformal + '!@' + oA.sRef + ',' : fLineSpace(oA)
         return [sCount]
-          .concat(aoOwnOnly.map(fLineSpace), aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
+          .concat(aoOwnOnly.map(fLineOwn), aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
           .concat(aoOwnOnly.length || aoOther.length ? [] : ['* (no own attribute)'])
       }
       return ['--- ' + aoSpace.length + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace))

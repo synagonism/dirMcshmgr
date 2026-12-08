@@ -1,34 +1,14 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  createMcsh --auto --file McshLag000007 --fix: C:/Users/synag/AppData/Local/Temp/claude/c6f75e5c7e869728/729d4616-cc2c-4440-abe6-c482a6af9dac/scratchpad/test-reorderfile/wv
+  createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  1 files written · Hvre05 1 · MvrwGstr03_inherited_attr 11 · 22 skipped
+  0 files written · MvrwGstr03_inherited_attr 11 · 2 skipped
   written, no backup: see git diff
 
-=== SKIP (22) — skipped, with why: fix by hand
-  McshLag000007:897  ../../dirFolioViews/FvMcsCore31.last.html: 0 files with its name, fix by hand
-  McshLag000007:1632  ../../dirFolioViews/FvMcsCore31.last.html: 0 files with its name, fix by hand
-  McshLag000007:17544  ../../dirOtenet/gr/gwcreator.html: 0 files with its name, fix by hand
-  McshLag000007:18811  ../../dirFolioViews/FvMcsCore31.last.html: 0 files with its name, fix by hand
-  McshLag000007:19573  ../../dirOtenet/grammar/wordforms.html: 0 files with its name, fix by hand
-  McshLag000007:21856  ../../dirFolioViews/FvMcsCore32.last.html: 0 files with its name, fix by hand
-  McshLag000007:22152  ../../dirFolioViews/FvMcsCore32.last.html: 0 files with its name, fix by hand
-  McshLag000007:25991  ../../dirFolioViews/FvMcsCore32.last.html: 0 files with its name, fix by hand
-  McshLag000007:35295  ../../index.html: 0 files with its name, fix by hand
-  McshLag000007:35319  ../../dirMcs/dirLag/McsLag000007.last.html: 0 files with its name, fix by hand
-  McshLag000007:35320  ../../dirMiwMcs/dirLag/filMcsLagHmnm.1-0-0.2021-04-11.html: 0 files with its name, fix by hand
-  McshLag000007:1505  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:1510  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:15507  #idDngatt001Drnstr in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:15574  #idDngatt001With in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:16268  #idSys002Wlpt in dirCor/McshCor000008.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:19719  #idMcsattNamDzrCnptr in dirCor/McshCor000002.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:29109  #idRlnCausestx in dirCor/McshCor000005.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:29179  #idRlnGoalstx in dirCor/McshCor000005.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:33094  #idBrngHmnFct011 in dirCor/McshCor000018.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:32886  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
-  McshLag000007:32903  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+=== SKIP (2) — skipped, with why: fix by hand
+  McshLag000007:32885  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+  McshLag000007:32902  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
 
-=== NOISSUE (22) — the-rule has no issue in the-file
+=== NOISSUE (23) — the-rule has no issue in the-file
   McshLag000007  MvrwId01_char: nothing to fix
   McshLag000007  MvrwId02_suffix_dong: nothing to fix
   McshLag000007  MvrwId04_suffix_eval: nothing to fix
@@ -40,6 +20,7 @@
   McshLag000007  MvrwId10_suffix_prtr: nothing to fix
   McshLag000007  MvrwId11_suffix_gntr: nothing to fix
   McshLag000007  MvrwId12_suffix_sptr: nothing to fix
+  McshLag000007  Hvre05: nothing to fix
   McshLag000007  MvrwFmmn02_evolg: nothing to fix
   McshLag000007  MvrwFmmn03_eval: nothing to fix
   McshLag000007  MvrwFmmn04_doing: nothing to fix
@@ -52,13 +33,10 @@
   McshLag000007  MvrwGstr03_inherited_attr: nothing to fix
   McshLag000007  MvrwFmmn11_line: nothing to fix
 
-=== LINKFX (1) — a-broken link re-pointed to its ONE certain target (Hvre05, Hvre06)
-  McshLag000007:35318  ../../dirMcsh/dirLag/McshLag000007.last.html -> McshLag000007.last.html
-
 === INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 0
-  name:: paragraphs changed: 0
-  NN_last names changed: 0
+  titles changed: 6
+  name:: paragraphs changed: 7
+  NN_last names changed: 32
   (LAST_INHERITED) (LAST_OWN) markers changed: 0
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
