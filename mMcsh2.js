@@ -72,6 +72,7 @@ const
     'mMcsh2.js.27-32-0.2026-12-05: dblclick on "X/partTree" inserts the-RECURSIVE whole-part-tree of X (X/part names, followed through their !⇒ Fmmn), indented; ↻ = a-part that repeats an-ancestor (recursion), ↑ = already expanded above',
     'mMcsh2.js.27-31-0.2026-12-05: SUB-NUMBERS X\'09a_argu_name: the-attribute lists (dblclick on X\'NN_last_inherited, X\'NN_last_own, X\'attributeChain) order 09 < 09a < 10; X\'19c_last_own is a-trigger',
     'mMcsh2.js.27-30-0.2026-12-05: Ctrl+Q (Query-Selection) without selection: the-word at the-caret (as in the-source), else the-search box',
+    'mMcsh2.js.27-30-0.2026-12-09: TOC relation-node FIX - build the-surviving nodes BEFORE touching the-concept\'s li, so a-section whose only relations live on this page (all dropped) stays a-leaf: no false expand-icon / empty sub-ul (regression from the-nesting + cross-page rules)',
     'mMcsh2.js.27-29-0.2026-12-03: TOC relation-node - show a-relation ONLY when it lives on ANOTHER page (its own page ≠ this page): drops the-self-referential nodes on a-relation\'s own page (eg every "doing — …" on the-doing-page), keeps cross-page ones (eg RltnMapping from the-model-page)',
     'mMcsh2.js.27-28-0.2026-12-03: TOC relation-node - a-FILE-concept (the-overview) node sits at the-H1 level (the-title\'s child-list, after the-overview entry), not nested inside the-overview; section-concepts still nest inside their entry',
     'mMcsh2.js.27-27-0.2026-12-03: TOC relation-node refinements - the-node NESTS under its concept (at its level, not a-sibling); the-green bar moved AFTER the-circle (on the-label) so the-tree-guides stay; the-relation families broadened beyond Rltn to BodyNo + Dong/Actg/Fctg (doing/acting/functing)',
@@ -2510,15 +2511,21 @@ let fContainersInsert = function () {
       const oA = oTri.querySelector('a[href="#' + sId + '"]')
       if (!oA) continue
       const oLiSect = oA.closest('li')
-      let oAfter = bOverview ? oLiSect : null
-      const oUlSect = bOverview ? null : fEnsureChildUl(oLiSect)
-      const oBefore = oUlSect ? oUlSect.firstElementChild : null // before the-concept's OWN children
+      // build the-surviving node(s) FIRST: fBuildNode drops a-relation that lives on THIS page, so
+      //   a-section can end with none. only then touch the-li — else fEnsureChildUl would give
+      //   a-leaf a-false expand-icon + an-empty sub-ul (sections without subsections looked open-able).
+      const aoNode = []
       for (const [sX, sPlaceThis] of oByX) {
         const oNode = await fBuildNode(sX, sPlaceThis, sSelfHash, bOverview)
-        if (!oNode) continue
-        if (bOverview) { oAfter.after(oNode); oAfter = oNode } // H1-level sibling after the-overview
-        else oUlSect.insertBefore(oNode, oBefore) // nested under the-section-concept
-        oTreeUl.fTreeUlToggleLi(oNode) // collapsed state (display none + ▶ icon)
+        if (oNode) aoNode.push(oNode)
+      }
+      if (!aoNode.length) continue
+      if (bOverview) { // H1-level siblings right after the-overview entry, in order
+        let oAfter = oLiSect
+        aoNode.forEach(oNode => { oAfter.after(oNode); oAfter = oNode; oTreeUl.fTreeUlToggleLi(oNode) })
+      } else { // nested under the-section-concept, before its OWN children, in order
+        const oUlSect = fEnsureChildUl(oLiSect), oBefore = oUlSect.firstElementChild
+        aoNode.forEach(oNode => { oUlSect.insertBefore(oNode, oBefore); oTreeUl.fTreeUlToggleLi(oNode) })
       }
     }
   }
