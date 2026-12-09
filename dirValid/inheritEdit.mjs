@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-14-0.2026-12-09: renumber --to 00: an-own attribute goes out of the-numbering, into the-MISC-ATTRIBUTE of its concept (created after the-last numbered), "word-hyphens of F", its names F\'word; the-same for its copies in the-specifics; the-own numbers after it close up, in the-specifics too',
     'inheritEdit.mjs.0-13-2.2026-12-08: fFollow: an-attribute inherited when the-follow starts is NOT shifted as own in a-pass in between (two generics with the-same number for a-moment: FctgEmotingWanting 11_human → 13_, now → 09_); an-attribute the-follow moved follows its WRONGNUM again',
     'inheritEdit.mjs.0-13-1.2026-12-08: specialize of an-inherited 01_attribute: id Xattr, and the-attribute markers in its description:: (X\'attributeInherited … X;child), as edit/insert/concept/01_attribute',
     'inheritEdit.mjs.0-13-0.2026-12-07: --op reorder-file | plan-reorder-file --file X: the-reorder of EVERY concept of the-file with numbered attributes (validate-file fix fills the-gaps)',
@@ -168,11 +169,17 @@ function fPlanRenumber(oW, oNodeIn, sToIn) {
   const oC = oAttr.oWholeNode;
   const aoSpace = oW.oRes.fFindNumSpace(oC);
   if (aoSpace.bJoin) {
+    if (/^0{1,3}$/.test(String(sToIn).trim())) {
+      const oInhJ = oW.oRes.fMatchAttr(oAttr, aoSpace);
+      if (oInhJ) return { sWhy: `"${oAttr.sTitle}" is inherited (${oInhJ.oGen.sFmmn || oInhJ.oGen.sTitle}'${oInhJ.oGenAttr.sNum}_${oInhJ.oGenAttr.sAttrWord}): only an-own attribute of a join goes to MISC-ATTRIBUTE` };
+      return fPlanToMisc(oW, oAttr, oC, aoSpace);
+    }
     if (fIsSub(oAttr.sNum) || /[a-z]$/i.test(String(sToIn).trim())) return { sWhy: `${oC.sFmmn || oC.sTitle} is a join: it numbers its attributes itself, no sub-numbers` };
     return fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn);
   }
   const oInh = oW.oRes.fMatchAttr(oAttr, aoSpace);
   if (oInh) return { sWhy: `"${oAttr.sTitle}" is inherited: its number is of ${oInh.oGen.sFmmn || oInh.oGen.sTitle}'${oInh.oGenAttr.sNum}_${oInh.oGenAttr.sAttrWord} (${oInh.oGenAttr.sNameShort}): renumber it there` };
+  if (/^0{1,3}$/.test(String(sToIn).trim())) return fPlanToMisc(oW, oAttr, oC, aoSpace);
   const aTo = /^(\d{1,3})([a-z]?)$/.exec(String(sToIn).trim().toLowerCase());
   if (!aTo) return { sWhy: `"${sToIn}": a number NN, or a sub-number NNa` };
   const sTo = fNum2(Number(aTo[1])) + aTo[2];
@@ -269,6 +276,123 @@ function fPlanRenumberJoin(oW, oAttr, oC, aoSpace, sToIn) {
   return { oAttr, oConcept: oC, aoShift, aoWrite };
 }
 
+// ── renumber --to 00: out of the-numbering, into MISC-ATTRIBUTE ─────────────────
+/**
+ * OUTPUT: { oAttr, oConcept, bMisc, aoShift, aoCopy } | { sWhy }.
+ *   aoCopy: the-attributes of the-specifics that write it (its number, inherited): they go to THEIR MISC-ATTRIBUTE
+ *   too; a-specific below one of them (its copy refines a-copy) too. aoShift: the-own numbers after it close up
+ *   (a-join: none here, reorder after the-move).
+ */
+function fPlanToMisc(oW, oAttr, oC, aoSpace) {
+  let aoShift = [];
+  if (!aoSpace.bJoin) {
+    const oG = fOwnGroup(oW, oC, aoSpace);
+    if (fIsSub(oAttr.sNum)) {
+      const aoSub = oG.ooSub[oAttr.sNum.slice(0, -1)];
+      aoSub.splice(aoSub.indexOf(oAttr), 1);
+    } else {
+      if (oG.ooSub[oAttr.sNum]?.length) return { sWhy: `"${oAttr.sTitle}" has sub-numbers ${oG.ooSub[oAttr.sNum].map(oA => oA.sNum).join(' ')}: move them first` };
+      oG.aoPlain.splice(oG.aoPlain.indexOf(oAttr), 1);
+    }
+    aoShift = fNumberOwnGroup(oG);
+  }
+  // the-copies: pass after pass, a-specific whose space entry is the-attribute or a-copy already found
+  const oSetMove = new Set([oAttr]), aoCopy = [];
+  const aoCnpt = oW.aoFile.flatMap(oF => oF.aoNode).filter(oN => oN.aoGeneric?.length && oN !== oC);
+  for (let bMore = true, nPass = 0; bMore && nPass < 20; nPass++) {
+    bMore = false;
+    for (const oN of aoCnpt) {
+      if (!oW.oRes.fFindChain(oN).includes(oC)) continue;
+      const oE = oW.oRes.fFindNumSpace(oN).find(oS => oSetMove.has(oS.oGenAttr));
+      if (!oE) continue;
+      for (const oA of oN.aoChild) {
+        if (!fNumbered(oA) || oSetMove.has(oA) || !oW.oRes.fMatchAttr(oA, [oE])) continue;
+        oSetMove.add(oA); aoCopy.push(oA); bMore = true;
+      }
+    }
+  }
+  return { oAttr, oConcept: oC, bMisc: true, aoShift, aoCopy };
+}
+
+/**
+ * DOING: it moves numbered attributes (of one file) into the-MISC-ATTRIBUTE of their concept: the-title
+ *   "NN_word (MARKS) of F" → "word-hyphens of F", one level deeper, the-names F'NN_word → F'word; a-concept without
+ *   MISC-ATTRIBUTE gets one after its last numbered attribute (id <stem>misc, F'misc_attribute).
+ * OUTPUT: the-change lines; the-file is written.
+ */
+function fToMiscFile(oFile, aoAttrIn) {
+  let sText = oFile.sText;
+  const aoEdit = [], aLine = [];
+  const sDate = new Date().toISOString().slice(0, 10);
+  const oSetIdNew = new Set();
+  for (const oA of aoAttrIn) {
+    const oC = oA.oWholeNode, sF = oC.sFmmn || oC.sTitle;
+    const { nFrom, nTo } = fFindBlock(sText, oA);
+    let sB = sText.slice(nFrom, nTo).replace(/\n\s*\n$/, '\n');
+    // one level deeper
+    if (/<h6\b/.test(sB)) { aLine.push(`SKIP    ${fLabelNode(oA)}: a heading would be deeper than h6`); continue; }
+    sB = sB.replace(/<(\/?)h(\d)\b/g, (s, sSl, sN) => `<${sSl}h${Number(sN) + 1}`)
+      .replace(/(id="[^"]*H)(\d)(")/g, (s, s1, sN, s3) => s1 + (Number(sN) + 1) + s3);
+    // the-title
+    const sWord = oA.sAttrWord.trim(), sHyph = sWord.replace(/[_ ]/g, '-');
+    const rTitle = new RegExp(`(<h\\d id="${fEsc(oA.sId)}H\\d">)${fEsc(oA.sNum)}_${fEsc(sWord)}((?: \\((?:LAST_INHERITED|LAST_OWN|OWN|last_inherited)\\))*)((?: \\([^)<]*\\))*) of `);
+    if (!rTitle.test(sB)) { aLine.push(`SKIP    ${fLabelNode(oA)}: its title is not "NN_word of F"`); continue; }
+    sB = sB.replace(rTitle, (s, sH, sMarks, sOther) => `${sH}${sHyph}${sOther} of `);
+    // the-names: F'NN_word → F'word (dropped when F'word is there)
+    const sNN = `${sF}'${oA.sNum}_${sWord}`, sW = `${sF}'${sWord}`;
+    const bHasW = new RegExp(`McshEngl\\.${fEsc(sW)}[,!]`).test(sB);
+    sB = sB.split('\n').filter(sL => !(bHasW && new RegExp(`<br>\\* McshEngl\\.${fEsc(sNN)}[,!]`).test(sL))).join('\n')
+      .replace(new RegExp(`McshEngl\\.${fEsc(sNN)}([,!])`, 'g'), `McshEngl.${sW}$1`)
+      .replace(new RegExp(`!=${fEsc(sNN)}\\b`, 'g'), `!=${sW}`);
+    aoEdit.push({ nAt: nFrom, nDel: nTo - nFrom, sIns: '' });
+    // its MISC-ATTRIBUTE: at its end; none: a-new one after the-last numbered attribute (NOT the-moved ones)
+    const oMisc = oC.aoChild.find(oS => /^MISC-ATTRIBUTE of /.test(oS.sTitle));
+    if (oMisc) {
+      const nClose = sText.lastIndexOf('\n', sText.lastIndexOf('</section>', oMisc.nEnd)) + 1;
+      const bPrevBlank = sText.slice(sText.lastIndexOf('\n', nClose - 2) + 1, nClose).trim() === '';
+      aoEdit.push({ nAt: nClose, nDel: 0, sIns: (bPrevBlank ? '' : '\n') + sB });
+      aLine.push(`MISC    ${fLabelNode(oA)} → "${sHyph} of ${sF}" in #${oMisc.sId}`);
+    } else {
+      const nL = Number(/<h(\d)/.exec(sText.slice(oA.nStart))[1]);
+      // the-stem: of the-concept; a-file concept: the-common start of its attribute ids without "att00.."
+      //   (idDngatt001 idDngatt004 → idDng), as its sections idDngirsc idDngevog
+      let sStem = fFindStem(oC);
+      if (oC.sId === 'idOverview') {
+        const aId = oC.aoChild.filter(oS => oS.bAttr && !oS.bTree && oS.sId !== 'idAttribute').map(oS => oS.sId);
+        let sCommon = aId[0] ?? 'id';
+        for (const sId of aId) while (!sId.startsWith(sCommon)) sCommon = sCommon.slice(0, -1);
+        sCommon = sCommon.replace(/att\d*$/, '').replace(/\d+$/, '');
+        sStem = sCommon.length > 2 ? sCommon : sStem;
+      }
+      let sIdMisc = sStem + 'misc';
+      while (oFile.oSetId.has(sIdMisc) || oSetIdNew.has(sIdMisc)) sIdMisc += 'S';
+      oSetIdNew.add(sIdMisc);
+      const sMisc = [
+        `  <section id="${sIdMisc}">`,
+        `  <h${nL} id="${sIdMisc}H${nL}">MISC-ATTRIBUTE of ${sF}`,
+        `    </h${nL}>`,
+        `  <p id="${sIdMisc}dsn">description::`,
+        `    <br>× Mcsh-creation: {${sDate}}`,
+        `    <a class="clsHide" href="#${sIdMisc}dsn"></a></p>`,
+        `  <p id="${sIdMisc}nam">name::`,
+        `    <br>* McshEngl.${sF}'misc_attribute,`,
+        `    <a class="clsHide" href="#${sIdMisc}nam"></a></p>`, ''].join('\n');
+      const aoNum = oC.aoChild.filter(oS => fNumbered(oS) && !aoAttrIn.includes(oS));
+      const nAt = aoNum.length ? fFindBlock(sText, aoNum[aoNum.length - 1]).nTo
+        : oC.aoChild.filter(oS => !aoAttrIn.includes(oS)).length ? fFindBlock(sText, oC.aoChild.find(oS => !aoAttrIn.includes(oS))).nFrom
+        : sText.lastIndexOf('\n', sText.lastIndexOf('</section>', oC.nEnd)) + 1;
+      const bNextSect = /^\s*<section\b/.test(sText.slice(nAt, nAt + 40));
+      aoEdit.push({ nAt, nDel: 0, sIns: sMisc + '\n' + sB + '  </section>\n' + (bNextSect ? '\n' : '') });
+      aLine.push(`MISC    ${fLabelNode(oA)} → "${sHyph} of ${sF}" in new #${sIdMisc}`);
+    }
+  }
+  // the-edits from the-end; at the-same place the-delete first, then the-insert (it takes the-place of the-block)
+  aoEdit.sort((oX, oY) => oY.nAt - oX.nAt || oY.nDel - oX.nDel);
+  for (const oE of aoEdit) sText = sText.slice(0, oE.nAt) + oE.sIns + sText.slice(oE.nAt + oE.nDel);
+  moFs.writeFileSync(oFile.sPath, sText);
+  return aLine;
+}
+
 /**
  * DOING: after the-first titles are written (oMovedIn: file#id → old NN), the-followers pass after pass:
  *   an-attribute that had the-old number of a-moved generic-attribute (WRONGNUM), the-own numbers
@@ -300,7 +424,10 @@ function fFollow(sRootIn, oMovedIn, oSetTouchIn, fExtraIn = () => []) {
       && (oMovedIn.get(oI.sKeyGen) === oI.oAttr.sNum || oSetFollowed.has(oI.oAttr.sKey)));
     const aoFollowOwn = [...new Set(oW.oRes.ooIssue['INH-OWNNUM'].filter(oI => oMovedIn.has(oI.sKeyGen)).map(oI => oI.aoShift))]
       .filter(aoShift => !aoShift.some(oS => fInh0(oS.oAttr))).flat();
-    const aoFix = fFixableNum([...aoFollow, ...aoFollowOwn, ...fExtraIn(oW)]);
+    // an-attribute once: a-shift found by the-follow AND by fExtraIn is NOT a-collision
+    const oSetSeen = new Set();
+    const aoFix = fFixableNum([...aoFollow, ...aoFollowOwn, ...fExtraIn(oW)]
+      .filter(oI => !oSetSeen.has(oI.oAttr.sKey) && oSetSeen.add(oI.oAttr.sKey)));
     if (aoFix.length === 0) break;
     for (const oI of aoFix) { oMovedIn.set(oI.oAttr.sKey, oI.oAttr.sNum ?? ''); oSetFollowed.add(oI.oAttr.sKey); }
     if (fApplyFix(oW.aoFile, aoFix) === 0) break;
@@ -350,6 +477,7 @@ function fRenumber(sRootIn, oW, oNodeIn, sToIn, bWriteIn) {
   const oPlan = fPlanRenumber(oW, oNodeIn, sToIn);
   if (oPlan.sWhy) return { bOk: false, sWhy: oPlan.sWhy };
   const oC = oPlan.oConcept, sName = oC.sFmmn || oC.sTitle;
+  if (oPlan.bMisc) return fRenumberToMisc(sRootIn, oW, oPlan, bWriteIn);
   const aoWrite = oPlan.aoWrite ?? [];
   const aChange = [...oPlan.aoShift.map(oS => fChangeNum(oS.oAttr.sTitle, oS.sNumNew)),
     ...aoWrite.map(oW2 => `"${oW2.sNumNew}_${oW2.oE.oGenAttr.sAttrWord.trim()} of ${sName}" written (inherited ${oW2.oE.oGen.sFmmn || oW2.oE.oGen.sTitle}'${oW2.oE.oGenAttr.sNum}_${oW2.oE.oGenAttr.sAttrWord.trim()}, was ${oW2.oE.sNum}_ here)`)];
@@ -368,6 +496,64 @@ function fRenumber(sRootIn, oW, oNodeIn, sToIn, bWriteIn) {
     oMoved.set(oC.sNameShort + '#' + oOut.sId, oE.sNum);
   }
   aLine.push(...fFollow(sRootIn, oMoved, oSetTouch));
+  return { bOk: true, aLine };
+}
+
+/**
+ * DOING: renumber --to 00: the-attribute and its copies in the-specifics go to the-MISC-ATTRIBUTE of their
+ *   concepts (fToMiscFile, file by file), the-own numbers after it close up (and their followers), the-own numbers
+ *   of the-specifics that had a-copy close up too (their OWNNUM), then order, names, NN_last, markers (fFollow).
+ *   a-join: its reorder after the-move.
+ */
+function fRenumberToMisc(sRootIn, oW, oPlan, bWriteIn) {
+  const oC = oPlan.oConcept, sName = oC.sFmmn || oC.sTitle;
+  const aoAll = [oPlan.oAttr, ...oPlan.aoCopy];
+  const fMiscLine = oA => `"${oA.sTitle}" → "${oA.sAttrWord.trim().replace(/[_ ]/g, '-')} of ${oA.oWholeNode.sFmmn || oA.oWholeNode.sTitle}" in its MISC-ATTRIBUTE (${oA.sNameShort})`;
+  const aChange = [...aoAll.map(fMiscLine), ...oPlan.aoShift.map(oS => fChangeNum(oS.oAttr.sTitle, oS.sNumNew))];
+  if (!bWriteIn) return { bOk: true, sConcept: sName, aChange };
+  const aLine = [];
+  // the-moves, file by file
+  const ooByFile = {};
+  for (const oA of aoAll) (ooByFile[oA.sNameShort] ??= []).push(oA);
+  for (const [sFile, aoA] of Object.entries(ooByFile)) aLine.push(...fToMiscFile(oW.ooFile[sFile], aoA));
+  // the-own numbers after it: on the-text as it is now
+  let oWNow = fRead(sRootIn);
+  const aoShift = oPlan.aoShift.map(oS => ({ oAttr: fNodeByKey(oWNow, oS.oAttr.sKey), sNumNew: oS.sNumNew })).filter(oS => oS.oAttr);
+  const oMoved = new Map(aoShift.map(oS => [oS.oAttr.sKey, oS.oAttr.sNum]));
+  const oSetTouch = new Set([oC.sKey, ...oPlan.aoCopy.map(oA => oA.oWholeNode.sKey)]);
+  if (aoShift.length) {
+    fApplyFix(oWNow.aoFile, aoShift);
+    for (const oS of aoShift) aLine.push(`NUMBER  ${fLabelNode(oS.oAttr)} → ${oS.sNumNew}_`);
+  }
+  // the-specifics (with a-copy or not): their own numbers close up (their chain-last did NOT move: NOT a-follow)
+  const oMapSpec = new Map();
+  const fIsSpecOfC = oNX => {
+    if (!oNX) return false;
+    if (!oMapSpec.has(oNX.sKey)) oMapSpec.set(oNX.sKey, oNX.sKey === oC.sKey || oWNow.oRes.fFindChain(oNX).some(oG => oG.sKey === oC.sKey));
+    return oMapSpec.get(oNX.sKey);
+  };
+  const fExtra = oWX => {
+    oWNow = oWX;
+    return [...new Set(oWX.oRes.ooIssue['INH-OWNNUM'].filter(oI => fIsSpecOfC(oI.oAttr.oWholeNode)).map(oI => oI.aoShift))].flat();
+  };
+  aLine.push(...fFollow(sRootIn, oMoved, oSetTouch, fExtra));
+  // a-join numbers itself (the-concept, or a-specific: FctgSensing, groupOgsm): its reorder
+  oWNow = fRead(sRootIn);
+  const aKeyJoin = oWNow.aoFile.flatMap(oF => oF.aoNode)
+    .filter(oN => oN.aoGeneric?.length && fIsSpecOfC(oN) && oWNow.oRes.fFindNumSpace(oN).bJoin).map(oN => oN.sKey);
+  for (const sK of aKeyJoin) {
+    const oWJ = fRead(sRootIn), oNJ = fNodeByKey(oWJ, sK);
+    if (!oNJ) continue;
+    const oOut = fFixConcept(sRootIn, oWJ, oNJ, 'reorder', true);
+    if (oOut.bOk) aLine.push(...(oOut.aLine ?? []));
+  }
+  // the-TOC markers of EVERY specific (NOT only the-touched ones): its last inherited number changed
+  for (let nPass = 0; nPass < 4; nPass++) {
+    oWNow = fRead(sRootIn);
+    const aoMark = [...oWNow.oRes.ooIssue['INH-LASTINH'], ...oWNow.oRes.ooIssue['INH-LASTOWN']].filter(oI => fIsSpecOfC(oI.oAttr));
+    if (!aoMark.length || fApplyLastInh(oWNow.aoFile, aoMark) === 0) break;
+    for (const oI of aoMark) aLine.push(`MARK    ${fLabelNode(oI.oAttr)}: ${oI.sLabel}`);
+  }
   return { bOk: true, aLine };
 }
 

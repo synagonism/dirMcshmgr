@@ -378,6 +378,56 @@ function fActivate(context) {
       setTimeout(() => fRevealSource(vscode.Uri.file(sPath), nLine), 0);
     })
   );
+  // Ctrl+Alt+F2 in a-Mcsh source (F2 there is rename): search an-English name. It prompts for the-name
+  // (prefilled with the-selection | the-word at the-cursor), lists the-first 10 finds of the-name-index
+  // (as Ctrl+Q finds them) and the-picked one opens in the-source, like the-'!@' double-click.
+  // (The-browser and the-visual search English names with F2.)
+  context.subscriptions.push(
+    vscode.commands.registerTextEditorCommand('mcshv.searchNameEngl', async (oEd) => {
+      const oDoc = oEd.document, oSel = oEd.selection, sCur = oDoc.uri.fsPath;
+      if (oDoc.uri.scheme !== 'file' || !/\.last\.html$/i.test(sCur)) {
+        vscode.window.setStatusBarMessage('Mcsh search: not a .last.html source file.', 4000);
+        return;
+      }
+      let sRoot = path.dirname(sCur);
+      while (!fs.existsSync(path.join(sRoot, 'dirNamidx'))) {
+        const sUp = path.dirname(sRoot);
+        if (sUp === sRoot) { vscode.window.showWarningMessage('Mcsh search: no dirNamidx above this file.'); return; }
+        sRoot = sUp;
+      }
+      const sRaw = !oSel.isEmpty && oSel.isSingleLine ? oDoc.getText(oSel).trim()
+        : moRelInsert.fWordAt(oDoc.lineAt(oSel.active.line).text, oSel.active.character);
+      const sGuess = moRelInsert.fQueryClean(sRaw);
+      const sInput = await vscode.window.showInputBox({
+        prompt: 'Search an English name (the first 10 finds of the name-index)',
+        placeHolder: 'e.g. system, Mcs\'time, concept',
+        value: sGuess,
+        valueSelection: [0, sGuess.length]
+      });
+      if (!sInput || !sInput.trim()) return;
+      const sTerm = moRelInsert.fQueryClean(sInput);
+      if (!sTerm) return;
+      let aoFind;
+      try { aoFind = moRelInsert.fQueryList(sRoot, sTerm, 10); } catch (oErr) {
+        vscode.window.showWarningMessage('Mcsh search: name-index read failed: ' + oErr.message);
+        return;
+      }
+      if (!aoFind.length) { vscode.window.showInformationMessage('Mcsh search: no name “' + sTerm + '” in the name-index.'); return; }
+      const oPick = await vscode.window.showQuickPick(aoFind.map((oF) => ({
+        label: oF.sName,
+        description: oF.sUrl.split('/').pop().replace('.last.html', ''),
+        oF
+      })), {
+        placeHolder: (aoFind[0].bExact ? '' : 'no exact name, names that begin with ') + '“' + sTerm + '”: ' +
+          aoFind.length + (aoFind.length === 10 ? '+' : '') + ' finds — pick one to open its concept',
+        matchOnDescription: true
+      });
+      if (!oPick) return;
+      // the-index link is relative to the-worldview root: "dirCor/McshCor000002.last.html#idX"
+      const { sPath, nLine } = fResolveHref(oPick.oF.sUrl, path.join(sRoot, 'index.html'), '');
+      if (sPath) await fRevealSource(vscode.Uri.file(sPath), nLine);
+    })
+  );
   // Ctrl+Alt+V F F from a-source tab or the-visual's chrome: the-same as Valid → Validate-current.
   context.subscriptions.push(
     vscode.commands.registerCommand('mcshv.insertParaDsnNam', fInsertParaDsnNam),
@@ -2501,7 +2551,7 @@ async function fOpenAtId(sPathIn, sIdIn, bKeepFocusIn = false, bDescIn = false) 
 
 // the-ops of edit/inheritance: the-op of inheritEdit.mjs, its menu label, what its confirmation adds
 const ooInhOp = {
-  renumber: { sLabel: 'renumber', sNote: 'The specifics that inherit these numbers follow, in every file of the worldview.' },
+  renumber: { sLabel: 'renumber', sNote: 'The specifics that inherit these numbers follow, in every file of the worldview. 00: out of the numbering, into its MISC-ATTRIBUTE (its copies in the specifics too).' },
   'number-own': { sLabel: 'number-own', sNote: 'The specifics that inherit these numbers follow, in every file of the worldview.' },
   'number-generic': { sLabel: 'number-from-generic', sNote: 'The specifics that inherit these numbers follow, in every file of the worldview.' },
   last: { sLabel: 'last-update', sNote: '' },
@@ -2579,7 +2629,7 @@ async function fRunInherit(sOpIn, oDocIn, nOffIn, bVisualIn = false) {
     // the-existing attribute: its title shown, its number given to edit
     const sTitleNum = fTitleOfSect();
     const aNumOld = sTitleNum.match(/^(\d{2,3}[a-z]?)_/);
-    const sTo = await fInputClickValid({ prompt: `renumber: the new number (NN, or NNa: right after NN, a specific of it) of this attribute; the others shift; now: ${sTitleNum || '?'}`, value: aNumOld ? aNumOld[1] : '' });
+    const sTo = await fInputClickValid({ prompt: `renumber: the new number (NN, or NNa: right after NN, a specific of it) of this attribute; the others shift; 00: out of the numbering, into its MISC-ATTRIBUTE (and in its specifics); now: ${sTitleNum || '?'}`, value: aNumOld ? aNumOld[1] : '' });
     if (!sTo) return;
     aArgOp = ['--to', String(sTo).trim()];
   } else if (sOpIn === 'rename') {

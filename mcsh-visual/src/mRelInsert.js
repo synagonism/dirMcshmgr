@@ -788,11 +788,23 @@ function fQueryClean(sIn) {
  * OUTPUT: { sName, sUrl: 'dirCor/McshCor000002.last.html#idX' } or null
  */
 function fQueryFirst(sRootIn, sTermIn) {
+  return fQueryList(sRootIn, sTermIn, 1)[0] ?? null;
+}
+
+/**
+ * DOING: it lists the-first nMaxIn names of the-English name-index for sTermIn, in index order:
+ *   the-exact ones of fQueryFirst (sTermIn, or sTermIn + ' . : / ; ! - @); when there are none,
+ *   the-names that begin with sTermIn (case insensitive), like the-browser's search without exact mode.
+ * OUTPUT: [{ sName, sUrl: 'dirCor/McshCor000002.last.html#idX', bExact }]
+ */
+function fQueryList(sRootIn, sTermIn, nMaxIn = 10) {
   const sTerm = String(sTermIn ?? '');
-  if (!sTerm) return null;
-  const aNu = fSearchName(sRootIn, fEsc(sTerm), 'lagEngl').find(a => a[0] === sTerm ||
+  if (!sTerm) return [];
+  const aaNu = fSearchName(sRootIn, fEsc(sTerm), 'lagEngl');
+  const aaExact = aaNu.filter(a => a[0] === sTerm ||
     (a[0].startsWith(sTerm) && "'.:/;!-@".includes(a[0].charAt(sTerm.length))));
-  return aNu ? { sName: aNu[0], sUrl: aNu[1] } : null;
+  const bExact = aaExact.length > 0;
+  return (bExact ? aaExact : aaNu).slice(0, nMaxIn).map(a => ({ sName: a[0], sUrl: a[1], bExact }));
 }
 
 /**
@@ -928,4 +940,4 @@ function fFormatLines(aoIn, sIndentIn) {
   return ['---'].concat(aBody).map(s => sIndentIn + '<br>' + s);
 }
 
-module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fAttrFlat, fGenericChain, fFindRelated, fFormatLines };
+module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fQueryList, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fAttrFlat, fGenericChain, fFindRelated, fFormatLines };

@@ -878,6 +878,12 @@
   "command": "mcshv.querySelection",
   "when": "editorTextFocus && resourceFilename =~ /^Mcsh.*\\.last\\.html$/"
 },
+// ctrl+alt+f2:: Search an English name (F2 in the-source is rename): a-prompt, the-first 10 finds, the-picked one opens in the-source (like !@); the-browser | visual use F2
+{
+  "key": "ctrl+alt+f2",
+  "command": "mcshv.searchNameEngl",
+  "when": "editorTextFocus && resourceFilename =~ /\\.last\\.html$/"
+},
 
 // p p :: hitP insert Paragraph
 // p p a :: hitP insert Paragraph Address

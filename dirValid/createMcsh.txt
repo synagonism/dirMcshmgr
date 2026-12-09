@@ -1,43 +1,49 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
+  createMcsh --auto --file McshCor000004 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  0 files written · MvrwGstr03_inherited_attr 11 · 2 skipped
+  1 files written · attribute 2 · MvrwGstr03_inherited_attr 11 · MvrwFmmn11_line 2 · 1 skipped
   written, no backup: see git diff
 
-=== SKIP (2) — skipped, with why: fix by hand
-  McshLag000007:32885  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
-  McshLag000007:32902  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+=== SKIP (1) — skipped, with why: fix by hand
+  McshCor000004:527  #idDngatt001Otptnmga "naming output-of-doing": not "X'y", "X.y" or "x of X" with X a-name of doing_output: by hand
+
+=== OUTSIDE (1) — 
+  McshCor000004  2 edit(s) outside #idDngatt001 NOT written
+
+=== ATTR (2) — MvrwFmmn10_attribute: an-attribute | specific title set to "x of M" | "M.x" and its formal name M'x | M.x added
+  McshCor000004:874  #idDngatt001MnrDftNone  "Dongmaner.definite.none"  + McshEngl.Dongmaner.definite.none
+  McshCor000004:892  #idDngatt001MnrDftAll  "Dongmaner.definite.all"  + McshEngl.Dongmaner.definite.all
 
 === NOISSUE (23) — the-rule has no issue in the-file
-  McshLag000007  MvrwId01_char: nothing to fix
-  McshLag000007  MvrwId02_suffix_dong: nothing to fix
-  McshLag000007  MvrwId04_suffix_eval: nothing to fix
-  McshLag000007  MvrwId05_suffix_evog: nothing to fix
-  McshLag000007  MvrwId06_suffix_irsc: nothing to fix
-  McshLag000007  MvrwId07_suffix_pntr: nothing to fix
-  McshLag000007  MvrwId08_suffix_chtr: nothing to fix
-  McshLag000007  MvrwId09_suffix_wltr: nothing to fix
-  McshLag000007  MvrwId10_suffix_prtr: nothing to fix
-  McshLag000007  MvrwId11_suffix_gntr: nothing to fix
-  McshLag000007  MvrwId12_suffix_sptr: nothing to fix
-  McshLag000007  Hvre05: nothing to fix
-  McshLag000007  MvrwFmmn02_evolg: nothing to fix
-  McshLag000007  MvrwFmmn03_eval: nothing to fix
-  McshLag000007  MvrwFmmn04_doing: nothing to fix
-  McshLag000007  MvrwFmmn05_infrsc: nothing to fix
-  McshLag000007  MvrwFmmn06_srtr: nothing to fix
-  McshLag000007  MvrwFmmn07_Attrbase_line: nothing to fix
-  McshLag000007  MvrwName01_formal: nothing to fix
-  McshLag000007  MvrwSect04_name_empty: nothing to fix
-  McshLag000007  MvrwMisc01_date: nothing to fix
-  McshLag000007  MvrwGstr03_inherited_attr: nothing to fix
-  McshLag000007  MvrwFmmn11_line: nothing to fix
+  McshCor000004  MvrwId01_char: nothing to fix
+  McshCor000004  MvrwId02_suffix_dong: nothing to fix
+  McshCor000004  MvrwId04_suffix_eval: nothing to fix
+  McshCor000004  MvrwId05_suffix_evog: nothing to fix
+  McshCor000004  MvrwId06_suffix_irsc: nothing to fix
+  McshCor000004  MvrwId07_suffix_pntr: nothing to fix
+  McshCor000004  MvrwId08_suffix_chtr: nothing to fix
+  McshCor000004  MvrwId09_suffix_wltr: nothing to fix
+  McshCor000004  MvrwId10_suffix_prtr: nothing to fix
+  McshCor000004  MvrwId11_suffix_gntr: nothing to fix
+  McshCor000004  MvrwId12_suffix_sptr: nothing to fix
+  McshCor000004  Hvre05: nothing to fix
+  McshCor000004  MvrwFmmn01_Attrbase: nothing to fix
+  McshCor000004  MvrwFmmn02_evolg: nothing to fix
+  McshCor000004  MvrwFmmn03_eval: nothing to fix
+  McshCor000004  MvrwFmmn04_doing: nothing to fix
+  McshCor000004  MvrwFmmn05_infrsc: nothing to fix
+  McshCor000004  MvrwFmmn06_srtr: nothing to fix
+  McshCor000004  MvrwFmmn07_Attrbase_line: nothing to fix
+  McshCor000004  MvrwName01_formal: nothing to fix
+  McshCor000004  MvrwSect04_name_empty: nothing to fix
+  McshCor000004  MvrwMisc01_date: nothing to fix
+  McshCor000004  MvrwGstr03_inherited_attr: nothing to fix
 
 === INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 6
-  name:: paragraphs changed: 7
-  NN_last names changed: 32
-  (LAST_INHERITED) (LAST_OWN) markers changed: 0
+  titles changed: 3
+  name:: paragraphs changed: 5
+  NN_last names changed: 7
+  (LAST_INHERITED) (LAST_OWN) markers changed: 8
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
@@ -45,3 +51,7 @@
   INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   written: see dirValid/inheritMcsh.txt
+
+=== MAIN (2) — 
+  McshCor000004:883  mannerNone: first "mannerNone"
+  McshCor000004:902  mannerAll: first "mannerAll"
