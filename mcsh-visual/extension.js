@@ -432,6 +432,12 @@ function fActivate(context) {
     vscode.commands.registerCommand('mcshv.validListRule', () =>
       fRunValidRule((sIn) => vscode.window.setStatusBarMessage('Mcs: ' + sIn, 6000), 'list'))
   );
+  // file/version-major|minor|patch (CA+P V 1|2|3): the-<title> version +1, save, index DIR-LIST and upload
+  context.subscriptions.push(
+    vscode.commands.registerCommand('mcshv.versionMajor', () => fVersionBump('major')),
+    vscode.commands.registerCommand('mcshv.versionMinor', () => fVersionBump('minor')),
+    vscode.commands.registerCommand('mcshv.versionPatch', () => fVersionBump('patch'))
+  );
   // Make the sect-concept of the address bar a McshFile-concept: only the visual editor
   // has an address bar, so without one we report.
   context.subscriptions.push(
@@ -792,6 +798,9 @@ function fCreateProvider(context) {
             case 'open': fOpenByCode(); break;
             case 'indexUpload': fIndexUpload(); break;
             case 'indexOnly': fIndexOnly(); break;
+            case 'versionMajor': await fVersionBump('major'); break;
+            case 'versionMinor': await fVersionBump('minor'); break;
+            case 'versionPatch': await fVersionBump('patch'); break;
             case 'newFile': fNewFile(); break;
             case 'makeSectFile': fMakeSect(); break;
             case 'validConcept': await fValidConcept(); break;
@@ -818,6 +827,9 @@ function fCreateProvider(context) {
           case 'open': fOpenByCode(); break;                           // Ctrl+Alt+P O from the iframe
           case 'indexUpload': fIndexUpload(); break;                   // Ctrl+Alt+P X U from the iframe
           case 'indexOnly': fIndexOnly(); break;                       // Ctrl+Alt+P X O from the iframe
+          case 'versionMajor': await fVersionBump('major'); break;     // Ctrl+Alt+P V 1 from the iframe
+          case 'versionMinor': await fVersionBump('minor'); break;     // Ctrl+Alt+P V 2 from the iframe
+          case 'versionPatch': await fVersionBump('patch'); break;     // Ctrl+Alt+P V 3 from the iframe
           case 'newFile': fNewFile(); break;                           // Ctrl+Alt+P K N from the iframe
           case 'makeSectFile': fMakeSect(); break;                     // Ctrl+Alt+P K F from the iframe
           case 'validConcept': await fValidConcept(); break;           // Ctrl+Alt+V C C from the iframe
@@ -1268,6 +1280,9 @@ function fBuildShell(webview, url) {
           <div class="clsItem" data-cmd="cmdOpenRaw">open-in-source</div>
           <div class="clsItem" title="index names of current file and upload" data-cmd="cmdIndexUpload" data-kind="edit" style="display:none">index-and-upload<span class="clsKbd">CA+P X U</span></div>
           <div class="clsItem" title="index names ONLY of current file (no upload)" data-cmd="cmdIndexOnly" data-kind="edit" style="display:none">index-only<span class="clsKbd">CA+P X O</span></div>
+          <div class="clsItem" title="version of the title +1 major (X+1-0-0, date today), save, index names of DIR-LIST and upload" data-cmd="cmdVersionMajor" data-kind="edit" style="display:none">version-major<span class="clsKbd">CA+P V 1</span></div>
+          <div class="clsItem" title="version of the title +1 minor (X-Y+1-0, date today), save, index names of DIR-LIST and upload" data-cmd="cmdVersionMinor" data-kind="edit" style="display:none">version-minor<span class="clsKbd">CA+P V 2</span></div>
+          <div class="clsItem" title="version of the title +1 patch (X-Y-Z+1, date today), save, index names of DIR-LIST and upload" data-cmd="cmdVersionPatch" data-kind="edit" style="display:none">version-patch<span class="clsKbd">CA+P V 3</span></div>
         </div>
       </div>
       <div class="clsItem clsHasSub">edit<span class="clsCaret">&#9656;</span>
@@ -1461,6 +1476,9 @@ function fBuildShell(webview, url) {
     else if(sCmd==='cmdValidList') fToChrome({type:'validList'});
     else if(sCmd==='cmdValidListRule') fToChrome({type:'validListRule'});
     else if(sCmd==='cmdIndexUpload') fToChrome({type:'indexUpload'});
+    else if(sCmd==='cmdVersionMajor') fToChrome({type:'versionMajor'});
+    else if(sCmd==='cmdVersionMinor') fToChrome({type:'versionMinor'});
+    else if(sCmd==='cmdVersionPatch') fToChrome({type:'versionPatch'});
     else if(sCmd==='cmdIndexOnly') fToChrome({type:'indexOnly'});
     else if(sCmd==='cmdOpenRaw') fToChrome({type:'openRaw'});
     else fToChrome({type:'cmd', cmd: sCmd});      // cmdBold / cmdBlue / cmdRed / cmdGreen / cmdUrl -> bridge
@@ -1588,6 +1606,50 @@ function fIsServerUp() {
     oReq.setTimeout(1000, () => oReq.destroy());
     oReq.on('error', () => fResolve(false));
   });
+}
+
+/**
+ * created: {2026-12-09}
+ * DOING: file/version-major|minor|patch (CA+P V 1|2|3): the-version of the-<title> of the-current file
+ *   '(McshCor000012.2-5-0.2026-12-08)' increases by 1 (major: X+1-0-0, minor: X-Y+1-0, patch: X-Y-Z+1),
+ *   its date becomes today; then the-file is-saved and the-task 'Index names of DIR-LIST and upload' runs.
+ * INPUT: sPartIn: 'major' | 'minor' | 'patch'
+ */
+async function fVersionBump(sPartIn) {
+  const oEd = vscode.window.activeTextEditor;
+  const sFile = (oEd && oEd.document.uri.scheme === 'file') ? oEd.document.uri.fsPath : sVisualFile;
+  if (!sFile || !/\.last\.html$/i.test(sFile)) {
+    vscode.window.showWarningMessage('Mcsh version: the current file is not a .last.html');
+    return;
+  }
+  const oDoc = await vscode.workspace.openTextDocument(vscode.Uri.file(sFile));
+  const sText = oDoc.getText();
+  const rVersion = /(<title>[\s\S]*?\((?:Mcs|Hitp)[^\s()]*?\.)(\d+)-(\d+)-(\d+)\.(\d{4}-\d{2}-\d{2})((?:\s[^()]*)?\)[\s\S]*?<\/title>)/;
+  const aM = sText.match(rVersion);
+  if (!aM) {
+    vscode.window.showWarningMessage('Mcsh version: no "(McshXxx.N-N-N.YYYY-MM-DD)" in the <title> of ' + path.basename(sFile));
+    return;
+  }
+  let nMajor = Number(aM[2]), nMinor = Number(aM[3]), nPatch = Number(aM[4]);
+  if (sPartIn === 'major') { nMajor++; nMinor = 0; nPatch = 0; }
+  else if (sPartIn === 'minor') { nMinor++; nPatch = 0; }
+  else nPatch++;
+  const oNow = new Date(), fTwo = (n) => String(n).padStart(2, '0');
+  const sDate = oNow.getFullYear() + '-' + fTwo(oNow.getMonth() + 1) + '-' + fTwo(oNow.getDate());
+  const sVersionOld = aM[2] + '-' + aM[3] + '-' + aM[4] + '.' + aM[5];
+  const sVersionNew = nMajor + '-' + nMinor + '-' + nPatch + '.' + sDate;
+  // only the-version part changes: from the-end of aM[1] to the-start of aM[6]
+  const nStart = aM.index + aM[1].length;
+  const oRange = new vscode.Range(oDoc.positionAt(nStart), oDoc.positionAt(nStart + sVersionOld.length));
+  const oEdit = new vscode.WorkspaceEdit();
+  oEdit.replace(oDoc.uri, oRange, sVersionNew);
+  if (!(await vscode.workspace.applyEdit(oEdit))) {
+    vscode.window.showWarningMessage('Mcsh version: the edit failed');
+    return;
+  }
+  await oDoc.save();
+  vscode.window.setStatusBarMessage('Mcsh version: ' + sVersionOld + ' → ' + sVersionNew + ', saved; index DIR-LIST and upload…', 8000);
+  vscode.commands.executeCommand('workbench.action.tasks.runTask', 'Index names of DIR-LIST and upload');
 }
 
 /**
