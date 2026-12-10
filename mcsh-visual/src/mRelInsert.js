@@ -511,10 +511,13 @@ function fNumSpace(sRootIn, fTextIn) {
         }
       }
       const aoOwn = fAttrKeyOf(sNameIn), oSetUsed = new Set(), oSetMatched = new Set(), aoOut = new Array(aoUnion.length);
-      // 1. the-number the-join writes
+      // 1. the-number the-join writes; an-own attribute may BE several entries at its number
+      //   (Hmdlmdvw'03_stimulus with the-name Hmdlmdvw'archetype is Mindview'03_stimulus AND
+      //   Mapgsystarchomodel'03_archetype), as inheritMcsh.mjs {2026-12-10}
       aoUnion.forEach(function (oE, nI) {
-        const oOwn = aoOwn.find(oA => !oSetMatched.has(oA) && fKeyHit(oA.oSetKey, oE.oSetKey));
-        if (oOwn && !oSetUsed.has(oOwn.nNum)) { oSetMatched.add(oOwn); oSetUsed.add(oOwn.nNum); aoOut[nI] = Object.assign({}, oE, { nNum: oOwn.nNum }); }
+        const fKey = oA => fKeyHit(oA.oSetKey, oE.oSetKey);
+        const oOwn = aoOwn.find(oA => !oSetMatched.has(oA) && fKey(oA)) || aoOwn.find(oA => oSetMatched.has(oA) && fKey(oA));
+        if (oOwn && (!oSetUsed.has(oOwn.nNum) || oSetMatched.has(oOwn))) { oSetMatched.add(oOwn); oSetUsed.add(oOwn.nNum); aoOut[nI] = Object.assign({}, oE, { nNum: oOwn.nNum }); }
       });
       aoOwn.forEach(oA => { if (!oSetMatched.has(oA)) oSetUsed.add(oA.nNum); });
       // 2. the-generic's number, if free

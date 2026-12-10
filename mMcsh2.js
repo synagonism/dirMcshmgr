@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-43-1.2026-12-10: a-JOIN: an-own attribute may BE several entries at its number (Hmdlmdvw\'03_stimulus, named Hmdlmdvw\'archetype too, is Mapgsystarchomodel\'03_archetype also: NOT 30_), as inheritMcsh.mjs',
     'mMcsh2.js.27-43-0.2026-12-08: a-JOIN: every inherited line of X\'attribute, X\'attributeInherited, X\'attributeChain shows the-join\'s number "01 ← Mindcnpt\'01_attribute" (a-chain only when it differs); X\'attributeOwn its own numbered lines "19 ← X\'19_member"',
     'mMcsh2.js.27-42-0.2026-12-07: X\'attributeChain: each "=== inherited from G" level shows ALL the-numbered attributes of G (own + inherited, as G\'attribute), its head "(10 = 8 inherited, 2 own)"',
     'mMcsh2.js.27-41-0.2026-12-07: X\'attributeChain of a-join: "* 13 ← G\'06_x" the-number the-join gives (no "→" then); a-generic "(see N)" is still walked hidden, so its numbers block the-farther generics',
@@ -2216,10 +2217,13 @@ let fContainersInsert = function () {
           }
         }
         const aoOwn = await fAttrKeyOf(sNameIn), oSetUsed = new Set(), oSetMatched = new Set(), aoOut = new Array(aoUnion.length)
-        // 1. the-number the-join writes
+        // 1. the-number the-join writes; an-own attribute may BE several entries at its number
+        //   (Hmdlmdvw'03_stimulus with the-name Hmdlmdvw'archetype is Mindview'03_stimulus AND
+        //   Mapgsystarchomodel'03_archetype), as inheritMcsh.mjs {2026-12-10}
         aoUnion.forEach(function (oE, nI) {
-          const oOwn = aoOwn.find(oA => !oSetMatched.has(oA) && fKeyHit(oA.oSetKey, oE.oSetKey))
-          if (oOwn && !oSetUsed.has(oOwn.nNum)) { oSetMatched.add(oOwn); oSetUsed.add(oOwn.nNum); aoOut[nI] = Object.assign({}, oE, { nNum: oOwn.nNum }) }
+          const fKey = oA => fKeyHit(oA.oSetKey, oE.oSetKey)
+          const oOwn = aoOwn.find(oA => !oSetMatched.has(oA) && fKey(oA)) || aoOwn.find(oA => oSetMatched.has(oA) && fKey(oA))
+          if (oOwn && (!oSetUsed.has(oOwn.nNum) || oSetMatched.has(oOwn))) { oSetMatched.add(oOwn); oSetUsed.add(oOwn.nNum); aoOut[nI] = Object.assign({}, oE, { nNum: oOwn.nNum }) }
         })
         aoOwn.forEach(oA => { if (!oSetMatched.has(oA)) oSetUsed.add(oA.nNum) })
         // 2. the-generic's number, if free

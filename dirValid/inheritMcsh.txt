@@ -1,12 +1,12 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  INHERITANCE SYNC — APPLIED: C:\dirNodews\dirMcsh (file McshCor000004)
+  INHERITANCE SYNC — APPLIED: C:\dirNodews\dirMcsh (file McshLag000007)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  258 files · 31296 sections · 12503 specifics under a-numbered generic · 7133 of their attributes · 1926 match a-numbered generic-attribute
-  titles changed: 3
-  name:: paragraphs changed: 5
-  NN_last names changed: 7
+  258 files · 31337 sections · 12505 specifics under a-numbered generic · 7172 of their attributes · 1991 match a-numbered generic-attribute
+  titles changed: 30
+  name:: paragraphs changed: 28
+  NN_last names changed: 49
   titles with "-" → "_": 0
-  (LAST_INHERITED) (LAST_OWN) markers changed: 8
+  (LAST_INHERITED) (LAST_OWN) markers changed: 28
   Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;
         a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.
 
@@ -17,31 +17,60 @@ SUMMARY
   INH-OWNNONUM      0  an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
   INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
-  INH-EMPTY         0  an-inherited attribute that says nothing new (no info, no link): delete?
+  INH-EMPTY         1  an-inherited attribute that says nothing new (no info, no link): delete?
   INH-GENDUP        0  a-numbered generic gives the-same NN_ to two attributes: renumber
-  INH-LOCAL         1  an-attribute in 3+ specifics, not in the-generic: lift it up?
+  INH-LOCAL         4  an-attribute in 3+ specifics, not in the-generic: lift it up?
   INH-REFBROKEN     0  a-text-reference name!@File#id whose file or id does NOT exist
   INH-GNTRTEXT      0  a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
   INH-HYPHEN        0  a-numbered attribute with "-" in its title: "_" (26_relation_to_logo) (--fix-hyphen, --fix)
   INH-LASTINH       0  a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)
   INH-LASTOWN       0  a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
-  INH-JOINOWN       0  a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
-  INH-SUBNUM        0  a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
+  INH-JOINOWN       5  a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
+  INH-SUBNUM       15  a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
   INH-TITLENAME     0  a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
   INH-TITLEHAND     0  a-numbered attribute whose title-name needs a-hand
 
-=== ORDER-FIXED (0) — attribute-sections moved into NN order
+=== ORDER-FIXED (1) — attribute-sections moved into NN order
+  McshLag000007:649  "input3 (Semuview) of Hmdlinptview"  01 20 04 05 06 07 08 21 10a 10b 10c 22 11a 11b 11c 11d 11e 23 24 25 26 27 09 10 11 12 13 14 16 15 17 18 19 28 → 01 04 05 06 07 08 09 10 10a 10b 10c 11 11a 11b 11c 11d 11e 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 
-=== APPLIED (3) — NN_ written into the-h-title
-  McshCor000004:1008  "08_ActgNaming (LAST_OWN) of RltnInstrument"  → 06_  ← Dongargt'06_ActgNaming@McshCor000004#idDngatt001nmig
-  McshCor000004:620  "08_ActgNaming (LAST_OWN) of space_of_doing"  → 06_  ← Dongargt'06_ActgNaming@McshCor000004#idDngatt001nmig
-  McshCor000004:436  "08_ActgNaming (LAST_OWN) of doer"  → 06_  ← Dongargt'06_ActgNaming@McshCor000004#idDngatt001nmig
+=== APPLIED (30) — NN_ written into the-h-title
+  McshLag000007:16677  "27_environment of Hmdlsmview"  → 19_  ← Mapgsystarchomodel'19_environment@McshCor000012#idMdl036att018
+  McshLag000007:16664  "26_science of Hmdlsmview"  → 18_  ← Mapgsystarchomodel'18_science@McshCor000012#idMdl036att017
+  McshLag000007:16651  "25_user of Hmdlsmview"  → 17_  ← Mapgsystarchomodel'17_user@McshCor000012#idMdl036att016
+  McshLag000007:16638  "24_medium of Hmdlsmview"  → 15_  ← Mapgsystarchomodel'15_medium@McshCor000012#idMdl036att014
+  McshLag000007:16625  "23_decoding_evaluation of Hmdlsmview"  → 16_  ← Mapgsystarchomodel'16_decoding_evaluation@McshCor000012#idMdl036eval
+  McshLag000007:16612  "22_decoding of Hmdlsmview"  → 14_  ← Mapgsystarchomodel'14_decoding@McshCor000012#idMdl036mpgdong
+  McshLag000007:16599  "21_decoder of Hmdlsmview"  → 13_  ← Mapgsystarchomodel'13_decoder@McshCor000012#idMdl036att012
+  McshLag000007:16586  "20_decoding_method of Hmdlsmview"  → 12_  ← Mapgsystarchomodel'12_decoding_method@McshCor000012#idMdl036att011
+  McshLag000007:16569  "19_decoding_relation of Hmdlsmview"  → 11_  ← Mapgsystarchomodel'11_decoding_relation@McshCor000012#idMdl036att010
+  McshLag000007:16564  "18_decoding_unit_system of Hmdlsmview"  → 10_  ← Mapgsystarchomodel'10_decoding_unit_system@McshCor000012#idMdl036att019
+  McshLag000007:16559  "17_decoding_unit of Hmdlsmview"  → 09_  ← Mapgsystarchomodel'09_decoding_unit@McshCor000012#idMdl036att009
+  McshLag000007:16546  "16_encoding_evaluation of Hmdlsmview"  → 27_  ← Mapgsystarchomodel'27_encoding_evaluation@McshCor000012#idMdl036att005SS
+  McshLag000007:16533  "15_encoding of Hmdlsmview"  → 26_  ← Mapgsystarchomodel'26_encoding@McshCor000012#idMdl036att004S
+  McshLag000007:16520  "14_encoder of Hmdlsmview"  → 25_  ← Mapgsystarchomodel'25_encoder@McshCor000012#idMdl036att003
+  McshLag000007:16507  "13_encoding_method of Hmdlsmview"  → 24_  ← Mapgsystarchomodel'24_encoding_method@McshCor000012#idMdl036att002
+  McshLag000007:16490  "12_encoding_relation of Hmdlsmview"  → 23_  ← Mapgsystarchomodel'23_encoding_relation@McshCor000012#idMdl036att001S
+  McshLag000007:15719  "11_encoding_unit_system of Hmdlsmview"  → 22_  ← Mapgsystarchomodel'22_encoding_unit_system@McshCor000012#idMdl036att006
+  McshLag000007:3146  "37_modality_vs_mood (LAST_OWN) of Semuverb_mood"  → 39_  ← Hmdlsemucnpt'16_encoding_evaluation@McshLag000007#idLHnmdsmscptatt005S (joined as 38_)
+  McshLag000007:2219  "31_senso_mind_relation (LAST_OWN) of Hmdlsmargu"  → 33_  ← Brainconcept'03_archetype@McshLag000003#idInfHmnBrn004att001 (joined as 32_)
+  McshLag000007:922  "10_encoding_unit (Semucnpt) of Hmdlsmview"  → 21_  ← Mapgsystarchomodel'21_encoding_unit@McshCor000012#idMdl036att005S
+  McshLag000007:909  "09_unit_system of Hmdlsmview"  → 08_  ← Mapgsystarchomodel'08_unit_system@McshCor000012#idMdl036att008
+  McshLag000007:896  "08_unit of Hmdlsmview"  → 07_  ← Mapgsystarchomodel'07_unit@McshCor000012#idMdl036att007
+  McshLag000007:853  "07_structure (Semusyntax) of Hmdlsmview"  → 06_  ← Mapgsystarchomodel'06_structure@McshCor000012#idMdl036srtr
+  McshLag000007:798  "06_node (Semunode) of Hmdlsmview"  → 05_  ← Mapgsystarchomodel'05_node@McshCor000012#idMdl036att005
+  McshLag000007:754  "05_part (Semuinfo) of Hmdlsmview"  → 04_  ← Mapgsystarchomodel'04_part@McshCor000012#idMdl036att004
+  McshLag000007:749  "04_model of Hmdlsmview"  → 20_  ← Mapgsystarchomodel'20_model@McshCor000012#idMdl036model
+  McshLag000010:201  "10_semu_concept of SnguviewSemu"  → 21_  ← Hmdlsmview'21_encoding_unit@McshLag000007#idLHnmdsmscpt
+  McshLag000012:144  "10_semu_concept of EspoviewSemu"  → 21_  ← Hmdlsmview'21_encoding_unit@McshLag000007#idLHnmdsmscpt
+  McshLag000018:457  "32_semu_attribute (LAST_OWN) of Zhonsemuargu"  → 34_  ← Hmdlsmargu'33_senso_mind_relation@McshLag000007#idLHnmdsmsondosmdrn
+  McshLag000018:268  "10_semu_concept of ZhonviewSemu"  → 21_  ← Hmdlsmview'21_encoding_unit@McshLag000007#idLHnmdsmscpt
 
 === INH-NONUM (0) — matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
 
 === INH-WRONGNUM (0) — its NN_ differs from the-generic-attribute (own numbering? by hand)
 
-=== INH-EMPTY (0) — an-inherited attribute that says nothing new (no info, no link): delete?
+=== INH-EMPTY (1) — an-inherited attribute that says nothing new (no info, no link): delete?
+  McshLag000007:31695  "16_decoding_evaluation of Hmdllgvw"  ← Bioinfo'16_decoding_evaluation@McshNtr000011#ideval
 
 === INH-OWNNUM (0) — an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
 
@@ -57,18 +86,63 @@ SUMMARY
 
 === INH-LASTOWN (0) — a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
 
-=== INH-JOINOWN (0) — a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
+=== INH-JOINOWN (5) — a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
+  McshLag000007:23389  "09b_verb_name of Hmdllgvw"  own 04_ 05_ 06_ 07_ 08_ 09_ 10_ ≤ last inherited Hmdlterm'08_auxiliary_part@McshLag000007#idLHnmdnameTrmprtAux (joined as 17_)
+  McshLag000007:21329  "09a_argu_name of Hmdllgvw"  own 04_ 05_ 06_ 07_ 08_ 09_ ≤ last inherited Hmdlterm'08_auxiliary_part@McshLag000007#idLHnmdnameTrmprtAux (joined as 16_)
+  McshLag000007:15891  "21_encoding_unit (Semucnpt) of Hmdlsmview"  own 03_ 30_ ≤ last inherited Brainconcept'03_archetype@McshLag000003#idInfHmnBrn004att001 (joined as 32_)
+  McshLag000007:14498  "10c_semu_conj of Hmdlsmview"  own 13_ ≤ last inherited Hmdlsemucnpt'14_encoder@McshLag000007#idLHnmdsmscptatt003 (joined as 35_)
+  McshLag000007:2254  "10b_semu_verb of Hmdlsmview"  own 13_ 15_ 16_ ≤ last inherited Hmdlsemucnpt'16_encoding_evaluation@McshLag000007#idLHnmdsmscptatt005S (joined as 38_)
 
-=== INH-SUBNUM (0) — a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
+=== INH-SUBNUM (15) — a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
+  McshLag000007:31575  "10g_root_node (LAST_OWN) of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:31496  "10f_title_sentence_system (section) of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:31385  "10e_titless_sentence_system of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:29978  "10d_sentence of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:29947  "10c_Conj_phrase of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:28198  "10b_verb_argument of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:27913  "10a_argu_phrase of Hmdllgvw"  NOT a-specific of "10_decoding_unit_system of Hmdllgvw": name it in its specific-tree::
+  McshLag000007:15754  "11e_semu_root of Hmdlsmview"  NOT a-specific of "11_decoding_relation of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:15667  "11d_semu_sentence_system of Hmdlsmview"  NOT a-specific of "11_decoding_relation of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:15570  "11c_semu_sentence of Hmdlsmview"  NOT a-specific of "11_decoding_relation of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:15050  "11b_Semuverb_argument of Hmdlsmview"  NOT a-specific of "11_decoding_relation of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:15026  "11a_Semuargu_system of Hmdlsmview"  NOT a-specific of "11_decoding_relation of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:14498  "10c_semu_conj of Hmdlsmview"  NOT a-specific of "10_decoding_unit_system of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:2254  "10b_semu_verb of Hmdlsmview"  NOT a-specific of "10_decoding_unit_system of Hmdlsmview": name it in its specific-tree::
+  McshLag000007:927  "10a_semu_argu of Hmdlsmview"  NOT a-specific of "10_decoding_unit_system of Hmdlsmview": name it in its specific-tree::
 
 === INH-GNTRTEXT (0) — a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
 
-=== TITLENAME-APPLIED (5) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
-  McshCor000004:1006  "06_ActgNaming (LAST_OWN) of RltnInstrument"  renamed RltnInstrument'08_ActgNaming → RltnInstrument'06_ActgNaming
-  McshCor000004:766  "07_relation (LAST_INHERITED) of Dongmaner"  added Dongmaner'relation!⇒RltnManner; Dongmaner'07_relation, RltnManner moved first
-  McshCor000004:711  "05_syntax of Dongmaner"  added Dongmaner'syntax!⇒Dongmanersntx; Dongmaner'05_syntax, Dongmanersntx moved first
-  McshCor000004:618  "06_ActgNaming (LAST_OWN) of space_of_doing"  renamed space_of_doing'08_ActgNaming → space_of_doing'06_ActgNaming
-  McshCor000004:435  "06_ActgNaming (LAST_OWN) of doer"  renamed doer'08_ActgNaming → doer'06_ActgNaming
+=== TITLENAME-APPLIED (30) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
+  McshLag000007:16677  "27_encoding_evaluation of Hmdlsmview"  renamed Hmdlsmview'16_encoding_evaluation → Hmdlsmview'27_encoding_evaluation
+  McshLag000007:16664  "26_encoding of Hmdlsmview"  renamed Hmdlsmview'15_encoding → Hmdlsmview'26_encoding
+  McshLag000007:16651  "25_encoder of Hmdlsmview"  renamed Hmdlsmview'14_encoder → Hmdlsmview'25_encoder
+  McshLag000007:16638  "24_encoding_method of Hmdlsmview"  renamed Hmdlsmview'13_encoding_method → Hmdlsmview'24_encoding_method
+  McshLag000007:16621  "23_encoding_relation of Hmdlsmview"  renamed Hmdlsmview'12_encoding_relation → Hmdlsmview'23_encoding_relation
+  McshLag000007:16606  "22_encoding_unit_system of Hmdlsmview"  renamed Hmdlsmview'11_encoding_unit_system → Hmdlsmview'22_encoding_unit_system; deleted Hmdlsmview'18_decoding_unit_system (old number)
+  McshLag000007:15886  "21_encoding_unit (Semucnpt) of Hmdlsmview"  renamed Hmdlsmview'10_encoding_unit → Hmdlsmview'21_encoding_unit; deleted Hmdlsmview'17_decoding_unit (old number)
+  McshLag000007:15881  "20_model of Hmdlsmview"  renamed Hmdlsmview'04_model → Hmdlsmview'20_model (link target)
+  McshLag000007:15868  "19_environment of Hmdlsmview"  renamed Hmdlsmview'27_environment → Hmdlsmview'19_environment
+  McshLag000007:15855  "18_science of Hmdlsmview"  renamed Hmdlsmview'26_science → Hmdlsmview'18_science
+  McshLag000007:15842  "17_user of Hmdlsmview"  renamed Hmdlsmview'25_user → Hmdlsmview'17_user
+  McshLag000007:15829  "16_decoding_evaluation of Hmdlsmview"  renamed Hmdlsmview'23_decoding_evaluation → Hmdlsmview'16_decoding_evaluation
+  McshLag000007:15816  "15_medium of Hmdlsmview"  renamed Hmdlsmview'24_medium → Hmdlsmview'15_medium
+  McshLag000007:15803  "14_decoding of Hmdlsmview"  renamed Hmdlsmview'22_decoding → Hmdlsmview'14_decoding
+  McshLag000007:15790  "13_decoder of Hmdlsmview"  renamed Hmdlsmview'21_decoder → Hmdlsmview'13_decoder
+  McshLag000007:15777  "12_decoding_method of Hmdlsmview"  renamed Hmdlsmview'20_decoding_method → Hmdlsmview'12_decoding_method
+  McshLag000007:15004  "11_decoding_relation of Hmdlsmview"  renamed Hmdlsmview'19_decoding_relation → Hmdlsmview'11_decoding_relation
+  McshLag000007:2431  "39_modality_vs_mood (LAST_OWN) of Semuverb_mood"  renamed Semuverb_mood'37_modality_vs_mood → Semuverb_mood'39_modality_vs_mood
+  McshLag000007:1504  "33_senso_mind_relation (LAST_OWN) of Hmdlsmargu"  renamed Hmdlsmargu'31_senso_mind_relation → Hmdlsmargu'33_senso_mind_relation
+  McshLag000007:922  "10_decoding_unit_system of Hmdlsmview"  renamed Hmdlsmview'18_decoding_unit_system → Hmdlsmview'10_decoding_unit_system (link target)
+  McshLag000007:917  "09_decoding_unit of Hmdlsmview"  renamed Hmdlsmview'17_decoding_unit → Hmdlsmview'09_decoding_unit (link target)
+  McshLag000007:904  "08_unit_system of Hmdlsmview"  renamed Hmdlsmview'09_unit_system → Hmdlsmview'08_unit_system
+  McshLag000007:891  "07_unit of Hmdlsmview"  renamed Hmdlsmview'08_unit → Hmdlsmview'07_unit
+  McshLag000007:848  "06_structure (Semusyntax) of Hmdlsmview"  renamed Hmdlsmview'07_structure → Hmdlsmview'06_structure
+  McshLag000007:793  "05_node (Semunode) of Hmdlsmview"  renamed Hmdlsmview'06_node → Hmdlsmview'05_node
+  McshLag000007:749  "04_part (Semuinfo) of Hmdlsmview"  renamed Hmdlsmview'05_part → Hmdlsmview'04_part
+  McshLag000010:201  "21_semu_concept of SnguviewSemu"  renamed SnguviewSemu'10_semu_concept → SnguviewSemu'21_semu_concept
+  McshLag000012:144  "21_semu_concept of EspoviewSemu"  renamed EspoviewSemu'10_semu_concept → EspoviewSemu'21_semu_concept
+  McshLag000018:457  "34_semu_attribute (LAST_OWN) of Zhonsemuargu"  renamed Zhonsemuargu'32_semu_attribute → Zhonsemuargu'34_semu_attribute
+  McshLag000018:268  "21_semu_concept of ZhonviewSemu"  renamed ZhonviewSemu'10_semu_concept → ZhonviewSemu'21_semu_concept
 
 === INH-TITLEHAND (0) — a-numbered attribute whose title-name needs a-hand
 
@@ -76,10 +150,13 @@ SUMMARY
 
 === INH-GENDUP (0) — a-numbered generic gives the-same NN_ to two attributes: renumber
 
-=== INH-LOCAL (1) — an-attribute in 3+ specifics, not in the-generic: lift it up?
-  evoluting of doing@McshCor000004  ×4  McshCor000004:7892 McshCor000018:214 McshHlth000002:14834 McshNtr000013:111
+=== INH-LOCAL (4) — an-attribute in 3+ specifics, not in the-generic: lift it up?
+  evoluting of entity@McshCor000003  ×99  McshCor000002:4109 McshCor000008:406 McshCor000009:1316 McshCor000010:220 McshCor000012:655 McshCor000015:288 McshCor000019:115 McshCor000021:133 …
+  doing of entity@McshCor000003  ×94  McshCor000002:3629 McshCor000008:393 McshCor000012:570 McshCor000015:273 McshCor000021:120 McshCor000022:95 McshEdu000003:235 McshEdu000006:369 …
+  info_resource of Hnmdlago@McshLag000007  ×34  McshLag000007:34712 McshLag000007:35494 McshLag000009:4387 McshLag000018:17715 McshLag000020:12999 McshLag000027:7235 McshLag000028:1429 McshLag000028:1697 …
+  evoluting of Hnmdlago@McshLag000007  ×33  McshLag000007:34763 McshLag000009:4496 McshLag000018:17863 McshLag000018:18362 McshLag000018:19195 McshLag000020:13042 McshLag000027:7985 McshLag000028:1455 …
 
-=== INFO (586) — how many specifics refine each numbered generic-attribute
+=== INFO (621) — how many specifics refine each numbered generic-attribute
     115  ChmcElry'04_atom@McshNtr000007#idChmElratt003
     112  entity'01_attribute@McshCor000003#idEntatt
      60  disease'06_therapy@McshHlth000011#idDssHmn004F
@@ -107,7 +184,6 @@ SUMMARY
      11  Algonet'22_governance_system@McshTchInf000015#idAlgntgov
      10  Hbsyst'03_disease@McshHlth000002#idSysOgnHmnatt002
      10  Algonet'27_organization@McshTchInf000015#idAlgntogn
-      9  entity'02_expression@McshCor000003#idEntexrn
       9  Humnlago'09_evaluation@McshLag000005#idLHumneval
       9  Prgmlago'05_output@McshTchInf000006#idLPrgmalg
       9  AgntBkcn'23_program@McshTchInf000016#idDbcpgm
@@ -115,20 +191,20 @@ SUMMARY
       9  AgntBkcn'25_wallet@McshTchInf000016#idDbcwlt (joined as 24_)
       8  DissInfectiousViral'07_protection@McshHlth000011#idDssHmn162protection
       8  Prgmlago'04_input@McshTchInf000006#idLPrgmarch
-      7  Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval
       7  Mcs'31_manager@McshCor000002#idMcsm (joined as 24_)
+      7  entity'02_expression@McshCor000003#idEntexrn
       7  system'08_structure@McshCor000011#idSyssrtr
       7  system'05_node@McshCor000011#idSystnode
       7  Knlglago'05_output@McshTchInf000039#idLKnlgotpt
       7  Prgmlago'01_attribute@McshTchInf000006#idAttribute
       7  Prgmlago'09_evaluation@McshTchInf000006#idLPrgmeval (joined as 12_)
-      6  info'01_attribute@McshLag000003#idAttribute
-      6  Mapgmodelsyst'06_structure@McshCor000012#idMdl034srtr
-      6  Mapgmodelsyst'07_unit@McshCor000012#idMdl034att007
-      6  Mapgmodelsyst'09_decoding_unit@McshCor000012#idMdl034att009
-      6  Mapgmodelsyst'13_decoder@McshCor000012#idMdl034att012
-      6  Mapgmodelsyst'18_science@McshCor000012#idMdl034att017
       6  science'01_attribute@McshEdu000002#idAttribute
+      6  Bioinfo'16_decoding_evaluation@McshNtr000011#ideval
+      6  Bioinfo'13_decoder@McshNtr000011#idatt012
+      6  Braininfo'01_attribute@McshLag000003#idInfHmnBrnattr
+      6  Bioinfo'06_structure@McshNtr000011#idsrtr
+      6  Bioinfo'07_unit@McshNtr000011#idatt007
+      6  Bioinfo'18_science@McshNtr000011#idatt017
       6  Hnmdlago'07_implementor@McshLag000007#idLHnmdiplr
       6  Hmdlverb'03_member@McshLag000007#idLHnmdverbmbr
       6  Hmdlverb'07_member_finder@McshLag000007#idLHnmdverbmrfdr
@@ -139,23 +215,20 @@ SUMMARY
       6  AgntBkcn'21_asset@McshTchInf000016#idDbcevu
       6  AgntBkcn'01_attribute@McshTchInf000016#idAttribute
       6  AgntBkcn'17_evaluation@McshTchInf000016#idDbceval
-      5  Mapgmodelsyst'19_environment@McshCor000012#idMdl034att018
-      5  Mapgmodelsyst'10_decoding_unit_system@McshCor000012#idMdl034att019
       5  FctgEmoting'07_emotion@McshCor000018#idBrngHmnFct004emn
       5  system'01_attribute@McshCor000011#idAttribute
+      5  Bioinfo'15_medium@McshNtr000011#idInfBioatt004
+      5  Bioinfo'09_decoding_unit@McshNtr000011#idatt009
+      5  Bioinfo'10_decoding_unit_system@McshNtr000011#idatt019
       5  BodyHumn_product'08_structure@McshOgm000005#idSysMolsHmn004srtr
       5  Prgmlago'15_tool@McshTchInf000006#idLPrgmtool
       5  AgntBkcn'26_statistics@McshTchInf000016#idDbcstat
+      4  Dongargt'06_ActgNaming@McshCor000004#idDngatt001nmig
       4  Dongargt'05_syntax@McshCor000004#idDngstx
       4  system'09_science@McshCor000011#idSyssci
       4  system'03_part@McshCor000011#idSystpart (joined as 04_)
       4  whole'04_environment@McshCor000008#idWhlenvt (joined as 17_)
       4  Mapgmodel'09_decoding_evaluation@McshCor000012#idMdleval
-      4  Mapgmodelsyst'04_part@McshCor000012#idMdl034att004
-      4  Mapgmodelsyst'05_node@McshCor000012#idMdl034att005
-      4  Mapgmodelsyst'08_unit_system@McshCor000012#idMdl034att008
-      4  Mapgmodelsyst'12_decoding_method@McshCor000012#idMdl034att011
-      4  Mapgmodelsyst'14_decoding@McshCor000012#idMdl034mpgdong
       4  doing'01_attribute@McshCor000004#idAttribute
       4  FctgBioBraining'03_argument@McshCor000013#idBrngarg
       4  FctgBioSensing'03_argument@McshCor000013#idBrngSnsgarg
@@ -164,7 +237,14 @@ SUMMARY
       4  disease'05_diagnosis_doing@McshHlth000011#idDssHmn003
       4  MtrlSysMols'01_attribute@McshNtr000005#idAttribute
       4  satisfier'08_law@McshStn000010#idSfrHmnatt011
-      4  Bioinfo'15_medium@McshNtr000011#idInfBioatt004
+      4  Bioinfo'04_part@McshNtr000011#idatt004
+      4  Bioinfo'05_node@McshNtr000011#idatt005
+      4  Bioinfo'02_expression@McshNtr000011#idexrn
+      4  Bioinfo'08_unit_system@McshNtr000011#idatt008
+      4  info'11_decoding_relation@McshLag000003#idInfHmnatt002
+      4  Bioinfo'12_decoding_method@McshNtr000011#idatt011
+      4  Bioinfo'14_decoding@McshNtr000011#idmpgdong
+      4  Bioinfo'19_environment@McshNtr000011#idatt018
       4  Humnlago'13_organization@McshLag000005#idLHumnogzn
       4  Hmdlterm'09_member@McshLag000007#idLHnmdnameTrmmbr (joined as 03_)
       4  Hmdlterm'07_form_part@McshLag000007#idLHnmdnameTrmprtAuxN
@@ -179,13 +259,12 @@ SUMMARY
       3  Mapgmodelsyst'01_attribute@McshCor000012#idMdl034attr
       3  Mapgmodelsyst'03_archetype@McshCor000012#idMdl034att001
       3  Mapgmodelsyst'15_medium@McshCor000012#idMdl034att014
+      3  Mapgmodelsyst'16_decoding_evaluation@McshCor000012#idMdl034eval
+      3  Mapgmodelsyst'19_environment@McshCor000012#idMdl034att018
       3  bodyNo'03_argument@McshCor000003#idEntBodyNarg
-      3  Dongargt'06_ActgNaming@McshCor000004#idDngatt001nmig
       3  whole'01_attribute@McshCor000008#idAttribute
       3  Mapgmodel'03_archetype@McshCor000012#idMdlatt001
       3  Mapgmodel'05_decoding_method@McshCor000012#idMdlatt003 (joined as 12_)
-      3  Mapgmodelsyst'11_decoding_relation@McshCor000012#idMdl034att010
-      3  Mapgmodelsyst'17_user@McshCor000012#idMdl034att016
       3  argtFuncting'05_syntax@McshCor000004#idDngFctgstx
       3  creatingInfoMindBio'03_argument@McshCor000013#idBrngInfcrtarg
       3  FctgBioSensing'06_BiobraininfoInsd@McshCor000013#idBrngSnsgBrnginf
@@ -202,10 +281,11 @@ SUMMARY
       3  satisfier'01_attribute@McshStn000010#idAttribute
       3  food'26_calorie@McshHlth000013#idFoodHmnatt006
       3  therapy'03_indication@McshHlth000016#idThrpHmnatt001
-      3  info'11_decoding_relation@McshLag000003#idInfHmnatt002
+      3  Braininfo'03_archetype@McshLag000003#idInfHmnBrnatt001
+      3  Bioinfo'17_user@McshNtr000011#idatt016
       3  Hmdlsemucnpt'12_encoding_relation@McshLag000007#idLHnmdsmscptlgrn
       3  Hnmdlago'11_science@McshLag000007#idLHnmdlgcs
-      3  Hmdlsmvw'10_encoding_unit@McshLag000007#idLHnmdsmscpt
+      3  Hmdlsmview'21_encoding_unit@McshLag000007#idLHnmdsmscpt
       3  Hmdlsmargu'01_attribute@McshLag000007#idLHnmdsmsondosmat
       3  Hmdlargu'03_member@McshLag000007#idLHnmdargombr
       3  Hmdlvbmb'03_form_part@McshLag000007#idLHnmdverbmbrprtA
@@ -236,6 +316,7 @@ SUMMARY
       3  OgznDao'44_governance@McshTchInf000019#idDeOzngovc
       3  Agntdapp'07_evaluation@McshTchInf000015#idDappeval (joined as 48_)
       3  Agntdapp'06_human@McshTchInf000015#idDappatt005
+      2  Brainwv'01_attribute@McshLag000003#idWldvattr
       2  bodyNo'01_attribute@McshCor000003#idEntBodyNattr
       2  bodyNo'02_expression@McshCor000003#idEntBodyNexrn
       2  BodyNoargt'01_attribute@McshCor000003#idEntBodyNargattr
@@ -261,6 +342,19 @@ SUMMARY
       2  Mapgmodel'07_decoding@McshCor000012#idMdlmpgdong (joined as 14_)
       2  Mapgmodel'08_medium@McshCor000012#idMdlatt004 (joined as 15_)
       2  Mapgmodel'10_user@McshCor000012#idMdlatt018 (joined as 17_)
+      2  Mapgmodelsyst'04_part@McshCor000012#idMdl034att004
+      2  Mapgmodelsyst'05_node@McshCor000012#idMdl034att005
+      2  Mapgmodelsyst'06_structure@McshCor000012#idMdl034srtr
+      2  Mapgmodelsyst'07_unit@McshCor000012#idMdl034att007
+      2  Mapgmodelsyst'08_unit_system@McshCor000012#idMdl034att008
+      2  Mapgmodelsyst'09_decoding_unit@McshCor000012#idMdl034att009
+      2  Mapgmodelsyst'10_decoding_unit_system@McshCor000012#idMdl034att019
+      2  Mapgmodelsyst'11_decoding_relation@McshCor000012#idMdl034att010
+      2  Mapgmodelsyst'12_decoding_method@McshCor000012#idMdl034att011
+      2  Mapgmodelsyst'13_decoder@McshCor000012#idMdl034att012
+      2  Mapgmodelsyst'14_decoding@McshCor000012#idMdl034mpgdong
+      2  Mapgmodelsyst'17_user@McshCor000012#idMdl034att016
+      2  Mapgmodelsyst'18_science@McshCor000012#idMdl034att017
       2  Mapgsystarcho'03_model@McshCor000012#idMdlatt019model (joined as 20_)
       2  Mapgsystarcho'09_encoding_unit@McshCor000012#idMdlatt019att005 (joined as 21_)
       2  Mapgsystarcho'10_encoding_unit_system@McshCor000012#idMdlatt019att006 (joined as 22_)
@@ -274,6 +368,7 @@ SUMMARY
       2  FctgBioBraining'07_brain_entity@McshCor000013#idBrngent
       2  FctgEmoting'08_stimulus@McshCor000018#idBrngHmnFct004stml
       2  FctgEmoting'06_human@McshCor000018#idBrngHmnFct004hmn
+      2  Bioinfo'11_decoding_relation@McshNtr000011#idatt010
       2  RltnMapping'06_method@McshCor000005#idRlnMpgmthd
       2  Hmdlsci'03_area_of_study@McshEdu000010#idSLangaos
       2  OganGland'03_disease@McshHlth000002#idGlndHmnatt001
@@ -292,6 +387,8 @@ SUMMARY
       2  satisfier'03_human@McshStn000010#idSfrHmnatt008
       2  medication'21_indication@McshHlth000014#idMedHmnatt002
       2  Bioinfo'01_attribute@McshNtr000011#idAttribute
+      2  Bioinfo'03_archetype@McshNtr000011#idInfBiorfrt
+      2  info'01_attribute@McshLag000003#idAttribute
       2  BrninfInsd'20_language@McshLag000003#idInfHmnBrn001lag
       2  Mindcnpt'21_mind_name@McshLag000003#idInfHmnBrn001Mcptmdnm
       2  Humnlago'01_attribute@McshLag000005#idLHumnattr
@@ -301,6 +398,14 @@ SUMMARY
       2  Humnlago'08_implementing@McshLag000005#idLHumnipln
       2  Humnlago'10_modality@McshLag000005#idLHumnmdlt
       2  Humnlago'12_manager@McshLag000005#idLHumnmngr
+      2  Mapgsystarchomodel'20_model@McshCor000012#idMdl036model (joined as 22_)
+      2  Mapgsystarchomodel'23_encoding_relation@McshCor000012#idMdl036att001S
+      2  Mapgsystarchomodel'21_encoding_unit@McshCor000012#idMdl036att005S (joined as 24_)
+      2  Mapgsystarchomodel'22_encoding_unit_system@McshCor000012#idMdl036att006 (joined as 25_)
+      2  Mapgsystarchomodel'24_encoding_method@McshCor000012#idMdl036att002 (joined as 26_)
+      2  Mapgsystarchomodel'25_encoder@McshCor000012#idMdl036att003 (joined as 27_)
+      2  Mapgsystarchomodel'26_encoding@McshCor000012#idMdl036att004S (joined as 28_)
+      2  Mapgsystarchomodel'27_encoding_evaluation@McshCor000012#idMdl036att005SS (joined as 29_)
       2  Hmdlsemucnpt'01_attribute@McshLag000007#idLHnmdsmscptatt
       2  Hmdlsemucnpt'30_member@McshLag000007#idLHnmdsmscptmbr
       2  Hmdlterm'10_creation@McshLag000007#idLHnmdnameTrmcrtg (joined as 11_)
@@ -364,12 +469,12 @@ SUMMARY
       2  techAI'16_decoding_evaluation@McshTchInf000036#idTechAieval
       2  Ppsllago'05_output@McshTchInf000039#idLKnlg004oupt
       2  Jsellago'01_attribute@McshTchInf000013#idAttribute
-      1  Brninfwview'10_decoding_unit_system@McshLag000003#idWldvatt004 (joined as 12_)
-      1  Brninfwview'20_management_tool@McshLag000003#idWldvatt002 (joined as 13_)
+      1  Brainwv'10_decoding_unit_system@McshLag000003#idWldvatt004 (joined as 12_)
+      1  Brainwv'20_management_tool@McshLag000003#idWldvatt002 (joined as 13_)
       1  Mcsattr'33_relation@McshCor000002#idMcsattrln
       1  Mcs'32_notation@McshCor000002#idMcsnttn
       1  Mcsname'32_name_notation@McshCor000002#idMcsattNamcvn
-      1  Brninfwview'13_decoder@McshLag000003#idWldvatt001 (joined as 14_)
+      1  Brainwv'13_decoder@McshLag000003#idWldvatt001 (joined as 14_)
       1  BodyNoargt'05_syntax@McshCor000003#idEntBodyNstx
       1  BodyNoargt'07_relation@McshCor000003#idEntBodyNargatt001
       1  Rltnargt'05_syntax@McshCor000005#idRlnstx
@@ -463,9 +568,8 @@ SUMMARY
       1  Hbsenssyst'03_disease@McshHlth000019#idSysNrvsatt016disease
       1  Hbcell'06_disease@McshHlth000004#idCellHmnatt001
       1  OgsmAnimal'01_attribute@McshOgm000009#idAttribute
-      1  Brninfwview'09_decoding_unit@McshLag000003#idWldvatt003
-      1  Bioinfo'03_archetype@McshNtr000011#idInfBiorfrt
-      1  info'03_referent@McshLag000003#idInfHmnatt001
+      1  Brainwv'09_decoding_unit@McshLag000003#idWldvatt003
+      1  info'03_archetype@McshLag000003#idInfHmnatt001
       1  BiobraininfoInsd'20_language@McshLag000002#idInfBrnBiolag
       1  preconcept'01_attribute@McshLag000003#idInfHmnBrn001Pcptattr
       1  preconcept'03_stimulus@McshLag000003#idInfHmnBrn001Pcptrft
@@ -511,17 +615,25 @@ SUMMARY
       1  Mindview'19_environment@McshLag000003#idInfHmnMind002att018
       1  Mindview'20_language@McshLag000003#idInfHmnMind002lag
       1  Mindview'21_mind_name@McshLag000003#idInfHmnMind002mdnm
-      1  Mapgsystarchomodel'22_encoding_unit_system@McshCor000012#idMdl036att006
-      1  Mapgsystarchomodel'23_encoding_relation@McshCor000012#idMdl036att001S
-      1  Mapgsystarchomodel'24_encoding_method@McshCor000012#idMdl036att002
-      1  Mapgsystarchomodel'25_encoder@McshCor000012#idMdl036att003
-      1  Mapgsystarchomodel'26_encoding@McshCor000012#idMdl036att004S
-      1  Mapgsystarchomodel'27_encoding_evaluation@McshCor000012#idMdl036att005SS
-      1  Mapgsystarchomodel'20_model@McshCor000012#idMdl036model (joined as 29_)
-      1  Mapgsystarchomodel'21_encoding_unit@McshCor000012#idMdl036att005S (joined as 30_)
+      1  Mapgsystarchomodel'01_attribute@McshCor000012#idMdl036attr
+      1  Mapgsystarchomodel'04_part@McshCor000012#idMdl036att004
+      1  Mapgsystarchomodel'05_node@McshCor000012#idMdl036att005
+      1  Mapgsystarchomodel'06_structure@McshCor000012#idMdl036srtr
+      1  Mapgsystarchomodel'07_unit@McshCor000012#idMdl036att007
+      1  Mapgsystarchomodel'08_unit_system@McshCor000012#idMdl036att008
+      1  Mapgsystarchomodel'09_decoding_unit@McshCor000012#idMdl036att009
+      1  Mapgsystarchomodel'10_decoding_unit_system@McshCor000012#idMdl036att019
+      1  Mapgsystarchomodel'11_decoding_relation@McshCor000012#idMdl036att010
+      1  Mapgsystarchomodel'12_decoding_method@McshCor000012#idMdl036att011
+      1  Mapgsystarchomodel'13_decoder@McshCor000012#idMdl036att012
+      1  Mapgsystarchomodel'14_decoding@McshCor000012#idMdl036mpgdong
+      1  Mapgsystarchomodel'15_medium@McshCor000012#idMdl036att014
+      1  Mapgsystarchomodel'16_decoding_evaluation@McshCor000012#idMdl036eval
+      1  Mapgsystarchomodel'17_user@McshCor000012#idMdl036att016
+      1  Mapgsystarchomodel'18_science@McshCor000012#idMdl036att017
+      1  Mapgsystarchomodel'19_environment@McshCor000012#idMdl036att018
       1  Mindcnpt'01_attribute@McshLag000003#idInfHmnBrn001McptAttr
       1  Mindcnpt'02_expression@McshLag000003#idInfHmnBrn001Mcptexrn
-      1  Braininfo'03_referent@McshLag000003#idInfHmnBrnatt001
       1  Mindcnpt'05_node@McshLag000003#idInfHmnBrn001Mcptatt005
       1  Mindcnpt'06_structure@McshLag000003#idInfHmnBrn001Mcptsrtr
       1  Mindcnpt'07_unit@McshLag000003#idInfHmnBrn001Mcptatt007
@@ -547,9 +659,9 @@ SUMMARY
       1  Textlago'05_output@McshLag000007#idLTextopt
       1  Hmdllgvw'04_part@McshLag000007#idLHnmdotptinf
       1  text'13_unit@McshLag000007#idLTextoptunit
-      1  Hmdlsmvw'10a_semu_argu@McshLag000007#idLHnmdsmsondo
-      1  Hmdlsmvw'10b_semu_verb@McshLag000007#idLHnmdsmsvrb
-      1  Hmdlsmvw'10c_semu_conj@McshLag000007#idLHnmdsmscnj
+      1  Hmdlsmview'10a_semu_argu@McshLag000007#idLHnmdsmsondo
+      1  Hmdlsmview'10b_semu_verb@McshLag000007#idLHnmdsmsvrb
+      1  Hmdlsmview'10c_semu_conj@McshLag000007#idLHnmdsmscnj
       1  Hmdlname'05_naming@McshLag000007#idLHnmdnamenmg
       1  Alfalago'01_ATTRIBUTE@McshLag000008#idL0016att
       1  Alfalago'04_input@McshLag000008#idL0016inpt
@@ -615,7 +727,7 @@ SUMMARY
       1  human'24_identification@McshHmn000002#idHmnatt010
       1  society'05_node@McshStn000009#idSocHumnatt020
       1  societyOgsm'16_health@McshStn000007#idSoctOgsmatt003
-      1  Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 86_)
+      1  Sctn'35_node_of_governance@McshStn000002#idStnHmnatt004 (joined as 89_)
       1  sfrBuilding'01_attribute@McshStn000027#idAttribute
       1  OgznPrdg'01_attribute@McshStn000015#idAttribute
       1  society'31_admin_system@McshStn000009#idSocadmn

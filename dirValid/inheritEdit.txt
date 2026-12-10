@@ -1,2 +1,10 @@
-inheritEdit specialize McshCor000004#idDngatt001Otpt
-  WRITE   McshCor000004 #idDngatt001Otptnmig "06_ActgNaming of Dongoutput" (from Dongargt'06_ActgNaming)
+inheritEdit reorder McshLag000007#idLHnmdipt3
+  NUMBER  McshLag000007:749 "03_referent of Hmdlsmview" → 28_
+  ORDER   McshLag000007:649 "input3 (Semuview) of Hmdlinptview": 01 04 05 06 07 08 09 10 10a 10b 10c 11 11a 11b 11c 11d 11e 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+  NAME    McshLag000007:16690 "28_referent of Hmdlsmview": renamed Hmdlsmview'03_referent → Hmdlsmview'28_referent (link target)
+  LAST    McshLag000007:649 "input3 (Semuview) of Hmdlinptview": Hmdlsmview'27_last_inherited Hmdlsmview'28_last_own
+  LAST    McshLag000010:181 "input3 (Semuview) of Snguinptview": SnguviewSemu'28_last_inherited
+  LAST    McshLag000012:126 "input3 (Semuview) of Espoinptview": EspoviewSemu'28_last_inherited
+  LAST    McshLag000018:249 "input3 (Semuview) of Zhoninptview": ZhonviewSemu'28_last_inherited
+  MARK    McshLag000007:649 "input3 (Semuview) of Hmdlinptview": NO inherited numbered attributes: remove (LAST_INHERITED)
+  MARK    McshLag000007:649 "input3 (Semuview) of Hmdlinptview": "28_referent of Hmdlsmview" gets (LAST_OWN)
