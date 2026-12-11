@@ -1,0 +1,94 @@
+=== id-noprefix {2026-12-11} — id="..." that does NOT start with "id": 63 ids in 13 files, 18 families
+=== PREFIX — the-first letters of these ids
+  cptB…: 14
+  Euzz…: 12
+  nami…: 8
+  iidC…: 6
+  itTL…: 4
+  Cmpl…: 4
+  IdLC…: 4
+  issu…: 3
+  Math…: 2
+  cell…: 2
+  isSf…: 2
+  cptE…: 1
+  audi…: 1
+=== SECTIONS (14) — <section> ids, with title
+  McshHlth000002:12513  cptBdyHmn152disease  | 04_disease of HbsystReproductive (
+  McshHlth000002:12518  cptBdyHmn152organ  | 05_organ of HbsystReproductive,
+  McshHlth000002:12529  cptBdyHmn152organgstr  | GENERIC-SPECIFIC-TREE of HbsystReproductive'organ
+  McshHlth000002:12579  cptBdyHmn152_1  | infant of HbsystReproductive (
+  McshLag000006:133  iidChargstr  | GENERIC-SPECIFIC-TREE of char
+  McshStn000003:245  isSfrOgm007  | StfrOgsm.food (
+  McshStn000020:6111  Euzzadmninfsysssed  | statistics-explained of Euzzinfsysinfrsc
+  McshStn000020:17878  Euzzadmninfsysstainf  | statistical-info of Euzzinfsysinfrsc
+  McshStn000020:17893  Euzzadmninfsysgeoinf  | geographical-info of Euzzinfsysinfrsc
+  McshStnlaw000002:1009  itTLaw  | 27_tech of law
+  McshTchInf000005:480  Cmpluser  | 07_implementor of Cmprlago
+  McshTchInf000005:495  IdLCmprmchn  | Cmrlimpler.computer
+  McshTchInf000009:5625  namidxjsonLangRfrc  | namidxjsonLangNmbr.reference
+  McshTchInf000009:5658  namidxjsonLangRfrcN  | namidxjsonLangNmbr.referenceNo
+=== ALL (63) — every id without "id", by file
+  McshEdu000005:13  MathJax_script  <script> 
+  McshHlth000002:12513  cptBdyHmn152disease  <section> 04_disease of HbsystReproductive (
+  McshHlth000002:12514  cptBdyHmn152diseaseH2  <h2> 04_disease of HbsystReproductive (
+  McshHlth000002:12518  cptBdyHmn152organ  <section> 05_organ of HbsystReproductive,
+  McshHlth000002:12519  cptBdyHmn152organH2  <h2> 05_organ of HbsystReproductive,
+  McshHlth000002:12521  cptBdyHmn152organdsn  <p> description::
+  McshHlth000002:12524  cptBdyHmn152organnam  <p> name::
+  McshHlth000002:12529  cptBdyHmn152organgstr  <section> GENERIC-SPECIFIC-TREE of HbsystReproductive'organ
+  McshHlth000002:12530  cptBdyHmn152organgstrH3  <h3> GENERIC-SPECIFIC-TREE of HbsystReproductive'organ
+  McshHlth000002:12532  cptBdyHmn152organgstrdsn  <p> description::
+  McshHlth000002:12535  cptBdyHmn152organgstrnam  <p> name::
+  McshHlth000002:12538  cptBdyHmn152organgntr  <p> generic-tree::
+  McshHlth000002:12543  cptBdyHmn152organsptr  <p> specific-tree::
+  McshHlth000002:12579  cptBdyHmn152_1  <section> infant of HbsystReproductive (
+  McshHlth000002:12580  cptBdyHmn152_1H2  <h2> infant of HbsystReproductive (
+  McshHlth000005:4481  cptEpistem387wtr  <p> whole-tree-of-boneRib::
+  McshHlth000013:4988  issueP1  <p> πονοκέφαλοι::
+  McshHlth000013:4996  issueP2  <p> κρατήστε την καρδιά σας νέα  με τζίντζερ
+  McshHlth000013:5000  issueP3  <p> οι εκπληκτικές ιδιότητες του τζίντζερ (πιπερόριζα)
+  McshHlth000019:3932  cellNeurondsn  <p> description::
+  McshHlth000019:3942  cellNeuronnam  <p> name::
+  McshLag000006:133  iidChargstr  <section> GENERIC-SPECIFIC-TREE of char
+  McshLag000006:134  iidChargstrH1  <h1> GENERIC-SPECIFIC-TREE of char
+  McshLag000006:136  iidChargstrdsn  <p> description::
+  McshLag000006:139  iidChargstrnam  <p> name::
+  McshLag000006:142  iidChargntr  <p> generic-tree::
+  McshLag000006:148  iidCharsptr  <p> specific-tree::
+  McshLag000010:6569  audio  <div> 
+  McshStn000003:245  isSfrOgm007  <section> StfrOgsm.food (
+  McshStn000003:246  isSfrOgm007H1  <h1> StfrOgsm.food (
+  McshStn000020:6111  Euzzadmninfsysssed  <section> statistics-explained of Euzzinfsysinfrsc
+  McshStn000020:6112  EuzzadmninfsysssedH4  <h4> statistics-explained of Euzzinfsysinfrsc
+  McshStn000020:6114  Euzzadmninfsyssseddsn  <p> description::
+  McshStn000020:6121  Euzzadmninfsysssednam  <p> name::
+  McshStn000020:17878  Euzzadmninfsysstainf  <section> statistical-info of Euzzinfsysinfrsc
+  McshStn000020:17879  EuzzadmninfsysstainfH4  <h4> statistical-info of Euzzinfsysinfrsc
+  McshStn000020:17881  Euzzadmninfsysstainfdsn  <p> description::
+  McshStn000020:17884  Euzzadmninfsysstainfnam  <p> name::
+  McshStn000020:17893  Euzzadmninfsysgeoinf  <section> geographical-info of Euzzinfsysinfrsc
+  McshStn000020:17894  EuzzadmninfsysgeoinfH4  <h4> geographical-info of Euzzinfsysinfrsc
+  McshStn000020:17896  Euzzadmninfsysgeoinfdsn  <p> description::
+  McshStn000020:17899  Euzzadmninfsysgeoinfnam  <p> name::
+  McshStnlaw000002:1009  itTLaw  <section> 27_tech of law
+  McshStnlaw000002:1010  itTLawH1  <h1> 27_tech of law
+  McshStnlaw000002:1012  itTLawdsn  <p> description::
+  McshStnlaw000002:1017  itTLawnam  <p> name::
+  McshTchInf000005:480  Cmpluser  <section> 07_implementor of Cmprlago
+  McshTchInf000005:481  CmpluserH1  <h1> 07_implementor of Cmprlago
+  McshTchInf000005:483  Cmpluserdsn  <p> description::
+  McshTchInf000005:487  Cmplusernam  <p> name::
+  McshTchInf000005:495  IdLCmprmchn  <section> Cmrlimpler.computer
+  McshTchInf000005:496  IdLCmprmchnH2  <h2> Cmrlimpler.computer
+  McshTchInf000005:498  IdLCmprmchndsn  <p> description::
+  McshTchInf000005:503  IdLCmprmchnnam  <p> name::
+  McshTchInf000008:4292  MathJax_script  <script> 
+  McshTchInf000009:5625  namidxjsonLangRfrc  <section> namidxjsonLangNmbr.reference
+  McshTchInf000009:5626  namidxjsonLangRfrcH4  <h4> namidxjsonLangNmbr.reference
+  McshTchInf000009:5628  namidxjsonLangRfrcdsn  <p> description::
+  McshTchInf000009:5651  namidxjsonLangRfrcnam  <p> name::
+  McshTchInf000009:5658  namidxjsonLangRfrcN  <section> namidxjsonLangNmbr.referenceNo
+  McshTchInf000009:5659  namidxjsonLangRfrcNH4  <h4> namidxjsonLangNmbr.referenceNo
+  McshTchInf000009:5661  namidxjsonLangRfrcNdsn  <p> description::
+  McshTchInf000009:5679  namidxjsonLangRfrcNnam  <p> name::

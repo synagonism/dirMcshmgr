@@ -1,0 +1,181 @@
+=== id-vrbagt APPLIED {2026-12-11} — Hmdlvbagt|Hnmdvbagt… -> idLHnmdvrbagt…
+  ids: 156, replaced ids+links: 305, files: 19
+=== CLASH (0)
+
+=== PER-FILE
+  McshCor000004: 1
+  McshCor000006: 1
+  McshCor000007: 1
+  McshLag000007: 286
+  McshLag000010: 1
+  McshLag000011: 1
+  McshLag000012: 1
+  McshLag000018: 2
+  McshLag000030: 1
+  McshLag000034: 1
+  McshLag000035: 1
+  McshLag000036: 1
+  McshLag000037: 1
+  McshLag000038: 1
+  McshLag000039: 1
+  McshLag000040: 1
+  McshLag000041: 1
+  McshLag000042: 1
+  McshLag000043: 1
+=== RENAMED (156)
+  Hmdlvbagt -> idLHnmdvrbagt
+  HmdlvbagtLsti -> idLHnmdvrbagtLsti
+  HmdlvbagtLstiH3 -> idLHnmdvrbagtLstiH3
+  HnmdvbagtAgt -> idLHnmdvrbagtAgt
+  HnmdvbagtAgtH3 -> idLHnmdvrbagtAgtH3
+  HnmdvbagtAgtdsn -> idLHnmdvrbagtAgtdsn
+  HnmdvbagtAgtnam -> idLHnmdvrbagtAgtnam
+  HnmdvbagtAgtstx -> idLHnmdvrbagtAgtstx
+  HnmdvbagtAgtstxH4 -> idLHnmdvrbagtAgtstxH4
+  HnmdvbagtAgtstxdsn -> idLHnmdvrbagtAgtstxdsn
+  HnmdvbagtAgtstxnam -> idLHnmdvrbagtAgtstxnam
+  HnmdvbagtCnsm -> idLHnmdvrbagtCnsm
+  HnmdvbagtCnsmH3 -> idLHnmdvrbagtCnsmH3
+  HnmdvbagtCnsmdsn -> idLHnmdvrbagtCnsmdsn
+  HnmdvbagtCnsmnam -> idLHnmdvrbagtCnsmnam
+  HnmdvbagtDng -> idLHnmdvrbagtDng
+  HnmdvbagtDngH3 -> idLHnmdvrbagtDngH3
+  HnmdvbagtDngdsn -> idLHnmdvrbagtDngdsn
+  HnmdvbagtDngnam -> idLHnmdvrbagtDngnam
+  HnmdvbagtGoal -> idLHnmdvrbagtGoal
+  HnmdvbagtGoalH3 -> idLHnmdvrbagtGoalH3
+  HnmdvbagtGoaldsn -> idLHnmdvrbagtGoaldsn
+  HnmdvbagtGoalnam -> idLHnmdvrbagtGoalnam
+  HnmdvbagtH2 -> idLHnmdvrbagtH2
+  HnmdvbagtMnr -> idLHnmdvrbagtMnr
+  HnmdvbagtMnrH3 -> idLHnmdvrbagtMnrH3
+  HnmdvbagtMnrdsn -> idLHnmdvrbagtMnrdsn
+  HnmdvbagtMnrnam -> idLHnmdvrbagtMnrnam
+  HnmdvbagtMsr -> idLHnmdvrbagtMsr
+  HnmdvbagtMsrH3 -> idLHnmdvrbagtMsrH3
+  HnmdvbagtMsrdsn -> idLHnmdvrbagtMsrdsn
+  HnmdvbagtMsrnam -> idLHnmdvrbagtMsrnam
+  HnmdvbagtNnsm -> idLHnmdvrbagtNnsm
+  HnmdvbagtNnsmH3 -> idLHnmdvrbagtNnsmH3
+  HnmdvbagtNnsmdsn -> idLHnmdvrbagtNnsmdsn
+  HnmdvbagtNnsmnam -> idLHnmdvrbagtNnsmnam
+  HnmdvbagtOndo -> idLHnmdvrbagtOndo
+  HnmdvbagtOndoH3 -> idLHnmdvrbagtOndoH3
+  HnmdvbagtOndodsn -> idLHnmdvrbagtOndodsn
+  HnmdvbagtOndonam -> idLHnmdvrbagtOndonam
+  HnmdvbagtOthr -> idLHnmdvrbagtOthr
+  HnmdvbagtOthrH3 -> idLHnmdvrbagtOthrH3
+  HnmdvbagtOthrdsn -> idLHnmdvrbagtOthrdsn
+  HnmdvbagtOthrnam -> idLHnmdvrbagtOthrnam
+  HnmdvbagtOtpt -> idLHnmdvrbagtOtpt
+  HnmdvbagtOtptH3 -> idLHnmdvrbagtOtptH3
+  HnmdvbagtOtptdsn -> idLHnmdvrbagtOtptdsn
+  HnmdvbagtOtptnam -> idLHnmdvrbagtOtptnam
+  HnmdvbagtRln -> idLHnmdvrbagtRln
+  HnmdvbagtRlnH3 -> idLHnmdvrbagtRlnH3
+  HnmdvbagtRlndsn -> idLHnmdvrbagtRlndsn
+  HnmdvbagtRlnnam -> idLHnmdvrbagtRlnnam
+  HnmdvbagtSdtn -> idLHnmdvrbagtSdtn
+  HnmdvbagtSdtnH4 -> idLHnmdvrbagtSdtnH4
+  HnmdvbagtSdtndsn -> idLHnmdvrbagtSdtndsn
+  HnmdvbagtSdtnnam -> idLHnmdvrbagtSdtnnam
+  HnmdvbagtSent -> idLHnmdvrbagtSent
+  HnmdvbagtSentH3 -> idLHnmdvrbagtSentH3
+  HnmdvbagtSentdsn -> idLHnmdvrbagtSentdsn
+  HnmdvbagtSentnam -> idLHnmdvrbagtSentnam
+  HnmdvbagtSntxAdjv -> idLHnmdvrbagtSntxAdjv
+  HnmdvbagtSntxAdjvH4 -> idLHnmdvrbagtSntxAdjvH4
+  HnmdvbagtSntxAdjvdsn -> idLHnmdvrbagtSntxAdjvdsn
+  HnmdvbagtSntxAdjvnam -> idLHnmdvrbagtSntxAdjvnam
+  HnmdvbagtSntxConj -> idLHnmdvrbagtSntxConj
+  HnmdvbagtSntxConjH4 -> idLHnmdvrbagtSntxConjH4
+  HnmdvbagtSntxConjdsn -> idLHnmdvrbagtSntxConjdsn
+  HnmdvbagtSntxConjnam -> idLHnmdvrbagtSntxConjnam
+  HnmdvbagtSntxPstn -> idLHnmdvrbagtSntxPstn
+  HnmdvbagtSntxPstnH4 -> idLHnmdvrbagtSntxPstnH4
+  HnmdvbagtSntxPstndsn -> idLHnmdvrbagtSntxPstndsn
+  HnmdvbagtSntxPstnnam -> idLHnmdvrbagtSntxPstnnam
+  HnmdvbagtSpace -> idLHnmdvrbagtSpace
+  HnmdvbagtSpaceH3 -> idLHnmdvrbagtSpaceH3
+  HnmdvbagtSpaceSntxAdje -> idLHnmdvrbagtSpaceSntxAdje
+  HnmdvbagtSpaceSntxAdjeH5 -> idLHnmdvrbagtSpaceSntxAdjeH5
+  HnmdvbagtSpaceSntxAdjedsn -> idLHnmdvrbagtSpaceSntxAdjedsn
+  HnmdvbagtSpaceSntxAdjenam -> idLHnmdvrbagtSpaceSntxAdjenam
+  HnmdvbagtSpaceSntxAdve -> idLHnmdvrbagtSpaceSntxAdve
+  HnmdvbagtSpaceSntxAdveH5 -> idLHnmdvrbagtSpaceSntxAdveH5
+  HnmdvbagtSpaceSntxAdvedsn -> idLHnmdvrbagtSpaceSntxAdvedsn
+  HnmdvbagtSpaceSntxAdvenam -> idLHnmdvrbagtSpaceSntxAdvenam
+  HnmdvbagtSpaceSntxConj -> idLHnmdvrbagtSpaceSntxConj
+  HnmdvbagtSpaceSntxConjH5 -> idLHnmdvrbagtSpaceSntxConjH5
+  HnmdvbagtSpaceSntxConjdsn -> idLHnmdvrbagtSpaceSntxConjdsn
+  HnmdvbagtSpaceSntxConjnam -> idLHnmdvrbagtSpaceSntxConjnam
+  HnmdvbagtSpaceSntxNoun -> idLHnmdvrbagtSpaceSntxNoun
+  HnmdvbagtSpaceSntxNounH5 -> idLHnmdvrbagtSpaceSntxNounH5
+  HnmdvbagtSpaceSntxNoundsn -> idLHnmdvrbagtSpaceSntxNoundsn
+  HnmdvbagtSpaceSntxNounnam -> idLHnmdvrbagtSpaceSntxNounnam
+  HnmdvbagtSpacedsn -> idLHnmdvrbagtSpacedsn
+  HnmdvbagtSpacenam -> idLHnmdvrbagtSpacenam
+  HnmdvbagtSpacesntx -> idLHnmdvrbagtSpacesntx
+  HnmdvbagtSpacesntxH4 -> idLHnmdvrbagtSpacesntxH4
+  HnmdvbagtSpacesntxdsn -> idLHnmdvrbagtSpacesntxdsn
+  HnmdvbagtSpacesntxnam -> idLHnmdvrbagtSpacesntxnam
+  HnmdvbagtSpd -> idLHnmdvrbagtSpd
+  HnmdvbagtSpdH3 -> idLHnmdvrbagtSpdH3
+  HnmdvbagtSpddsn -> idLHnmdvrbagtSpddsn
+  HnmdvbagtSpdnam -> idLHnmdvrbagtSpdnam
+  HnmdvbagtTime -> idLHnmdvrbagtTime
+  HnmdvbagtTimeH3 -> idLHnmdvrbagtTimeH3
+  HnmdvbagtTimeSntxAdve -> idLHnmdvrbagtTimeSntxAdve
+  HnmdvbagtTimeSntxAdveH5 -> idLHnmdvrbagtTimeSntxAdveH5
+  HnmdvbagtTimeSntxAdvedsn -> idLHnmdvrbagtTimeSntxAdvedsn
+  HnmdvbagtTimeSntxAdvenam -> idLHnmdvrbagtTimeSntxAdvenam
+  HnmdvbagtTimeSntxArgsys -> idLHnmdvrbagtTimeSntxArgsys
+  HnmdvbagtTimeSntxArgsysH5 -> idLHnmdvrbagtTimeSntxArgsysH5
+  HnmdvbagtTimeSntxArgsysdsn -> idLHnmdvrbagtTimeSntxArgsysdsn
+  HnmdvbagtTimeSntxArgsysnam -> idLHnmdvrbagtTimeSntxArgsysnam
+  HnmdvbagtTimeSntxConj -> idLHnmdvrbagtTimeSntxConj
+  HnmdvbagtTimeSntxConjH5 -> idLHnmdvrbagtTimeSntxConjH5
+  HnmdvbagtTimeSntxConjdsn -> idLHnmdvrbagtTimeSntxConjdsn
+  HnmdvbagtTimeSntxConjnam -> idLHnmdvrbagtTimeSntxConjnam
+  HnmdvbagtTimeSntxFreq -> idLHnmdvrbagtTimeSntxFreq
+  HnmdvbagtTimeSntxFreqH5 -> idLHnmdvrbagtTimeSntxFreqH5
+  HnmdvbagtTimeSntxFreqdsn -> idLHnmdvrbagtTimeSntxFreqdsn
+  HnmdvbagtTimeSntxFreqnam -> idLHnmdvrbagtTimeSntxFreqnam
+  HnmdvbagtTimeSntxLong -> idLHnmdvrbagtTimeSntxLong
+  HnmdvbagtTimeSntxLongH5 -> idLHnmdvrbagtTimeSntxLongH5
+  HnmdvbagtTimeSntxLongdsn -> idLHnmdvrbagtTimeSntxLongdsn
+  HnmdvbagtTimeSntxLongnam -> idLHnmdvrbagtTimeSntxLongnam
+  HnmdvbagtTimeSntxNoun -> idLHnmdvrbagtTimeSntxNoun
+  HnmdvbagtTimeSntxNounH5 -> idLHnmdvrbagtTimeSntxNounH5
+  HnmdvbagtTimeSntxNoundsn -> idLHnmdvrbagtTimeSntxNoundsn
+  HnmdvbagtTimeSntxNounnam -> idLHnmdvrbagtTimeSntxNounnam
+  HnmdvbagtTimeSntxWhen -> idLHnmdvrbagtTimeSntxWhen
+  HnmdvbagtTimeSntxWhenH5 -> idLHnmdvrbagtTimeSntxWhenH5
+  HnmdvbagtTimeSntxWhendsn -> idLHnmdvrbagtTimeSntxWhendsn
+  HnmdvbagtTimeSntxWhennam -> idLHnmdvrbagtTimeSntxWhennam
+  HnmdvbagtTimedsn -> idLHnmdvrbagtTimedsn
+  HnmdvbagtTimenam -> idLHnmdvrbagtTimenam
+  HnmdvbagtTimesntx -> idLHnmdvrbagtTimesntx
+  HnmdvbagtTimesntxH4 -> idLHnmdvrbagtTimesntxH4
+  HnmdvbagtTimesntxdsn -> idLHnmdvrbagtTimesntxdsn
+  HnmdvbagtTimesntxnam -> idLHnmdvrbagtTimesntxnam
+  HnmdvbagtWhy -> idLHnmdvrbagtWhy
+  HnmdvbagtWhyH3 -> idLHnmdvrbagtWhyH3
+  HnmdvbagtWhydsn -> idLHnmdvrbagtWhydsn
+  HnmdvbagtWhynam -> idLHnmdvrbagtWhynam
+  HnmdvbagtWithdsn -> idLHnmdvrbagtWithdsn
+  HnmdvbagtWithnam -> idLHnmdvrbagtWithnam
+  HnmdvbagtWithwhat -> idLHnmdvrbagtWithwhat
+  HnmdvbagtWithwhatH3 -> idLHnmdvrbagtWithwhatH3
+  Hnmdvbagtdsn -> idLHnmdvrbagtdsn
+  Hnmdvbagtgntr -> idLHnmdvrbagtgntr
+  Hnmdvbagtgstr -> idLHnmdvrbagtgstr
+  HnmdvbagtgstrH3 -> idLHnmdvrbagtgstrH3
+  Hnmdvbagtgstrdsn -> idLHnmdvrbagtgstrdsn
+  Hnmdvbagtgstrnam -> idLHnmdvrbagtgstrnam
+  Hnmdvbagtnam -> idLHnmdvrbagtnam
+  Hnmdvbagtsntx -> idLHnmdvrbagtsntx
+  HnmdvbagtsntxH3 -> idLHnmdvrbagtsntxH3
+  Hnmdvbagtsntxdsn -> idLHnmdvrbagtsntxdsn
+  Hnmdvbagtsntxnam -> idLHnmdvrbagtsntxnam
+  Hnmdvbagtsptr -> idLHnmdvrbagtsptr

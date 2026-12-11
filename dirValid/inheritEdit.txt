@@ -1,10 +1,630 @@
-inheritEdit reorder McshLag000007#idLHnmdipt3
-  NUMBER  McshLag000007:749 "03_referent of Hmdlsmview" → 28_
-  ORDER   McshLag000007:649 "input3 (Semuview) of Hmdlinptview": 01 04 05 06 07 08 09 10 10a 10b 10c 11 11a 11b 11c 11d 11e 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
-  NAME    McshLag000007:16690 "28_referent of Hmdlsmview": renamed Hmdlsmview'03_referent → Hmdlsmview'28_referent (link target)
-  LAST    McshLag000007:649 "input3 (Semuview) of Hmdlinptview": Hmdlsmview'27_last_inherited Hmdlsmview'28_last_own
-  LAST    McshLag000010:181 "input3 (Semuview) of Snguinptview": SnguviewSemu'28_last_inherited
-  LAST    McshLag000012:126 "input3 (Semuview) of Espoinptview": EspoviewSemu'28_last_inherited
-  LAST    McshLag000018:249 "input3 (Semuview) of Zhoninptview": ZhonviewSemu'28_last_inherited
-  MARK    McshLag000007:649 "input3 (Semuview) of Hmdlinptview": NO inherited numbered attributes: remove (LAST_INHERITED)
-  MARK    McshLag000007:649 "input3 (Semuview) of Hmdlinptview": "28_referent of Hmdlsmview" gets (LAST_OWN)
+inheritEdit number-own McshCor000011#idSysndrn
+  NUMBER  McshCor000011:261 "node_relation of Systnode" → 03_
+  FOLLOW  McshHlth000002:1231 "03_disease of Hbsyst" → 04_
+  FOLLOW  McshHlth000002:1248 "04_organ (LAST_OWN) of Hbsyst" → 05_
+  FOLLOW  McshHlth000002:1596 "03_disease of Hborgan" → 04_
+  FOLLOW  McshHlth000002:1612 "04_tissue of Hborgan" → 05_
+  FOLLOW  McshHlth000002:1626 "05_cell of Hborgan" → 06_
+  FOLLOW  McshHlth000002:1642 "06_artery of Hborgan" → 07_
+  FOLLOW  McshHlth000002:1656 "07_vein of Hborgan" → 08_
+  FOLLOW  McshHlth000002:1670 "08_nerve of Hborgan" → 09_
+  FOLLOW  McshHlth000002:1687 "09_shape of Hborgan" → 10_
+  FOLLOW  McshHlth000002:1701 "10_size (LAST_OWN) of Hborgan" → 11_
+  FOLLOW  McshLag000007:1547 "33_senso_mind_relation (LAST_OWN) of Hmdlsmargu" → 35_
+  FOLLOW  McshLag000007:15121 "03_frequency (LAST_OWN) of Hmdlsmvbargt" → 04_
+  FOLLOW  McshLag000007:15652 "03_part of Hmdlsmsent" → 04_
+  FOLLOW  McshLag000007:15669 "04_Semuverb of Hmdlsmsent" → 05_
+  FOLLOW  McshLag000007:15674 "05_Semuverb_conjunction of Hmdlsmsent" → 06_
+  FOLLOW  McshLag000007:15679 "06_Hnmdsmvbargt (LAST_OWN) of Hmdlsmsent" → 07_
+  FOLLOW  McshLag000018:457 "34_semu_attribute (LAST_OWN) of Zhonsemuargu" → 35_
+  FOLLOW  McshHlth000002:1988 "03_disease of OganGland" → 04_
+  FOLLOW  McshHlth000002:2031 "09_shape of OganGland" → 10_
+  FOLLOW  McshHlth000002:3514 "03_disease of GlndTesticle" → 04_
+  FOLLOW  McshHlth000002:6731 "03_disease of HbsystCirculatory" → 04_
+  FOLLOW  McshHlth000002:6736 "04_organ of HbsystCirculatory" → 05_
+  FOLLOW  McshHlth000002:6843 "03_disease of OganHeart" → 04_
+  FOLLOW  McshHlth000002:7139 "05_cell of OganHeart" → 06_
+  FOLLOW  McshHlth000002:7157 "06_artery of OganHeart" → 07_
+  FOLLOW  McshHlth000002:7180 "07_vein of OganHeart" → 08_
+  FOLLOW  McshHlth000002:7200 "08_nerve of OganHeart" → 09_
+  FOLLOW  McshHlth000002:7274 "09_shape of OganHeart" → 10_
+  FOLLOW  McshHlth000002:7289 "10_size (LAST_INHERITED) of OganHeart" → 11_
+  FOLLOW  McshHlth000002:7592 "03_disease of OganVessel" → 04_
+  FOLLOW  McshHlth000002:8249 "04_organ (LAST_INHERITED) of HbsystLymphatic" → 05_
+  FOLLOW  McshHlth000002:8513 "03_disease of HbsystIntegumentary" → 04_
+  FOLLOW  McshHlth000002:9061 "03_disease of HbsystEndocrine" → 04_
+  FOLLOW  McshHlth000002:9066 "04_organ of HbsystEndocrine" → 05_
+  FOLLOW  McshHlth000002:9172 "03_disease of HbsystRespiratory" → 04_
+  FOLLOW  McshHlth000002:9177 "04_organ of HbsystRespiratory" → 05_
+  FOLLOW  McshHlth000002:9691 "03_disease of OganLung" → 04_
+  FOLLOW  McshHlth000002:9497 "03_disease of OganLarynx" → 04_
+  FOLLOW  McshHlth000002:10106 "03_disease of HbsystDigestive" → 04_
+  FOLLOW  McshHlth000002:10111 "04_organ of HbsystDigestive" → 05_
+  FOLLOW  McshHlth000002:10272 "03_disease of OganTooth" → 04_
+  FOLLOW  McshHlth000002:11180 "03_disease of OganIntestineLarge" → 04_
+  FOLLOW  McshHlth000002:11085 "03_disease of OganDuodenum" → 04_
+  FOLLOW  McshHlth000002:11583 "03_disease of HbsystUrinary" → 04_
+  FOLLOW  McshHlth000002:11588 "04_organ of HbsystUrinary" → 05_
+  FOLLOW  McshHlth000002:11642 "03_disease of OganKidney" → 04_
+  FOLLOW  McshHlth000002:12513 "03_disease of HbsystReproductive" → 04_
+  FOLLOW  McshHlth000002:12518 "04_organ of HbsystReproductive" → 05_
+  FOLLOW  McshHlth000002:12927 "03_disease of OganPenis" → 04_
+  FOLLOW  McshHlth000005:76 "03_disease of SystMusculoskeletal" → 04_
+  FOLLOW  McshHlth000005:81 "04_organ (LAST_INHERITED) of SystMusculoskeletal" → 05_
+  FOLLOW  McshHlth000005:138 "04_organ (LAST_INHERITED) of SystMuscular" → 05_
+  FOLLOW  McshHlth000005:187 "03_disease of OganMuscle" → 04_
+  FOLLOW  McshHlth000005:192 "04_tissue of OganMuscle" → 05_
+  FOLLOW  McshHlth000005:197 "05_cell of OganMuscle" → 06_
+  FOLLOW  McshHlth000005:202 "09_shape of OganMuscle" → 10_
+  FOLLOW  McshHlth000005:216 "10_size (LAST_INHERITED) of OganMuscle" → 11_
+  FOLLOW  McshHlth000005:230 "11_strength of OganMuscle" → 12_
+  FOLLOW  McshHlth000005:244 "12_location of OganMuscle" → 13_
+  FOLLOW  McshHlth000005:258 "13_attachment of OganMuscle" → 14_
+  FOLLOW  McshHlth000005:308 "14_organNerve of OganMuscle" → 15_
+  FOLLOW  McshHlth000005:326 "15_organVessel (LAST_OWN) of OganMuscle" → 16_
+  FOLLOW  McshHlth000005:3010 "03_disease of SystSkeletal" → 04_
+  FOLLOW  McshHlth000005:3015 "04_organ (LAST_INHERITED) of SystSkeletal" → 05_
+  FOLLOW  McshHlth000005:3226 "03_disease of OganBone" → 04_
+  FOLLOW  McshHlth000005:3231 "04_tissue of OganBone" → 05_
+  FOLLOW  McshHlth000005:3236 "09_shape of OganBone" → 10_
+  FOLLOW  McshHlth000005:3250 "10_size (LAST_INHERITED) of OganBone" → 11_
+  FOLLOW  McshHlth000005:3303 "11_relation_to_alcohol of OganBone" → 12_
+  FOLLOW  McshHlth000005:3322 "12_periosteum of OganBone" → 13_
+  FOLLOW  McshHlth000005:3344 "13_density of OganBone" → 14_
+  FOLLOW  McshHlth000005:3361 "14_joint of OganBone" → 15_
+  FOLLOW  McshHlth000005:3409 "15_muscle_attached (LAST_OWN) of OganBone" → 16_
+  FOLLOW  McshLag000018:457 "35_semu_attribute (LAST_OWN) of Zhonsemuargu" → 36_
+  FOLLOW  McshHlth000002:12756 "03_disease of GlndProstate" → 04_
+  FOLLOW  McshHlth000003:3270 "03_disease of vesselBrain" → 04_
+  FOLLOW  McshHlth000005:646 "03_disease of muscleSkeletal" → 04_
+  FOLLOW  McshHlth000005:4167 "03_disease of skeletonVertebra" → 04_
+  NAME    McshHlth000002:1231 "04_disease of Hbsyst": renamed Hbsyst'03_disease → Hbsyst'04_disease
+  NAME    McshHlth000002:1248 "05_organ (LAST_OWN) of Hbsyst": renamed Hbsyst'04_organ → Hbsyst'05_organ
+  NAME    McshHlth000002:1596 "04_disease of Hborgan": renamed Hborgan'03_disease → Hborgan'04_disease
+  NAME    McshHlth000002:1612 "05_tissue of Hborgan": renamed Hborgan'04_tissue → Hborgan'05_tissue
+  NAME    McshHlth000002:1626 "06_cell of Hborgan": renamed Hborgan'05_cell → Hborgan'06_cell
+  NAME    McshHlth000002:1642 "07_artery of Hborgan": renamed Hborgan'06_artery → Hborgan'07_artery
+  NAME    McshHlth000002:1656 "08_vein of Hborgan": renamed Hborgan'07_vein → Hborgan'08_vein
+  NAME    McshHlth000002:1670 "09_nerve of Hborgan": renamed Hborgan'08_nerve → Hborgan'09_nerve
+  NAME    McshHlth000002:1687 "10_shape of Hborgan": renamed Hborgan'09_shape → Hborgan'10_shape
+  NAME    McshHlth000002:1701 "11_size (LAST_OWN) of Hborgan": renamed Hborgan'10_size → Hborgan'11_size
+  NAME    McshHlth000002:1988 "04_disease of OganGland": renamed OganGland'03_disease → OganGland'04_disease
+  NAME    McshHlth000002:2031 "10_shape of OganGland": renamed OganGland'09_shape → OganGland'10_shape
+  NAME    McshHlth000002:3514 "04_disease of GlndTesticle": renamed GlndTesticle'03_disease → GlndTesticle'04_disease
+  NAME    McshHlth000002:6736 "05_organ of HbsystCirculatory": renamed HbsystCirculatory'04_organ → HbsystCirculatory'05_organ
+  NAME    McshHlth000002:7139 "06_cell of OganHeart": renamed OganHeart'05_cell → OganHeart'06_cell
+  NAME    McshHlth000002:7157 "07_artery of OganHeart": renamed OganHeart'06_artery → OganHeart'07_artery
+  NAME    McshHlth000002:7180 "08_vein of OganHeart": renamed OganHeart'07_vein → OganHeart'08_vein
+  NAME    McshHlth000002:7200 "09_nerve of OganHeart": renamed OganHeart'08_nerve → OganHeart'09_nerve
+  NAME    McshHlth000002:7274 "10_shape of OganHeart": renamed OganHeart'09_shape → OganHeart'10_shape
+  NAME    McshHlth000002:7289 "11_size (LAST_INHERITED) of OganHeart": renamed OganHeart'10_size → OganHeart'11_size
+  NAME    McshHlth000002:7592 "04_disease of OganVessel": renamed OganVessel'03_disease → OganVessel'04_disease
+  NAME    McshHlth000002:8249 "05_organ (LAST_INHERITED) of HbsystLymphatic": renamed HbsystLymphatic'04_organ → HbsystLymphatic'05_organ
+  NAME    McshHlth000002:9066 "05_organ of HbsystEndocrine": renamed HbsystEndocrine'04_organ → HbsystEndocrine'05_organ
+  NAME    McshHlth000002:9177 "05_organ of HbsystRespiratory": renamed HbsystRespiratory'04_organ → HbsystRespiratory'05_organ
+  NAME    McshHlth000002:9691 "04_disease of OganLung": renamed OganLung'03_disease → OganLung'04_disease
+  NAME    McshHlth000002:10111 "05_organ of HbsystDigestive": renamed HbsystDigestive'04_organ → HbsystDigestive'05_organ
+  NAME    McshHlth000002:10272 "04_disease of OganTooth": renamed OganTooth'03_disease → OganTooth'04_disease
+  NAME    McshHlth000002:11180 "04_disease of OganIntestineLarge": renamed OganIntestineLarge'03_disease → OganIntestineLarge'04_disease
+  NAME    McshHlth000002:11085 "04_disease of OganDuodenum": renamed OganDuodenum'03_disease → OganDuodenum'04_disease
+  NAME    McshHlth000002:11588 "05_organ of HbsystUrinary": renamed HbsystUrinary'04_organ → HbsystUrinary'05_organ
+  NAME    McshHlth000002:12518 "05_organ of HbsystReproductive": renamed HbsystReproductive'04_organ → HbsystReproductive'05_organ
+  NAME    McshHlth000002:12927 "04_disease of OganPenis": renamed OganPenis'03_disease → OganPenis'04_disease
+  NAME    McshHlth000003:3270 "04_disease of vesselBrain": renamed vesselBrain'03_disease → vesselBrain'04_disease
+  NAME    McshHlth000005:81 "05_organ (LAST_INHERITED) of SystMusculoskeletal": renamed SystMusculoskeletal'04_organ → SystMusculoskeletal'05_organ
+  NAME    McshHlth000005:138 "05_organ (LAST_INHERITED) of SystMuscular": renamed SystMuscular'04_organ → SystMuscular'05_organ
+  NAME    McshHlth000005:192 "05_tissue of OganMuscle": renamed OganMuscle'04_tissue → OganMuscle'05_tissue (link target)
+  NAME    McshHlth000005:202 "10_shape of OganMuscle": renamed OganMuscle'09_shape → OganMuscle'10_shape
+  NAME    McshHlth000005:216 "11_size (LAST_INHERITED) of OganMuscle": renamed OganMuscle'10_size → OganMuscle'11_size
+  NAME    McshHlth000005:230 "12_strength of OganMuscle": renamed OganMuscle'11_strength → OganMuscle'12_strength
+  NAME    McshHlth000005:244 "13_location of OganMuscle": renamed OganMuscle'12_location → OganMuscle'13_location
+  NAME    McshHlth000005:258 "14_attachment of OganMuscle": renamed OganMuscle'13_attachment → OganMuscle'14_attachment
+  NAME    McshHlth000005:308 "15_organNerve of OganMuscle": renamed OganMuscle'14_organNerve → OganMuscle'15_organNerve
+  NAME    McshHlth000005:326 "16_organVessel (LAST_OWN) of OganMuscle": renamed OganMuscle'15_organVessel → OganMuscle'16_organVessel
+  NAME    McshHlth000005:646 "04_disease of muscleSkeletal": renamed muscleSkeletal'03_disease → muscleSkeletal'04_disease
+  NAME    McshHlth000005:3015 "05_organ (LAST_INHERITED) of SystSkeletal": renamed SystSkeletal'04_organ → SystSkeletal'05_organ
+  NAME    McshHlth000005:3231 "05_tissue of OganBone": renamed OganBone'04_tissue → OganBone'05_tissue (link target)
+  NAME    McshHlth000005:3236 "10_shape of OganBone": renamed OganBone'09_shape → OganBone'10_shape
+  NAME    McshHlth000005:3250 "11_size (LAST_INHERITED) of OganBone": renamed OganBone'10_size → OganBone'11_size
+  NAME    McshHlth000005:3303 "12_relation_to_alcohol of OganBone": renamed OganBone'11_relation_to_alcohol → OganBone'12_relation_to_alcohol
+  NAME    McshHlth000005:3322 "13_periosteum of OganBone": renamed OganBone'12_periosteum → OganBone'13_periosteum
+  NAME    McshHlth000005:3344 "14_density of OganBone": renamed OganBone'13_density → OganBone'14_density
+  NAME    McshHlth000005:3361 "15_joint of OganBone": renamed OganBone'14_joint → OganBone'15_joint
+  NAME    McshHlth000005:3409 "16_muscle_attached (LAST_OWN) of OganBone": renamed OganBone'15_muscle_attached → OganBone'16_muscle_attached
+  NAME    McshLag000007:1547 "35_senso_mind_relation (LAST_OWN) of Hmdlsmargu": renamed Hmdlsmargu'33_senso_mind_relation → Hmdlsmargu'35_senso_mind_relation
+  NAME    McshLag000007:15121 "04_frequency (LAST_OWN) of Hmdlsmvbargt": renamed Hmdlsmvbargt'03_frequency → Hmdlsmvbargt'04_frequency
+  NAME    McshLag000007:15652 "04_part of Hmdlsmsent": renamed Hmdlsmsent'03_part → Hmdlsmsent'04_part
+  NAME    McshLag000018:457 "36_semu_attribute (LAST_OWN) of Zhonsemuargu": renamed Zhonsemuargu'34_semu_attribute → Zhonsemuargu'36_semu_attribute
+  LAST    McshCor000011:231 "05_node of system": Systnode'02_last_inherited Systnode'03_last_own
+  LAST    McshHlth000002:1443 "09_organ of Humnbody": Hborgan'03_last_inherited Hborgan'11_last_own
+  LAST    McshHlth000002:111 "03_node of Humnbody": Hbnode'03_last_inherited
+  LAST    McshHlth000002:1964 "Hborgan.gland": OganGland'11_last_inherited
+  LAST    McshHlth000002:2181 "Hborgan.endocrine": GlndEndocrine'11_last_inherited
+  LAST    McshHlth000002:2430 "OganGland.mixed": GlndMixed'11_last_inherited
+  LAST    McshHlth000002:2254 "Hborgan.exocrine": GlndExocrine'11_last_inherited
+  LAST    McshHlth000002:3060 "Hborgan.skin": GlndSkin'11_last_inherited
+  LAST    McshHlth000002:2933 "Hborgan.salivary": GlndSalivary'11_last_inherited
+  LAST    McshHlth000002:3199 "Hborgan.adrenal": GlndAdrenal'11_last_inherited
+  LAST    McshHlth000002:4034 "10_tissue of Humnbody": Hbtissue'03_last_inherited
+  LAST    McshHlth000002:4391 "Hbtissue.skeletal": TissSkeletal'03_last_inherited
+  LAST    McshHlth000002:4601 "Hbtissue.connective": TissConnective'03_last_inherited
+  LAST    McshHlth000002:4293 "Hbtissue.epithelial": TissEpithelial'03_last_inherited
+  LAST    McshHlth000002:4469 "Hbtissue.muscle": TissMuscle'03_last_inherited
+  LAST    McshHlth000002:1147 "08_SystOrgans of Humnbody": Hbsyst'03_last_inherited Hbsyst'05_last_own
+  LAST    McshHlth000002:7560 "OganVessel of HbsystCirculatory": OganVessel'11_last_inherited
+  LAST    McshHlth000005:153 "Hborgan.muscle_029 of SystMusculoskeletal": OganMuscle'11_last_inherited OganMuscle'16_last_own
+  LAST    McshHlth000002:7676 "OganVessel.blood": vesselBlood'11_last_inherited
+  LAST    McshHlth000002:7761 "OganVessel.artery": vesselArtery'11_last_inherited
+  LAST    McshHlth000005:2187 "muscleTorso.thorax": muscleThorax'16_last_inherited
+  LAST    McshHlth000002:10063 "Humnbody.007_digestive": HbsystDigestive'22_last_inherited
+  LAST    McshHlth000019:256 "04_organSense of Hbsenssyst": Sensogan'11_last_inherited
+  LAST    McshHlth000002:11536 "Humnbody.008_urinary": HbsystUrinary'22_last_inherited
+  LAST    McshHlth000002:12484 "Humnbody.009_reproductive": HbsystReproductive'22_last_inherited
+  LAST    McshHlth000002:12660 "Hbsyst.reproductive.male": HbsystReproductiveMale'22_last_inherited
+  LAST    McshHlth000002:12985 "Hbsyst.reproductive.female": HbsystReproductiveFemale'22_last_inherited
+  LAST    McshHlth000003:20 "overview of OganBrain": OganBrain'26_last_inherited OganBrain'18_last_own
+  LAST    McshHlth000004:20 "overview of Hbcell": Hbcell'23_last_inherited Hbcell'19_last_own
+  LAST    McshHlth000004:1663 "Hbcell.muscle": cellMuscle'23_last_inherited
+  LAST    McshHlth000004:2044 "Hbcell.platelet": cellPlatelet'23_last_inherited
+  LAST    McshHlth000004:2646 "Hbcell.bone": cellBone'23_last_inherited
+  LAST    McshHlth000005:886 "OganMuscle.striatedNo": muscleStriatedNo'16_last_inherited
+  LAST    McshHlth000005:620 "OganMuscle.skeletal": muscleSkeletal'16_last_inherited
+  LAST    McshHlth000005:911 "OganMuscle.skeletal_head": muscleHead'16_last_inherited
+  LAST    McshHlth000005:1037 "OganMuscle.skeletal_neck": muscleNeck'16_last_inherited
+  LAST    McshHlth000005:1788 "OganMuscle.skeletal_torso": muscleTorso'16_last_inherited
+  LAST    McshHlth000005:1904 "muscleTorso.torsoAnterior": muscleTorsofrontSkeletal'16_last_inherited
+  LAST    McshHlth000005:2382 "OganMuscle.skeletal_limb": muscleLimb'16_last_inherited
+  LAST    McshHlth000005:1108 "muscleNeck.larynx": muscleLarynx'16_last_inherited
+  LAST    McshHlth000005:1247 "muscleNeck.pharynx": musclePharynx'16_last_inherited
+  LAST    McshHlth000005:1537 "muscleNeck.hyoid": muscleHyoid'16_last_inherited
+  LAST    McshHlth000005:1954 "muscleTorso.torsoPosterior": muscleTorsoPosterior'16_last_inherited
+  LAST    McshHlth000005:2258 "muscleTorso.abdominal": muscleAbdominal'16_last_inherited
+  LAST    McshHlth000005:2401 "muscleLimb.upper_limb": muscleLimbUpper'16_last_inherited
+  LAST    McshHlth000005:2642 "muscleLimb.lower_limb": muscleLimbLower'16_last_inherited
+  LAST    McshHlth000005:1192 "muscleLarynx.thyroarytenoid": muscleThyroarytenoid'16_last_inherited
+  LAST    McshHlth000005:1286 "musclePharynx.pharyngeal_constrictor": musclePharyngeal_constrictor'16_last_inherited
+  LAST    McshHlth000005:3033 "OganCartilage of SystSkeletal": OganCartilage'03_last_inherited
+  LAST    McshHlth000005:3189 "orgBone of SystMusculoskeletal": OganBone'11_last_inherited OganBone'16_last_own
+  LAST    McshHlth000005:3632 "OganBone.head_skeleton": skeletonHead'16_last_inherited
+  LAST    McshHlth000005:3976 "OganBone.trunk_skeleton": skeletonTrunk'16_last_inherited
+  LAST    McshHlth000005:4585 "OganBone.upper_limb_skeleton": skeletonLimbUpper'16_last_inherited
+  LAST    McshHlth000005:5231 "OganBone.lower_limb_skeleton": skeletonLimbLower'16_last_inherited
+  LAST    McshHlth000005:4061 "skeletonTrunk.vertebra": boneVertebra'16_last_inherited
+  LAST    McshHlth000005:4627 "skeletonLimbUpper.shoulder_skeleton": skeletonShoulder'16_last_inherited
+  LAST    McshHlth000005:4753 "skeletonLimbUpper.arm_skeleton": skeletonArm'16_last_inherited
+  LAST    McshHlth000005:5043 "skeletonLimbUpper.hand_skeleton": skeletonHand'16_last_inherited
+  LAST    McshHlth000005:5272 "skeletonLimbLower.pelvic_skeleton": skeletonPelvic'16_last_inherited
+  LAST    McshHlth000005:5352 "skeletonLimbLower.leg_skeleton": skeletonLeg'16_last_inherited
+  LAST    McshHlth000005:5596 "skeletonLimbLower.foot_skeleton": skeletonFoot'16_last_inherited
+  LAST    McshHlth000005:4219 "boneVertebra.cervical": vertebraCervical'16_last_inherited
+  LAST    McshHlth000005:5703 "skeletonFoot.tarsus_skeleton": skeletonTarsus'16_last_inherited
+  LAST    McshHmn000002:20 "overview of human": human'61_last_inherited human'26_last_own
+  LAST    McshHlth000008:1101 "12_human of health": Hlthhuman'61_last_inherited
+  LAST    McshHlth000008:1140 "humanHlth.patient": HumnPatient'61_last_inherited
+  LAST    McshHlth000008:1195 "humanHlth.worker": WrkrHealth'61_last_inherited
+  LAST    McshHlth000019:3064 "OganNerve.sensory": nerveSensory'11_last_inherited
+  LAST    McshHlth000019:2724 "12_organNerve (OWN) of Hbnrvssyst": OganNerve'11_last_inherited
+  LAST    McshHlth000019:4236 "cellSysNervous.neuroglia": cellNeuroglia'23_last_inherited
+  LAST    McshHlth000019:4018 "cellNeuron.sensory": neuronSensory'29_last_inherited
+  LAST    McshLag000007:2077 "personLago.second": personLagoB'35_last_inherited
+  LAST    McshHmn000002:5018 "human.reference.interrogative": HumnAsk'61_last_inherited
+  LAST    McshHmn000002:5632 "human.citizenship.stateless": HumnStateless'61_last_inherited
+  LAST    McshLag000007:15930 "21_encoding_unit (Semucnpt) of Hmdlsmview": Hmdlsemucnpt'34_last_inherited Hmdlsemucnpt'30_last_own
+  LAST    McshLag000007:799 "05_node (Semunode) of Hmdlsmview": Hmdlsmnode'03_last_inherited
+  LAST    McshLag000007:965 "10a_semu_argu of Hmdlsmview": Hmdlsmargu'34_last_inherited Hmdlsmargu'35_last_own
+  LAST    McshLag000007:2292 "10b_semu_verb of Hmdlsmview": Hmdlsmverb'40_last_inherited Hmdlsmverb'16_last_own
+  LAST    McshLag000007:14536 "10c_semu_conj of Hmdlsmview": Hmdlsmconj'37_last_inherited Hmdlsmconj'13_last_own
+  LAST    McshLag000007:15088 "11b_Semuverb_argument of Hmdlsmview": Hmdlsmvbargt'03_last_inherited Hmdlsmvbargt'04_last_own
+  LAST    McshLag000007:15706 "11d_semu_sentence_system of Hmdlsmview": semu_sent_syst'03_last_inherited
+  LAST    McshLag000007:1623 "Hmdlsmargu.reference": ReferenceArgoCnpt'35_last_inherited
+  LAST    McshLag000007:1793 "Hmdlsmargu.person": personLago'35_last_inherited
+  LAST    McshLag000007:14383 "Hmdlsmverb.doing": HmdlsmvbDong'40_last_inherited
+  LAST    McshLag000007:14674 "Hmdlsmconj.Semuverb": SemuconjVerb'37_last_inherited
+  LAST    McshLag000007:15216 "Hmdlsmvbargt.subject_target": Semusbjt'04_last_inherited
+  LAST    McshLag000007:1126 "Hmdlsmagatt.comparativeness": degreeSemu'35_last_inherited
+  LAST    McshLag000007:1693 "ReferenceArgoCnpt.interrogativeNo": SemuarguDeictic'35_last_inherited
+  LAST    McshLag000007:1845 "personLago.first": personLagoA'35_last_inherited
+  LAST    McshLag000007:2148 "personLago.third": personLagoC'35_last_inherited
+  LAST    McshLag000007:2424 "Hmdlsmvbatt.modality": Semuverb_mood'40_last_inherited Semuverb_mood'39_last_own
+  LAST    McshLag000007:14429 "HmdlsmvbDong.acting": HmdlsmvbActg'40_last_inherited
+  LAST    McshLag000010:201 "21_semu_concept of SnguviewSemu": Sngusemucnpt'34_last_inherited
+  LAST    McshLag000011:242 "Semuargu of EnglviewSemu": Englsemuargu'35_last_inherited
+  LAST    McshLag000011:321 "Englsmagmb.main": EnglsmagmbMain'35_last_inherited
+  LAST    McshLag000012:144 "21_semu_concept of EspoviewSemu": Esposemucnpt'34_last_inherited
+  LAST    McshLag000012:197 "Esposemucnpt.argu": Esposemuargu'35_last_inherited
+  LAST    McshLag000018:268 "21_semu_concept of ZhonviewSemu": Zhonsemucnpt'34_last_inherited
+  LAST    McshLag000018:311 "Zhonsemucnpt.argu": Zhonsemuargu'35_last_inherited Zhonsemuargu'36_last_own
+  LAST    McshOgm000005:3583 "SystMolsOgsm.bloodHumn": bloodHumn'07_last_inherited
+  LAST    McshStn000009:20 "overview of society": society'110_last_inherited society'41_last_own
+  LAST    McshStn000009:8948 "society.capitalism": SoctCptl'110_last_inherited SoctCptl'96_last_own
+  LAST    McshStn000009:9375 "society.knowledge": SoctKnlg'110_last_inherited
+  LAST    McshStn000009:9243 "society.capitalism.after": SoctCptlAftr'110_last_inherited
+  LAST    McshStn000009:9959 "society.complex": SoctComplex'110_last_inherited
+  LAST    McshStn000019:20 "overview of SoctAlgo": SoctAlgo'116_last_inherited SoctAlgo'102_last_own
+  LAST    McshHmn000002:5589 "human.citizenship.state": HumnCitizen'61_last_inherited
+  LAST    McshStn000020:131 "member-human of Euhmns": Euhmbr'61_last_inherited Euhmbr'59_last_own
+  LAST    McshHlth000002:806 "arm of upper-limb": Hbarm'11_last_inherited
+  LAST    McshHlth000002:2494 "Hborgan.epiphysis": GlndEpiphysis'11_last_inherited
+  LAST    McshHlth000002:2530 "Hborgan.liver": GlndLiver'12_last_inherited
+  LAST    McshHlth000002:2727 "Hborgan.ovary": Hbovary'11_last_inherited
+  LAST    McshHlth000002:2874 "Hborgan.pancreas": GlndPancreas'11_last_inherited
+  LAST    McshHlth000002:3112 "Hborgan.reproductive": GlndGonad'11_last_inherited
+  LAST    McshHlth000002:3143 "Hborgan.thyroid": GlndThyroid'11_last_inherited
+  LAST    McshHlth000002:3370 "Hborgan.parathyroid": GlndParathyroid'11_last_inherited
+  LAST    McshHlth000002:3432 "Hborgan.thymus": GlndThymus'11_last_inherited
+  LAST    McshHlth000002:3488 "Hborgan.testicle": GlndTesticle'11_last_inherited
+  LAST    McshHlth000002:3660 "Hborgan.sweat": GlndSweat'11_last_inherited
+  LAST    McshHlth000002:3733 "Hborgan.sebaceous": GlndSebaceous'11_last_inherited
+  LAST    McshHlth000002:3791 "Hborgan.breast": GlndBreast'11_last_inherited
+  LAST    McshHlth000002:3883 "Hborgan.tubular": GlndTubular'11_last_inherited
+  LAST    McshHlth000002:3912 "Hborgan.alveolar": GlndAlveolar'11_last_inherited
+  LAST    McshHlth000002:3939 "Hborgan.serous": GlndSerous'11_last_inherited
+  LAST    McshHlth000002:3958 "Hborgan.mucous": GlndMucous'11_last_inherited
+  LAST    McshHlth000002:3976 "Hborgan.lacrinal": GlndLacrinal'11_last_inherited
+  LAST    McshHlth000002:4017 "Hborgan.transplant": organTransplant'11_last_inherited
+  LAST    McshHlth000002:2975 "GlndSalivary.parotic": GlndParotic'11_last_inherited
+  LAST    McshHlth000002:3234 "adrenal-cortex of GlndAdrenal": cptBdyHmn545_adrenal_cortex'11_last_inherited
+  LAST    McshHlth000002:3269 "adrenal-medulla of GlndAdrenal": adrenal_medulla'11_last_inherited
+  LAST    McshHlth000002:4685 "Hbtissue.bone": TissBone'03_last_inherited
+  LAST    McshHlth000002:4811 "Hbtissue.glandular": TissGlandular'03_last_inherited
+  LAST    McshHlth000002:4842 "Hbtissue.cover": TissCover'03_last_inherited
+  LAST    McshHlth000002:4888 "Hbtissue.adipose": TissAdipose'03_last_inherited
+  LAST    McshHlth000002:4907 "Hbtissue.hard": TissHard'03_last_inherited
+  LAST    McshHlth000002:4923 "Hbtissue.soft": TissSoft'03_last_inherited
+  LAST    McshHlth000002:4513 "TissMuscle.striated_muscle": TissMuscleStriated'03_last_inherited
+  LAST    McshHlth000002:4541 "TissMuscle.smooth_muscle": TissMuscleSmooth'03_last_inherited
+  LAST    McshHlth000002:6682 "Humnbody.002_circulatory": HbsystCirculatory'22_last_inherited
+  LAST    McshHlth000002:6792 "OganHeart of HbsystCirculatory": OganHeart'11_last_inherited
+  LAST    McshHlth000002:8228 "HbsystLymphatic of HbsystCirculatory": HbsystLymphatic'05_last_inherited
+  LAST    McshHlth000002:7904 "OganVessel.capillary": vesselCapillary'11_last_inherited
+  LAST    McshHlth000002:7958 "OganVessel.lymph": vesselLymph'11_last_inherited
+  LAST    McshHlth000002:7990 "OganVessel.system": vesselSystem'11_last_inherited
+  LAST    McshHlth000002:8051 "OganVessel.lymph_system": vesselSysLymph'11_last_inherited
+  LAST    McshHlth000002:8100 "OganVessel.vein": vesselVein'11_last_inherited
+  LAST    McshHlth000002:8327 "OganLymph of HbsystLymphatic": GlndLymph'11_last_inherited
+  LAST    McshHlth000002:6982 "tissueΜyocardium of OganHeart": muscleMyocardium'16_last_inherited
+  LAST    McshHlth000002:8482 "Humnbody.004_integumentary": HbsystIntegumentary'22_last_inherited
+  LAST    McshHlth000002:8523 "Hborgan.sense_skin_011 of HbsystIntegumentary": OganSkin'11_last_inherited
+  LAST    McshHlth000002:8708 "subcutaneous-tissue": TissSubcutaneous'03_last_inherited
+  LAST    McshHlth000002:9023 "Humnbody.005_endocrine": HbsystEndocrine'22_last_inherited
+  LAST    McshHlth000002:9132 "Humnbody.006_respiratory": HbsystRespiratory'22_last_inherited
+  LAST    McshHlth000002:9224 "OganNose of HbsystRespiratory": OganNose'11_last_inherited
+  LAST    McshHlth000002:9616 "OganTrachea of HbsystRespiratory": OganTrachea'11_last_inherited
+  LAST    McshHlth000002:9663 "OganLung of HbsystRespiratory": OganLung'11_last_inherited
+  LAST    McshHlth000002:9950 "OganDiaphragm of HbsystRespiratory": muscleDiaphragm'16_last_inherited
+  LAST    McshHlth000002:9394 "OganPharynx of OganThroat": OganPharynx'11_last_inherited
+  LAST    McshHlth000002:9466 "OganLarynx of OganThroat": OganLarynx'11_last_inherited
+  LAST    McshHlth000002:10170 "HbsystDigestive.mouth": OganMouth'11_last_inherited
+  LAST    McshHlth000002:10704 "HbsystDigestive.tongue": OganTongue'11_last_inherited
+  LAST    McshHlth000002:10835 "HbsystDigestive.esophagus": OganEsophagus'12_last_inherited
+  LAST    McshHlth000002:10889 "HbsystDigestive.stomach": OganStomach'12_last_inherited
+  LAST    McshHlth000002:11288 "HbsystDigestive.gall_bladder": OganGallbladder'12_last_inherited
+  LAST    McshHlth000002:11370 "HbsystDigestive.mesentery": OganMesentery'22_last_inherited
+  LAST    McshHlth000002:10212 "node.lip of OganMouth": lip'03_last_inherited
+  LAST    McshHlth000002:10560 "node.cheek of OganMouth": cheek'03_last_inherited
+  LAST    McshHlth000002:10628 "node.palate of OganMouth": palate'03_last_inherited
+  LAST    McshHlth000002:10745 "taste-bud of OganTongue": HbtasteBud'11_last_inherited
+  LAST    McshHlth000002:11155 "Hborgan.large_intestine.034": OganIntestineLarge'11_last_inherited
+  LAST    McshHlth000002:11052 "Hborgan.duodenum": OganDuodenum'11_last_inherited
+  LAST    McshHlth000002:11611 "Hborgan.kidney_026 of HbsystUrinary": OganKidney'11_last_inherited
+  LAST    McshHlth000002:12276 "Hborgan.ureter_023 of HbsystUrinary": OganUreter'11_last_inherited
+  LAST    McshHlth000002:12309 "HbsystUrinary.urinary_bladder": OganUrinary_bladder'22_last_inherited
+  LAST    McshHlth000002:12353 "Hborgan.urethra of HbsystUrinary": OganUrethra'11_last_inherited
+  LAST    McshHlth000002:12714 "GlndProstate of HbsystReproductiveMale": GlndProstate'11_last_inherited
+  LAST    McshHlth000002:12897 "HbsystReproductiveMale.penis": OganPenis'22_last_inherited
+  LAST    McshHlth000002:13073 "HbsystReproductiveFemale.vagina": OganVagina'22_last_inherited
+  LAST    McshHlth000002:13104 "HbsystReproductiveFemale.uteras": OganUteras'22_last_inherited
+  LAST    McshHlth000002:13300 "Humnbody.excretory": HbsystExcretory'22_last_inherited
+  LAST    McshHlth000002:13533 "HbsystImmune.spleen": ornSpleen'11_last_inherited
+  LAST    McshHlth000003:2632 "pituitary-gland of diencephalon": GlndHypophysis'11_last_inherited
+  LAST    McshHlth000003:3244 "18_organVessel (LAST_OWN) of OganBrain": vesselBrain'11_last_inherited
+  LAST    McshHlth000004:1538 "Hbcell.hair": cellHair'23_last_inherited
+  LAST    McshHlth000004:1779 "cellMuscle.striated": cellStriated'23_last_inherited
+  LAST    McshHlth000004:1807 "cellMuscle.skeletal": cellSkeletal'23_last_inherited
+  LAST    McshHlth000004:1829 "cellMuscle.smooth": cellSmooth'23_last_inherited
+  LAST    McshHlth000004:2124 "cellPlatelet.aggregate": plateletAggregate'23_last_inherited
+  LAST    McshHlth000004:2665 "cellBone.osteocyte": cellOsteocyte'23_last_inherited
+  LAST    McshHlth000004:2684 "cellBone.osteoblast": cellOsteoblast'23_last_inherited
+  LAST    McshHlth000004:2751 "cellBone.osteoclast": cellOsteoclass'23_last_inherited
+  LAST    McshHlth000004:2794 "Hbcell.chondrocyte": cellChondrocyte'23_last_inherited
+  LAST    McshHlth000005:20 "overview of SystMusculoskeletal": SystMusculoskeletal'05_last_inherited
+  LAST    McshHlth000005:101 "muscular-system of SystMusculoskeletal": SystMuscular'05_last_inherited
+  LAST    McshHlth000005:598 "OganMuscle.aggregate": muscleAggregate'16_last_inherited
+  LAST    McshHlth000005:768 "OganMuscle.smooth": muscleSmooth'16_last_inherited
+  LAST    McshHlth000005:830 "OganMuscle.cardiac": muscleCardiac'16_last_inherited
+  LAST    McshHlth000005:864 "OganMuscle.striated": muscleStriated'16_last_inherited
+  LAST    McshHlth000005:2835 "OganMuscle.skin": muscleSkin'16_last_inherited
+  LAST    McshHlth000005:2863 "OganMuscle.extensor": muscleExtensor'16_last_inherited
+  LAST    McshHlth000005:2883 "OganMuscle.flexor": muscleFlexor'16_last_inherited
+  LAST    McshHlth000005:2899 "OganMuscle.surface": muscleSurface'16_last_inherited
+  LAST    McshHlth000005:2914 "OganMuscle.surfaceNo": muscleSurfaceNo'16_last_inherited
+  LAST    McshHlth000005:2929 "OganMuscle.agonist": muscleAgonist'16_last_inherited
+  LAST    McshHlth000005:2946 "OganMuscle.antagonist": muscleAntagonist'16_last_inherited
+  LAST    McshHlth000005:1007 "muscleHead.chewing": muscleChewing'16_last_inherited
+  LAST    McshHlth000005:1430 "muscleNeck.sternocleidomastoid": muscleSternocleidomastoid'16_last_inherited
+  LAST    McshHlth000005:1467 "muscleNeck.scalene": muscleScalene'16_last_inherited
+  LAST    McshHlth000005:1492 "muscleNeck.splenius_cervicis": muscleSplenius_cervicis'16_last_inherited
+  LAST    McshHlth000005:1515 "muscleNeck.splenius_capitis": muscleSplenius_capitis'16_last_inherited
+  LAST    McshHlth000005:1766 "muscleNeck.platysma": musclePlatysma'16_last_inherited
+  LAST    McshHlth000005:1130 "muscleLarynx.cricoarytenoid": muscleCricoarytenoid'16_last_inherited
+  LAST    McshHlth000005:1151 "muscleLarynx.cricothyroid": muscleCricothyroid'16_last_inherited
+  LAST    McshHlth000005:1171 "muscleLarynx.arytenoid": muscleArytenoid'16_last_inherited
+  LAST    McshHlth000005:1367 "musclePharynx.stylopharyngeus": muscleStylopharyngeus'16_last_inherited
+  LAST    McshHlth000005:1390 "musclePharynx.salpingopharyngeus": muscleSalpinopharyngeus'16_last_inherited
+  LAST    McshHlth000005:1410 "musclePharynx.palatopharyngeus": musclePalatopharyngeus'16_last_inherited
+  LAST    McshHlth000005:1555 "muscleHyoid.infrahyoid": muscleHyoidInfra'16_last_inherited
+  LAST    McshHlth000005:1576 "muscleHyoid.suprahyoid": muscleHyoidSupra'16_last_inherited
+  LAST    McshHlth000005:1594 "muscleHyoid.mylohyoid": muscleHyoidMylo'16_last_inherited
+  LAST    McshHlth000005:1612 "muscleHyoid.stylohyoid": muscleHyoidStylo'16_last_inherited
+  LAST    McshHlth000005:1630 "muscleHyoid.digastric": muscleHyoidDigastric'16_last_inherited
+  LAST    McshHlth000005:1654 "muscleHyoid.geniohyoid": muscleHyoidGenio'16_last_inherited
+  LAST    McshHlth000005:1672 "muscleHyoid.thyrohyoid": muscleHyoidThyro'16_last_inherited
+  LAST    McshHlth000005:1698 "muscleHyoid.sternohyoid": muscleHyoidSterno'16_last_inherited
+  LAST    McshHlth000005:1718 "muscleHyoid.sternothyroid": muscleHyoidSternothyroid'16_last_inherited
+  LAST    McshHlth000005:1742 "muscleHyoid.omohyoid": muscleHyoidOmo'16_last_inherited
+  LAST    McshHlth000005:2002 "muscleTorsoPosterior.trapezius": muscleTrapezius'16_last_inherited
+  LAST    McshHlth000005:2025 "muscleTorsoPosterior.latissimus_dorsi": muscleLatissimus_dorsi'16_last_inherited
+  LAST    McshHlth000005:2050 "muscleTorsoPosterior.romboid": muscleRomboid'16_last_inherited
+  LAST    McshHlth000005:2080 "muscleTorsoPosterior.levator_scapulae": muscleLevator_scapulae'16_last_inherited
+  LAST    McshHlth000005:2099 "muscleTorsoPosterior.teres_major": muscleTeres_major'16_last_inherited
+  LAST    McshHlth000005:2122 "muscleTorsoPosterior.teres_minor": muscleTeres_minor'16_last_inherited
+  LAST    McshHlth000005:2145 "muscleTorsoPosterior.infraspinatus": muscleInfraspinatus'16_last_inherited
+  LAST    McshHlth000005:2165 "muscleTorsoPosterior.supraspinatus": muscleSupraspinatus'16_last_inherited
+  LAST    McshHlth000005:2235 "muscleThorax.pectoralis_major": musclePectoralis_major'16_last_inherited
+  LAST    McshHlth000005:2324 "muscleAbdominal.internal_oblique": muscleAbdominalInternalOblique'16_last_inherited
+  LAST    McshHlth000005:2343 "muscleAbdominal.exteranal_oblique": muscleAbdominalExteranalOblique'16_last_inherited
+  LAST    McshHlth000005:2362 "muscleAbdominal.transverse": muscleAbdominalTransverse'16_last_inherited
+  LAST    McshHlth000005:2519 "muscleLimbUpper.deltoid": muscleDeltoid'16_last_inherited
+  LAST    McshHlth000005:2542 "muscleLimbUpper.biceps": muscleLimbUpperBiceps'16_last_inherited
+  LAST    McshHlth000005:2562 "muscleLimbUpper.coracobrachialis": muscleLimbUpperCoracobrachialis'16_last_inherited
+  LAST    McshHlth000005:2579 "muscleLimbUpper.brachialis": muscleLimbUpperBrachialis'16_last_inherited
+  LAST    McshHlth000005:2596 "muscleLimbUpper.triceps": muscleLimbUpperTriceps'16_last_inherited
+  LAST    McshHlth000005:2766 "muscleLimbLower.quadriceps": muscleQuadriceps'16_last_inherited
+  LAST    McshHlth000005:2789 "muscleLimbLower.gastrocnemius": muscleGastrocnemius'16_last_inherited
+  LAST    McshHlth000005:1210 "muscleThyroarytenoid.vocalis": muscleVocalis'16_last_inherited
+  LAST    McshHlth000005:1228 "muscleThyroarytenoid.thyroepiglottic": muscleThyroepiglottic'16_last_inherited
+  LAST    McshHlth000005:1310 "musclePharyngeal_constrictor.inferior": musclePharyngealConstrictorInferior'16_last_inherited
+  LAST    McshHlth000005:1329 "musclePharyngeal_constrictor.middle": musclePharyngealConstrictorMiddle'16_last_inherited
+  LAST    McshHlth000005:1347 "musclePharyngeal_constrictor.superior": musclePharyngealConstrictorSuperior'16_last_inherited
+  LAST    McshHlth000005:2970 "skeletal-system of SystMusculoskeletal": SystSkeletal'05_last_inherited
+  LAST    McshHlth000005:3554 "OganBone.aggregate": skeletonHumn'16_last_inherited
+  LAST    McshHlth000005:3576 "OganBone.generic": skeleton'16_last_inherited
+  LAST    McshHlth000005:3592 "OganBone.instance": boneInstance'16_last_inherited
+  LAST    McshHlth000005:3607 "OganBone.axial_skeleton": skeletonAxial'16_last_inherited
+  LAST    McshHlth000005:4512 "OganBone.appendicular_skeleton": skeletonAppendicular'16_last_inherited
+  LAST    McshHlth000005:5839 "OganBone.long": boneLong'16_last_inherited
+  LAST    McshHlth000005:5890 "OganBone.short": boneShort'16_last_inherited
+  LAST    McshHlth000005:5907 "OganBone.irregular": boneIrregular'16_last_inherited
+  LAST    McshHlth000005:5925 "OganBone.flat": boneFlat'16_last_inherited
+  LAST    McshHlth000005:5943 "OganBone.sesamoid": boneSesamoid'16_last_inherited
+  LAST    McshHlth000005:5961 "OganBone.hyoid": boneHyoid'16_last_inherited
+  LAST    McshHlth000005:3686 "skeletonHead.frontal_bone": boneFrontal'16_last_inherited
+  LAST    McshHlth000005:3718 "skeletonHead.parietal": boneParietal'16_last_inherited
+  LAST    McshHlth000005:3750 "skeletonHead.occipital": boneOccipital'16_last_inherited
+  LAST    McshHlth000005:3782 "skeletonHead.temporal": boneTemporal'16_last_inherited
+  LAST    McshHlth000005:3814 "skeletonHead.sphenoid": boneSphenoid'16_last_inherited
+  LAST    McshHlth000005:3846 "skeletonHead.nasal": boneNasal'16_last_inherited
+  LAST    McshHlth000005:3878 "skeletonHead.zygomatic": boneZygomatic'16_last_inherited
+  LAST    McshHlth000005:3910 "skeletonHead.upper_jaw": boneJawUpper'16_last_inherited
+  LAST    McshHlth000005:3944 "lower-jaw": boneJawLower'16_last_inherited
+  LAST    McshHlth000005:4018 "skeletonTrunk.thorax_skeleton": skeletonThorax'16_last_inherited
+  LAST    McshHlth000005:4440 "skeletonTrunk.sternum": boneSternum'16_last_inherited
+  LAST    McshHlth000005:4463 "skeletonTrunk.rib": boneRib'16_last_inherited
+  LAST    McshHlth000005:4133 "boneVertebra.aggregate": skeletonVertebra'16_last_inherited
+  LAST    McshHlth000005:4647 "skeletonShoulder.scapula": boneScapula'16_last_inherited
+  LAST    McshHlth000005:4709 "skeletonShoulder.clavicle": boneClavicle'16_last_inherited
+  LAST    McshHlth000005:4793 "skeletonArm.skeletonArmUpper": skeletonArmUpper'16_last_inherited
+  LAST    McshHlth000005:4811 "skeletonArm.skeletonArmLower": skeletonArmLower'16_last_inherited
+  LAST    McshHlth000005:4877 "skeletonArm.humerus": boneHumerus'16_last_inherited
+  LAST    McshHlth000005:4925 "skeletonArm.radius": boneRadius'16_last_inherited
+  LAST    McshHlth000005:4972 "skeletonArm.ulna": boneUlna'16_last_inherited
+  LAST    McshHlth000005:5094 "skeletonHand.carpal": boneCarpal'16_last_inherited
+  LAST    McshHlth000005:5125 "OganBone.metacarpal_049_(5+5)": boneMetacarpal'16_last_inherited
+  LAST    McshHlth000005:5156 "skeletonHand.phalanx_of_upper_fingers": bonePhalanxHand'16_last_inherited
+  LAST    McshHlth000005:5313 "skeletonPelvic.pelvic_bone": bonePelvic'16_last_inherited
+  LAST    McshHlth000005:5372 "skeletonLeg.upper_leg_skeleton": skeletonLegUpper'16_last_inherited
+  LAST    McshHlth000005:5412 "skeletonLeg.lower_leg_skeleton": skeletonLegLower'16_last_inherited
+  LAST    McshHlth000005:5453 "skeletonLeg.femur": boneFemur'16_last_inherited
+  LAST    McshHlth000005:5490 "skeletonLeg.patella": bonePatella'16_last_inherited
+  LAST    McshHlth000005:5523 "skeletonLeg.fibula": boneFibula'16_last_inherited
+  LAST    McshHlth000005:5557 "skeletonLeg.tibia": boneTibia'16_last_inherited
+  LAST    McshHlth000005:5819 "skeletonFoot.metatarsal": boneMetatrasal'16_last_inherited
+  LAST    McshHlth000005:4265 "vertebraCervical.C1": vertebraC1'16_last_inherited
+  LAST    McshHlth000005:4287 "vertebraCervical.C2": vertebraC2'16_last_inherited
+  LAST    McshHlth000005:4306 "vertebraCervical.C3": vertebraC3'16_last_inherited
+  LAST    McshHlth000005:4321 "vertebraCervical.C4": vertebraC4'16_last_inherited
+  LAST    McshHlth000005:4336 "vertebraCervical.C5": vertebraC5'16_last_inherited
+  LAST    McshHlth000005:4351 "vertebraCervical.C6": vertebraC6'16_last_inherited
+  LAST    McshHlth000005:4366 "vertebraCervical.C7": vertebraC7'16_last_inherited
+  LAST    McshHlth000005:5748 "skeletonTarsus.ankle": boneTalus'16_last_inherited
+  LAST    McshHlth000005:5786 "skeletonTarsus.heel": boneHeel'16_last_inherited
+  LAST    McshHlth000008:1122 "Hlthhuman.healthy": HlthHumnHealthy'61_last_inherited
+  LAST    McshHlth000008:1164 "HumnPatient.outpatient": HumnPatientOut'61_last_inherited
+  LAST    McshHlth000008:1179 "HumnPatient.clinical": HumnPatientClinical'61_last_inherited
+  LAST    McshHlth000008:1288 "WrkrHealth.physician": WrkrDoctor'61_last_inherited WrkrDoctor'58_last_own
+  LAST    McshHlth000008:1409 "WrkrHealth.nurse": WrkrNurse'61_last_inherited
+  LAST    McshHlth000019:20 "overview of Hbnrvssyst": Hbnrvssyst'23_last_inherited Hbnrvssyst'19_last_own
+  LAST    McshHlth000019:379 "10_OganEye of Hbsenssyst": OganEye'12_last_inherited
+  LAST    McshHlth000019:1621 "11_OganEar (LAST_OWN) of Hbsenssyst": OganEar'12_last_inherited
+  LAST    McshHlth000019:2399 "olfactory-mucous of Smelsyst": olfactory_mucous'11_last_inherited
+  LAST    McshHlth000019:2427 "olfactory-nerve of Smelsyst": nerveSmelling'11_last_inherited
+  LAST    McshHlth000019:2894 "OganNerve.cranial": nerveCranial'11_last_inherited
+  LAST    McshHlth000019:2970 "OganNerve.spinal": nerveSpinal'11_last_inherited
+  LAST    McshHlth000019:3021 "OganNerve.motor": nerveMotor'11_last_inherited
+  LAST    McshHlth000019:3124 "13_tissue (OWN) of Hbnrvssyst": TissSysNervous'03_last_inherited
+  LAST    McshHlth000019:3929 "cellNeuron.aggregate": cellNeuronAggregate'29_last_inherited
+  LAST    McshHlth000019:3950 "cellNeuron.brain": neuronBrain'29_last_inherited
+  LAST    McshHlth000019:3981 "cellNeuron.spinal_cord": cellNeuronSpinal_cord'29_last_inherited
+  LAST    McshHlth000019:4001 "cellNeuron.motor": neuronMotor'29_last_inherited
+  LAST    McshHlth000019:4075 "cellNeuron.mixed": cellNeuronMixed'29_last_inherited
+  LAST    McshHlth000019:4104 "cellNeuron.bipolar": cellNeuronBipolar'29_last_inherited
+  LAST    McshHlth000019:4121 "cellNeuron.unipolar": cellNeuronUnipolar'29_last_inherited
+  LAST    McshHlth000019:4137 "cellNeuron.pseudounipolar": cellNeuronPseudounipolar'29_last_inherited
+  LAST    McshHlth000019:4153 "cellNeuron.multipolar": cellNeuronMultipolar'29_last_inherited
+  LAST    McshHlth000019:4169 "cellNeuron.interneuron": neuronInter'29_last_inherited
+  LAST    McshHlth000019:4186 "cellNeuron.SystCentralNervous": cellNeuronSystCentralNervous'29_last_inherited
+  LAST    McshHlth000019:4207 "cellNeuron.SystPeripheralNervous": cellNeuronSystPeripheralNervous'29_last_inherited
+  LAST    McshHlth000019:4340 "cellNeuroglia.aggregate": cellNeurogliaAggregate'23_last_inherited
+  LAST    McshHlth000019:4361 "cellNeuroglia.Schwann": cellNeurogliaSchwann'23_last_inherited
+  LAST    McshHlth000019:4379 "cellNeuroglia.satellite": SGC_satellite_glial_cell'23_last_inherited
+  LAST    McshHlth000019:4415 "cellNeuroglia.astroglia": cellNeurogliaAstroglia'23_last_inherited
+  LAST    McshHlth000019:4434 "cellNeuroglia.microglia": cellNeurogliaMicroglia'23_last_inherited
+  LAST    McshHlth000019:4545 "15_central_nervous_system (OWN) of Hbnrvssyst": SystCentralNervous'05_last_inherited
+  LAST    McshHlth000019:5869 "19_organSpinal_cord (LAST_OWN) of Hbnrvssyst": OganSpinal_cord'11_last_inherited
+  LAST    McshHmn000002:5121 "human.reference.interrogativeNo": HumnDeictic'61_last_inherited
+  LAST    McshHmn000002:5067 "HumnAsk.interrogative_possesive": HumnWhose'61_last_inherited
+  LAST    McshHmn000002:5094 "HumnAsk.interrogative_object": HumnWhom'61_last_inherited
+  LAST    McshHmn000002:5157 "human.definite.quantity_none": HumnDefNone'61_last_inherited
+  LAST    McshHmn000002:5182 "human.definite.quantity_all": HumnDefAll'61_last_inherited
+  LAST    McshHmn000002:5231 "human.definiteNo.one": HumnDefNoOne'61_last_inherited
+  LAST    McshHmn000002:5265 "human.definiteNo.oneNo": HumnDefNoOneNo'61_last_inherited
+  LAST    McshHmn000002:5295 "human.set": HumnGnc'61_last_inherited
+  LAST    McshHmn000002:5313 "human.individual": HumnIdvl'61_last_inherited HumnIdvl'58_last_own
+  LAST    McshHmn000002:5392 "human.HbsystReproductive.male": HumnMale'61_last_inherited
+  LAST    McshHmn000002:5413 "human.HbsystReproductive.female": HumnFemale'61_last_inherited HumnFemale'58_last_own
+  LAST    McshHmn000002:5474 "human.HbsystReproductive.manwoman": HumnManwoman'61_last_inherited
+  LAST    McshHmn000002:5499 "human.introvert": HumnIntrovert'61_last_inherited
+  LAST    McshHmn000002:5516 "human.extravert": HumnExtravert'61_last_inherited
+  LAST    McshHmn000002:5533 "human.grumpy": HumnGrumpy'61_last_inherited
+  LAST    McshHmn000002:5554 "human.intelligence.stupid": HumnStupid'61_last_inherited
+  LAST    McshHmn000002:5735 "human.age.100plus": Humncentenarian'61_last_inherited
+  LAST    McshHmn000002:5794 "human.criminal": HumnCriminal'61_last_inherited
+  LAST    McshLag000007:15608 "11c_semu_sentence of Hmdlsmview": Hmdlsmsent'03_last_inherited Hmdlsmsent'07_last_own
+  LAST    McshLag000007:15793 "11e_semu_root of Hmdlsmview": semu_root'03_last_inherited
+  LAST    McshLag000007:2222 "Hmdlsmargu.body_entity": SemuarguBody'35_last_inherited
+  LAST    McshLag000007:2245 "Hmdlsmargu.doing_entity": SemarguDoing'35_last_inherited
+  LAST    McshLag000007:2268 "Hmdlsmargu.relation_entity": SemuarguRelation'35_last_inherited
+  LAST    McshLag000007:14491 "Hmdlsmverb.relation": HmdlsmvbRltn'40_last_inherited
+  LAST    McshLag000007:14980 "Hmdlsmconj.Semuargu": SemuconjArgu'37_last_inherited
+  LAST    McshLag000007:14996 "Hmdlsmconj.semu_sentence": SemuconjSent'37_last_inherited
+  LAST    McshLag000007:15013 "Hmdlsmconj.entity_then_attribute": SemuconjEta'37_last_inherited
+  LAST    McshLag000007:15029 "Hmdlsmconj.attribute_then_entity": SemuconjAte'37_last_inherited
+  LAST    McshLag000007:15177 "Hmdlsmvbargt.subject": Hmdlsemusubj'04_last_inherited
+  LAST    McshLag000007:15297 "Hmdlsmvbargt.other": Semuother'04_last_inherited
+  LAST    McshLag000007:15316 "Hmdlsmvbargt.output": Semuoutp'04_last_inherited
+  LAST    McshLag000007:15336 "Hmdlsmvbargt.agent": Semuagent'04_last_inherited
+  LAST    McshLag000007:15356 "Hmdlsmvbargt.manner": Semumaner'04_last_inherited
+  LAST    McshLag000007:15379 "Hmdlsmvbargt.time": Semutime'04_last_inherited
+  LAST    McshLag000007:15406 "Hmdlsmvbargt.space": Semuspace'04_last_inherited
+  LAST    McshLag000007:15435 "Hmdlsmvbargt.space_direction": Semudire'04_last_inherited
+  LAST    McshLag000007:15458 "Hmdlsmvbargt.goal_direction": Semugoal'04_last_inherited
+  LAST    McshLag000007:15479 "Hmdlsmvbargt.cause": Semucause'04_last_inherited
+  LAST    McshLag000007:15502 "Hmdlsmvbargt.with_what": Semuwith'04_last_inherited
+  LAST    McshLag000007:15522 "Hmdlsmvbargt.speed": Semuspeed'04_last_inherited
+  LAST    McshLag000007:15729 "semu_sent_syst.titled": SemoSection'03_last_inherited
+  LAST    McshLag000007:16632 "Hmdlsemucnpt.individualNo": HmdlsemucnptGeneric'34_last_inherited
+  LAST    McshLag000007:1669 "ReferenceArgoCnpt.interrogative": AskArgoCnpt'35_last_inherited
+  LAST    McshLag000007:14474 "HmdlsmvbDong.functing": HmdlsmvbFctg'40_last_inherited
+  LAST    McshLag000007:14855 "SemuconjVerb.time": SemuconjVerbWhen'37_last_inherited
+  LAST    McshLag000007:14875 "SemuconjVerb.space": SemuconjVerbWhere'37_last_inherited
+  LAST    McshLag000007:14942 "SemuconjVerb.cause": SemuconjVerbWhy'37_last_inherited
+  LAST    McshLag000007:15239 "Semusbjt.object": Semuobj1'04_last_inherited
+  LAST    McshLag000007:15258 "Semusbjt.object2": Semuobj2'04_last_inherited
+  LAST    McshLag000007:15277 "Semusbjt.subject_complement": Semusbjc'04_last_inherited
+  LAST    McshLag000007:1179 "degreeSemu.1_positive": degreeSemu1'35_last_inherited
+  LAST    McshLag000007:1196 "degreeSemu.2_comparative_plus": degreeSemu2Plus'35_last_inherited
+  LAST    McshLag000007:1214 "degreeSemu.3_superlative_plus": degreeSemu3Plus'35_last_inherited
+  LAST    McshLag000007:1232 "degreeSemu.4_comparative_minus": comparative_minus_degree'35_last_inherited
+  LAST    McshLag000007:1735 "SemuarguDeictic.exophoric": ExophoricArgoCnpt'35_last_inherited
+  LAST    McshLag000007:1761 "SemuarguDeictic.esophoric": EsophoricArgoCnpt'35_last_inherited
+  LAST    McshLag000007:1890 "personLagoA.1_deictic": personLagA1'35_last_inherited
+  LAST    McshLag000007:2688 "Semuverb_mood.ability_can": ability_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2716 "Semuverb_mood.advisability": advisability_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2734 "Semuverb_mood.certainty": certainty_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2752 "Semuverb_mood.conditional": conditional_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2779 "Semuverb_mood.intention": intention_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2817 "Semuverb_mood.necessity": necessative_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2840 "Semuverb_mood.oblicatory": oblicatory_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2868 "Semuverb_mood.permission": permission_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2893 "Semuverb_mood.possibility": possibility_Semuverb_mood'40_last_inherited
+  LAST    McshLag000007:2921 "Semuverb_mood.probability": Semuverb_moodProbability'40_last_inherited
+  LAST    McshLag000010:257 "10a_Semuargu of SnguviewSemu": Sngusemuargu'35_last_inherited
+  LAST    McshLag000010:330 "10b_Semuverb of SnguviewSemu": Sngusemuverb'40_last_inherited
+  LAST    McshLag000010:364 "10c_Semuconj of SnguviewSemu": Sngusemuconj'37_last_inherited
+  LAST    McshLag000011:568 "Semuverb of EnglviewSemu": Englsemuverb'40_last_inherited
+  LAST    McshLag000012:312 "Esposemucnpt.verb": Esposemuverb'40_last_inherited
+  LAST    McshLag000012:351 "Esposemucnpt.conjunction": ConjSmsEspo'37_last_inherited
+  LAST    McshLag000012:261 "Esposemuargu.main": ondoSmsEspoMain'35_last_inherited
+  LAST    McshLag000012:286 "Esposemuargu.relation": Esperanto_semoattributive_argu'35_last_inherited
+  LAST    McshLag000018:503 "Zhonsemucnpt.verb": Zhonsemuverb'40_last_inherited
+  LAST    McshLag000018:565 "Zhonsemucnpt.conjunction": Zhonsemuconj'37_last_inherited
+  LAST    McshLag000018:391 "Zhonsmagmb.main": ArgoStxvmbrMainZhon'36_last_inherited
+  LAST    McshLag000020:171 "semu-concept of EllnviewSemu": Ellnsemucnpt'34_last_inherited
+  LAST    McshOgm000007:2031 "Ogsmcell.unicellular_organism": OgsmCellOne'23_last_inherited
+  LAST    McshStn000009:8605 "society.hunter_gatherer": SoctHrgr'110_last_inherited
+  LAST    McshStn000009:8697 "society.agricultural": SoctAgri'110_last_inherited
+  LAST    McshStn000009:8715 "society.pastoral": SoctPastoral'110_last_inherited
+  LAST    McshStn000009:8756 "society.commodity": SoctCmdt'110_last_inherited
+  LAST    McshStn000009:8797 "society.commodityNo": SoctCmdtNo'110_last_inherited
+  LAST    McshStn000009:8873 "society.industrial": SoctIndu'110_last_inherited SoctIndu'96_last_own
+  LAST    McshStn000009:8904 "society.industrial.before": SoctInduBefr'110_last_inherited
+  LAST    McshStn000009:8922 "society.industrial.after": SoctInduAftr'110_last_inherited
+  LAST    McshStn000009:9211 "society.capitalism.before": SoctCptlBefr'110_last_inherited
+  LAST    McshStn000009:9521 "society.network": SoctNet'110_last_inherited
+  LAST    McshStn000009:9597 "society.stone": SoctStone'110_last_inherited
+  LAST    McshStn000009:9647 "society.copper": SoctCopper'110_last_inherited
+  LAST    McshStn000009:9730 "society.bronze": SoctBronze'110_last_inherited
+  LAST    McshStn000009:9811 "society.iron": SoctIron'110_last_inherited
+  LAST    McshStn000009:9893 "society.alive": SoctAlive'110_last_inherited
+  LAST    McshStn000009:9924 "society.aliveNo": SoctFormer'110_last_inherited
+  LAST    McshStn000009:9986 "society.complexNo": complexNo'110_last_inherited
+  LAST    McshStn000009:10020 "society.indigenous": indigenous'110_last_inherited
+  LAST    McshStn000009:10068 "society.Acp": SoctAcp'110_last_inherited
+  LAST    McshStn000009:10228 "society.code.2_letter": soc2'110_last_inherited
+  LAST    McshStn000009:10743 "society.code.3_letter": soc3'110_last_inherited
+  LAST    McshStn000009:11268 "society.code.4_letter": soc4'110_last_inherited
+  LAST    McshStn000009:11797 "society.instance": SoctInstance'110_last_inherited
+  LAST    McshStn000009:11812 "society.instanceNo": SoctGeneric'110_last_inherited
+  LAST    McshStn000009:9459 "SoctKnlg.digital": SoctDigital'110_last_inherited
+  LAST    McshStn000009:9494 "SoctKnlg.information": SoctInfo'110_last_inherited
+  LAST    McshStn000009:11839 "society.hypocrite": SoctHypocrite'110_last_inherited
+  LAST    McshStn000009:11880 "society.Thailand": SoctThaa'110_last_inherited
+  LAST    McshStn000019:999 "SoctAlgo.intelligent": SoctSmart'116_last_inherited
+  LAST    McshStn000020:203 "Euhmbr.Greek": HumnElln'61_last_inherited
+  LAST    McshStn000021:20 "overview of SoctGlbl": SoctGlbl'110_last_inherited SoctGlbl'80_last_own
+  LAST    McshStn000031:20 "overview of SoctChna": SoctChna'110_last_inherited
+  LAST    McshStn000035:20 "overview of SoctItla": SoctItla'110_last_inherited
+  LAST    McshStn000036:20 "overview of SoctDeut": SoctDeut'110_last_inherited
+  LAST    McshStn000037:20 "overview of SoctFrac": SoctFrac'110_last_inherited
+  LAST    McshStn000038:20 "overview of SoctBgra": SoctBgra'110_last_inherited
+  LAST    McshStn000039:20 "overview of SoctAlba": SoctAlba'110_last_inherited
+  LAST    McshStn000040:20 "overview of SoctNmkd": SoctNmkd'110_last_inherited
+  LAST    McshStn000041:20 "overview of SoctSvna": SoctSvna'110_last_inherited
+  LAST    McshStn000043:20 "overview of SoctRusa": SoctRusa'110_last_inherited
+  LAST    McshStn000044:20 "overview of SoctRoua": SoctRoua'110_last_inherited
+  LAST    McshStn000045:20 "overview of SoctBiha": SoctBiha'110_last_inherited
+  LAST    McshStn000046:20 "overview of SoctMnea": SoctMnea'110_last_inherited
+  LAST    McshStn000047:20 "overview of SoctHrva": SoctHrva'110_last_inherited
+  LAST    McshStn000048:20 "overview of SoctJpna": SoctJpna'110_last_inherited
+  LAST    McshStn000049:20 "overview of SoctKors": SoctKors'110_last_inherited
+  LAST    McshStn000050:20 "overview of SoctKhma": SoctKhma'110_last_inherited
+  LAST    McshStn000051:20 "overview of SoctSgpr": SoctSgpr'110_last_inherited
+  MARK    McshCor000011:231 "05_node of system": add "02_expression (LAST_INHERITED) of Systnode" before "03_node_relation of Systnode"
+  MARK    McshHlth000002:1147 "08_SystOrgans of Humnbody": renew "03_node_relation (LAST_INHERITED) of Hbsyst" before "04_disease of Hbsyst"
+  MARK    McshHlth000002:1443 "09_organ of Humnbody": renew "03_node_relation (LAST_INHERITED) of Hborgan" before "04_disease of Hborgan"
+  MARK    McshHlth000002:1964 "Hborgan.gland": renew "11_size (LAST_INHERITED) of OganGland" after "10_shape of OganGland"
+  MARK    McshHlth000002:3488 "Hborgan.testicle": renew "11_size (LAST_INHERITED) of GlndTesticle" after "04_disease of GlndTesticle"
+  MARK    McshHlth000002:6682 "Humnbody.002_circulatory": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystCirculatory" after "05_organ of HbsystCirculatory"
+  MARK    McshHlth000002:7560 "OganVessel of HbsystCirculatory": renew "11_size (LAST_INHERITED) of OganVessel" after "04_disease of OganVessel"
+  MARK    McshHlth000002:8482 "Humnbody.004_integumentary": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystIntegumentary" after "04_disease of HbsystIntegumentary"
+  MARK    McshHlth000002:9023 "Humnbody.005_endocrine": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystEndocrine" after "05_organ of HbsystEndocrine"
+  MARK    McshHlth000002:9132 "Humnbody.006_respiratory": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystRespiratory" after "05_organ of HbsystRespiratory"
+  MARK    McshHlth000002:9663 "OganLung of HbsystRespiratory": renew "11_size (LAST_INHERITED) of OganLung" after "04_disease of OganLung"
+  MARK    McshHlth000002:9466 "OganLarynx of OganThroat": renew "11_size (LAST_INHERITED) of OganLarynx" after "04_disease of OganLarynx"
+  MARK    McshHlth000002:10063 "Humnbody.007_digestive": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystDigestive" after "05_organ of HbsystDigestive"
+  MARK    McshHlth000002:10239 "node.tooth of OganMouth": renew "11_size (LAST_INHERITED) of OganTooth" after "04_disease of OganTooth"
+  MARK    McshHlth000002:11155 "Hborgan.large_intestine.034": renew "11_size (LAST_INHERITED) of OganIntestineLarge" after "04_disease of OganIntestineLarge"
+  MARK    McshHlth000002:11052 "Hborgan.duodenum": renew "11_size (LAST_INHERITED) of OganDuodenum" after "04_disease of OganDuodenum"
+  MARK    McshHlth000002:11536 "Humnbody.008_urinary": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystUrinary" after "05_organ of HbsystUrinary"
+  MARK    McshHlth000002:11611 "Hborgan.kidney_026 of HbsystUrinary": renew "11_size (LAST_INHERITED) of OganKidney" after "04_disease of OganKidney"
+  MARK    McshHlth000002:12484 "Humnbody.009_reproductive": renew "22_SystOgans.immune (LAST_INHERITED) of HbsystReproductive" after "05_organ of HbsystReproductive"
+  MARK    McshHlth000002:12714 "GlndProstate of HbsystReproductiveMale": renew "11_size (LAST_INHERITED) of GlndProstate" after "04_disease of GlndProstate"
+  MARK    McshHlth000002:12897 "HbsystReproductiveMale.penis": renew "22_SystOgans.immune (LAST_INHERITED) of OganPenis" after "04_disease of OganPenis"
+  MARK    McshHlth000003:3244 "18_organVessel (LAST_OWN) of OganBrain": renew "11_size (LAST_INHERITED) of vesselBrain" after "04_disease of vesselBrain"
+  MARK    McshHlth000005:620 "OganMuscle.skeletal": renew "16_organVessel (LAST_INHERITED) of muscleSkeletal" after "04_disease of muscleSkeletal"
+  MARK    McshHlth000005:4133 "boneVertebra.aggregate": renew "16_muscle_attached (LAST_INHERITED) of skeletonVertebra" after "04_disease of skeletonVertebra"
+  MARK    McshLag000007:965 "10a_semu_argu of Hmdlsmview": renew "34_node_relation (LAST_INHERITED) of Hmdlsmargu" before "35_senso_mind_relation (LAST_OWN) of Hmdlsmargu"
+  MARK    McshLag000007:15088 "11b_Semuverb_argument of Hmdlsmview": renew "03_node_relation (LAST_INHERITED) of Hmdlsmvbargt" before "04_frequency (LAST_OWN) of Hmdlsmvbargt"
+  MARK    McshLag000007:15608 "11c_semu_sentence of Hmdlsmview": renew "03_node_relation (LAST_INHERITED) of Hmdlsmsent" before "04_part of Hmdlsmsent"
+  MARK    McshLag000018:311 "Zhonsemucnpt.argu": renew "35_senso_mind_relation (LAST_INHERITED) of Zhonsemuargu" before "36_semu_attribute (LAST_OWN) of Zhonsemuargu"
+  MARK    McshCor000011:231 "05_node of system": "03_node_relation of Systnode" gets (LAST_OWN)

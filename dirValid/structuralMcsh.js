@@ -28,6 +28,7 @@
  *  MvreName01_duplicate_line  Duplicate name-line, in every McsLago (the-whole-line to the-comma) in the-worldview
  *  MvreName02_comma  a-name-line without a-comma or in the-middle: after the-comma all is a-comment
  *
+ *  MvreId01_prefix_idX  every id="..." begins with "id" and then a-capital letter (ERROR)
  *  MvrwId01_char id_char: allowed only A-Z a-z 0-9 _ in id="..." or href="...#..."
  *  MvrwId02_suffix_dong "DOING of X" id does-not-end in "dong"
  *  MvrwId04_suffix_eval "evaluation of X" id does-not-end in "eval"
@@ -90,6 +91,7 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-92-0.2026-12-11: MvreId01_prefix_idX (ERROR): every id begins with "id" + a-capital',
     'structuralMcsh.js.0-91-1.2026-12-07: comments: the-closer "...entity:genericChain"',
     'structuralMcsh.js.0-91-0.2026-12-07: MvrwFmmn01_Attrbase skips a-specific of the-concept (a-name "M.x", M its Fmmn)',
     'structuralMcsh.js.0-90-0.2026-12-02: rule codes MvreMain01_Fmmn → MvreFmmn01_char, MvrwMainNN → MvrwFmmnNN; tags X_main → X_fmmn (evolg_evoluting_fmmn … human_fmmn)',
@@ -558,6 +560,21 @@ function fCheckDate(aoCnptFile) {
           }
         }
       }
+    }
+  }
+  return aoIssue;
+}
+
+// 🔴 [MvreId01_prefix_idX] prefix_idX: every id="..." begins with "id" and then a-capital
+//   letter (idOverview, idLHmnm…, idTch…): NOT "cptBdy…", "iidChar…", "IdLCmpr…", "idatt004".
+function fCheckIdPrefix(aoCnptFile) {
+  const aoIssue = [];
+  for (const oCnptFile of aoCnptFile) {
+    if (oCnptFile.sError) continue;
+    for (const [sId, nLine] of oCnptFile.oMapIdLine ?? []) {
+      if (/^id[A-Z]/.test(sId)) continue;
+      aoIssue.push(fIssue('ERROR', 'MvreId01_prefix_idX', oCnptFile.sNameFile, null,
+        `prefix_idX: id="${sId}" does NOT begin with "id" + a-capital letter`, nLine));
     }
   }
   return aoIssue;
@@ -1683,6 +1700,7 @@ function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
     { aCode: ['MvrwSect01_description_miss', 'MvrwSect02_description_empty'], sLabel: '   MvrwSect01_description_miss/MvrwSect02_description_empty Section descriptions... ', fCheck: () => fCheckDescription(aoCnptFile) },
     { aCode: ['MvrwSect03_name_miss', 'MvrwSect04_name_empty'], sLabel: '   MvrwSect03_name_miss/MvrwSect04_name_empty Section names... ', fCheck: () => fCheckName(aoCnptFile) },
     { aCode: ['MvrwMisc01_date'], sLabel: '   MvrwMisc01_date    Dates... ', fCheck: () => fCheckDate(aoCnptFile) },
+    { aCode: ['MvreId01_prefix_idX'], sLabel: '   MvreId01_prefix_idX  Ids prefix_idX... ', fCheck: () => fCheckIdPrefix(aoCnptFile) },
     { aCode: ['MvrwId01_char'], sLabel: '   MvrwId01_char  Ids id_char... ', fCheck: () => fCheckIdChar(aoCnptFile) },
     { aCode: ['MvrwId02_suffix_dong'], sLabel: '   MvrwId02_suffix_dong  Ids dong_DOING_suffix... ', fCheck: () => fCheckIdDong(aoCnptFile) },
     { aCode: ['MvrwId04_suffix_eval'], sLabel: '   MvrwId04_suffix_eval  Ids eval_evaluation_suffix... ', fCheck: () => fCheckIdEval(aoCnptFile) },
