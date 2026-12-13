@@ -58,6 +58,8 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-44-1.2026-12-13: X\'attribute, X\'attributeInherited, X\'attributeOwn, X\'attributeChain count NUMBERS, not entries: several generic-attributes at one number count once (Mindcnpt\'03 = preconcept\'03_stimulus + Brainconcept\'03_archetype: 22 join = 21 inherited, 1 own)',
+    'mMcsh2.js.27-44-0.2026-12-12: dblclick drops a-leading article an- too (an-X searches X)',
     'mMcsh2.js.27-43-1.2026-12-10: a-JOIN: an-own attribute may BE several entries at its number (Hmdlmdvw\'03_stimulus, named Hmdlmdvw\'archetype too, is Mapgsystarchomodel\'03_archetype also: NOT 30_), as inheritMcsh.mjs',
     'mMcsh2.js.27-43-0.2026-12-08: a-JOIN: every inherited line of X\'attribute, X\'attributeInherited, X\'attributeChain shows the-join\'s number "01 ← Mindcnpt\'01_attribute" (a-chain only when it differs); X\'attributeOwn its own numbered lines "19 ← X\'19_member"',
     'mMcsh2.js.27-42-0.2026-12-07: X\'attributeChain: each "=== inherited from G" level shows ALL the-numbered attributes of G (own + inherited, as G\'attribute), its head "(10 = 8 inherited, 2 own)"',
@@ -906,9 +908,10 @@ let fContainersInsert = function () {
     if (aSearchFor) sSelection = aSearchFor[1]
     if (sSelection !== '') {
       sSelection = sSelection.replace(/[-_'.:/;@+]*$/, '')
-      // drop a-leading English article so 'the-name'/'a-name' search as 'name'
+      // drop a-leading English article so 'the-name'/'a-name'/'an-name' search as 'name'
       if (sSelection.startsWith('the-'))  sSelection = sSelection.slice(4)
       else if (sSelection.startsWith('a-'))  sSelection = sSelection.slice(2)
+      else if (sSelection.startsWith('an-'))  sSelection = sSelection.slice(3)
       // drop the-hint 'see_by_dbclick:' so 'see_by_dbclick:X' searches X
       if (sSelection.startsWith('see_by_dbclick:'))  sSelection = sSelection.slice(15)
       if (sSelection.startsWith('_'))  sSelection = sSelection.slice(1) //_DESCRIPTION
@@ -1008,9 +1011,10 @@ let fContainersInsert = function () {
    */
   function fSelectionModify(sSelectionIn) {
     sSelectionIn = sSelectionIn.replace(/[-_'.:/;@+]*$/, '') // clears end
-    // drop a-leading English article so 'the-name'/'a-name' search as 'name'
+    // drop a-leading English article so 'the-name'/'a-name'/'an-name' search as 'name'
     if (sSelectionIn.startsWith('the-'))  sSelectionIn = sSelectionIn.slice(4)
     else if (sSelectionIn.startsWith('a-'))  sSelectionIn = sSelectionIn.slice(2)
+    else if (sSelectionIn.startsWith('an-'))  sSelectionIn = sSelectionIn.slice(3)
     // drop the-hint 'see_by_dbclick:' so 'see_by_dbclick:X' searches X
     if (sSelectionIn.startsWith('see_by_dbclick:'))  sSelectionIn = sSelectionIn.slice(15)
     if (sSelectionIn.startsWith('_'))  sSelectionIn = sSelectionIn.slice(1) //_DESCRIPTION
@@ -1966,7 +1970,7 @@ let fContainersInsert = function () {
       //   its head the-count "(10 = 8 inherited, 2 own)"
       async function fFullLevel(sHeadIn, sNameIn) {
         const oAll = await fAttrAll(sNameIn)
-        aoLevel.push({ sHead: sHeadIn + ' (' + oAll.aoNum.length + ' = ' + oAll.nInh + ' inherited, ' + oAll.nOwn + ' own)', aoAll: oAll.aoNum })
+        aoLevel.push({ sHead: sHeadIn + ' (' + oAll.nAll + ' = ' + oAll.nInh + ' inherited, ' + oAll.nOwn + ' own)', aoAll: oAll.aoNum })
       }
       // ONE chain, nearest first, entity last: breadth-first from the-lines aLineIn. a-generic an-earlier
       //   chain shows is-named '(see N)' and its attributes are-not repeated, BUT it and its generics are
@@ -2257,7 +2261,9 @@ let fContainersInsert = function () {
       const aoNum = aoOwn.map(oA => Object.assign({}, oA, { bOwn: true }))
         .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !fKeyHit(oE.oSetKey, oSetKeyOwn)))
         .sort((oA, oB) => oA.nNum - oB.nNum)
-      return { aoNum: aoNum, nInh: aoNum.filter(oA => !oA.bOwn).length, nOwn: aoNum.filter(oA => oA.bOwn).length }
+      // the-count by NUMBER: several inherited entries at one number count once
+      const nOwn = aoNum.filter(oA => oA.bOwn).length, nAll = new Set(aoNum.map(oA => oA.nNum)).size
+      return { aoNum: aoNum, nInh: nAll - nOwn, nOwn: nOwn, nAll: nAll }
     }
     async function fAttrFlat(sFmmnIn, bInhOnlyIn, bOwnOnlyIn) {
       const sUrl = await fNameUrl(sFmmnIn + ':generic')
@@ -2271,8 +2277,10 @@ let fContainersInsert = function () {
       // own = a-numbered own section that is NOT an-inherited one written here (no number or key of the-space)
       const nOwn = aoOwn.filter(oA => !aoSpace.some(oE => oE.nNum === oA.nNum || fKeyHit(oE.oSetKey, oA.oSetKey))).length
       // the-count of X'attributeInherited, X'attributeOwn: "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own";
-      //   inherited = the-number-space (a-join included, own numbers in between do not count)
-      const sCount = '--- ' + (aoSpace.length + nOwn) + (bJoin ? ' join' : '') + ' = ' + aoSpace.length + ' inherited, ' + nOwn + ' own'
+      //   inherited = the-NUMBERS of the-number-space (a-join included, own numbers in between do not count;
+      //   several generic-attributes at one number count once: Mindcnpt'03 = preconcept'03_stimulus + Brainconcept'03_archetype)
+      const nInh = new Set(aoSpace.map(oE => oE.nNum)).size
+      const sCount = '--- ' + (nInh + nOwn) + (bJoin ? ' join' : '') + ' = ' + nInh + ' inherited, ' + nOwn + ' own'
       if (bInhOnlyIn) {
         return (sUrl ? [sCount] : [])
           .concat(aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace))
@@ -2297,7 +2305,7 @@ let fContainersInsert = function () {
           .concat(aoOwnOnly.map(fLineOwn), aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
           .concat(aoOwnOnly.length || aoOther.length ? [] : ['* (no own attribute)'])
       }
-      return ['--- ' + aoSpace.length + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace))
+      return ['--- ' + nInh + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace))
         .concat(sUrl ? [] : ['* ?? (no generic-tree for ' + sFmmnIn + ')'], aoOther.map(oA => '* ' + oA.sInformal + '!@' + oA.sRef + ','))
     }
 

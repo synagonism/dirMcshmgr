@@ -16,7 +16,7 @@
  * Checks:
  *  Hvre01  Duplicate id within a file (IDs must be unique)
  *  Hvre02  Heading without id (cannot be a link/preview target)
- *  Hvre03  Paragraph without id
+ *  Hvre03  Paragraph without id (not a-<p>…</p> on one line, not a-<p> inside a-<div id>)
  *  Hvre04  Section without id
  *  Hvre05  Broken file link: target .last.html does not exist
  *  Hvre06  Broken internal anchor: #id (or file#id) target not found
@@ -37,6 +37,7 @@ import fs from 'fs';
 
 const
   aVersion = [
+    'structuralHitp.js.0-11-0.2026-12-13: Hvre03 skips a-<p>…</p> on one line',
     'structuralHitp.js.0-10-0.2026-11-05: Hvre06 message: ID not found href="X", the-href as written',
     'structuralHitp.js.0-9-0.2026-11-05: Hvre05 message: FILE not found href="X", the-href as written',
     'structuralHitp.js.0-8-0.2026-11-04: Hvre02/Hvre03 report the-line of the-element itself',
@@ -149,7 +150,9 @@ function fCheckIdMissing(aoFile) {
         aoIssue.push(fIssue('ERROR', 'Hvre02', oFile.sNameFile, fSectOf(oElmt),
           `<${oElmt.sSubtype}> heading without id in section "${oElmt.sIdSect}" — cannot be a link/preview target`,
           oElmt.nLineOwn ?? oFile.oMapIdLine.get(oElmt.sIdSect) ?? null));
-      } else if (!oElmt.bInDivId) { // <p> inside a <div id="…"> is exempt — the div carries the id
+      } else if (!oElmt.bInDivId && !oElmt.bOneLine) {
+        // <p> inside a <div id="…"> is exempt — the div carries the id;
+        // a-<p>text</p> on ONE line is exempt — a-text line, not a-concept paragraph
         aoIssue.push(fIssue('ERROR', 'Hvre03', oFile.sNameFile, fSectOf(oElmt),
           `<p> without id in section "${oElmt.sIdSect}"`,
           oElmt.nLineOwn ?? oFile.oMapIdLine.get(oElmt.sIdSect) ?? null));

@@ -54,7 +54,7 @@ Hitp rules (`structuralHitp.js`, every .last.html file):
 |--------|---------|
 | Hvre01 | duplicate id within a file |
 | Hvre02 | heading without id |
-| Hvre03 | paragraph without id |
+| Hvre03 | paragraph without id (not a `<p>…</p>` on one line, not a `<p>` inside a `<div id>`) |
 | Hvre04 | section without id |
 | Hvre05 | broken file link (.last.html missing) |
 | Hvre06 | broken internal anchor (#id or file#id) |

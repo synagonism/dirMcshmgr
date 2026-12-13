@@ -44,6 +44,7 @@ import {
 
 const
   aVersion = [
+    'parserHitp.js.0-7-0.2026-12-13: a-<p> element has bOneLine (<p> and </p> on the-same line)',
     'parserHitp.js.0-6-0.2026-11-05: aLinks/oMapLinkLine skip <script>/<style>/<!-- -->, script code is not a-link',
     'parserHitp.js.0-5-0.2026-11-04: fReadFileHitp/fReadFileHitpIdOnly sRawIn, the-text already read',
     'parserHitp.js.0-4-0.2026-11-04: aoElmt nLineOwn, the-line of the-element itself, also without id',
@@ -390,6 +391,8 @@ export function fReadFileHitp(sPathFile, sRawIn = null) {
         sType: 'para', sSubtype: 'p', sNameId, nLevel: null,
         sHrefSelf, nLine, sIdSect, bUnclosed: oSetLineUnclosedP.has(nLine), bInDivId,
         nLineOwn: fLineOwnPara(aMatch[0]),
+        // <p>…</p> on ONE line (a-text line, not a-concept paragraph): Hvre03 does not ask an-id of it
+        bOneLine: !aMatch[0].includes('\n'),
       });
     }
   }

@@ -564,7 +564,10 @@ function fAttrFlat(sRootIn, sFmmnIn, fTextIn, sModeIn = '') {
     .map(oA => Object.assign({}, oA, { bOwn: true }));
   const nOwn = aoOwnOnly.length;
   // the-count of 'inh', 'own': "--- 19 join = 14 inherited, 5 own" (a-join), "--- 19 = 14 inherited, 5 own"
-  const sCount = '--- ' + (aoSpace.length + nOwn) + (bGntr && oSpace.fJoinOf(sFmmnIn) ? ' join' : '') + ' = ' + aoSpace.length + ' inherited, ' + nOwn + ' own';
+  //   inherited = the-NUMBERS, NOT the-entries: several generic-attributes at one number (a-join:
+  //   Mindcnpt'03_stimulus is preconcept'03_stimulus AND Brainconcept'03_archetype) count once {2026-12-13}
+  const nInh = new Set(aoSpace.map(oE => oE.nNum)).size;
+  const sCount = '--- ' + (nInh + nOwn) + (bGntr && oSpace.fJoinOf(sFmmnIn) ? ' join' : '') + ' = ' + nInh + ' inherited, ' + nOwn + ' own';
   if (sModeIn === 'inh') {
     return (bGntr ? [sCount] : ['---'])
       .concat(aoSpace.slice().sort((oA, oB) => oA.nNum - oB.nNum).map(fLineSpace))
@@ -583,7 +586,7 @@ function fAttrFlat(sRootIn, sFmmnIn, fTextIn, sModeIn = '') {
     return [sCount]
       .concat(aoOwnOnly.map(fLineSpace), aOther, aoOwnOnly.length || aOther.length ? [] : ['* (no own attribute)']);
   }
-  return ['--- ' + aoSpace.length + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace), aNoGntr, aOther);
+  return ['--- ' + nInh + ' inherited, ' + nOwn + ' own'].concat(aoNum.map(fLineSpace), aNoGntr, aOther);
 }
 
 /**
@@ -669,8 +672,9 @@ function fAttrChain(sRootIn, sFmmnIn, fTextIn) {
     const aoAll = aoOwnG.map(oA => Object.assign({}, oA, { bOwn: true }))
       .concat(aoSpace.filter(oE => !oSetNumOwn.has(oE.nNum) && !oSpace.fKeyHit(oE.oSetKey, oSetKeyOwn)))
       .sort((oA, oB) => oA.nNum - oB.nNum);
-    const nOwnG = aoAll.filter(oA => oA.bOwn).length;
-    aoLevel.push({ sHead: sHeadIn + ' (' + aoAll.length + ' = ' + (aoAll.length - nOwnG) + ' inherited, ' + nOwnG + ' own)', aoAll });
+    // the-count by NUMBER: several inherited entries at one number count once
+    const nOwnG = aoAll.filter(oA => oA.bOwn).length, nAllG = new Set(aoAll.map(oA => oA.nNum)).size;
+    aoLevel.push({ sHead: sHeadIn + ' (' + nAllG + ' = ' + (nAllG - nOwnG) + ' inherited, ' + nOwnG + ' own)', aoAll });
   }
   // the-level of a-reached generic-tree. a-generic an-earlier chain shows: '(see N)' (not when bHideIn),
   //   its attributes NOT repeated but its numbers still count. OUTPUT: true when shown by an-earlier chain
