@@ -2454,8 +2454,19 @@ async function fBuildAttrAt(oDocIn, nOffIn, sKindIn) {
   sLastAttrKind = oPick.sKind;
   const sWord = await vscode.window.showInputBox({ prompt: 'insert-attribute (' + oPick.label + '): its name, e.g. mapping relation' });
   if (!sWord || !sWord.trim()) return null;
-  const oOut = moModel.fBuildAttr(oDocIn.getText(), nOffIn, oPick.sKind, sWord, fDateToday(),
-    path.basename(oDocIn.uri.fsPath).replace(/\.last\.html$/i, ''));
+  // {2026-12-14} the-last inherited number from the-generics (the-number-space), NOT only its Fmmn'NN_last_inherited
+  const sStem = path.basename(oDocIn.uri.fsPath).replace(/\.last\.html$/i, '');
+  const fLastInh = (sFmmnIn, sIdGntrIn) => {
+    const sRoot = fFindWorldview(path.dirname(oDocIn.uri.fsPath));
+    if (!sRoot) return 0;
+    // an-open document may hold unsaved text
+    const fPageText = (sPath) => {
+      const oOpen = vscode.workspace.textDocuments.find((oD) => oD.uri.scheme === 'file' && oD.uri.fsPath.toLowerCase() === sPath.toLowerCase());
+      return oOpen ? oOpen.getText() : fs.readFileSync(sPath, 'utf8');
+    };
+    return moRelInsert.fNumSpace(sRoot, fPageText).fLastInhOf(sFmmnIn, sStem, sIdGntrIn);
+  };
+  const oOut = moModel.fBuildAttr(oDocIn.getText(), nOffIn, oPick.sKind, sWord, fDateToday(), sStem, fLastInh);
   if (oOut.sWhy) { vscode.window.showWarningMessage('Mcs insert-attribute: ' + oOut.sWhy); return null; }
   return oOut;
 }

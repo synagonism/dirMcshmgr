@@ -851,10 +851,11 @@ function fBuildDoing(sTextIn, nOffIn, sDateIn) {
  *   - 'spe' specific "Fmmn.word": at the-end of the-concept, written in its specific-tree:: too.
  *   Ids: an-attribute Xatt + the-next number of the-file (X the-concept id, idOverview: the-file's prefix);
  *   a-specific B + the-next number of the-file (B the-concept id without its digits: idMdl034 → idMdl035).
- * INPUT: sKindIn: 'num' | 'misc' | 'spe'; sWordIn: the-name ("mapping relation"); sCodeIn: McshCor000012.
+ * INPUT: sKindIn: 'num' | 'misc' | 'spe'; sWordIn: the-name ("mapping relation"); sCodeIn: McshCor000012;
+ *   fLastInhIn (optional): (sFmmn, sIdGntr) -> the-last inherited number, computed from its generics.
  * OUTPUT: { aoEdit: [{ nStart, nEnd, sText }] (offsets of sTextIn, no overlap, in order), sIdNew, sHow } | { sWhy }.
  */
-function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
+function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn, fLastInhIn) {
   const fEsc = (sIn) => sIn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const fLineStart = (nIn) => sTextIn.lastIndexOf('\n', nIn - 1) + 1;
   const fLineEnd = (nIn) => { const nE = sTextIn.indexOf('\n', nIn); return nE < 0 ? sTextIn.length : nE + 1; };
@@ -948,7 +949,13 @@ function fBuildAttr(sTextIn, nOffIn, sKindIn, sWordIn, sDateIn, sCodeIn) {
     const nNam = oCnpt.nOpen + aNam.index;
     // Fmmn'NN_last_inherited (its chain), Fmmn'NN_last_own (its own), the-old Fmmn'NN_last: NN = the-biggest + 1
     const aoLast = [...aNam[0].matchAll(new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sFmmn)}'(\\d+)_last(_inherited|_own)?[,!][^\\r\\n]*`, 'g'))];
-    const nNum = Math.max(0, ...aoLast.map((aL) => Number(aL[1])), ...aoNum.map((oC) => Number(oC.sTitle.match(/^\d+/)[0]))) + 1;
+    // {2026-12-14} and the-last inherited number computed from its generics (fLastInhIn): a-new concept has
+    //   no Fmmn'NN_last_inherited yet (Biomindinfo got 02_language, 19 inherited => 20)
+    const aGntr = new RegExp(`<p id="([^"]+gntr)">generic-tree::\\s*<br>\\*\\s*McshEngl\\.${fEsc(sFmmn)}:generic[,!]`)
+      .exec(sTextIn.slice(oCnpt.nOpen, nEndScope));
+    let nLastInh = 0;
+    if (fLastInhIn) { try { nLastInh = fLastInhIn(sFmmn, aGntr ? aGntr[1] : '') || 0; } catch (oErr) { nLastInh = 0; } }
+    const nNum = Math.max(0, nLastInh, ...aoLast.map((aL) => Number(aL[1])), ...aoNum.map((oC) => Number(oC.sTitle.match(/^\d+/)[0]))) + 1;
     const sNum = String(nNum).padStart(2, '0');
     if (aoNum.some((oC) => new RegExp(`^\\d+_${fEsc(sFormal)}(?: \\([A-Za-z_]+\\))* of `).test(oC.sTitle))) return { sWhy: `${sFmmn} has a numbered "${sFormal}" already` };
     // the-TOC marker "(LAST_OWN)" goes from the-old last own to the-new one (as inheritMcsh --fix-lastinh)

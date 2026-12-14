@@ -341,6 +341,7 @@ function fNumSpace(sRootIn, fTextIn) {
     { fPageText, fGntrOfRef, fGntrOfLine } = fGntrFinder(sRootIn, fTextIn),
     oMapAttrKey = new Map(), oMapGen = new Map(), oMapChain = new Map(), oMapJoin = new Map(), oMapSpace = new Map(),
     oMapSect = new Map(),      // sStem -> [{ sId, nOpen, nClose, oParent, sTitle }]
+    oMapGntrHint = new Map(),  // sName -> its gntr { sStem, sId }, for a-name NOT yet in the-name-index (fLastInhOf)
     fKeyHit = (oSetKeyIn, oSetIn) => [...oSetKeyIn].some(sK => oSetIn.has(sK)),
     fHead = (aLineIn) => (((aLineIn || []).find(s => /McshEngl\.\S+:generic/.test(s)) || '').match(/McshEngl\.(\S+):generic/) || [])[1];
   const fGntrOfName = (sNameIn) => {
@@ -405,7 +406,8 @@ function fNumSpace(sRootIn, fTextIn) {
   function fGenOf(sNameIn) {
     if (oMapGen.has(sNameIn)) return oMapGen.get(sNameIn);
     oMapGen.set(sNameIn, []);
-    const oG = fGntrOfName(sNameIn + ':generic'), aOut = [];
+    const oHint = oMapGntrHint.get(sNameIn);
+    const oG = fGntrOfName(sNameIn + ':generic') || (oHint ? fGntrOfRef(oHint.sStem, oHint.sId) : null), aOut = [];
     if (oG) {
       const oSectGstr = fSectAt(oG.sStem, oG.sId), oSectC = oSectGstr ? oSectGstr.oParent : null;
       const sTitle = oSectC ? oSectC.sTitle.replace(/\(\s*link\s*\)/g, '').replace(/\s+\([^\s()]+\)/g, '').replace(/\s+/g, ' ').trim() : '';
@@ -537,7 +539,13 @@ function fNumSpace(sRootIn, fTextIn) {
     oMapSpace.set(sNameIn, aoSpace);
     return aoSpace;
   }
-  return { fAttrKeyOf, fJoinOf, fSpaceOf, fKeyHit, fHasGntr: (sNameIn) => !!fGntrOfName(sNameIn + ':generic') };
+  // {2026-12-14} the-last inherited number of a-name (0: none): the-biggest of its number-space; a-name NOT
+  //   yet in the-name-index (a-new concept) by its gntr sIdGntrIn in the-page sStemIn
+  function fLastInhOf(sNameIn, sStemIn, sIdGntrIn) {
+    if (sStemIn && sIdGntrIn && !fGntrOfName(sNameIn + ':generic')) oMapGntrHint.set(sNameIn, { sStem: sStemIn, sId: sIdGntrIn });
+    return Math.floor(Math.max(0, ...fSpaceOf(sNameIn).map(oE => oE.nNum)));
+  }
+  return { fAttrKeyOf, fJoinOf, fSpaceOf, fKeyHit, fLastInhOf, fHasGntr: (sNameIn) => !!fGntrOfName(sNameIn + ':generic') };
 }
 
 /**
@@ -947,4 +955,4 @@ function fFormatLines(aoIn, sIndentIn) {
   return ['---'].concat(aBody).map(s => sIndentIn + '<br>' + s);
 }
 
-module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fQueryList, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fAttrFlat, fGenericChain, fFindRelated, fFormatLines };
+module.exports = { fSearchFor, fSearchLines, fTrigger, fParaIdAt, fRefOfLine, fLinkAt, fQueryClean, fQueryFirst, fQueryList, fWordAt, fGenericName, fNameRef, fGenericsOfTree, fGntrChain, fAttrChain, fAttrFlat, fGenericChain, fFindRelated, fFormatLines, fNumSpace };

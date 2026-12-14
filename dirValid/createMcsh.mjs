@@ -122,6 +122,7 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-52-0.2026-12-14: --auto (validate-file fix) runs the-MvrwGstr02 fix too: a-generic lists its specific in its specific-tree:: (sensation.preconcept)',
     'createMcsh.mjs.0-51-0.2026-12-07: the-closer of generic-tree:: is "...entity:genericChain" (written); the-old "...entity:generic" is still read',
     'createMcsh.mjs.0-50-0.2026-12-02: --code MvreFmmn01_char (was MvreMain01_char, which no longer matched the-validator MvreMain01_Fmmn), MvrwFmmn01..11 (was MvrwMain01..11)',
     'createMcsh.mjs.0-49-0.2026-12-02: Main → Fmmn in names (sFmmn, oMapFmmn, fCheckFmmnX …) and main-name → Fmmn in messages and comments; reads the-new messages of structuralMcsh 0-89-0',
@@ -203,6 +204,8 @@ const
     'code:MvrwName01_formal',
     'code:MvrwSect04_name_empty',
     'code:MvrwMisc01_date',
+    // a-generic lists its specific (G.S!@file#id in its specific-tree::): BEFORE the-inheritance, it reads the-trees
+    'code:MvrwGstr02_spgn_then_gnsp',
     // the-inheritance numbers (inheritMcsh --fix --fix-num --fix-order --fix-name), BEFORE
     //   MvrwFmmn11_line: it writes name-lines that MvrwFmmn11 then orders
     'code:MvrwGstr03_inherited_attr',

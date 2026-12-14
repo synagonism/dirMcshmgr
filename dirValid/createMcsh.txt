@@ -8,7 +8,7 @@
   McshLag000003  1 edit(s) outside #idInfHmnBrn001Mcpt NOT written
   McshLag000003  1 edit(s) outside #idInfHmnBrn001Mcpt NOT written
 
-=== NOISSUE (23) — the-rule has no issue in the-file
+=== NOISSUE (24) — the-rule has no issue in the-file
   McshLag000003  MvrwId01_char: nothing to fix
   McshLag000003  MvrwId02_suffix_dong: nothing to fix
   McshLag000003  MvrwId04_suffix_eval: nothing to fix
@@ -31,13 +31,14 @@
   McshLag000003  MvrwName01_formal: nothing to fix
   McshLag000003  MvrwSect04_name_empty: nothing to fix
   McshLag000003  MvrwMisc01_date: nothing to fix
+  McshLag000003  MvrwGstr02_spgn_then_gnsp: nothing to fix
   McshLag000003  MvrwGstr03_inherited_attr: nothing to fix
 
 === INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 1
-  name:: paragraphs changed: 1
-  NN_last names changed: 5
-  (LAST_INHERITED) (LAST_OWN) markers changed: 10
+  titles changed: 0
+  name:: paragraphs changed: 0
+  NN_last names changed: 4
+  (LAST_INHERITED) (LAST_OWN) markers changed: 2
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
