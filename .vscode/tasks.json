@@ -144,6 +144,43 @@
       },
       "problemMatcher": []
     },
+    // Pull counters of synagonism.net: download the-server counter-files (read only) into
+    //   dirPgm/dirCntr/dirCntrServer/ and a-dated copy dirPgm/dirCntr/dirCntrSnap/YYYY-MM-DD.json {2026-12-15}
+    {
+      "label": "Pull counters of synagonism.net",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "../dirMcshmgr/mCntrPull.mjs"
+      ],
+      "options": {
+        "cwd": "${command:mcshv.currentWorldview}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    // Visits per day of dirMcsh, from the-server counters (mCntrPull.mjs pulls them):
+    //   dirValid/dirReport/visits-perday.txt {2026-12-15}
+    {
+      "label": "Report visits per day of dirMcsh",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "../dirMcshmgr/mCntrVisits.mjs"
+      ],
+      "options": {
+        "cwd": "${command:mcshv.currentWorldview}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
     // Validate current-file
     {
       "label": "validate current-FILE",
