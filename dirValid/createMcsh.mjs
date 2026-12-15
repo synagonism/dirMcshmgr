@@ -1785,13 +1785,18 @@ function fPlanAttribute(sRawIn, sNameShortIn, aoIssueIn) {
   // the-English names of section sIdIn: { nName (line of name::), aName, sFmmn }
   const fNamesOf = sIdIn => {
     const nName = aLine.findIndex(sL => sL.includes(`<p id="${sIdIn}nam">name::`));
-    if (nName === -1) return { nName, aName: [], sFmmn: '' };
-    const aName = [], oSetFmmn = new Set();
+    if (nName === -1) return { nName, aName: [], fHas: () => false, sFmmn: '' };
+    const aName = [], oSetFmmn = new Set(), aNameRaw = [];
     for (let nL = nName + 1; nL < aLine.length && !aLine[nL].includes('</p>'); nL++) {
       const aM = /^\s*<br>\*\s*McshEngl\.([^!,]+)(?:!=[^,!]*)?(?:!⇒([^,!\s]+))?,/.exec(aLine[nL]);
       if (aM) { aName.push(aM[1]); if (aM[2]) oSetFmmn.add(aM[2]); }
+      // the-whole line to the-comma: a-name with "!" in it (Mcsnotn.!@Id) is NOT cut at its "!"
+      const aRaw = /^\s*<br>\*\s*McshEngl\.([^,]+),/.exec(aLine[nL]);
+      if (aRaw) aNameRaw.push(aRaw[1]);
     }
-    return { nName, aName, sFmmn: oSetFmmn.size === 1 ? [...oSetFmmn][0] : '' };
+    // OUTPUT: true when sNameIn is a-name of the-para: as parsed, or as the-raw line (with its "!")
+    const fHas = sNameIn => aName.includes(sNameIn) || aNameRaw.some(sRaw => sRaw === sNameIn || sRaw.startsWith(sNameIn + '!'));
+    return { nName, aName, fHas, sFmmn: oSetFmmn.size === 1 ? [...oSetFmmn][0] : '' };
   };
   // true: X is a-name of the-concept with Fmmn M (a-line "McshEngl.X!⇒M," in the-file)
   const fIsNameOf = (sXIn, sMIn) => sXIn === sMIn || aLine.some(sL => new RegExp(`<br>\\*\\s*McshEngl\\.${fEsc(sXIn)}!⇒${fEsc(sMIn)},`).test(sL));
@@ -1825,7 +1830,7 @@ function fPlanAttribute(sRawIn, sNameShortIn, aoIssueIn) {
     const sOther = sNameNew.startsWith(sM + "'") ? `${sM}.${sNameNew.slice(sM.length + 1)}` : sNameNew.startsWith(sM + '.') ? `${sM}'${sNameNew.slice(sM.length + 1)}` : '';
     if (sOther && oNames.aName.includes(sOther)) { aoNote.push(`SKIP   ${sLoc}  #${sId} "${sTitle}": its name is "${sOther}", the-title says "${sNameNew}": attribute or specific? by hand`); continue; }
     if (sTitleNew !== sTitle) aoEdit.push({ nAt: nH, nDel: 1, aIns: [`${aH[1]}${sTitleNew}${sTail}${sCr}`] });
-    if (!oNames.aName.includes(sNameNew)) {
+    if (!oNames.fHas(sNameNew)) {
       const sLineName = `    <br>* McshEngl.${sNameNew}${oNames.sFmmn ? '!⇒' + oNames.sFmmn : ''},${sCr}`;
       if (oNames.nName !== -1) aoEdit.push({ nAt: oNames.nName + 1, nDel: 0, aIns: [sLineName] });
       else {

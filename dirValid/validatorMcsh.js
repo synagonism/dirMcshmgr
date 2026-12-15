@@ -21,7 +21,7 @@ import { fReadFileHitp, fReadFileAllHitp, fReadFileHitpIdOnly, fReadFileAllHitpI
   fReadFileHitpPathOnly, fReadFileAllHitpPathOnly } from './parserHitp.js';
 import { fRunChecksHitp } from './structuralHitp.js';
 import { fReadFileMcsh } from './parserMcsh.js';
-import { fRunChecksMcsh, fCodeFull } from './structuralMcsh.js';
+import { fRunChecksMcsh, fCodeFull, aCodeMcsh } from './structuralMcsh.js';
 import { fRunChecksAi } from './ai-checks.js';
 import { fReporter } from './reporter.js';
 import { fReadListValidate } from './listValidate.js';
@@ -34,6 +34,8 @@ const sDirScript = path.dirname(fileURLToPath(import.meta.url));
 
 const
   aVersion = [
+    'validatorMcsh.js.0-14-0.2026-12-15: the-worldview root (the-dir of Mcsh000000.last.html, up from sNameDir) for MvrwGstr01..04: VS Code gives the-file\'s dir (dirCor)',
+    'validatorMcsh.js.0-13-0.2026-12-15: one file | a-list: MvrwGstr01/02/04 run on every Mcsh file (a-generic-chain crosses files), the-issues of the-scope kept',
     'validatorMcsh.js.0-12-0.2026-11-17: --id: the-log counts (terminal and report) only the-concept\'s issues',
     'validatorMcsh.js.0-11-0.2026-11-17: --id idX with --file: only the-issues of concept idX (its section | paragraph, conceptRange.js)',
     'validatorMcsh.js.0-10-0.2026-11-16: --code MvrwId13 = MvrwId13_suffix_srtr (fCodeFull); the-log reads the-codes with their name',
@@ -77,6 +79,18 @@ if (!fs.existsSync(sNameDir)) {
 }
 
 const oReporter = fReporter();
+
+// the-worldview root: the-dir of Mcsh000000.last.html, sNameDir or a-dir above it
+//   (VS Code validate-file gives the-file's dir, dirMcsh/dirCor); none found: sNameDir
+const sNameDirRoot = (() => {
+  for (let sDir = path.resolve(sNameDir); ; sDir = path.dirname(sDir)) {
+    if (fs.existsSync(path.join(sDir, 'Mcsh000000.last.html'))) return sDir;
+    if (path.dirname(sDir) === sDir) return sNameDir;
+  }
+})();
+
+// the-generic-specific rules that follow a-chain into other files (MvrwGstr03 reads the-worldview itself)
+const aCodeGstrWide = ['MvrwGstr01_gnsp_then_spgn', 'MvrwGstr02_spgn_then_gnsp', 'MvrwGstr04_vicious_circle'];
 
 // with --id: the-lines and ids of the-concept, null = the-whole file (no --id, idOverview, an-unknown id)
 let oRangeConcept = null;
@@ -191,7 +205,28 @@ async function fMain() {
       .map(oFile => fReadFileMcsh(sNameDir, path.relative(sNameDir, oFile.sPathFile))));
   if (bCheckMcsh) {
     console.log(`\n🔍 Running Mcsh checks (${aoFileMcsh.length} Mcsh files)...`);
-    oReporter.fAddAll(fKeepCode(fRunChecksMcsh(aoFileMcsh, sNameDir, false, aCode)));
+    // one file | a-list: the-generic-specific rules read the-trees of OTHER files (a-generic-chain,
+    //   a-specific's generic-tree::): they run on every Mcsh file, keeping the-issues of the-scope;
+    //   the-other rules run on the-scope only
+    const aCodeWide = !(sPathList || sNameIdRela) ? []
+      : aCodeGstrWide.filter(sCode => aCode.length === 0 || aCode.includes(sCode));
+    const aCodeScope = aCodeWide.length === 0 ? aCode
+      : (aCode.length ? aCode : aCodeMcsh).filter(sCode => !aCodeWide.includes(sCode));
+    // sNameDirRoot: MvrwGstr03 reads the-generics of the-whole worldview
+    if (aCodeScope.length || aCodeWide.length === 0)
+      oReporter.fAddAll(fKeepCode(fRunChecksMcsh(aoFileMcsh, sNameDirRoot, false, aCodeScope)));
+    if (aCodeWide.length) {
+      const oSetFileScope = new Set(aoFileMcsh.map(oFile => oFile.sNameFile));
+      const aoFileMcshAll = await Promise.all(fReadFileAllHitpPathOnly(sNameDirRoot)
+        .filter(oFile => oFile.sNameFile.startsWith('Mcsh'))
+        .map(oFile => fReadFileMcsh(sNameDirRoot, path.relative(sNameDirRoot, oFile.sPathFile))));
+      const aoIssueWide = fRunChecksMcsh(aoFileMcshAll, sNameDirRoot, true, aCodeWide)
+        .filter(oIssue => oSetFileScope.has(oIssue.sNameFile));
+      // a-log line per rule, as fRunChecksMcsh writes it, with the-count of the-scope
+      for (const sCode of aCodeWide)
+        console.log(`   ${sCode} (every Mcsh file)... ${aoIssueWide.filter(oIssue => oIssue.sCode === sCode).length} issues`);
+      oReporter.fAddAll(fKeepCode(aoIssueWide));
+    }
   }
 
   // ── 3. AI semantic checks (Mcsh files, requires DeepSeek API key) ──────────

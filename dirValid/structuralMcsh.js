@@ -91,6 +91,9 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-95-0.2026-12-15: aCodeMcsh has MvreId01_prefix_idX (reportMcsh lists it, validatorMcsh one-file runs it)',
+    'structuralMcsh.js.0-94-0.2026-12-15: MvrwFmmn11_line reads D of "M!=D" whole, NOT cut at a-"!" inside it (Mcsnotn.(!=)_translation)',
+    'structuralMcsh.js.0-93-0.2026-12-15: MvrwFmmn10_attribute finds a-name with "!" in it (Mcsnotn.!@Id)',
     'structuralMcsh.js.0-92-0.2026-12-11: MvreId01_prefix_idX (ERROR): every id begins with "id" + a-capital',
     'structuralMcsh.js.0-91-1.2026-12-07: comments: the-closer "...entity:genericChain"',
     'structuralMcsh.js.0-91-0.2026-12-07: MvrwFmmn01_Attrbase skips a-specific of the-concept (a-name "M.x", M its Fmmn)',
@@ -214,6 +217,7 @@ function fIssue(sLevel, sCode, sNameFile, oSectOrNull, sMessage, nLine = null) {
 const aCodeMcsh = [
   'MvreFile01_overview',
   'MvreFmmn01_char',
+  'MvreId01_prefix_idX',
   'MvreName01_duplicate_line',
   'MvreName02_comma',
   'MvrwGstr01_gnsp_then_spgn',
@@ -1141,7 +1145,14 @@ function fCheckAttribute(aoCnptFile) {
         if (!sTitleAll || rTitleTree.test(sTitleAll) || rSectLink.test(oChild.sNameTitle ?? '') || /^[^a-z]*ATTRIBUTE\b/.test(sTitleAll)) continue;
         if (/^char\./.test(sTitleAll)) continue;   // a-Unicode char section "char.&#xA48C; 42124 U+A48C …" (dirUcd)
         // the-names are compared like the-title: without "(…)" and "{…}"
-        const aName = (oChild.ooNameLago?.oLagoEngl?.aoName ?? []).map(oName => fNormMvrwFmmn10(String(oName.sName ?? '')));
+        // a-name as parsed (cut at its first "!"), and the-line to the-comma cut at each "!": a-name with
+        //   "!" in it (Mcsnotn.!@Id, Mcsnotn.(!=)_translation!⇒McsnotnTranslation) is found too
+        const aName = (oChild.ooNameLago?.oLagoEngl?.aoName ?? []).flatMap(oName => {
+          const sFull = String(oName.sNameFull ?? oName.sName ?? '');
+          const aCut = [String(oName.sName ?? ''), sFull];
+          for (let nI = sFull.indexOf('!'); nI > 0; nI = sFull.indexOf('!', nI + 1)) aCut.push(sFull.slice(0, nI));
+          return [...new Set(aCut)].map(fNormMvrwFmmn10);
+        });
         // a-new name N is written "x (N)" ("whole//the_most_whole (sympan)", "20_output (algo) of Prgmlago"):
         // fNormMvrwFmmn10 drops every "(…)", so the-title is "x"; a-"|" is "or" | content
         const fProblem = sTitle => {
@@ -1569,7 +1580,8 @@ function fCheckFmmnLine(aoCnptFile) {
       const fBase = sBody => sBody.split('!')[0].trim();
       const oLineFmmn = aoLineName.find(o => fBase(o.sBody) === sFmmn && !/!⇒/.test(o.sBody));
       if (!oLineFmmn) continue;
-      const sDesc = (/!=([^!]+)/.exec(oLineFmmn.sBody) ?? [])[1]?.trim() ?? '';
+      // D: all after the-FIRST "!=" (a-"!" inside D stays: Mcsnotn.(!=)_translation), without a-trailing "!⇒X"
+      const sDesc = (/!=(.+)$/.exec(oLineFmmn.sBody) ?? [])[1]?.replace(/!⇒[^!]*$/, '').trim() ?? '';
       const [oL1, oL2] = aoLineName;
       let sWant = '';
       if (!sDesc) {
