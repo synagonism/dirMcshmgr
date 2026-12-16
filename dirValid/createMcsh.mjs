@@ -122,6 +122,8 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-54-0.2026-12-16: --id (validate-concept fix): a-MvrwGstr01/02 issue inside the-concept is fixed in the-other concept\'s tree, in any file',
+    'createMcsh.mjs.0-53-0.2026-12-15: --attribute: a-name is there if its whole name-line is (a-name with "!" inside: Mcsnotn.!@Id), NO duplicate',
     'createMcsh.mjs.0-52-0.2026-12-14: --auto (validate-file fix) runs the-MvrwGstr02 fix too: a-generic lists its specific in its specific-tree:: (sensation.preconcept)',
     'createMcsh.mjs.0-51-0.2026-12-07: the-closer of generic-tree:: is "...entity:genericChain" (written); the-old "...entity:generic" is still read',
     'createMcsh.mjs.0-50-0.2026-12-02: --code MvreFmmn01_char (was MvreMain01_char, which no longer matched the-validator MvreMain01_Fmmn), MvrwFmmn01..11 (was MvrwMain01..11)',
@@ -2382,14 +2384,26 @@ async function fMain() {
 
   const aLineOut = [];
   const oCount = { nBad: 0 };
-  const oSetPathWritten = new Set();   // a-file written by 2 steps of --auto counts once
+  const oSetPathWritten = new Set();
+
+  /**
+   * DOING: with --id, it keeps the-issues of the-concept: their line inside its range (null: the-whole file).
+   *   The-fix of a-generic-specific issue goes in the-OTHER concept's tree (MvrwGstr01/02), any file.
+   */
+  function fIssueInConcept(aoIssueIn, sRawIn, sNameShortIn) {
+    if (!sIdConcept || sNameShortIn !== sNameFileOnly) return aoIssueIn;
+    const oRange = fFindConceptRange(sRawIn, sIdConcept);
+    if (oRange === null) return aoIssueIn;
+    return aoIssueIn.filter(oIssue => oIssue.nLine != null && oIssue.nLine >= oRange.nLineFrom && oIssue.nLine <= oRange.nLineTo);
+  }   // a-file written by 2 steps of --auto counts once
 
   /**
    * DOING: it counts the-notes of a-file, checks its new text and writes it.
    */
-  function fWriteFile(sPathFileIn, sRawIn, sNameShortIn, oPlanIn) {
-    // --id: only the-edits inside the-concept, in its file; the-range from THIS text (an-earlier step moved lines)
-    if (sIdConcept) {
+  function fWriteFile(sPathFileIn, sRawIn, sNameShortIn, oPlanIn, bConceptOtherIn = false) {
+    // --id: only the-edits inside the-concept, in its file; the-range from THIS text (an-earlier step moved lines);
+    //   bConceptOtherIn: the-edits are the-fix of an-issue OF the-concept in another concept's tree (MvrwGstr01/02)
+    if (sIdConcept && !bConceptOtherIn) {
       const oRange = sNameShortIn === sNameFileOnly ? fFindConceptRange(sRawIn, sIdConcept) : undefined;
       if (oRange !== null) {
         const fIn = nLineIn => oRange !== undefined && nLineIn >= oRange.nLineFrom && nLineIn <= oRange.nLineTo;
@@ -2790,7 +2804,7 @@ async function fMain() {
       } else if (oFix.sKind === 'gstr01') {
         // the-issues are in G's file; the-new generic-tree:: goes in S's file
         const fSkipGstr = (sLocIn, sWhyIn) => { aLineOut.push(`SKIP   ${sLocIn}  ${sWhyIn}`); oCount.SKIP = (oCount.SKIP ?? 0) + 1; };
-        for (const oIssue of aoIssue) {
+        for (const oIssue of fIssueInConcept(aoIssue, sRaw, sNameShort)) {
           const sLoc = `${sNameShort}:${oIssue.nLine ?? '?'}`;
           let aM = oIssue.sMessage.match(/"([^"]*)" \((Mcsh[A-Za-z0-9]+)#([^)]*)\) is a specific of (\S+), but has no generic-tree::/);
           // "does not list it": S HAS a-generic-tree:: (file:line): G goes in it (fPlanGntrList)
@@ -2824,7 +2838,7 @@ async function fMain() {
         // the-issues are in S's file (the-line of S's generic-tree::); the-item goes in G's file
         const fSkipGstr = (sLocIn, sWhyIn) => { aLineOut.push(`SKIP   ${sLocIn}  ${sWhyIn}`); oCount.SKIP = (oCount.SKIP ?? 0) + 1; };
         const aLineRaw = sRaw.split('\n');
-        for (const oIssue of aoIssue) {
+        for (const oIssue of fIssueInConcept(aoIssue, sRaw, sNameShort)) {
           const sLoc = `${sNameShort}:${oIssue.nLine ?? '?'}`;
           const aM = oIssue.sMessage.match(/"(\S+?):generic" has generic (\S+?:generic), but/);
           const oG = aM ? oMapHead.get(aM[2]) : null;
@@ -2853,7 +2867,7 @@ async function fMain() {
         const sRawOne = moFs.readFileSync(oOne.sPath, 'utf8');
         fWriteFile(oOne.sPath, sRawOne, sFileOne, oFix.sKind === 'gstr01'
           ? fPlanGntrNew(sRawOne, sFileOne, aJob, oSetHead)
-          : fPlanSptrAdd(sRawOne, sFileOne, aJob));
+          : fPlanSptrAdd(sRawOne, sFileOne, aJob), true);
       }
       if (nIssue === 0 && aPathFile.length > 1) aLineOut.push(`NOISSUE ${sDirOnly || (sPathList ? 'list' : 'worldview')}  ${sCodeRun}: nothing to fix in ${aPathFile.length} files`);
       for (const sNote of aLineOut.slice(nNoteFix)) {

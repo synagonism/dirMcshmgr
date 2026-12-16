@@ -307,7 +307,23 @@
   "command": "mcs.openInLocalServer",
   "when": "resourceFilename =~ /\\.last\\.html$/"
 },
-// HITP COLOR
+// HITP DATE
+// p d:: hitP insert Date: {2026-03-30} 
+{
+  "key": "ctrl+alt+p d", 
+  "command": "editor.action.insertSnippet",
+  "args": { "snippet": "{${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}} " },
+  "when": "editorTextFocus"
+},
+// HITP ELEMENT
+// p e a:: hitP Element Audio (mcsh-visual: after the cursor line; the cursor before .mp3)
+{
+  "key": "ctrl+alt+p e a",
+  "command": "mcshv.insertAudio",
+  "when": "editorTextFocus"
+},
+// HITP FORMAT
+// HITP FORMAT COLOR
 // p f c b:: hitP Format Color Blue
 {
   "key": "ctrl+alt+p f c b", 
@@ -329,22 +345,6 @@
   "args": {"snippet": "<span class=\"clsColorRed\">${TM_SELECTED_TEXT}</span>"},
   "when": "editorTextFocus && editorHasSelection"
 },
-// HITP DATE
-// p d:: hitP insert Date: {2026-03-30} 
-{
-  "key": "ctrl+alt+p d", 
-  "command": "editor.action.insertSnippet",
-  "args": { "snippet": "{${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}} " },
-  "when": "editorTextFocus"
-},
-// HITP ELEMENT
-// p e a:: hitP Element Audio (mcsh-visual: after the cursor line; the cursor before .mp3)
-{
-  "key": "ctrl+alt+p e a",
-  "command": "mcshv.insertAudio",
-  "when": "editorTextFocus"
-},
-// HITP FORMAT
 // p f u:: hitP Format Underline
 {
   "key": "ctrl+alt+p f u", 
@@ -1325,7 +1325,7 @@
   "command": "mcshv.inhNumberGen",
   "when": "editorTextFocus"
 },
-// p i n l :: hitP Inheritance Number Last: the-name Fmmn'NN_last of the-concept
+// p i n l :: hitP Inheritance Number Last: the-name Mmn'NN_last of the-concept
 {
   "key": "ctrl+alt+p i n l",
   "command": "mcshv.inhLast",
@@ -1385,55 +1385,25 @@
   "command": "mcshv.inhShow",
   "when": "editorTextFocus"
 },
-// HITP VERSIONING
-// p v 1:: hitP saVe major versioning
-// p v 2:: hitP saVe minor versioning
+// HITP VERSIONING (mcsh-visual: the <title> version +1, date today, save, index names of DIR-LIST and upload) {2026-12-09}
+// p v 1:: hitP saVe major versioning: X+1-0-0
+{
+  "key": "ctrl+alt+p v 1",
+  "command": "mcshv.versionMajor",
+  "when": "resourceFilename =~ /\\.last\\.html$/"
+},
+// p v 2:: hitP saVe minor versioning: X-Y+1-0
 {
   "key": "ctrl+alt+p v 2",
-  "command": "runCommands",
-  "args": {
-    "commands": [
-      "cursorTop",
-      { "command": "editor.actions.findWithArgs",
-        "args": { 
-          "searchString": "<title>",
-          "isRegex": false, "matchWholeWord": false,
-          "isCaseSensitive": false, "findInSelection": false
-         }
-      },
-      { "command": "editor.actions.findWithArgs",
-        "args": { 
-          "searchString": "\\((?:Mcs|Hitp)[^-\n]+-",
-          "isRegex": true, "matchWholeWord": false,
-          "isCaseSensitive": false, "findInSelection": false
-         }
-      },
-      "editor.action.nextMatchFindAction",
-      "cursorRight",
-      "closeFindWidget",
-      {"command": "type", "args": {"text": " "}},
-      "cursorWordEndRight",
-      { "command": "type", "args": { "text": " " } },
-      "cursorLeft",
-      "cursorWordLeftSelect",
-      "editor.emmet.action.incrementNumberByOne",
-      "cursorLeft",
-      "deleteLeft",
-      "cursorWordEndRight",
-      "deleteRight",
-      "cursorWordEndRight",
-      "cursorRight",
-      "cursorWordEndRightSelect",
-      "cursorWordEndRightSelect",
-      "cursorWordEndRightSelect",
-      "deleteRight",
-      { "command": "editor.action.insertSnippet",
-        "args": { "snippet": "${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}" }
-      }
-    ]
-  }
+  "command": "mcshv.versionMinor",
+  "when": "resourceFilename =~ /\\.last\\.html$/"
 },
-// p v 3:: hitP saVe patch versioning
+// p v 3:: hitP saVe patch versioning: X-Y-Z+1
+{
+  "key": "ctrl+alt+p v 3",
+  "command": "mcshv.versionPatch",
+  "when": "resourceFilename =~ /\\.last\\.html$/"
+},
 
 // p x u:: hitP indeX names of current-file and Upload
 {

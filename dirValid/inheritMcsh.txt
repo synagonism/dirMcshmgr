@@ -1,12 +1,12 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  INHERITANCE SYNC — APPLIED: C:\dirNodews\dirMcsh (file McshTchInf000036)
+  INHERITANCE SYNC — APPLIED: ../dirMcsh (file McshCor000002)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  258 files · 31400 sections · 12505 specifics under a-numbered generic · 7235 of their attributes · 2055 match a-numbered generic-attribute
-  titles changed: 32
-  name:: paragraphs changed: 19
-  NN_last names changed: 35
-  titles with "-" → "_": 8
-  (LAST_INHERITED) (LAST_OWN) markers changed: 24
+  258 files · 31403 sections · 12505 specifics under a-numbered generic · 7237 of their attributes · 2058 match a-numbered generic-attribute
+  titles changed: 0
+  name:: paragraphs changed: 0
+  NN_last names changed: 0
+  titles with "-" → "_": 0
+  (LAST_INHERITED) (LAST_OWN) markers changed: 0
   Rule: a-specific-attribute takes the-NN_ of the-generic-attribute it refines;
         a-specific WITHOUT an-attribute inherits it, it is NOT an-issue.
 
@@ -19,55 +19,20 @@ SUMMARY
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   INH-EMPTY         0  an-inherited attribute that says nothing new (no info, no link): delete?
   INH-GENDUP        0  a-numbered generic gives the-same NN_ to two attributes: renumber
-  INH-LOCAL         7  an-attribute in 3+ specifics, not in the-generic: lift it up?
-  INH-REFBROKEN     0  a-text-reference name!@File#id whose file or id does NOT exist
+  INH-LOCAL         2  an-attribute in 3+ specifics, not in the-generic: lift it up?
+  INH-REFBROKEN     2  a-text-reference name!@File#id whose file or id does NOT exist
   INH-GNTRTEXT      0  a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
   INH-HYPHEN        0  a-numbered attribute with "-" in its title: "_" (26_relation_to_logo) (--fix-hyphen, --fix)
   INH-LASTINH       0  a-concept with numbered attributes without the-marker "NN_attr (LAST_INHERITED) of X" (--fix-lastinh, --fix)
   INH-LASTOWN       0  a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
-  INH-JOINOWN       0  a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
+  INH-JOINOWN       1  a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
   INH-SUBNUM        0  a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
   INH-TITLENAME     0  a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
   INH-TITLEHAND     0  a-numbered attribute whose title-name needs a-hand
 
-=== ORDER-FIXED (3) — attribute-sections moved into NN order
-  McshTchInf000036:6188  "techAI.Artificial_Neural_Network"  44 43 45 16 → 16 43 44 45
-  McshTchInf000036:4161  "Aiapp.machine_learning"  39 44 22 → 22 39 44
-  McshTchInf000036:20  "overview of techAI"  01 38 16 39 40 41 18 42 22 43 → 01 16 18 22 38 39 40 41 42 43
+=== ORDER-FIXED (0) — attribute-sections moved into NN order
 
-=== APPLIED (32) — NN_ written into the-h-title
-  McshTchInf000036:6250  "library of techNn"  → 40_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:6250  "40_library of techNn"  → 45_  ← techAI'43_application@McshTchInf000036#idTechAiappl
-  McshTchInf000036:6237  "application of techNn"  → 39_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:6237  "39_application of techNn"  → 43_  ← techAI'43_application@McshTchInf000036#idTechAiappl
-  McshTchInf000036:6216  "artificial-neuron of techNn"  → 38_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:6216  "38_artificial-neuron of techNn"  → 44_  ← techAI'43_application@McshTchInf000036#idTechAiappl
-  McshTchInf000036:5497  "relation-to-responsible-AI of techAITrustworthy"  → 38_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:5497  "38_relation-to-responsible-AI of techAITrustworthy"  → 44_  ← techAI'43_application@McshTchInf000036#idTechAiappl
-  McshTchInf000036:4516  "relation-to-DNN of TechDplr"  → 38_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:4516  "38_relation-to-DNN of TechDplr"  → 44_  ← techAI'43_application@McshTchInf000036#idTechAiappl
-  McshTchInf000036:4516  "44_relation-to-DNN of TechDplr"  → 45_  ← TechMalr'44_engineer@McshTchInf000036#idTchInf008engnr
-  McshTchInf000036:4275  "engineer of TechMalr"  → 39_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:4275  "39_engineer of TechMalr"  → 44_  ← techAI'43_application@McshTchInf000036#idTechAiappl
-  McshTchInf000036:4196  "SoftCode of TechMalr"  → 38_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:4196  "38_SoftCode of TechMalr"  → 39_  ← techAI'39_SoftCode@McshTchInf000036#idTechAistcd
-  McshTchInf000036:3896  "add-language of mespkjs"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:3896  "03_add-language of mespkjs"  → 05_  ← techNlp'04_relation-to-techAI@McshTchInf000036#idTchNlprtai
-  McshTchInf000036:3776  "language-files of eSpeak"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:3776  "03_language-files of eSpeak"  → 05_  ← techNlp'04_relation-to-techAI@McshTchInf000036#idTchNlprtai
-  McshTchInf000036:3048  "language of espeakng"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:3048  "03_language of espeakng"  → 05_  ← techNlp'04_relation-to-techAI@McshTchInf000036#idTchNlprtai
-  McshTchInf000036:2623  "relation-to-techAI of techNlp"  → 04_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:2423  "evaluation of techNlplm"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:2406  "language-model of techNlp"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:1910  "architecture of OpenClaw"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:1558  "tool of Codeagent"  → 03_  ← entity'02_expression@McshCor000003#idEntexrn
-  McshTchInf000036:958  "application of techAI"  → 43_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:502  "education of techAI"  → 42_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:459  "regulation of techAI"  → 41_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:425  "AI-accelerator of techAI"  → 40_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:295  "SoftCode of techAI"  → 39_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
-  McshTchInf000036:81  "intelligence of techAI"  → 38_  ← Bioinfo'10_decoding_unit_system@McshNtr000011#idInfBioatt019 (joined as 37_)
+=== APPLIED (0) — NN_ written into the-h-title
 
 === INH-NONUM (0) — matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
 
@@ -89,51 +54,30 @@ SUMMARY
 
 === INH-LASTOWN (0) — a-concept with own numbered attributes without (LAST_OWN) on its last own, or a-join without (OWN) on its own inside the-inherited (--fix-lastinh, --fix)
 
-=== INH-JOINOWN (0) — a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
+=== INH-JOINOWN (1) — a-join with own numbers below its last inherited number: both markers, (LAST_OWN) inside the-inherited run; renumber by hand to put the-own after
+  McshCor000002:6335  "Mcs.worldview"  own 14_ ≤ last inherited Mcs'33_cognizing@McshCor000002#idMcsatt020 (joined as 38_)
 
 === INH-SUBNUM (0) — a-sub-number 09a_x (own, right after 09) whose concept is NOT a-specific of the-concept of 09 (its specific-tree:: or generic-chain), or letters NOT a, b, c ..
 
 === INH-GNTRTEXT (0) — a-generic "X:generic" in generic-tree:: that does NOT resolve to one concept
 
-=== TITLENAME-APPLIED (19) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
-  McshTchInf000036:6321  "45_library of techNn"  added techNn'45_library
-  McshTchInf000036:6300  "44_artificial_neuron of techNn"  added techNn'44_artificial_neuron!⇒artificial_neuron; artificial_neuron !=techNn'44_artificial_neuron
-  McshTchInf000036:6287  "43_application of techNn"  added techNn'43_application
-  McshTchInf000036:5523  "44_relation_to_responsible_AI of techAITrustworthy"  added techAITrustworthy'44_relation_to_responsible_AI!⇒techAIResponsible_relation_to_trustworthy_AI; techAIResponsible_relation_to_trustworthy_AI !=techAITrustworthy'44_relation_to_responsible_AI
-  McshTchInf000036:4539  "45_relation_to_DNN of TechDplr"  added TechDplr'45_relation_to_DNN!⇒TechDplr_relation_to_Deep_Neural_Network; TechDplr_relation_to_Deep_Neural_Network !=TechDplr'45_relation_to_DNN
-  McshTchInf000036:4310  "44_engineer of TechMalr"  added TechMalr'44_engineer
-  McshTchInf000036:4231  "39_SoftCode of TechMalr"  added TechMalr'39_SoftCode!⇒Mlsoftcode; Mlsoftcode !=TechMalr'39_SoftCode
-  McshTchInf000036:3916  "05_add_language of mespkjs"  added mespkjs'05_add_language
-  McshTchInf000036:3794  "05_language_files of eSpeak"  added eSpeak'05_language_files!⇒eSpeak_fileLanguage; eSpeak_fileLanguage !=eSpeak'05_language_files
-  McshTchInf000036:3066  "05_language of espeakng"  added espeakng'05_language
-  McshTchInf000036:2636  "04_relation_to_techAI of techNlp"  added techNlp'04_relation_to_techAI!⇒techAI_relation_to_techNlp; techAI_relation_to_techNlp !=techNlp'04_relation_to_techAI
-  McshTchInf000036:2435  "03_evaluation of techNlplm"  added techNlplm'03_evaluation!⇒TechNlplmevaln; TechNlplmevaln !=techNlplm'03_evaluation (was !=evaluation-of-techNlplm); techNlplm'03_evaluation, TechNlplmevaln moved first
-  McshTchInf000036:2416  "03_language_model of techNlp"  added techNlp'03_language_model!⇒techNlplm; techNlplm !=techNlp'03_language_model (was !=natural-language-processing--language-model---tech); techNlp'03_language_model, techNlplm moved first
-  McshTchInf000036:1917  "03_architecture of OpenClaw"  added OpenClaw'03_architecture
-  McshTchInf000036:1564  "03_tool of Codeagent"  added Codeagent'03_tool
-  McshTchInf000036:959  "43_application of techAI"  added techAI'43_application!⇒Aiapp; Aiapp !=techAI'43_application (was !=application-of-AI); techAI'43_application, Aiapp moved first
-  McshTchInf000036:806  "41_regulation of techAI"  added techAI'41_regulation
-  McshTchInf000036:772  "40_AI_accelerator of techAI"  added techAI'40_AI_accelerator!⇒AI_accelerator; AI_accelerator !=techAI'40_AI_accelerator
-  McshTchInf000036:642  "39_SoftCode of techAI"  added techAI'39_SoftCode!⇒AiSoftCode; AiSoftCode !=techAI'39_SoftCode
+=== TITLENAME-APPLIED (0) — a-numbered attribute without its title X'NN_attr as name (--fix-name writes it)
 
 === INH-TITLEHAND (0) — a-numbered attribute whose title-name needs a-hand
 
-=== INH-REFBROKEN (0) — a-text-reference name!@File#id whose file or id does NOT exist
+=== INH-REFBROKEN (2) — a-text-reference name!@File#id whose file or id does NOT exist
+  McshCor000002:5736  "!@McshLag000003.last.html#idInfHmnSrl"  no #idInfHmnSrl in McshLag000003
+  McshCor000002:2774  "!@McshCor000002.last.html#idMcsattNamDzrMaindrvd"  no #idMcsattNamDzrMaindrvd in McshCor000002
 
 === INH-GENDUP (0) — a-numbered generic gives the-same NN_ to two attributes: renumber
 
-=== INH-LOCAL (7) — an-attribute in 3+ specifics, not in the-generic: lift it up?
-  info_resource of entity@McshCor000003  ×164  McshCor000008:384 McshCor000009:433 McshCor000010:209 McshCor000012:561 McshCor000019:103 McshCor000021:109 McshCor000022:84 McshEdu000003:223 …
-  evoluting of entity@McshCor000003  ×91  McshCor000002:4099 McshCor000008:408 McshCor000009:1320 McshCor000010:220 McshCor000012:657 McshCor000019:115 McshCor000021:133 McshCor000022:109 …
-  evoluting of techAI@McshTchInf000036  ×6  McshTchInf000036:5411 McshTchInf000036:5533 McshTchInf000036:5652 McshTchInf000036:5742 McshTchInf000036:5824 McshTchInf000036:6430
-  info_resource of tech@McshTch000002  ×4  McshTchInf000002:404 McshTchInf000036:828 McshTch000002:1306 McshTch000003:88
-  doing of tech@McshTch000002  ×3  McshTchInf000002:418 McshTchInf000036:5055 McshTch000003:99
-  evoluting of tech@McshTch000002  ×3  McshTchInf000002:449 McshTchInf000036:5123 McshTch000003:112
-  info_resource of techAI@McshTchInf000036  ×3  McshTchInf000036:5639 McshTchInf000036:5730 McshTchInf000036:6418
+=== INH-LOCAL (2) — an-attribute in 3+ specifics, not in the-generic: lift it up?
+  evoluting of entity@McshCor000003  ×91  McshCor000002:4138 McshCor000008:408 McshCor000009:1320 McshCor000010:220 McshCor000012:657 McshCor000019:115 McshCor000021:133 McshCor000022:109 …
+  doing of entity@McshCor000003  ×87  McshCor000002:3649 McshCor000008:395 McshCor000012:572 McshCor000021:120 McshCor000022:95 McshEdu000003:235 McshEdu000006:369 McshEdu000007:120 …
 
-=== INFO (657) — how many specifics refine each numbered generic-attribute
+=== INFO (658) — how many specifics refine each numbered generic-attribute
     115  ChmcElry'04_atom@McshNtr000007#idChmElratt003
-    106  entity'01_attribute@McshCor000003#idEntatt
+    107  entity'01_attribute@McshCor000003#idEntatt
      60  disease'06_therapy@McshHlth000011#idDssHmn004F
      50  disease'03_symptom@McshHlth000011#idDssHmn001F
      45  disease'04_cause@McshHlth000011#idDssHmn002F
@@ -207,6 +151,7 @@ SUMMARY
       5  BodyHumn_product'08_structure@McshOgm000005#idSysMolsHmn004srtr
       5  Prgmlago'15_tool@McshTchInf000006#idLPrgmtool
       5  AgntBkcn'26_statistics@McshTchInf000016#idDbcstat
+      4  Mcs'01_attribute@McshCor000002#idMcsatt
       4  Dongargt'06_ActgNaming@McshCor000004#idDngatt001nmig
       4  Dongargt'05_syntax@McshCor000004#idDngstx
       4  system'09_science@McshCor000011#idSyssci
@@ -248,7 +193,6 @@ SUMMARY
       3  argtFuncting'05_syntax@McshCor000004#idDngFctgstx
       3  creatingInfoMindBio'03_argument@McshCor000013#idBrngInfcrtarg
       3  Dynasyst'01_attribute@McshCor000023#idAttribute
-      3  Mcs'01_attribute@McshCor000002#idMcsatt
       3  science'03_area_of_study@McshEdu000002#idSciatt001
       3  science'21_scientist@McshEdu000002#idSciatt005
       3  science'22_organization@McshEdu000002#idSciatt006
@@ -455,6 +399,7 @@ SUMMARY
       1  Brainwv'10_decoding_unit_system@McshLag000003#idWldvatt004 (joined as 12_)
       1  Brainwv'20_management_tool@McshLag000003#idWldvatt002 (joined as 13_)
       1  Mapgsystarchomodel'02_expression@McshCor000012#idMdl036exrn
+      1  Enttattr'03_relation@McshCor000003#idEntatrrln (joined as 35_)
       1  Mcsattr'35_relation@McshCor000002#idMcsattrln
       1  Mcs'34_notation@McshCor000002#idMcsnttn
       1  Mcsname'34_name_notation@McshCor000002#idMcsattNamcvn
