@@ -181,6 +181,26 @@
       },
       "problemMatcher": []
     },
+    // Visits since the-previous pull: FIRST pulls the-server counters (task "Pull counters of
+    //   synagonism.net"), then the-difference of this pull and the-previous one, dirMcsh and the-other
+    //   pages at the-end: dirValid/dirReport/visits-sincepull.txt {2026-12-16}
+    {
+      "label": "Report visits since previous pull",
+      "dependsOn": ["Pull counters of synagonism.net"],
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "../dirMcshmgr/mCntrSince.mjs"
+      ],
+      "options": {
+        "cwd": "${command:mcshv.currentWorldview}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
     // Validate current-file
     {
       "label": "validate current-FILE",
