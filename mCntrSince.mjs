@@ -4,9 +4,10 @@
  *   A-counter shared by 2+ pages (HitpEdu000, the-dirUcd blocks) is shown ONCE, by its first page.
  *   At the-end: the-other counters of the-server (pages NOT in dirMcsh), by counter id.
  * OUTPUT: dirValid/dirReport/visits-sincepull.txt
- * RUN: node mCntrSince.mjs [olderDate newerDate]   (dates YYYY-MM-DD; default the-newest copy vs
- *   .prev.json = the-copy before the-last pull, else the-2 newest copies)
+ * RUN: node mCntrSince.mjs [olderDate newerDate]   (dates YYYY-MM-DD; default the-2 newest days)
+ *   ONE pull per day is recorded: many pulls the-same day keep only the-last (its dated copy).
  *   The-task "Report visits since previous pull" first pulls (task "Pull counters of synagonism.net").
+ *   --open: opens the-report in VS Code.
  *
  * created: {2026-12-16}
  */
@@ -24,12 +25,10 @@ const fStamp = (sIn) => new Date(sIn).toLocaleString('sv-SE').slice(0, 16)
 const aSnap = moFs.existsSync(sDirSnap) ? moFs.readdirSync(sDirSnap).filter((s) => /^\d{4}-\d{2}-\d{2}\.json$/.test(s)).sort() : []
 const aArg = process.argv.slice(2).filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s))
 const fRead = (sIn) => JSON.parse(moFs.readFileSync(moPath.join(sDirSnap, sIn), 'utf8'))
-// default: the-newest copy vs .prev.json (the-copy before the-last pull, also a-same-day one), else the-2 newest
-let aPick = aArg.length === 2 ? aArg.map((s) => s + '.json') : aSnap.slice(-2)
-if (aArg.length !== 2 && aSnap.length && moFs.existsSync(moPath.join(sDirSnap, '.prev.json')) &&
-  fRead('.prev.json').sTime < fRead(aSnap[aSnap.length - 1]).sTime) aPick = ['.prev.json', aSnap[aSnap.length - 1]]
-if (aPick.length < 2 || !aPick.every((s) => s === '.prev.json' || aSnap.includes(s))) {
-  console.log('NEED 2 pulls in ' + sDirSnap + ' (have: ' + (aSnap.join(', ') || 'none') + '): run "Pull counters of synagonism.net" (mCntrPull.mjs) again')
+// ONE recorded pull per day (the-last of the-day): the-newest day vs the-day before it
+const aPick = aArg.length === 2 ? aArg.map((s) => s + '.json') : aSnap.slice(-2)
+if (aPick.length < 2 || !aPick.every((s) => aSnap.includes(s))) {
+  console.log('NEED 2 days of pulls in ' + sDirSnap + ' (have: ' + (aSnap.join(', ') || 'none') + '): run "Pull counters of synagonism.net" (mCntrPull.mjs) on another day')
   process.exit(1)
 }
 const [oOld, oNew] = aPick.map(fRead)
@@ -126,3 +125,8 @@ moFs.mkdirSync(moPath.dirname(sOut), { recursive: true })
 moFs.writeFileSync(sOut, aOut.join('\n') + '\n')
 console.log(aOut.slice(0, 30).join('\n'))
 console.log('>>> ' + sOut)
+// --open: open the-report in the-current VS Code window
+if (process.argv.includes('--open')) {
+  const { spawn: fSpawn } = await import('child_process')
+  fSpawn('code --reuse-window "' + sOut + '"', { shell: true, stdio: 'ignore', detached: true }).unref()
+}

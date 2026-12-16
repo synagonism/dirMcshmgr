@@ -190,7 +190,8 @@
       "type": "shell",
       "command": "node",
       "args": [
-        "../dirMcshmgr/mCntrSince.mjs"
+        "../dirMcshmgr/mCntrSince.mjs",
+        "--open"
       ],
       "options": {
         "cwd": "${command:mcshv.currentWorldview}"
