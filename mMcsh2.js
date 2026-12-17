@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-46-0.2026-12-17: FIX - the-site-menu / worldview-apps fetch injects the-body ONLY on an-ok reply (was: any reply but 404); a-host that returns 403-Forbidden for a-missing file no longer injects its 403 body, which had surfaced as an "Error 403 - Forbidden" entry in the-TOC',
     'mMcsh2.js.27-45-1.2026-12-17: a-join generic in the-chain of another generic counts, if the-other LOST attributes of it (Mapgmodelsyst = Mapgmodel + system: Mapgmodel\'03_archetype keeps out system\'03_part)',
     'mMcsh2.js.27-44-1.2026-12-13: X\'attribute, X\'attributeInherited, X\'attributeOwn, X\'attributeChain count NUMBERS, not entries: several generic-attributes at one number count once (Mindcnpt\'03 = preconcept\'03_stimulus + Brainconcept\'03_archetype: 22 join = 21 inherited, 1 own)',
     'mMcsh2.js.27-44-0.2026-12-12: dblclick drops a-leading article an- too (an-X searches X)',
@@ -4080,9 +4081,11 @@ if (sPathSite) {
   // read site-structure
   async function fFetchSiteMenu() {
     try {
-      const response = await fetch(sPathSitemenu)
-      if (response.status !== 404) sEltSitemenuUl = await response.text()
-    } catch (error) {
+      const oResponse = await fetch(sPathSitemenu)
+      // only inject a-successful body: a-missing file is 404 on the-dev-server but 403 (forbidden)
+      //   on some hosts; that 403 body must NOT become menu-content (it surfaced in the-TOC)
+      if (oResponse.ok) sEltSitemenuUl = await oResponse.text()
+    } catch (oErr) {
       sEltSitemenuUl = ''
     }
   }
@@ -4091,9 +4094,9 @@ if (sPathSite) {
   // read the per-worldview menu
   async function fFetchWorldviewApps() {
     try {
-      const response = await fetch(sPathSite + sWorldview + '/configWorldview.html')
-      if (response.status !== 404) sEltWorldviewApps = await response.text()
-    } catch (error) {
+      const oResponse = await fetch(sPathSite + sWorldview + '/configWorldview.html')
+      if (oResponse.ok) sEltWorldviewApps = await oResponse.text() // success only (not 403/other)
+    } catch (oErr) {
       sEltWorldviewApps = ''
     }
   }
