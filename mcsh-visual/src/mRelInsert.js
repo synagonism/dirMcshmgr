@@ -464,7 +464,23 @@ function fNumSpace(sRootIn, fTextIn) {
     for (const sG of fGenOf(sNameIn)) {
       if (fAttrKeyOf(sG).length || [...fChainOf(sG)].some(sC => fAttrKeyOf(sC).length)) aNum.push(sG);
     }
-    const aJoin = aNum.filter(sG => !aNum.some(sH => sH !== sG && fChainOf(sH).has(sG)));
+    // ... unless the-nearer one LOST attributes of it (Mapgmodel'03_archetype keeps out system'03_part):
+    //   then the-join needs it too (Mapgmodelsyst = Mapgmodel + system), as inheritMcsh.mjs {2026-12-17}
+    const fFull = sG => {
+      const aoFull = fAttrKeyOf(sG).slice(), oSetN = new Set(aoFull.map(oA => oA.nNum)), oSetK = new Set();
+      aoFull.forEach(oA => oA.oSetKey.forEach(sK => oSetK.add(sK)));
+      for (const oE of fSpaceOf(sG)) {
+        if (oSetN.has(oE.nNum) || fKeyHit(oE.oSetKey, oSetK)) continue;
+        aoFull.push(oE); oSetN.add(oE.nNum); oE.oSetKey.forEach(sK => oSetK.add(sK));
+      }
+      return aoFull;
+    };
+    const fLost = (sG, sH) => {
+      const oSetKH = new Set();
+      fFull(sH).forEach(oE => oE.oSetKey.forEach(sK => oSetKH.add(sK)));
+      return fFull(sG).some(oE => !fKeyHit(oE.oSetKey, oSetKH));
+    };
+    const aJoin = aNum.filter(sG => !aNum.some(sH => sH !== sG && fChainOf(sH).has(sG) && !fLost(sG, sH)));
     const aOut = aJoin.length >= 2 ? aJoin : null;
     oMapJoin.set(sNameIn, aOut);
     return aOut;

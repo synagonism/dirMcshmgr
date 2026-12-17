@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-45-1.2026-12-17: a-join generic in the-chain of another generic counts, if the-other LOST attributes of it (Mapgmodelsyst = Mapgmodel + system: Mapgmodel\'03_archetype keeps out system\'03_part)',
     'mMcsh2.js.27-44-1.2026-12-13: X\'attribute, X\'attributeInherited, X\'attributeOwn, X\'attributeChain count NUMBERS, not entries: several generic-attributes at one number count once (Mindcnpt\'03 = preconcept\'03_stimulus + Brainconcept\'03_archetype: 22 join = 21 inherited, 1 own)',
     'mMcsh2.js.27-44-0.2026-12-12: dblclick drops a-leading article an- too (an-X searches X)',
     'mMcsh2.js.27-43-1.2026-12-10: a-JOIN: an-own attribute may BE several entries at its number (Hmdlmdvw\'03_stimulus, named Hmdlmdvw\'archetype too, is Mapgsystarchomodel\'03_archetype also: NOT 30_), as inheritMcsh.mjs',
@@ -2166,10 +2167,26 @@ let fContainersInsert = function () {
         if ((await fAttrKeyOf(sG)).length) { aNum.push(sG); continue }
         for (const sC of await fChainOf(sG)) if ((await fAttrKeyOf(sC)).length) { aNum.push(sG); break }
       }
+      // a-generic in the-chain of another is NOT a-join generic, unless the-nearer one LOST attributes of it
+      //   (Mapgmodel'03_archetype keeps out system'03_part: Mapgmodelsyst = Mapgmodel + system), as inheritMcsh {2026-12-17}
+      const fFull = async function (sG) {
+        const aoFull = (await fAttrKeyOf(sG)).slice(), oSetN = new Set(aoFull.map(oA => oA.nNum)), oSetK = new Set()
+        aoFull.forEach(oA => oA.oSetKey.forEach(sK => oSetK.add(sK)))
+        for (const oE of await fSpaceOf(sG)) {
+          if (oSetN.has(oE.nNum) || [...oE.oSetKey].some(sK => oSetK.has(sK))) continue
+          aoFull.push(oE); oSetN.add(oE.nNum); oE.oSetKey.forEach(sK => oSetK.add(sK))
+        }
+        return aoFull
+      }
+      const fLost = async function (sG, sH) {
+        const oSetKH = new Set()
+        ;(await fFull(sH)).forEach(oE => oE.oSetKey.forEach(sK => oSetKH.add(sK)))
+        return (await fFull(sG)).some(oE => ![...oE.oSetKey].some(sK => oSetKH.has(sK)))
+      }
       const aJoin = []
       for (const sG of aNum) {
         let bIn = false
-        for (const sH of aNum) if (sH !== sG && (await fChainOf(sH)).has(sG)) { bIn = true; break }
+        for (const sH of aNum) if (sH !== sG && (await fChainOf(sH)).has(sG) && !(await fLost(sG, sH))) { bIn = true; break }
         if (!bIn) aJoin.push(sG)
       }
       const aOut = aJoin.length >= 2 ? aJoin : null

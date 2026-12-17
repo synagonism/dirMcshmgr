@@ -51,6 +51,9 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-39-0.2026-12-17: a-join generic in the-chain of another generic of the-join counts, if the-other LOST attributes of it (Mapgmodelsyst = Mapgmodel + system: Mapgmodel\'03_archetype keeps out system\'03_part): Mapgmodelsyst is a-join again, its numbers kept',
+    'inheritMcsh.mjs.0-38-3.2026-12-17: a-name X\'word of an-attribute, X the-Fmmn of a-concept NOT its whole or in the-chain of its whole (Hmdlname\'archetype at Hmdlsmview\'21_encoding_unit), is NOT an-attr-key (21 was matched to 03_archetype)',
+    'inheritMcsh.mjs.0-38-2.2026-12-17: two link-stubs of a-whole to the-same target (09_decoding_unit, 18_encoding_unit → Mcs) do NOT take each other\'s title-key from the-names there (18 was matched to 09, so --fix-num waited)',
     'inheritMcsh.mjs.0-38-1.2026-12-07: "...entity:genericChain" closes a-chain as the-old "...entity:generic"',
     'inheritMcsh.mjs.0-38-0.2026-12-06: EVERY concept is an-entity: a-concept whose generic-tree:: ends in "...entity:generic" with NO other generic gets entity as generic (its 01_attribute, 02_expression are inherited)',
     'inheritMcsh.mjs.0-37-0.2026-12-05: a-link-stub to a-SIBLING attribute of the-same whole (33_encoding_unit (link) → 10_decoding_unit: one concept, two roles) keeps only its title-key, not the-sibling\'s keys; INH-TITLENAME keeps the-stub\'s title-name X\'33_encoding_unit at its target (NOT an-old number)',
@@ -376,12 +379,29 @@ function fCheck(aoFileIn, nLocalMinIn) {
 
   // a-link-stub "22_implementor of Hnmdlogo (link)" has its names at its target: the-names "Whole'word"
   //   there (Hnmdlogo'user!⇒Hnmdimpler) are attr-keys of the-stub too: it IS the-inherited user (no 28_user)
+  // the-title-keys of the-link-stubs of a-whole, per target: two stubs to the-same target
+  //   ("09_decoding_unit of Hmdlmdview (link)", "18_encoding_unit of Hmdlmdview (link)" → Mcs) do NOT take
+  //   each other's key from the-names there (Hmdlmdview'18_encoding_unit would steal 09)
+  const fStubTarget = oNode => {
+    const aHref = (oNode.sHrefStub ?? '').match(/^(?:.*?\/)?(?:([^/#]+)\.last\.html)?#([^#]+)$/);
+    return aHref ? aoFileIn.find(oF => oF.sNameShort === (aHref[1] ?? oNode.sNameShort))?.oNodeById[aHref[2]] : null;
+  };
+  const oMapStubKey = new Map(); // oWholeNode → Map(oNodeT → Set(title-key))
   for (const oNode of aoNodeAll) {
     if (!oNode.bLinkStub || !oNode.bAttr || !oNode.oWholeNode?.sFmmn) continue;
-    const aHref = (oNode.sHrefStub ?? '').match(/^(?:.*?\/)?(?:([^/#]+)\.last\.html)?#([^#]+)$/);
-    if (!aHref) continue;
-    const oNodeT = aoFileIn.find(oF => oF.sNameShort === (aHref[1] ?? oNode.sNameShort))?.oNodeById[aHref[2]];
+    const oNodeT = fStubTarget(oNode);
     if (!oNodeT) continue;
+    if (!oMapStubKey.has(oNode.oWholeNode)) oMapStubKey.set(oNode.oWholeNode, new Map());
+    const oMapT = oMapStubKey.get(oNode.oWholeNode);
+    if (!oMapT.has(oNodeT)) oMapT.set(oNodeT, new Set());
+    oMapT.get(oNodeT).add(fNormAttr(oNode.sAttrWord ?? ''));
+  }
+  for (const oNode of aoNodeAll) {
+    if (!oNode.bLinkStub || !oNode.bAttr || !oNode.oWholeNode?.sFmmn) continue;
+    const oNodeT = fStubTarget(oNode);
+    if (!oNodeT) continue;
+    const sKeyTitle = fNormAttr(oNode.sAttrWord ?? '');
+    const oSetKeyOther = new Set([...(oMapStubKey.get(oNode.oWholeNode)?.get(oNodeT) ?? [])].filter(sK => sK !== sKeyTitle));
     // a-stub to a-SIBLING attribute of the-same whole ("33_encoding_unit of Hnmdsmvw (link)" → 10_decoding_unit,
     //   one concept in two roles): its title is its key; the-sibling's own keys (decoding_unit) would steal its number
     //   and the-target holds the-stub's names (Hnmdsmvw'decoding_unit) FOR the-stub: NOT its own keys, so
@@ -395,7 +415,7 @@ function fCheck(aoFileIn, nLocalMinIn) {
     for (const sName of oNodeT.aName) {
       if (!sName.startsWith(sPre) || rNameLast.test(sName)) continue;
       const sKey = fNormAttr(sName.slice(sPre.length));
-      if (sKey) oNode.oSetAttrKey.add(sKey);
+      if (sKey && !oSetKeyOther.has(sKey)) oNode.oSetAttrKey.add(sKey);
     }
   }
 
@@ -500,6 +520,24 @@ function fCheck(aoFileIn, nLocalMinIn) {
     }
     return aoChain;
   }
+  // a-name "X'word" of an-attribute, where X is the-Fmmn of ANOTHER concept (NOT its whole, NOT in the-chain
+  //   of its whole), is a-role in X (Hmdlname'archetype!⇒Hmdlsemucnpt at Hmdlsmview'21_encoding_unit):
+  //   NOT an-attr-key here, unless its whole's names give it too
+  for (const oNode of aoNodeAll) {
+    if (!oNode.bAttr || !oNode.oWholeNode) continue;
+    const oSetFmmnOk = new Set([oNode.oWholeNode, ...fFindChain(oNode.oWholeNode)].map(oN => oN.sFmmn).filter(Boolean));
+    const oSetKeyKeep = new Set([fNormAttr(oNode.sAttrWord ?? '')]);
+    const oSetKeyForeign = new Set();
+    for (const sName of oNode.aName ?? []) {
+      if (rNameLast.test(sName)) continue;
+      const nQ = sName.lastIndexOf("'");
+      if (nQ <= 0) continue;
+      const sX = sName.slice(0, nQ), sKey = fNormAttr(sName.slice(nQ + 1));
+      if (oNodeByFmmn[sX] && !oSetFmmnOk.has(sX)) oSetKeyForeign.add(sKey);
+      else oSetKeyKeep.add(sKey);
+    }
+    for (const sKey of oSetKeyForeign) if (!oSetKeyKeep.has(sKey)) oNode.oSetAttrKey.delete(sKey);
+  }
   function fIsNumbered(oGenIn) {
     return oGenIn.aoChild.some(oC => oC.bAttr && oC.sNum);
   }
@@ -521,7 +559,24 @@ function fCheck(aoFileIn, nLocalMinIn) {
     if (ooJoinGen.has(oNodeIn)) return ooJoinGen.get(oNodeIn);
     const aoTree = (oNodeIn.aoGenTree ?? []).filter(oG => oNodeIn.aoGeneric.includes(oG) && !oG.bTree &&
       (fIsNumbered(oG) || fFindChain(oG).some(fIsNumbered)));
-    const aoGen = aoTree.filter(oG => !aoTree.some(oH => oH !== oG && fFindChain(oH).includes(oG)));
+    // ... unless the-nearer one LOST attributes of it (a-number taken: Mapgmodel'03_archetype keeps out
+    //   system'03_part): then the-join needs it too (Mapgmodelsyst = Mapgmodel + system, a-join loses nothing)
+    // the-full numbering of a-generic: its own numbers first, an-inherited entry only if its NN and keys are free
+    const fEntryAll = oG => {
+      const aoFull = fOwnEntry(oG).filter(oE => !oE.oGenAttr.bTree), oSetNum = new Set(aoFull.map(oE => oE.sNum));
+      const oSetKey = new Set(aoFull.flatMap(oE => [...oE.oGenAttr.oSetAttrKey]));
+      for (const oE of fFindNumSpace(oG)) {
+        if (oE.oGenAttr.bTree || oSetNum.has(oE.sNum) || [...oE.oGenAttr.oSetAttrKey].some(sK => oSetKey.has(sK))) continue;
+        aoFull.push(oE); oSetNum.add(oE.sNum);
+        for (const sK of oE.oGenAttr.oSetAttrKey) oSetKey.add(sK);
+      }
+      return aoFull;
+    };
+    const fLost = (oG, oH) => {
+      const oSetKeyH = new Set(fEntryAll(oH).flatMap(oE => [...oE.oGenAttr.oSetAttrKey]));
+      return fEntryAll(oG).some(oE => ![...oE.oGenAttr.oSetAttrKey].some(sK => oSetKeyH.has(sK)));
+    };
+    const aoGen = aoTree.filter(oG => !aoTree.some(oH => oH !== oG && fFindChain(oH).includes(oG) && !fLost(oG, oH)));
     const aoOut = aoGen.length >= 2 ? aoGen : null;
     ooJoinGen.set(oNodeIn, aoOut);
     return aoOut;
