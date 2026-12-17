@@ -122,6 +122,8 @@ import { fFindInheritAttr } from './inheritMcsh.mjs'
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-55-1.2026-12-17: MvrwGstr02 fix: an-empty last "===" group of the-specific-tree:: gets the-item, NO second "===" (Mindsemucnpt)',
+    'createMcsh.mjs.0-55-0.2026-12-17: MvrwGstr02 fix: a-generic-tree:: in a-GENERIC-SPECIFIC-TREE section lists the-section\'s whole (the-file-concept: #idOverview) in G\'s specific-tree:: (Mcs → Mindcnpt)',
     'createMcsh.mjs.0-54-0.2026-12-16: --id (validate-concept fix): a-MvrwGstr01/02 issue inside the-concept is fixed in the-other concept\'s tree, in any file',
     'createMcsh.mjs.0-53-0.2026-12-15: --attribute: a-name is there if its whole name-line is (a-name with "!" inside: Mcsnotn.!@Id), NO duplicate',
     'createMcsh.mjs.0-52-0.2026-12-14: --auto (validate-file fix) runs the-MvrwGstr02 fix too: a-generic lists its specific in its specific-tree:: (sensation.preconcept)',
@@ -2249,7 +2251,9 @@ function fPlanSptrAdd(sRawIn, sNameShortIn, aoJobIn) {
       let nAt = nEnd;
       for (let nL = nSptr + 1; nL < nEnd; nL++) if (/^\s*<br>===\s*address/i.test(aLine[nL])) { nAt = nL; break; }
       const sIn = fFindIndentNext(aLine, nSptr, aLine[nSptr].match(/^( *)/)[1]);
-      aoEdit.push({ nAt, nDel: 0, aIns: [`${sIn}<br>===`, ...aItem.map(sItem => `${sIn}<br>* ${sItem},`)] });
+      // an-empty last group ("<br>===" right before nAt, e.g. a-new GS-TREE's "McshEngl.G.specific, ===") gets the-items, NO new "==="
+      const bEmptyGroup = /^\s*<br>===\s*$/.test(aLine[nAt - 1] ?? '');
+      aoEdit.push({ nAt, nDel: 0, aIns: [...(bEmptyGroup ? [] : [`${sIn}<br>===`]), ...aItem.map(sItem => `${sIn}<br>* ${sItem},`)] });
       aoNote.push(`SPTRADD ${sNameShortIn}:${nSptr + 1}  #${sIdSptr}  += ${aItem.join(', ')}  ${sFrom}`);
       continue;
     }
@@ -2844,8 +2848,23 @@ async function fMain() {
           const oG = aM ? oMapHead.get(aM[2]) : null;
           if (!oG) { fSkipGstr(sLoc, `${oIssue.sMessage.replace(/^spgn_then_gnsp: /, '').slice(0, 160)}: ${oFix.sWhy}`); continue; }
           // S: the-section of the-generic-tree:: on the-issue's line
-          const sIdS = ((aLineRaw[(oIssue.nLine ?? 0) - 1] ?? '').match(/<p id="([^"]+)gntr">generic-tree::/) ?? [])[1];
-          if (!sIdS || !aLineRaw.some(sLine => fLineClean(sLine).match(rSectOpen)?.[1] === sIdS)) {
+          let sIdS = ((aLineRaw[(oIssue.nLine ?? 0) - 1] ?? '').match(/<p id="([^"]+)gntr">generic-tree::/) ?? [])[1];
+          if (sIdS && !aLineRaw.some(sLine => fLineClean(sLine).match(rSectOpen)?.[1] === sIdS)) {
+            // a-generic-tree:: inside a-"GENERIC-SPECIFIC-TREE of X" section is the-tree of its whole:
+            //   the-enclosing section, or the-file-concept (idOverview), as the-validator reads it
+            const aIdOpen = [];
+            for (let n = 0; n < (oIssue.nLine ?? 1) - 1; n++) {
+              const sL = fLineClean(aLineRaw[n]);
+              const sIdOpen = sL.match(rSectOpen)?.[1];
+              if (sIdOpen) aIdOpen.push(sIdOpen);
+              for (let nC = (sL.match(/<\/section>/g) ?? []).length; nC > 0; nC--) aIdOpen.pop();
+            }
+            const sIdGs = aIdOpen.at(-1);
+            const nGs = sIdGs ? aLineRaw.findIndex(sL => fLineClean(sL).match(rSectOpen)?.[1] === sIdGs) : -1;
+            const sHead = nGs === -1 ? '' : aLineRaw.slice(nGs + 1, nGs + 3).join(' ');
+            sIdS = /<h\d[^>]*>\s*GENERIC-SPECIFIC-TREE of /.test(sHead) ? (aIdOpen.at(-2) ?? 'idOverview') : null;
+          }
+          if (!sIdS) {
             fSkipGstr(sLoc, `"${aM[1]}:generic": its generic-tree:: is not "{S}gntr" of a-section (a-GS-TREE of the-file?): add it by hand`);
             continue;
           }
