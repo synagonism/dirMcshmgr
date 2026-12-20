@@ -1,4 +1,5 @@
 /*
+ * version.25-2-0.2026-12-20: h6,7,8,9 fontsize=16.
  * version.25-1-0.2026-09-06: links inherit color inside clsColor*, link color when activated.
  * version.25-0-0.2026-08-30: dirMcshmgr.
  * version.24-4-1.2026-08-24: break-word'.
@@ -451,7 +452,7 @@ h6 {
   padding: 3px 0 0 30px;
   color: var(--h6-fg);
   font-family: fntUbuntuMonoRgr, "Times New Roman", Times, serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   margin-left: 2px;
   margin-right: 5px;
@@ -470,7 +471,7 @@ h7 {
   padding: 3px 0 0 35px;
   color: var(--h789-fg);
   font-family: fntUbuntuMonoRgr, "Times New Roman", Times, serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   margin-left: 2px;
   margin-right: 5px;
@@ -489,7 +490,7 @@ h8 {
   padding: 3px 0 0 40px;
   color: var(--h789-fg);
   font-family: fntUbuntuMonoRgr, "Times New Roman", Times, serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   margin-left: 2px;
   margin-right: 5px;
@@ -508,7 +509,7 @@ h9 {
   padding: 3px 0 0 45px;
   color: var(--h789-fg);
   font-family: fntUbuntuMonoRgr, "Times New Roman", Times, serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   margin-left: 2px;
   margin-right: 5px;
@@ -1377,7 +1378,7 @@ ul#idPginfTabHeadersUl li.clsTabActive a:hover  {
 .clsDark h7,
 .clsDark h8,
 .clsDark h9 {
-  font-size: 12px;
+  font-size: 16px;
   margin-bottom: 30px;
   display: block;
 }

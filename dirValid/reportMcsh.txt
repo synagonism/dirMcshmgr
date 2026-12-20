@@ -1,9 +1,84 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  MvrwFmmn10_attribute: c:/dirNodews/dirMcsh
+  MvreName01_duplicate_line,MvreFmmn01_char,MvrwFmmn01_Attrbase,MvrwFmmn10_attribute,MvrwFmmn11_line,MvrwName01_formal: c:/dirNodews/dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  593 Mcsh-files · 122 files with issues · 1654 issues
+  593 Mcsh-files · 129 files with issues · 1708 issues
 
-=== MvrwFmmn10_attribute (1654 issues in 122 files) — file:lines, the-biggest line first
+=== MvreName01_duplicate_line (24 issues in 13 files) — file:lines, the-biggest line first
+  McshTchInf000026:2087
+  McshLag000018:14780;14652
+  McshEdu000010:2486;2453;2419;1703;1381;1294;1276;173;155;130
+  McshCor000018:184
+  McshTchInf000005:123
+  McshLag000011:25614;15781
+  McshTchInf000025:1098
+  McshCor000011:300
+  McshCor000003:6230
+  McshCor000004:27
+  McshCor000005:27
+  McshStn000002:27
+  McshWrdidxElln24omeya:70
+
+=== MvreName01_duplicate_line --line — every issue, its line and its message
+  McshTchInf000026.last.html
+    2087  Duplicate name-line "McshEngl.AgntBksk'attribute" appears in: McshTchInf000026.last.html#idAttribute, McshTchInf000026.last.html#idBkskatt
+  McshLag000018.last.html
+    14780  Duplicate name-line "McshEngl.ZhonrltnGoalDui'32_last_inherited" appears in: McshLag000018.last.html#idLZhonconj_027, McshLag000018.last.html#idLZhonconj_026
+    14652  Duplicate name-line "McshEngl.ZhonrltnDisunionInclusiveHuo'32_last_inherited" appears in: McshLag000018.last.html#idLZhonconj_035, McshLag000018.last.html#idLZhonconj_007
+  McshEdu000010.last.html
+    2486  Duplicate name-line "McshEngl.HmdlsciCognitive'evoluting!⇒HmdlsciCognitiveevolg" appears 2 times in McshEdu000010.last.html#idSLang002evog
+    2453  Duplicate name-line "McshEngl.HmdlsciCognitive'scientist" appears 2 times in McshEdu000010.last.html#idSLang002wkr
+    2419  Duplicate name-line "McshEngl.HmdlsciCognitive'area_of_study" appears 2 times in McshEdu000010.last.html#idSLang002aos
+    1703  Duplicate name-line "McshEngl.Hmdlsci'scientist!⇒WrkrSciLang" appears 2 times in McshEdu000010.last.html#idSLangwkr
+    1381  Duplicate name-line "McshEngl.Hmdlsci'science_of_Textlago!⇒SciText" appears 2 times in McshEdu000010.last.html#idSLangText
+    1294  Duplicate name-line "McshEngl.Hmdlsci'science_of_lagoSpch!⇒SciSpch" appears 2 times in McshEdu000010.last.html#idSLangSpch
+    1276  Duplicate name-line "McshEngl.Hmdlsci'science_of_lagGstr!⇒SciGstr" appears 2 times in McshEdu000010.last.html#idSLangGstr
+     173  Duplicate name-line "McshEngl.Hmdlsci'semantics!⇒semantics" appears 2 times in McshEdu000010.last.html#idSLangatt001
+     155  Duplicate name-line "McshEngl.Hmdlsci'science_of_RltnDecoding!⇒HmdlscirltnDecoding" appears 2 times in McshEdu000010.last.html#idSLangsmtc
+     130  Duplicate name-line "McshEngl.Hmdlsci'science_of_RltnEncoding!⇒HmdlscirltnEncoding" appears 2 times in McshEdu000010.last.html#idSLangscre
+  McshCor000018.last.html
+    184  Duplicate name-line "McshEngl.FctgBraining'sleeping_relation" appears 2 times in McshCor000018.last.html#idBrngHmnFctslprn
+  McshTchInf000005.last.html
+    123  Duplicate name-line "McshEngl.Cmrlcodeview'info!⇒Cmrlcode" appears 2 times in McshTchInf000005.last.html#idLCmproptinfo
+  McshLag000011.last.html
+    25614  Duplicate name-line "McshEngl.Englverb'semu_relation!⇒Englverb_mapping_to_sms_verb" appears 2 times in McshLag000011.last.html#idLEnglverbsmsrn
+    15781  Duplicate name-line "McshEngl.Englargu'semu_relation!⇒Englargu_lago_relation" appears 2 times in McshLag000011.last.html#idLEnglondosmsrn
+  McshTchInf000025.last.html
+    1098  Duplicate name-line "McshEngl.Everipedia'attribute" appears in: McshTchInf000025.last.html#idAttribute, McshTchInf000025.last.html#idErpdatt
+  McshCor000011.last.html
+    300  Duplicate name-line "McshEngl.system'node_relation!⇒Systedge" appears 2 times in McshCor000011.last.html#idSysndrn
+  McshCor000003.last.html
+    6230  Duplicate name-line "McshEngl.argument!⇒BodyNoargt" appears 2 times in McshCor000003.last.html#idEntBodyNarg
+  McshCor000004.last.html
+    27  Duplicate name-line "McshEngl.bodyNo.doing!⇒doing" appears 2 times in McshCor000004.last.html#idName
+  McshCor000005.last.html
+    27  Duplicate name-line "McshEngl.bodyNo.relation!⇒relation" appears 2 times in McshCor000005.last.html#idName
+  McshStn000002.last.html
+    27  Duplicate name-line "McshEngl.system-of-organisms!⇒Ogsmsyst" appears 2 times in McshStn000002.last.html#idName
+  McshWrdidxElln24omeya.last.html
+    70  Duplicate name-line "McshEngl.McshWrdidxElln24omeya'Ώ|Ω|ω|ώ" appears 2 times in McshWrdidxElln24omeya.last.html#idWrdElln24omeya
+
+=== MvrwFmmn01_Attrbase (11 issues in 3 files) — file:lines, the-biggest line first
+  McshTchInf000009:6148;6133;5957;5442;5416;1588;1538;130
+  McshTchInf000021:3464
+  McshLag000007:34677;34660
+
+=== MvrwFmmn01_Attrbase --line — every issue, its line and its message
+  McshTchInf000009.last.html
+    6148  Attrbase: Fmmn "Mcshevolg" of "idLMcshevog" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+    6133  Attrbase: Fmmn "Mcshdoing" of "idLMcshdong" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+    5957  Attrbase: Fmmn "Mcshsite" of "idLMcshsite" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+    5442  Attrbase: Fmmn "Mcshwv" of "idLMcshwv" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+    5416  Attrbase: Fmmn "Mcshevaln" of "idLMcsheval" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+    1588  Attrbase: Fmmn "Mcshmgr" of "idLMcshmngr" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+    1538  Attrbase: Fmmn "Mcshuser" of "idLMcshuser" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+     130  Attrbase: Fmmn "Mcshapp" of "idLMcshotpt" does not begin with the-Attrbase "Mchl" of concept "Mcshlago"
+  McshTchInf000021.last.html
+    3464  Attrbase: Fmmn "HumnLarimerDaniel" of "idEosHumnLmrDnl" does not begin with the-Attrbase "Eosz" of concept "AgntEosz"
+  McshLag000007.last.html
+    34677  Attrbase: Fmmn "International_Mother_Language_Day_21_February" of "idLHnmdimld" does not begin with the-Attrbase "Hmdl" of concept "Hnmdlago"
+    34660  Attrbase: Fmmn "European_Day_of_Languages_26_September" of "idLHnmdEdol" does not begin with the-Attrbase "Hmdl" of concept "Hnmdlago"
+
+=== MvrwFmmn10_attribute (1659 issues in 124 files) — file:lines, the-biggest line first
   McshTchInf000030:4350;4330;4302;4213;4201;4019;4002;3985;3968;3951;3934;3917;3900;3883;3866;3849;3832;3815;3798;3783;3765;3748;3731;3714;3697;3680;3663;3646;3629;3612;3595;3578;3561;3544;3527;3510;3493;3476;3459;3442;3425;3408;3391;3374;3357;3340;3323;3306;3289;3272;3255;3238;3221;3204;3187;3170;3155;3140;3098;3043;3029;3000;2986;2973;2940;2799;2786;2772;2706;2683;2658;2637;2620;2514;2500;2487;2437;2421;2348;2333;2319;2302;2284;2253;2240;2226;2161;2146;2131;2115;2100;2085;2070;2055;2040;2025;2010;1995;1980;1965;1950;1935;1920;1905;1889;1872;1857;1842;1827;1812;1795;1780;1766;1751;1733;1718;1703;1687;1672;1655;1640;1625;1608;1593;1578;1563;1547;1533;1501;1119;1106;1083;1069;1046;908;893;878;863;848;832;817;802;787;772;757;742;727;711;696;681;666;651;635;620;605;589;574;559;543;527;512;497;482;466;451;436;421;406
   McshHlth000002:15889;15802;15744;15728;15714;15700;15684;15669;15654;15640;15623;15516;15483;15361;15266;15247;15134;15091;14988;14949;14897;14802;14783;14764;14688;14669;14585;14547;14520;14460;14357;14310;13611;13410;13270;12986;12875;12660;12518;11921;9870;9852;9837;9822;8765;8708;7860;7488;6527;6110;6084;6046;6020;5994;5838;5807;5782;5756;5730;5713;5680;5652;5624;5600;5577;5457;5439;5060;3570;3060;2430;806;783;761
   McshHlth000011:19425;19381;19097;18396;18347;18326;18309;18292;18273;18254;18237;18213;18196;18179;18161;18139;18120;18104;18087;18070;18053;18036;18017;17996;17976;17592;16309;14536;14175;13943;13895;13875;13069;13023;12907;10067;9543;8767;8520;8369;7169;7112;7082;7033;7003;6749;6491;6472;4984;4323;4308;3995;3915;3828;3579;3314;3282;2409;2366;2147;2104;2077;2050;1947;1827;1768;1748;1716;1639;1480;1452;1302;499
@@ -11,72 +86,74 @@
   McshTchInf000024:3953;3932;3903;3841;3816;3568;3532;3513;3437;3421;3407;3396;3368;3339;3321;3286;3273;3238;3220;3200;3186;3172;3158;3144;3079;2743;2707;2438;2424;2412;2397;2047;2030;2013;1997;1982;1963;1935;1918;1902;1880;1826;1784;1031;1016;998;945;915;657;641;624;604;582;561;243;173;122;100
   McshTchInf000014:6188;6171;6157;6144;5882;3432;3385;3357;3285;3271;2952;2939;2926;2913;2900;2887;2874;2861;2848;2727;2714;2701;2688;2675;2662;2649;2636;2623;2610;2597;2584;2571;2558;2465;2441;2416;1553;1419;1397;1318;1300;1233;809;784;470;180;166
   McshTchInf000010:7109;6414;6400;6360;5017;5002;4986;4972;4631;3819;3179;3012;2434;2084;2064;2047;2025;2006;1979;1958;1930;1910;1890;1870;1844;1822;1802;1779;1758;1738;1716;1689;1659;1639;1598;1577;1556;1533;1513;1491;1470;1449;1428;1396
+  McshTchInf000009:5371;5294;4529;4224;4194;2348;2324;2290;2273;2246;2231;2215;2190;2155;2119;2101;2086;2071;2052;1989;1914;1902;1890;1781;1762;1749;975;950;932;908;892;837;801
   McshTchInf000017:9607;9595;9573;9535;9523;9508;9465;9448;9436;9415;9390;9326;8740;8719;8699;8677;8625;8570;7611;7583;7559;7543;7443;7410;7376;7190;6985;6756;6679;6663;6643;6625;5932;5886;5075;4698;4273;3794;3585;987;971;891
   McshCor000007:2925;2576;2534;2508;2487;2457;2432;2357;2332;2308;2286;2249;2228;2196;2174;2150;2120;2090;2066;2031;2003;1970;1932;1891;1864;1831;1805;1766;1748;1715;1682;1653;1623;1589;1552;1474;1429
   McshTchInf000018:13390;13345;13072;12227;12213;12199;12180;12155;12139;11203;11183;11144;11126;11094;10832;8627;8590;8575;8218;8173;8146;8104;8085;8074;8062;8024;7968;7938;7551;7481;7444;7302;7261;7203;7055;6477;5977
   McshTchInf000031:2555;2216;2042;2012;1854;1840;1794;1761;1570;1546;1524;1458;1446;1434;1370;1329;1313;1252;1233;1216;1198;1185;1172;1159;1146;974;838;825;803;786;727;689;674;647;612;583;568
+  McshCor000010:3051;2690;2678;2666;2654;2642;2630;2618;2606;2594;2582;2570;2558;2546;2534;2517;2500;2483;2466;2449;2432;2415;2397;2380;2363;2348;2332;2315;2300;1650;1628;1602;1530;780;587
   McshLag000006:3040;3023;2919;2167;2151;2138;2127;2115;2098;2087;2076;2065;2054;2043;2032;2021;2010;1999;1988;1977;1955;1939;1921;1719;1704;1688;1672;1656;1640;1624;1606;1590;1575;1560;1544;1529
-  McshCor000010:3046;2685;2673;2661;2649;2637;2625;2613;2601;2589;2577;2565;2553;2541;2529;2512;2495;2478;2461;2444;2427;2410;2392;2375;2358;2343;2327;2310;2295;1645;1623;1597;1525;775;582
   McshTchInf000026:2190;2176;2161;2131;2034;2017;1995;1711;1697;1665;1632;1580;1566;1305;1153;1031;994;962;948;933;918;905;890;838;657;618;580;523;502;486;352;339;323;302;273
   McshTchInf000021:3232;3165;3146;3101;3054;3043;3032;3021;3010;2991;2837;2747;2732;2527;2364;2329;2313;2289;2247;2138;2108;2062;1832;998;864;850;838;818;732;626;554;515;193;160
   McshHlth000013:12558;12425;12055;12008;11937;11827;11781;11732;11186;10951;10622;10201;10176;9738;8688;8363;8254;6694;6108;4646;3918;3797;2881;2770;2747;2058;1884;1539;1517;1091;711;214;199
   McshStn000020:20001;19987;19970;19954;19939;19919;19902;19887;19841;19799;19783;19553;19172;18710;18609;18595;17863;17849;6129;5465;5256;5235;5220;5174;5161;5146;5132;5119;4130;4116;4101;4033;4019
-  McshTchInf000009:5372;5295;4530;4225;4195;2349;2325;2291;2274;2247;2232;2216;2191;2156;2120;2102;2087;2072;2053;1990;1915;1903;1891;1782;1763;1750;975;950;932;908;892;837;801
-  McshLag000018:21763;21662;19947;19933;17777;17762;14363;12429;8046;4266;1670;1637;1545;1285;1090;1071;1054;1036;1018;1000;982;964;947;930;913;895;877;859;842;825
-  McshLag000028:2089;1948;1626;1601;1065;1043;1015;986;954;936;919;899;882;858;839;820;801;782;763;743;714;681;657;637;610;583;552;530;503
+  McshLag000018:21801;21700;19985;19971;17814;17799;14391;12454;8052;4272;1676;1643;1551;1291;1096;1077;1060;1042;1024;1006;988;970;953;936;919;901;883;865;848;831
+  McshLag000028:2090;1949;1627;1602;1066;1044;1016;987;955;937;920;900;883;859;840;821;802;783;764;744;715;682;658;638;611;584;553;531;504
   McshHlth000019:6042;5398;5368;5338;5308;5133;5105;5077;5045;5016;4988;4960;4932;4889;4852;4818;4774;4753;4730;4709;4644;1786;1737;1693;880;837;794;770
   McshTchInf000016:15966;15676;15649;14573;14362;12674;12410;12336;12292;11475;11391;11366;11082;11043;10442;10044;9501;8920;8742;5315;5278;3912;3901;3890;377;173
   McshTchInf000039:14485;13989;13885;13499;13485;13196;13112;4047;4031;4014;3394;3378;3362;3346;3327;3305;3286;3263;3244;1326;847;777;681;406
-  McshLag000012:5415;5386;3527;3509;3491;3473;3455;3437;3419;3401;3382;3365;3348;3329;1244;795;673;649;637;554;541;504
+  McshEdu000010:1668;1652;1616;1600;1585;1550;1532;1516;1450;1433;1415;1121
+  McshLag000012:5445;5416;3556;3538;3520;3502;3484;3466;3448;3430;3411;3394;3377;3358;1251;802;680;656;644;561;548;511
   McshOgm000005:3893;2196;2182;1735;1713;1276;927;903;857;792;776;756;700;682;665;621;596;449;401;383;360;284
   McshCor000006:1862;1842;1816;1786;1759;1743;1721;1668;1631;1601;1551;1527;1501;1476;1443;1378;1340;1313;1233;645
   McshStn000009:8406;8394;8382;8244;8053;7383;7299;6633;6616;6599;6582;6565;6548;6531;6476;5053;5039;5021;1551;1499
   McshTchInf000022:1614;1574;1517;1496;1472;1393;1301;1263;1247;1209;1150;1135;1121;1066;334;291;262;244;139;103
-  McshLag000034:7024;6647;6227;5646;5560;5169;5027;4650;4134;4062;3685;3562;3536;1436;682;573;513;477;437
+  McshLag000034:7031;6654;6234;5653;5567;5176;5034;4657;4141;4069;3692;3569;3543;1443;689;580;520;484;444
   McshHmn000002:5439;4602;4561;4539;4518;4503;4488;4469;4446;4419;4384;3303;2103;2081;1980;1668;1185
   McshTchInf000036:4971;4949;3777;3760;3743;3726;3528;3492;3459;3442;3424;3405;3392;3284;2814;2358;246
   McshTchPrgm000006:400;385;372;355;343;329;316;302;287;274;261;248;236;223;210;197
   McshTchInf000011:4585;4535;4486;4436;4398;4351;4299;4252;4200;4149;4132;3747;3155;3064;1545
   McshTchInf000019:3965;3947;3521;3496;3161;2966;2615;2571;743;522;483;456;423;397;362
   McshTchInf000008:3512;3495;3475;3446;3426;3379;2865;2525;1952;1838;1769;1746;556
-  McshEdu000010:1668;1652;1616;1600;1585;1550;1532;1516;1450;1433;1415;1121
-  McshLag000010:6295;6266;5177;5161;1380;826;705;691;677;580;567;530
-  McshTchInf000003:733;715;641;575;560;490;449;429;357;300;268;248
-  McshTchInf000006:3313;3235;2979;2800;2695;2576;2562;648;635;517;146;118
   McshTchInf000015:14304;13900;13665;13651;12510;10921;7327;7298;7150;4722;2581;1931
+  McshCor000018:5444;5123;5042;4941;4747;4730;3672;3534;2356;120
+  McshLag000010:6319;6290;5190;5174;1388;834;713;699;685;588;575;538
+  McshTchInf000003:733;715;641;575;560;490;449;429;357;300;268;248
+  McshTchInf000005:243;229;216;202;186;142;123
+  McshTchInf000006:3313;3235;2979;2800;2695;2576;2562;648;635;517;146;118
   McshTchInf000028:2649;2344;2331;2317;2301;2285;1604;741;723;601;561;548
   McshHlth000003:3884;2706;2327;2264;2127;2050;1926;1833;1690;1648;495
-  McshCor000018:5444;5123;5042;4941;4747;4730;3672;3534;2356;120
-  McshLag000030:8389;5877;5583;5570;5557;5544;5531;5518;4559;258
+  McshLag000030:8398;5885;5591;5578;5565;5552;5539;5526;4567;264
   McshHlth000016:830;812;792;599;561;523;506;490;474
+  McshLag000011:24727;8343;8328;1700;1312;852;740
   McshTchInf000002:676;659;644;629;612;594;576;561;547
   McshTchInf000020:3362;1922;1890;1847;1821;1792;1722;1550;1531
-  McshLag000039:1986;1960;1707;1639;567;548;529;489
-  McshLag000043:3949;3921;1750;1714;604;585;507;465
+  McshLag000007:21074;21001;20950;20408
+  McshLag000039:1993;1967;1714;1646;574;555;536;496
+  McshLag000043:3956;3928;1757;1721;611;592;514;472
   McshStnlaw000003:2877;1888;1832;1685;1650;1612;1556;759
-  McshTchInf000032:1145;1131;1067;1036;952;896;154;134
-  McshLag000009:4429;4409;4195;4075;999;800;256
-  McshLag000011:24701;8330;8315;1693;1305;845;733
-  McshLag000027:7718;7697;7662;7578;7536;7504;7479
-  McshLag000036:3264;3238;1626;755;656;515;475
-  McshStn000042:5400;4907;4749;4627;4590;4575;3860
-  McshTchInf000005:243;229;216;202;186;142;123
-  McshTchInf000013:1491;1475;1459;1444;1426;1414;1258
   McshTchInf000025:851;839;824;687;536;508;495
-  McshLag000035:2800;2774;724;575;518;478
-  McshLag000037:2444;2418;1397;818;570;459
-  McshLag000038:2161;2135;700;615;533;493
-  McshLag000040:1973;1947;746;633;545;505
-  McshLag000041:2014;1988;659;596;535;495
-  McshLag000042:1828;1802;664;574;508;468
+  McshTchInf000032:1145;1131;1067;1036;952;896;154;134
+  McshLag000009:4431;4411;4196;4076;1000;801;257
+  McshLag000027:7720;7699;7664;7580;7538;7506;7481
+  McshLag000036:3271;3245;1633;762;663;522;482
+  McshStn000042:5400;4907;4749;4627;4590;4575;3860
+  McshTchInf000013:1492;1476;1460;1445;1427;1415;1258
+  McshLag000035:2807;2781;731;582;525;485
+  McshLag000037:2451;2425;1404;825;577;466
+  McshLag000038:2168;2142;707;622;540;500
+  McshLag000040:1980;1954;753;640;552;512
+  McshLag000041:2021;1995;666;603;542;502
+  McshLag000042:1835;1809;671;581;515;475
   McshStn000015:5799;1196;957;932;911;898
   McshTch000003:1197;1114;1095;1077;1048;557
   McshEdu000002:1520;1504;1390;651;636
   McshHlth000004:1144;933;915;896;691
   McshLag000017:32250;32233;664;648;74
+  McshStn000030:705;596;579
   McshStn000031:13632;13308;12339;10848;6242
   McshHlth000014:2647;586;270;253
-  McshLag000033:3873;3847;1547;462
+  McshLag000033:3880;3854;1554;469
   McshOgm000007:1450;1418;1389;597
   McshStn000010:1475;1354;1329;1046
   McshStn000013:247;235;223;211
@@ -86,29 +163,29 @@
   McshStn000011:1531;1508;1062
   McshStn000022:357;340;309
   McshStn000026:1076;1058;1040
-  McshStn000030:705;596;579
   McshStnlaw000006:462;436;359
   McshTchInf000007:537;332;319
   McshTchInf000023:163;148;131
+  McshCor000011:300
   McshHlth000008:1195;1140
+  McshLag000003:3404
   McshNtr000012:446;434
   McshOgm000003:654;591
   McshOgm000009:401;383
   McshStn000007:417;383
   Mcsh000000:357
-  McshCor000011:300
-  McshCor000015:147
+  McshCor000015:146
   McshCor000020:368
   McshCor000023:176
   McshEdu000005:5885
   McshEdu000007:594
   McshEdu000009:565
   McshHlth000010:595
-  McshLag000003:3380
   McshLag000013:851
-  McshLag000020:13046
+  McshLag000020:13051
   McshLag000021:17677
   McshLag000022:52488
+  McshLag000031:98
   McshNtr000005:573
   McshNtr000010:98
   McshOgm000002:204
@@ -120,7 +197,7 @@
   McshStn000016:475
   McshStn000023:11361
   McshStn000028:245
-  McshStn000039:1807
+  McshStn000039:1809
   McshTch000002:216
   McshTchInf000027:208
   McshTchInf000038:599
@@ -667,6 +744,40 @@
     1449  attribute: "Array.prototype.copyWithin_function" (idLJsgnArraypcopyWithin) of "JsoArrayprototype": title is not "x of JsoArrayprototype" (attribute), "JsoArrayprototype.x" (specific), or "JsoArrayprototype//x" "JsoArrayprototype/x" "JsoArrayprototype;;x" "JsoArrayprototype;x" (whole, part, parent, child)
     1428  attribute: "Array.prototype.concat_function" (idLJsgnArraypconcat) of "JsoArrayprototype": title is not "x of JsoArrayprototype" (attribute), "JsoArrayprototype.x" (specific), or "JsoArrayprototype//x" "JsoArrayprototype/x" "JsoArrayprototype;;x" "JsoArrayprototype;x" (whole, part, parent, child)
     1396  attribute: "Array.prototype_member" (idLJsgnArraypmbr) of "JsoArrayprototype": title is not "x of JsoArrayprototype" (attribute), "JsoArrayprototype.x" (specific), or "JsoArrayprototype//x" "JsoArrayprototype/x" "JsoArrayprototype;;x" "JsoArrayprototype;x" (whole, part, parent, child)
+  McshTchInf000009.last.html
+    5371  attribute: "doing.add-new-language of Mcshmgr" (idLMcshmngranlg) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.add_new_language"
+    5294  attribute: "doing.searching of Mcshmgr" (idLMcshmngrsrcg) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.searching"
+    4529  attribute: "Mvrl.formal_main_mind_name" (idLMcshmngrvldgMcshruleFmmn) of "Mvrl": no name "McshEngl.Mvrl.formal_main_mind_name"
+    4224  attribute: "doing.validating of Mcshmgr" (idLMcshmngrvldg) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.validating"
+    4194  attribute: "doing.TODO of Mcshmgr" (idLMcshmngrtodo) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.TODO"
+    2348  attribute: "mUtil.mjs" (idLMcshfileMUtilmjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2324  attribute: "mMcshNew.mjs" (idLMcshmngrmcsnjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2290  attribute: "validator.js" (idLMcshmngrvldtr) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2273  attribute: "mLagSngu.js" (idLmcshfileMLagSngujs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2246  attribute: "mLagUtil.js" (idLmcshfileMLagUtiljs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2231  attribute: "mLagElln.js" (idLmcshfileMLagEllnjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2215  attribute: "mLagElla.js" (idLmcshfileMLagEllajs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2190  attribute: "mWatch.mjs" (idLMcshmngrmwcjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2155  attribute: "mSftp.mjs" (idLMcshmngrsfjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    2119  attribute: "mNamidxSftp.mjs" (idLMcshmngrnijsSftp) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
+    2101  attribute: "mNamidxOnly.mjs" (idLMcshmngrnijsOnly) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
+    2086  attribute: "mNamidxFileOnly.mjs" (idLMcshmngrnijsOlfl) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
+    2071  attribute: "mNamidxFile.mjs" (idLMcshmngrnijsFile) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
+    2052  attribute: "fRemoveNamUrl of mNamidx.mjs" (idLMcshmngrnijsfrnu) of "Hitpindexing": title ends "of mNamidx.mjs", not "of Hitpindexing"; no name "McshEngl.Hitpindexing'fRemoveNamUrl"
+    1989  attribute: "mNamidx.mjs" (idLMcshmngrnijs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    1914  attribute: "TabContent:mcshcntrInfo" (idLMcshjscnrMainInfoTbct) of "mcshcntrInfo": title is not "x of mcshcntrInfo" (attribute), "mcshcntrInfo.x" (specific), or "mcshcntrInfo//x" "mcshcntrInfo/x" "mcshcntrInfo;;x" "mcshcntrInfo;x" (whole, part, parent, child)
+    1902  attribute: "TabHeader:mcshcntrInfo" (idLMcshjscnrMainInfoTbhd) of "mcshcntrInfo": title is not "x of mcshcntrInfo" (attribute), "mcshcntrInfo.x" (specific), or "mcshcntrInfo//x" "mcshcntrInfo/x" "mcshcntrInfo;;x" "mcshcntrInfo;x" (whole, part, parent, child)
+    1890  attribute: "page_wholepath:mcshcntrInfo" (idLMcshjscnrMainInfoPath) of "mcshcntrInfo": title is not "x of mcshcntrInfo" (attribute), "mcshcntrInfo.x" (specific), or "mcshcntrInfo//x" "mcshcntrInfo/x" "mcshcntrInfo;;x" "mcshcntrInfo;x" (whole, part, parent, child)
+    1781  attribute: "mMcsh2.js" (idLMcshjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    1762  attribute: "server.mjs" (idMcshmgrsrvr) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+    1749  attribute: "configMcshapp.json" (idMcshmgrfileCfgm) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
+     975  attribute: "28_Mcshdata.table of Mcshcnpt" (idMcsHitpdtTabl) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.table"
+     950  attribute: "27_Mcshdata.name_value of Mcshcnpt" (idMcsHitpdtNmvl) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.name_value"
+     932  attribute: "26_Mcshdata.list of Mcshcnpt" (idMcsHitpdtList) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.list"
+     908  attribute: "24_Mcshdata.text of Mcshcnpt" (idMcsHitpdtTxt) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.text"
+     892  attribute: "23_Mcshdata.script of Mcshcnpt" (idMcsHitpdtSrpt) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.script"
+     837  attribute: "22_Mcshdata.para of Mcshcnpt" (idMcsHitpdtPara) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.para"
+     801  attribute: "21_Mcshdata.section of Mcshcnpt" (idMcsHitpdtSect) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.section"
   McshTchInf000017.last.html
     9607  attribute: "Btcnsrvc.SecureVote" (idBtcsveSvt) of "BtcnsrvcVoting": title is not "x of BtcnsrvcVoting" (attribute), "BtcnsrvcVoting.x" (specific), or "BtcnsrvcVoting//x" "BtcnsrvcVoting/x" "BtcnsrvcVoting;;x" "BtcnsrvcVoting;x" (whole, part, parent, child)
     9595  attribute: "Btcnsrvc.VOTING" (idBtcsvcVot) of "AgntBtcndoing": title is not "x of AgntBtcndoing" (attribute), "AgntBtcndoing.x" (specific), or "AgntBtcndoing//x" "AgntBtcndoing/x" "AgntBtcndoing;;x" "AgntBtcndoing;x" (whole, part, parent, child)
@@ -824,6 +935,42 @@
      612  attribute: "Cppzsunt.wchar_t of Cppzlago" (idLCppsuntChrtrWchar) of "Cppzch": title ends "of Cppzlago", not "of Cppzch"; no name "McshEngl.Cppzch'Cppzsunt.wchar_t"
      583  attribute: "Cppzsunt.char of Cppzlago" (idLCppsuntChrtrChar) of "Cppzch": title ends "of Cppzlago", not "of Cppzch"; no name "McshEngl.Cppzch'Cppzsunt.char"
      568  attribute: "Cppzsunt.character of Cppzlago" (idLCppsuntChrtr) of "Cppzsunt": title ends "of Cppzlago", not "of Cppzsunt"; no name "McshEngl.Cppzsunt'Cppzsunt.character"
+  McshCor000010.last.html
+    3051  attribute: "quantoRela.less.almost" (idQntRlvAlmst) of "RltnQuantLess": title is not "x of RltnQuantLess" (attribute), "RltnQuantLess.x" (specific), or "RltnQuantLess//x" "RltnQuantLess/x" "RltnQuantLess;;x" "RltnQuantLess;x" (whole, part, parent, child)
+    2690  attribute: "quanto.multiple.binary" (idQntRlvMlplBnr) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2678  attribute: "quanto.multiple.20M" (idQntRlvMlpl20M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2666  attribute: "quanto.multiple.19M" (idQntRlvMlpl19M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2654  attribute: "quanto.multiple.18M" (idQntRlvMlpl18M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2642  attribute: "quanto.multiple.17M" (idQntRlvMlpl17M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2630  attribute: "quanto.multiple.16M" (idQntRlvMlpl16M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2618  attribute: "quanto.multiple.15M" (idQntRlvMlpl15M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2606  attribute: "quanto.multiple.14M" (idQntRlvMlpl14M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2594  attribute: "quanto.multiple.13M" (idQntRlvMlpl13M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2582  attribute: "quanto.multiple.12M" (idQntRlvMlpl12M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2570  attribute: "quanto.multiple.11M" (idQntRlvMlpl11M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2558  attribute: "quanto.multiple.10M" (idQntRlvMlpl10M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2546  attribute: "quanto.multiple.9M" (idQntRlvMlpl9M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2534  attribute: "quanto.multiple.8M" (idQntRlvMlpl8M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2517  attribute: "quanto.multiple.7M_yotta_" (idQntRlvMlplYota) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2500  attribute: "quanto.multiple.6M_zeta_" (idQntRlvMlplZeta) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2483  attribute: "quanto.multiple.5M_exa_" (idQntRlvMlplExa) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2466  attribute: "quanto.multiple.4M_peta_" (idQntRlvMlplPeta) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2449  attribute: "quanto.multiple.3M_tera_" (idQntRlvMlplTera) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2432  attribute: "quanto.multiple.2M_giga_" (idQntRlvMlplGiga) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2415  attribute: "quanto.multiple.1M_mega_" (idQntRlvMlplMega) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2397  attribute: "quanto.multiple.kilo" (idQntRlvMlplKilo) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2380  attribute: "quanto.multiple.hecto" (idQntRlvMlplHcto) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2363  attribute: "quanto.multiple.deca" (idQntRlvMlplDeca) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2348  attribute: "quanto.multiple.5" (idQntRlvMlpl5) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2332  attribute: "quanto.multiple.4" (idQntRlvMlpl4) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2315  attribute: "quanto.multiple.3" (idQntRlvMlpl3) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    2300  attribute: "quanto.multiple.2" (idQntRlvMlpl2) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
+    1650  attribute: "number.1'000'000'000'000'000" (idQntNbrK51) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
+    1628  attribute: "number.1'000'000'000'000" (idQntNbrK41) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
+    1602  attribute: "number.1'000'000'000" (idQntNbrK31) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
+    1530  attribute: "number.1'000'000" (idQntNbrK21) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
+     780  attribute: "number.1" (idQntNbr1) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
+     587  attribute: "converter.numeral_systems" (idQntNbrnmrlsysdthc) of "Nmbrsyst": title is not "x of Nmbrsyst" (attribute), "Nmbrsyst.x" (specific), or "Nmbrsyst//x" "Nmbrsyst/x" "Nmbrsyst;;x" "Nmbrsyst;x" (whole, part, parent, child)
   McshLag000006.last.html
     3040  attribute: "Unicode-Han-Database" (idCharUcdstduhd) of "Unicode": title is not "x of Unicode" (attribute), "Unicode.x" (specific), or "Unicode//x" "Unicode/x" "Unicode;;x" "Unicode;x" (whole, part, parent, child)
     3023  attribute: "info-resource of UCD" (idCharUcdstducdirsc) of "Uncddb": title ends "of UCD", not "of Uncddb"; no name "McshEngl.Uncddb'info_resource"
@@ -861,42 +1008,6 @@
     1560  attribute: "property.INFORMATIVE of charUncd" (idCharUcdprptInfv) of "Uncdchar_property": title ends "of charUncd", not "of Uncdchar_property"; no name "McshEngl.Uncdchar_property'property.INFORMATIVE"
     1544  attribute: "property.OVERRIDABLE of charUncd" (idCharUcdprptOvrl) of "Uncdchar_property": title ends "of charUncd", not "of Uncdchar_property"; no name "McshEngl.Uncdchar_property'property.OVERRIDABLE"
     1529  attribute: "property.NORMATIVE of charUncd" (idCharUcdprptNrmv) of "Uncdchar_property": title ends "of charUncd", not "of Uncdchar_property"; no name "McshEngl.Uncdchar_property'property.NORMATIVE"
-  McshCor000010.last.html
-    3046  attribute: "quantoRela.less.almost" (idQntRlvAlmst) of "RltnQuantLess": title is not "x of RltnQuantLess" (attribute), "RltnQuantLess.x" (specific), or "RltnQuantLess//x" "RltnQuantLess/x" "RltnQuantLess;;x" "RltnQuantLess;x" (whole, part, parent, child)
-    2685  attribute: "quanto.multiple.binary" (idQntRlvMlplBnr) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2673  attribute: "quanto.multiple.20M" (idQntRlvMlpl20M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2661  attribute: "quanto.multiple.19M" (idQntRlvMlpl19M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2649  attribute: "quanto.multiple.18M" (idQntRlvMlpl18M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2637  attribute: "quanto.multiple.17M" (idQntRlvMlpl17M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2625  attribute: "quanto.multiple.16M" (idQntRlvMlpl16M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2613  attribute: "quanto.multiple.15M" (idQntRlvMlpl15M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2601  attribute: "quanto.multiple.14M" (idQntRlvMlpl14M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2589  attribute: "quanto.multiple.13M" (idQntRlvMlpl13M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2577  attribute: "quanto.multiple.12M" (idQntRlvMlpl12M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2565  attribute: "quanto.multiple.11M" (idQntRlvMlpl11M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2553  attribute: "quanto.multiple.10M" (idQntRlvMlpl10M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2541  attribute: "quanto.multiple.9M" (idQntRlvMlpl9M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2529  attribute: "quanto.multiple.8M" (idQntRlvMlpl8M) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2512  attribute: "quanto.multiple.7M_yotta_" (idQntRlvMlplYota) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2495  attribute: "quanto.multiple.6M_zeta_" (idQntRlvMlplZeta) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2478  attribute: "quanto.multiple.5M_exa_" (idQntRlvMlplExa) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2461  attribute: "quanto.multiple.4M_peta_" (idQntRlvMlplPeta) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2444  attribute: "quanto.multiple.3M_tera_" (idQntRlvMlplTera) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2427  attribute: "quanto.multiple.2M_giga_" (idQntRlvMlplGiga) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2410  attribute: "quanto.multiple.1M_mega_" (idQntRlvMlplMega) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2392  attribute: "quanto.multiple.kilo" (idQntRlvMlplKilo) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2375  attribute: "quanto.multiple.hecto" (idQntRlvMlplHcto) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2358  attribute: "quanto.multiple.deca" (idQntRlvMlplDeca) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2343  attribute: "quanto.multiple.5" (idQntRlvMlpl5) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2327  attribute: "quanto.multiple.4" (idQntRlvMlpl4) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2310  attribute: "quanto.multiple.3" (idQntRlvMlpl3) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    2295  attribute: "quanto.multiple.2" (idQntRlvMlpl2) of "multiple": title is not "x of multiple" (attribute), "multiple.x" (specific), or "multiple//x" "multiple/x" "multiple;;x" "multiple;x" (whole, part, parent, child)
-    1645  attribute: "number.1'000'000'000'000'000" (idQntNbrK51) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
-    1623  attribute: "number.1'000'000'000'000" (idQntNbrK41) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
-    1597  attribute: "number.1'000'000'000" (idQntNbrK31) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
-    1525  attribute: "number.1'000'000" (idQntNbrK21) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
-     775  attribute: "number.1" (idQntNbr1) of "numberIndividual": title is not "x of numberIndividual" (attribute), "numberIndividual.x" (specific), or "numberIndividual//x" "numberIndividual/x" "numberIndividual;;x" "numberIndividual;x" (whole, part, parent, child)
-     582  attribute: "converter.numeral_systems" (idQntNbrnmrlsysdthc) of "Nmbrsyst": title is not "x of Nmbrsyst" (attribute), "Nmbrsyst.x" (specific), or "Nmbrsyst//x" "Nmbrsyst/x" "Nmbrsyst;;x" "Nmbrsyst;x" (whole, part, parent, child)
   McshTchInf000026.last.html
     2190  attribute: "learning Blockstack" (idBksklrng) of "AgntBkskdoing": title is not "x of AgntBkskdoing" (attribute), "AgntBkskdoing.x" (specific), or "AgntBkskdoing//x" "AgntBkskdoing/x" "AgntBkskdoing;;x" "AgntBkskdoing;x" (whole, part, parent, child)
     2176  attribute: "destroying Blockstack" (idBkskdrng) of "AgntBkskdoing": title is not "x of AgntBkskdoing" (attribute), "AgntBkskdoing.x" (specific), or "AgntBkskdoing//x" "AgntBkskdoing/x" "AgntBkskdoing;;x" "AgntBkskdoing;x" (whole, part, parent, child)
@@ -1036,101 +1147,67 @@
      4101  attribute: "EuoCom.1__Delors" (idEuoCom1992) of "EuoComDelors": title is not "x of EuoComDelors" (attribute), "EuoComDelors.x" (specific), or "EuoComDelors//x" "EuoComDelors/x" "EuoComDelors;;x" "EuoComDelors;x" (whole, part, parent, child)
      4033  attribute: "EuoCom.4__Barroso" (idEuoCom2004) of "EuoComBarroso": title is not "x of EuoComBarroso" (attribute), "EuoComBarroso.x" (specific), or "EuoComBarroso//x" "EuoComBarroso/x" "EuoComBarroso;;x" "EuoComBarroso;x" (whole, part, parent, child)
      4019  attribute: "EuoCom.5__Barroso" (idEuoCom2009) of "EuoComBarroso": title is not "x of EuoComBarroso" (attribute), "EuoComBarroso.x" (specific), or "EuoComBarroso//x" "EuoComBarroso/x" "EuoComBarroso;;x" "EuoComBarroso;x" (whole, part, parent, child)
-  McshTchInf000009.last.html
-    5372  attribute: "doing.add-new-language of Mcshmgr" (idLMcshmngranlg) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.add_new_language"
-    5295  attribute: "doing.searching of Mcshmgr" (idLMcshmngrsrcg) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.searching"
-    4530  attribute: "Mvrl.formal_main_mind_name" (idLMcshmngrvldgMcshruleFmmn) of "Mvrl": no name "McshEngl.Mvrl.formal_main_mind_name"
-    4225  attribute: "doing.validating of Mcshmgr" (idLMcshmngrvldg) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.validating"
-    4195  attribute: "doing.TODO of Mcshmgr" (idLMcshmngrtodo) of "Mcshmgrdoing": title ends "of Mcshmgr", not "of Mcshmgrdoing"; no name "McshEngl.Mcshmgrdoing'doing.TODO"
-    2349  attribute: "mUtil.mjs" (idLMcshfileMUtilmjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2325  attribute: "mMcshNew.mjs" (idLMcshmngrmcsnjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2291  attribute: "validator.js" (idLMcshmngrvldtr) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2274  attribute: "mLagSngu.js" (idLmcshfileMLagSngujs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2247  attribute: "mLagUtil.js" (idLmcshfileMLagUtiljs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2232  attribute: "mLagElln.js" (idLmcshfileMLagEllnjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2216  attribute: "mLagElla.js" (idLmcshfileMLagEllajs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2191  attribute: "mWatch.mjs" (idLMcshmngrmwcjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2156  attribute: "mSftp.mjs" (idLMcshmngrsfjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    2120  attribute: "mNamidxSftp.mjs" (idLMcshmngrnijsSftp) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
-    2102  attribute: "mNamidxOnly.mjs" (idLMcshmngrnijsOnly) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
-    2087  attribute: "mNamidxFileOnly.mjs" (idLMcshmngrnijsOlfl) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
-    2072  attribute: "mNamidxFile.mjs" (idLMcshmngrnijsFile) of "Hitpindexing": title is not "x of Hitpindexing" (attribute), "Hitpindexing.x" (specific), or "Hitpindexing//x" "Hitpindexing/x" "Hitpindexing;;x" "Hitpindexing;x" (whole, part, parent, child)
-    2053  attribute: "fRemoveNamUrl of mNamidx.mjs" (idLMcshmngrnijsfrnu) of "Hitpindexing": title ends "of mNamidx.mjs", not "of Hitpindexing"; no name "McshEngl.Hitpindexing'fRemoveNamUrl"
-    1990  attribute: "mNamidx.mjs" (idLMcshmngrnijs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    1915  attribute: "TabContent:mcshcntrInfo" (idLMcshjscnrMainInfoTbct) of "mcshcntrInfo": title is not "x of mcshcntrInfo" (attribute), "mcshcntrInfo.x" (specific), or "mcshcntrInfo//x" "mcshcntrInfo/x" "mcshcntrInfo;;x" "mcshcntrInfo;x" (whole, part, parent, child)
-    1903  attribute: "TabHeader:mcshcntrInfo" (idLMcshjscnrMainInfoTbhd) of "mcshcntrInfo": title is not "x of mcshcntrInfo" (attribute), "mcshcntrInfo.x" (specific), or "mcshcntrInfo//x" "mcshcntrInfo/x" "mcshcntrInfo;;x" "mcshcntrInfo;x" (whole, part, parent, child)
-    1891  attribute: "page_wholepath:mcshcntrInfo" (idLMcshjscnrMainInfoPath) of "mcshcntrInfo": title is not "x of mcshcntrInfo" (attribute), "mcshcntrInfo.x" (specific), or "mcshcntrInfo//x" "mcshcntrInfo/x" "mcshcntrInfo;;x" "mcshcntrInfo;x" (whole, part, parent, child)
-    1782  attribute: "mMcsh2.js" (idLMcshjs) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    1763  attribute: "server.mjs" (idMcshmgrsrvr) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-    1750  attribute: "configMcshapp.json" (idMcshmgrfileCfgm) of "Mcshmgrfile": title is not "x of Mcshmgrfile" (attribute), "Mcshmgrfile.x" (specific), or "Mcshmgrfile//x" "Mcshmgrfile/x" "Mcshmgrfile;;x" "Mcshmgrfile;x" (whole, part, parent, child)
-     975  attribute: "28_Mcshdata.table of Mcshcnpt" (idMcsHitpdtTabl) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.table"
-     950  attribute: "27_Mcshdata.name_value of Mcshcnpt" (idMcsHitpdtNmvl) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.name_value"
-     932  attribute: "26_Mcshdata.list of Mcshcnpt" (idMcsHitpdtList) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.list"
-     908  attribute: "24_Mcshdata.text of Mcshcnpt" (idMcsHitpdtTxt) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.text"
-     892  attribute: "23_Mcshdata.script of Mcshcnpt" (idMcsHitpdtSrpt) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.script"
-     837  attribute: "22_Mcshdata.para of Mcshcnpt" (idMcsHitpdtPara) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.para"
-     801  attribute: "21_Mcshdata.section of Mcshcnpt" (idMcsHitpdtSect) of "Mcshcnptdata": title ends "of Mcshcnpt", not "of Mcshcnptdata"; no name "McshEngl.Mcshcnptdata'Mcshdata.section"
   McshLag000018.last.html
-    21763  attribute: "relation-Zhon_textlago-to-Zhon_Spchlago" (idLZhonTextrntorl) of "Zhon_textlago": title is not "x of Zhon_textlago" (attribute), "Zhon_textlago.x" (specific), or "Zhon_textlago//x" "Zhon_textlago/x" "Zhon_textlago;;x" "Zhon_textlago;x" (whole, part, parent, child)
-    21662  attribute: "relation-Zhon_Spchlago-to-Zhon_textlago" (idLZhonSpchrtslb) of "Zhon_Spchlago": title is not "x of Zhon_Spchlago" (attribute), "Zhon_Spchlago.x" (specific), or "Zhon_Spchlago//x" "Zhon_Spchlago/x" "Zhon_Spchlago;;x" "Zhon_Spchlago;x" (whole, part, parent, child)
-    19947  attribute: "practice on pinyin" (idLZhonpnynprks) of "pinyin": title is not "x of pinyin" (attribute), "pinyin.x" (specific), or "pinyin//x" "pinyin/x" "pinyin;;x" "pinyin;x" (whole, part, parent, child)
-    19933  attribute: "apostrophe on pinyin" (idLZhonpnynaprf) of "pinyin": title is not "x of pinyin" (attribute), "pinyin.x" (specific), or "pinyin//x" "pinyin/x" "pinyin;;x" "pinyin;x" (whole, part, parent, child)
-    17777  attribute: "Infrsc.Chinese-Classics of Zhonlago" (idLZhonrscClsc) of "Zhoninfrsc": title ends "of Zhonlago", not "of Zhoninfrsc"; no name "McshEngl.Zhoninfrsc'Infrsc.Chinese_Classics"
-    17762  attribute: "Infrsc.learning of Zhonlago" (idLZhonrscLrng) of "Zhoninfrsc": title ends "of Zhonlago", not "of Zhoninfrsc"; no name "McshEngl.Zhoninfrsc'Infrsc.learning"
-    14363  attribute: "Zhonconj.de_shíhou_的时候!=when," (idLZhonconj_010) of "Zhonconj": no name "McshEngl.Zhonconj.de_shíhou_的时候!=when,"
-    12429  attribute: "form-part of Zhonvbmb" (idLZhonverbauxN) of "Zhonverb": title ends "of Zhonvbmb", not "of Zhonverb"; no name "McshEngl.Zhonverb'form_part"
-     8046  attribute: "Unicode-block with Zhon_char" (idLZhoncharudbk) of "Zhon_char": title is not "x of Zhon_char" (attribute), "Zhon_char.x" (specific), or "Zhon_char//x" "Zhon_char/x" "Zhon_char;;x" "Zhon_char;x" (whole, part, parent, child)
-     4266  attribute: "Zhonradi.爿-qiáng-104-piece of wood" (idLZhoncharrdcl104) of "Zhonradi": title ends "of wood", not "of Zhonradi"; no name "McshEngl.Zhonradi'Zhonradi.爿_qiáng_104_piece"
-     1670  attribute: "ZhonunitName.character of text" (idLZhonchar) of "Zhonunit": title ends "of text", not "of Zhonunit"; no name "McshEngl.Zhonunit'ZhonunitName.character"
-     1637  attribute: "Zhonphnm.vowelBo of speech" (idLZhonphnmVwlB) of "Zhonphnm": title ends "of speech", not "of Zhonphnm"; no name "McshEngl.Zhonphnm'Zhonphnm.vowelBo"
-     1545  attribute: "Zhonphnm.vowelNo of speech" (idLZhonphnmVwlN) of "Zhonphnm": title ends "of speech", not "of Zhonphnm"; no name "McshEngl.Zhonphnm'Zhonphnm.vowelNo"
-     1285  attribute: "Zhonphnm.vowel of speech" (idLZhonphnmVwl) of "Zhonphnm": title ends "of speech", not "of Zhonphnm"; no name "McshEngl.Zhonphnm'Zhonphnm.vowel"
-     1090  attribute: "ZhonunitName.phoneme of speech" (idLZhonphnm) of "Zhonunit": title ends "of speech", not "of Zhonunit"; no name "McshEngl.Zhonunit'ZhonunitName.phoneme"
-     1071  attribute: "ZhonnameNo_unit.12304_12305_【】_square_brackets" (idLZhonuntNameN12304) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-     1054  attribute: "ZhonnameNo_unit.65288_65289_（）_parentheses" (idLZhonuntNameN65288) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-     1036  attribute: "ZhonnameNo_unit.8216_8217_‘’_single_quotation_mark" (idLZhonuntNameN08216) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-     1018  attribute: "ZhonnameNo_unit.8220_8221_“”_double_quotation_mark" (idLZhonuntNameN08220) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-     1000  attribute: "ZhonnameNo_unit.12296_12297_〈〉_single_title_marks" (idLZhonuntNameN12296) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      982  attribute: "ZhonnameNo_unit.12298_12299_《》_title_marks" (idLZhonuntNameN12298) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      964  attribute: "ZhonnameNo_unit.8212_——_em_dash" (idLZhonuntNameN08212) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      947  attribute: "ZhonnameNo_unit.8230_……_ellipsis" (idLZhonuntNameN08230) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      930  attribute: "ZhonnameNo_unit.65306_：_colon" (idLZhonuntNameN65306) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      913  attribute: "ZhonnameNo_unit.65307_；_semicolon" (idLZhonuntNameN65307) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      895  attribute: "ZhonnameNo_unit.65281_！_exclamation_mark" (idLZhonuntNameN65281) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      877  attribute: "ZhonnameNo_unit.65311_？_question_mark" (idLZhonuntNameN65311) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      859  attribute: "ZhonnameNo_unit.12289_、_enumeration_comma" (idLZhonuntNameN12289) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      842  attribute: "ZhonnameNo_unit.65292_，_Comma" (idLZhonuntNameN65292) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
-      825  attribute: "ZhonnameNo_unit.12290_。_period" (idLZhonuntNameN12290) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+    21801  attribute: "relation-Zhon_textlago-to-Zhon_Spchlago" (idLZhonTextrntorl) of "Zhon_textlago": title is not "x of Zhon_textlago" (attribute), "Zhon_textlago.x" (specific), or "Zhon_textlago//x" "Zhon_textlago/x" "Zhon_textlago;;x" "Zhon_textlago;x" (whole, part, parent, child)
+    21700  attribute: "relation-Zhon_Spchlago-to-Zhon_textlago" (idLZhonSpchrtslb) of "Zhon_Spchlago": title is not "x of Zhon_Spchlago" (attribute), "Zhon_Spchlago.x" (specific), or "Zhon_Spchlago//x" "Zhon_Spchlago/x" "Zhon_Spchlago;;x" "Zhon_Spchlago;x" (whole, part, parent, child)
+    19985  attribute: "practice on pinyin" (idLZhonpnynprks) of "pinyin": title is not "x of pinyin" (attribute), "pinyin.x" (specific), or "pinyin//x" "pinyin/x" "pinyin;;x" "pinyin;x" (whole, part, parent, child)
+    19971  attribute: "apostrophe on pinyin" (idLZhonpnynaprf) of "pinyin": title is not "x of pinyin" (attribute), "pinyin.x" (specific), or "pinyin//x" "pinyin/x" "pinyin;;x" "pinyin;x" (whole, part, parent, child)
+    17814  attribute: "Infrsc.Chinese-Classics of Zhonlago" (idLZhonrscClsc) of "Zhoninfrsc": title ends "of Zhonlago", not "of Zhoninfrsc"; no name "McshEngl.Zhoninfrsc'Infrsc.Chinese_Classics"
+    17799  attribute: "Infrsc.learning of Zhonlago" (idLZhonrscLrng) of "Zhoninfrsc": title ends "of Zhonlago", not "of Zhoninfrsc"; no name "McshEngl.Zhoninfrsc'Infrsc.learning"
+    14391  attribute: "Zhonconj.de_shíhou_的时候!=when," (idLZhonconj_010) of "Zhonconj": no name "McshEngl.Zhonconj.de_shíhou_的时候!=when,"
+    12454  attribute: "form-part of Zhonvbmb" (idLZhonverbauxN) of "Zhonverb": title ends "of Zhonvbmb", not "of Zhonverb"; no name "McshEngl.Zhonverb'form_part"
+     8052  attribute: "Unicode-block with Zhon_char" (idLZhoncharudbk) of "Zhon_char": title is not "x of Zhon_char" (attribute), "Zhon_char.x" (specific), or "Zhon_char//x" "Zhon_char/x" "Zhon_char;;x" "Zhon_char;x" (whole, part, parent, child)
+     4272  attribute: "Zhonradi.爿-qiáng-104-piece of wood" (idLZhoncharrdcl104) of "Zhonradi": title ends "of wood", not "of Zhonradi"; no name "McshEngl.Zhonradi'Zhonradi.爿_qiáng_104_piece"
+     1676  attribute: "ZhonunitName.character of text" (idLZhonchar) of "Zhonunit": title ends "of text", not "of Zhonunit"; no name "McshEngl.Zhonunit'ZhonunitName.character"
+     1643  attribute: "Zhonphnm.vowelBo of speech" (idLZhonphnmVwlB) of "Zhonphnm": title ends "of speech", not "of Zhonphnm"; no name "McshEngl.Zhonphnm'Zhonphnm.vowelBo"
+     1551  attribute: "Zhonphnm.vowelNo of speech" (idLZhonphnmVwlN) of "Zhonphnm": title ends "of speech", not "of Zhonphnm"; no name "McshEngl.Zhonphnm'Zhonphnm.vowelNo"
+     1291  attribute: "Zhonphnm.vowel of speech" (idLZhonphnmVwl) of "Zhonphnm": title ends "of speech", not "of Zhonphnm"; no name "McshEngl.Zhonphnm'Zhonphnm.vowel"
+     1096  attribute: "ZhonunitName.phoneme of speech" (idLZhonphnm) of "Zhonunit": title ends "of speech", not "of Zhonunit"; no name "McshEngl.Zhonunit'ZhonunitName.phoneme"
+     1077  attribute: "ZhonnameNo_unit.12304_12305_【】_square_brackets" (idLZhonuntNameN12304) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+     1060  attribute: "ZhonnameNo_unit.65288_65289_（）_parentheses" (idLZhonuntNameN65288) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+     1042  attribute: "ZhonnameNo_unit.8216_8217_‘’_single_quotation_mark" (idLZhonuntNameN08216) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+     1024  attribute: "ZhonnameNo_unit.8220_8221_“”_double_quotation_mark" (idLZhonuntNameN08220) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+     1006  attribute: "ZhonnameNo_unit.12296_12297_〈〉_single_title_marks" (idLZhonuntNameN12296) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      988  attribute: "ZhonnameNo_unit.12298_12299_《》_title_marks" (idLZhonuntNameN12298) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      970  attribute: "ZhonnameNo_unit.8212_——_em_dash" (idLZhonuntNameN08212) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      953  attribute: "ZhonnameNo_unit.8230_……_ellipsis" (idLZhonuntNameN08230) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      936  attribute: "ZhonnameNo_unit.65306_：_colon" (idLZhonuntNameN65306) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      919  attribute: "ZhonnameNo_unit.65307_；_semicolon" (idLZhonuntNameN65307) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      901  attribute: "ZhonnameNo_unit.65281_！_exclamation_mark" (idLZhonuntNameN65281) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      883  attribute: "ZhonnameNo_unit.65311_？_question_mark" (idLZhonuntNameN65311) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      865  attribute: "ZhonnameNo_unit.12289_、_enumeration_comma" (idLZhonuntNameN12289) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      848  attribute: "ZhonnameNo_unit.65292_，_Comma" (idLZhonuntNameN65292) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
+      831  attribute: "ZhonnameNo_unit.12290_。_period" (idLZhonuntNameN12290) of "ZhonunitNameNo": title is not "x of ZhonunitNameNo" (attribute), "ZhonunitNameNo.x" (specific), or "ZhonunitNameNo//x" "ZhonunitNameNo/x" "ZhonunitNameNo;;x" "ZhonunitNameNo;x" (whole, part, parent, child)
   McshLag000028.last.html
-    2089  attribute: "18_Proto_Greek_ of Greek-family" (idLEllp) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Proto_Greek_"
-    1948  attribute: "17_Mycenaean_Greek_ of Greek-family" (idLEllc) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Mycenaean_Greek_"
-    1626  attribute: "15_Koine_Greek_ of Greek-family" (idLEllk) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Koine_Greek_"
-    1601  attribute: "14_Medieval_Greek_ of Greek-family" (idLEllm) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Medieval_Greek_"
-    1065  attribute: "Ell0letr.Ω_ω_omega" (idLEll0phgmOmga) of "Ell0letr": no name "McshEngl.Ell0letr.Ω_ω_omega"
-    1043  attribute: "Ell0letr.Ψ_ψ_psi" (idLEll0phgmPsi) of "Ell0letr": no name "McshEngl.Ell0letr.Ψ_ψ_psi"
-    1015  attribute: "Ell0letr.Χ_χ_chi" (idLEll0phgmChi) of "Ell0letr": no name "McshEngl.Ell0letr.Χ_χ_chi"
-     986  attribute: "Ell0letr.Φ_φ_phi" (idLEll0phgmPhi) of "Ell0letr": no name "McshEngl.Ell0letr.Φ_φ_phi"
-     954  attribute: "Ell0letr.Υ_υ_upsilon" (idLEll0phgmUpsn) of "Ell0letr": no name "McshEngl.Ell0letr.Υ_υ_upsilon"
-     936  attribute: "Ell0letr.Τ_τ_tau" (idLEll0phgmTau) of "Ell0letr": no name "McshEngl.Ell0letr.Τ_τ_tau"
-     919  attribute: "Ell0letr.Σ_σ_sigma" (idLEll0phgmSigm) of "Ell0letr": no name "McshEngl.Ell0letr.Σ_σ_sigma"
-     899  attribute: "Ell0letr.Ρ_ρ_rho" (idLEll0phgmRho) of "Ell0letr": no name "McshEngl.Ell0letr.Ρ_ρ_rho"
-     882  attribute: "Ell0letr.Π_π_pi" (idLEll0phgmPi) of "Ell0letr": no name "McshEngl.Ell0letr.Π_π_pi"
-     858  attribute: "Ell0letr.Ο_ο_omicron" (idLEll0phgmOmrn) of "Ell0letr": no name "McshEngl.Ell0letr.Ο_ο_omicron"
-     839  attribute: "Ell0letr.Ξ_ξ_xi" (idLEll0phgmXi) of "Ell0letr": no name "McshEngl.Ell0letr.Ξ_ξ_xi"
-     820  attribute: "Ell0letr.Ν_ν_nu" (idLEll0phgmNu) of "Ell0letr": no name "McshEngl.Ell0letr.Ν_ν_nu"
-     801  attribute: "Ell0letr.Μ_μ_mu" (idLEll0phgmMu) of "Ell0letr": no name "McshEngl.Ell0letr.Μ_μ_mu"
-     782  attribute: "Ell0letr.Λ_λ_lamda" (idLEll0phgmLmda) of "Ell0letr": no name "McshEngl.Ell0letr.Λ_λ_lamda"
-     763  attribute: "Ell0letr.Κ_κ_kappa" (idLEll0phgmKapa) of "Ell0letr": no name "McshEngl.Ell0letr.Κ_κ_kappa"
-     743  attribute: "Ell0letr.Ι_ι_iota" (idLEll0phgmIota) of "Ell0letr": no name "McshEngl.Ell0letr.Ι_ι_iota"
-     714  attribute: "Ell0letr.Θ_θ_theta" (idLEll0phgmThta) of "Ell0letr": no name "McshEngl.Ell0letr.Θ_θ_theta"
-     681  attribute: "Ell0letr.Η_η_eta" (idLEll0phgmEta) of "Ell0letr": no name "McshEngl.Ell0letr.Η_η_eta"
-     657  attribute: "Ell0letr.Ζ_ζ_zeta" (idLEll0phgmZeta) of "Ell0letr": no name "McshEngl.Ell0letr.Ζ_ζ_zeta"
-     637  attribute: "Ell0letr.Ε_ε_epsilon" (idLEll0phgmEpln) of "Ell0letr": no name "McshEngl.Ell0letr.Ε_ε_epsilon"
-     610  attribute: "Ell0letr.Δ_δ_delta" (idLEll0phgmDlta) of "Ell0letr": no name "McshEngl.Ell0letr.Δ_δ_delta"
-     583  attribute: "Ell0letr.Γ_γ_gamma" (idLEll0phgmGama) of "Ell0letr": no name "McshEngl.Ell0letr.Γ_γ_gamma"
-     552  attribute: "Ell0letr.Β_β_beta" (idLEll0phgmBeta) of "Ell0letr": no name "McshEngl.Ell0letr.Β_β_beta"
-     530  attribute: "Ell0letr.Α_α_alpha" (idLEll0phgmAlph) of "Ell0letr": no name "McshEngl.Ell0letr.Α_α_alpha"
-     503  attribute: "Ell0letr.Ϝϝ_digamma" (idLEll0phgmDgma) of "Ell0letr": no name "McshEngl.Ell0letr.Ϝϝ_digamma"
+    2090  attribute: "18_Proto_Greek_ of Greek-family" (idLEllp) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Proto_Greek_"
+    1949  attribute: "17_Mycenaean_Greek_ of Greek-family" (idLEllc) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Mycenaean_Greek_"
+    1627  attribute: "15_Koine_Greek_ of Greek-family" (idLEllk) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Koine_Greek_"
+    1602  attribute: "14_Medieval_Greek_ of Greek-family" (idLEllm) of file-concept "Ell0lago": title ends "of Greek-family", not "of Ell0lago"; no name "McshEngl.Ell0lago'Medieval_Greek_"
+    1066  attribute: "Ell0letr.Ω_ω_omega" (idLEll0phgmOmga) of "Ell0letr": no name "McshEngl.Ell0letr.Ω_ω_omega"
+    1044  attribute: "Ell0letr.Ψ_ψ_psi" (idLEll0phgmPsi) of "Ell0letr": no name "McshEngl.Ell0letr.Ψ_ψ_psi"
+    1016  attribute: "Ell0letr.Χ_χ_chi" (idLEll0phgmChi) of "Ell0letr": no name "McshEngl.Ell0letr.Χ_χ_chi"
+     987  attribute: "Ell0letr.Φ_φ_phi" (idLEll0phgmPhi) of "Ell0letr": no name "McshEngl.Ell0letr.Φ_φ_phi"
+     955  attribute: "Ell0letr.Υ_υ_upsilon" (idLEll0phgmUpsn) of "Ell0letr": no name "McshEngl.Ell0letr.Υ_υ_upsilon"
+     937  attribute: "Ell0letr.Τ_τ_tau" (idLEll0phgmTau) of "Ell0letr": no name "McshEngl.Ell0letr.Τ_τ_tau"
+     920  attribute: "Ell0letr.Σ_σ_sigma" (idLEll0phgmSigm) of "Ell0letr": no name "McshEngl.Ell0letr.Σ_σ_sigma"
+     900  attribute: "Ell0letr.Ρ_ρ_rho" (idLEll0phgmRho) of "Ell0letr": no name "McshEngl.Ell0letr.Ρ_ρ_rho"
+     883  attribute: "Ell0letr.Π_π_pi" (idLEll0phgmPi) of "Ell0letr": no name "McshEngl.Ell0letr.Π_π_pi"
+     859  attribute: "Ell0letr.Ο_ο_omicron" (idLEll0phgmOmrn) of "Ell0letr": no name "McshEngl.Ell0letr.Ο_ο_omicron"
+     840  attribute: "Ell0letr.Ξ_ξ_xi" (idLEll0phgmXi) of "Ell0letr": no name "McshEngl.Ell0letr.Ξ_ξ_xi"
+     821  attribute: "Ell0letr.Ν_ν_nu" (idLEll0phgmNu) of "Ell0letr": no name "McshEngl.Ell0letr.Ν_ν_nu"
+     802  attribute: "Ell0letr.Μ_μ_mu" (idLEll0phgmMu) of "Ell0letr": no name "McshEngl.Ell0letr.Μ_μ_mu"
+     783  attribute: "Ell0letr.Λ_λ_lamda" (idLEll0phgmLmda) of "Ell0letr": no name "McshEngl.Ell0letr.Λ_λ_lamda"
+     764  attribute: "Ell0letr.Κ_κ_kappa" (idLEll0phgmKapa) of "Ell0letr": no name "McshEngl.Ell0letr.Κ_κ_kappa"
+     744  attribute: "Ell0letr.Ι_ι_iota" (idLEll0phgmIota) of "Ell0letr": no name "McshEngl.Ell0letr.Ι_ι_iota"
+     715  attribute: "Ell0letr.Θ_θ_theta" (idLEll0phgmThta) of "Ell0letr": no name "McshEngl.Ell0letr.Θ_θ_theta"
+     682  attribute: "Ell0letr.Η_η_eta" (idLEll0phgmEta) of "Ell0letr": no name "McshEngl.Ell0letr.Η_η_eta"
+     658  attribute: "Ell0letr.Ζ_ζ_zeta" (idLEll0phgmZeta) of "Ell0letr": no name "McshEngl.Ell0letr.Ζ_ζ_zeta"
+     638  attribute: "Ell0letr.Ε_ε_epsilon" (idLEll0phgmEpln) of "Ell0letr": no name "McshEngl.Ell0letr.Ε_ε_epsilon"
+     611  attribute: "Ell0letr.Δ_δ_delta" (idLEll0phgmDlta) of "Ell0letr": no name "McshEngl.Ell0letr.Δ_δ_delta"
+     584  attribute: "Ell0letr.Γ_γ_gamma" (idLEll0phgmGama) of "Ell0letr": no name "McshEngl.Ell0letr.Γ_γ_gamma"
+     553  attribute: "Ell0letr.Β_β_beta" (idLEll0phgmBeta) of "Ell0letr": no name "McshEngl.Ell0letr.Β_β_beta"
+     531  attribute: "Ell0letr.Α_α_alpha" (idLEll0phgmAlph) of "Ell0letr": no name "McshEngl.Ell0letr.Α_α_alpha"
+     504  attribute: "Ell0letr.Ϝϝ_digamma" (idLEll0phgmDgma) of "Ell0letr": no name "McshEngl.Ell0letr.Ϝϝ_digamma"
   McshHlth000019.last.html
     6042  attribute: "neuroscience" (idSysNrvsnrsci) of "Hbnrvssystinfrsc": title is not "x of Hbnrvssystinfrsc" (attribute), "Hbnrvssystinfrsc.x" (specific), or "Hbnrvssystinfrsc//x" "Hbnrvssystinfrsc/x" "Hbnrvssystinfrsc;;x" "Hbnrvssystinfrsc;x" (whole, part, parent, child)
     5398  attribute: "subarachnoid-space" (idSysNrvsatt035) of "menix": title is not "x of menix" (attribute), "menix.x" (specific), or "menix//x" "menix/x" "menix;;x" "menix;x" (whole, part, parent, child)
@@ -1212,29 +1289,42 @@
       777  attribute: "doing.computing-Knlgbase of Knglmngr" (idLKnlgmngrdongCmpg) of "Klmrdoing": title ends "of Knglmngr", not "of Klmrdoing"; no name "McshEngl.Klmrdoing'doing.computing_Knlgbase"
       681  attribute: "doing.retrieving-Knlgbase of Knglmngr" (idLKnlgmngrdongRtrg) of "Klmrdoing": title ends "of Knglmngr", not "of Klmrdoing"; no name "McshEngl.Klmrdoing'doing.retrieving_Knlgbase"
       406  attribute: "doing.building-Knlgbase of Knglmngr" (idLKnlgmngrdongBldg) of "Klmrdoing": title ends "of Knglmngr", not "of Klmrdoing"; no name "McshEngl.Klmrdoing'doing.building_Knlgbase"
+  McshEdu000010.last.html
+    1668  attribute: "sociolinguistics" (idSLang009) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
+    1652  attribute: "linguistic-anthropology" (idSLang018) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
+    1616  attribute: "ethnolinguistics" (idSLang022) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
+    1600  attribute: "ecolinguistics" (idSLang023) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
+    1585  attribute: "anthropological-linguistics" (idSLang020) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
+    1550  attribute: "linguistic-typology" (idSLang015) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
+    1532  attribute: "contact-linguistics" (idSLang017) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
+    1516  attribute: "comparative-linguistics" (idSLang016) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
+    1450  attribute: "historical-linguistics" (idSLang004) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
+    1433  attribute: "evolutionary-psychology-of-language" (idSLang024) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
+    1415  attribute: "dialectology" (idSLang026) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
+    1121  attribute: "rule of etymology" (idSLangnameevlgrule) of "SciEtymology": title ends "of etymology", not "of SciEtymology"; no name "McshEngl.SciEtymology'rule"
   McshLag000012.last.html
-    5415  attribute: "relation-lagoEspoAbc-to-lagoEspoOrl" (idLEspoAbcrntorl) of "lagoEspoAbc": title is not "x of lagoEspoAbc" (attribute), "lagoEspoAbc.x" (specific), or "lagoEspoAbc//x" "lagoEspoAbc/x" "lagoEspoAbc;;x" "lagoEspoAbc;x" (whole, part, parent, child)
-    5386  attribute: "relation-lagoEspoOrl-to-lagoEspoAbc" (idLEspoSpchrtabc) of "lagoEspoOrl": title is not "x of lagoEspoOrl" (attribute), "lagoEspoOrl.x" (specific), or "lagoEspoOrl//x" "lagoEspoOrl/x" "lagoEspoOrl;;x" "lagoEspoOrl;x" (whole, part, parent, child)
-    3527  attribute: "partA.12-skribu of Espoverb" (idLEspoverbauxN12) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.12_skribu"
-    3509  attribute: "partA.11-skribus of Espoverb" (idLEspoverbauxN11) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.11_skribus"
-    3491  attribute: "partA.10-skribota of Espoverb" (idLEspoverbauxN10) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.10_skribota"
-    3473  attribute: "partA.9-skribata of Espoverb" (idLEspoverbauxN9) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.9_skribata"
-    3455  attribute: "partA.8-skribita of Espoverb" (idLEspoverbauxN8) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.8_skribita"
-    3437  attribute: "partA.7-skribonta of Espoverb" (idLEspoverbauxN7) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.7_skribonta"
-    3419  attribute: "partA.6-skribanta of Espoverb" (idLEspoverbauxN6) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.6_skribanta"
-    3401  attribute: "partA.5-skribinta of Espoverb" (idLEspoverbauxN5) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.5_skribinta"
-    3382  attribute: "partA.4-skribos of Espoverb" (idLEspoverbauxN4) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.4_skribos"
-    3365  attribute: "partA.3-skribas of Espoverb" (idLEspoverbauxN3) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.3_skribas"
-    3348  attribute: "partA.2-skribis of Espoverb" (idLEspoverbauxN2) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.2_skribis"
-    3329  attribute: "partA.1-skribi of Espovbmb" (idLEspoverbauxN1) of "Espoverb_form": title ends "of Espovbmb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.1_skribi"
-    1244  attribute: "Espounit.phonemogram of text" (idLEspoltr) of "Espounit": title ends "of text", not "of Espounit"; no name "McshEngl.Espounit'Espounit.phonemogram"
-     795  attribute: "Espophnm.vowelNo of speech" (idLEspophnmVwlN) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.vowelNo"
-     673  attribute: "Espophnm.vowel of speech" (idLEspophnmVwl) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.vowel"
-     649  attribute: "Espophnm.diphthong of speech" (idLEspophnmDftg) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.diphthong"
-     637  attribute: "Espophnm.allophone of speech" (idLEspophnmAlfn) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.allophone"
-     554  attribute: "Espounit.phoneme of speech" (idLEspophnm) of "Espounit": title ends "of speech", not "of Espounit"; no name "McshEngl.Espounit'Espounit.phoneme"
-     541  attribute: "EspounitTermNo" (idLEspountTrmN) of "Espounit": title is not "x of Espounit" (attribute), "Espounit.x" (specific), or "Espounit//x" "Espounit/x" "Espounit;;x" "Espounit;x" (whole, part, parent, child)
-     504  attribute: "EspounitTerm" (idLEspountTrm) of "Espounit": title is not "x of Espounit" (attribute), "Espounit.x" (specific), or "Espounit//x" "Espounit/x" "Espounit;;x" "Espounit;x" (whole, part, parent, child)
+    5445  attribute: "relation-lagoEspoAbc-to-lagoEspoOrl" (idLEspoAbcrntorl) of "lagoEspoAbc": title is not "x of lagoEspoAbc" (attribute), "lagoEspoAbc.x" (specific), or "lagoEspoAbc//x" "lagoEspoAbc/x" "lagoEspoAbc;;x" "lagoEspoAbc;x" (whole, part, parent, child)
+    5416  attribute: "relation-lagoEspoOrl-to-lagoEspoAbc" (idLEspoSpchrtabc) of "lagoEspoOrl": title is not "x of lagoEspoOrl" (attribute), "lagoEspoOrl.x" (specific), or "lagoEspoOrl//x" "lagoEspoOrl/x" "lagoEspoOrl;;x" "lagoEspoOrl;x" (whole, part, parent, child)
+    3556  attribute: "partA.12-skribu of Espoverb" (idLEspoverbauxN12) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.12_skribu"
+    3538  attribute: "partA.11-skribus of Espoverb" (idLEspoverbauxN11) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.11_skribus"
+    3520  attribute: "partA.10-skribota of Espoverb" (idLEspoverbauxN10) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.10_skribota"
+    3502  attribute: "partA.9-skribata of Espoverb" (idLEspoverbauxN9) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.9_skribata"
+    3484  attribute: "partA.8-skribita of Espoverb" (idLEspoverbauxN8) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.8_skribita"
+    3466  attribute: "partA.7-skribonta of Espoverb" (idLEspoverbauxN7) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.7_skribonta"
+    3448  attribute: "partA.6-skribanta of Espoverb" (idLEspoverbauxN6) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.6_skribanta"
+    3430  attribute: "partA.5-skribinta of Espoverb" (idLEspoverbauxN5) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.5_skribinta"
+    3411  attribute: "partA.4-skribos of Espoverb" (idLEspoverbauxN4) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.4_skribos"
+    3394  attribute: "partA.3-skribas of Espoverb" (idLEspoverbauxN3) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.3_skribas"
+    3377  attribute: "partA.2-skribis of Espoverb" (idLEspoverbauxN2) of "Espoverb_form": title ends "of Espoverb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.2_skribis"
+    3358  attribute: "partA.1-skribi of Espovbmb" (idLEspoverbauxN1) of "Espoverb_form": title ends "of Espovbmb", not "of Espoverb_form"; no name "McshEngl.Espoverb_form'partA.1_skribi"
+    1251  attribute: "Espounit.phonemogram of text" (idLEspoltr) of "Espounit": title ends "of text", not "of Espounit"; no name "McshEngl.Espounit'Espounit.phonemogram"
+     802  attribute: "Espophnm.vowelNo of speech" (idLEspophnmVwlN) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.vowelNo"
+     680  attribute: "Espophnm.vowel of speech" (idLEspophnmVwl) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.vowel"
+     656  attribute: "Espophnm.diphthong of speech" (idLEspophnmDftg) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.diphthong"
+     644  attribute: "Espophnm.allophone of speech" (idLEspophnmAlfn) of "Espophnm": title ends "of speech", not "of Espophnm"; no name "McshEngl.Espophnm'Espophnm.allophone"
+     561  attribute: "Espounit.phoneme of speech" (idLEspophnm) of "Espounit": title ends "of speech", not "of Espounit"; no name "McshEngl.Espounit'Espounit.phoneme"
+     548  attribute: "EspounitTermNo" (idLEspountTrmN) of "Espounit": title is not "x of Espounit" (attribute), "Espounit.x" (specific), or "Espounit//x" "Espounit/x" "Espounit;;x" "Espounit;x" (whole, part, parent, child)
+     511  attribute: "EspounitTerm" (idLEspountTrm) of "Espounit": title is not "x of Espounit" (attribute), "Espounit.x" (specific), or "Espounit//x" "Espounit/x" "Espounit;;x" "Espounit;x" (whole, part, parent, child)
   McshOgm000005.last.html
     3893  attribute: "systemic-circulation" (idFldHmn001att001) of "BloodHumndoing": title is not "x of BloodHumndoing" (attribute), "BloodHumndoing.x" (specific), or "BloodHumndoing//x" "BloodHumndoing/x" "BloodHumndoing;;x" "BloodHumndoing;x" (whole, part, parent, child)
     2196  attribute: "DOING of hormoneMelatonine" (idHrmnHmn017dong) of "HrmnHumnMelatonine": title ends "of hormoneMelatonine", not "of HrmnHumnMelatonine"; no name "McshEngl.HrmnHumnMelatonine'DOING"
@@ -1322,25 +1412,25 @@
      139  attribute: "FASITO of CVN" (idFairnetnodCvnhdwFst) of "Faircoin_net_CVN_hardware": title ends "of CVN", not "of Faircoin_net_CVN_hardware"; no name "McshEngl.Faircoin_net_CVN_hardware'FASITO"
      103  attribute: "Faircoin_node.CVN" (idFairnetnodCvn) of "Frcnnode": title is not "x of Frcnnode" (attribute), "Frcnnode.x" (specific), or "Frcnnode//x" "Frcnnode/x" "Frcnnode;;x" "Frcnnode;x" (whole, part, parent, child)
   McshLag000034.last.html
-    7024  attribute: "SsrpLetrL.58_V_⟨В⟩" (idLSsrpunitLetrLV) of "Ssrpletr": title is not "x of Ssrpletr" (attribute), "Ssrpletr.x" (specific), or "Ssrpletr//x" "Ssrpletr/x" "Ssrpletr;;x" "Ssrpletr;x" (whole, part, parent, child)
-    6647  attribute: "SsrpLetrL.31.A_⟨А⟩" (idLSsrpunitLetrLA) of "Ssrpletr": title is not "x of Ssrpletr" (attribute), "Ssrpletr.x" (specific), or "Ssrpletr//x" "Ssrpletr/x" "Ssrpletr;;x" "Ssrpletr;x" (whole, part, parent, child)
-    6227  attribute: "SsrpLetrC.03_В_⟨V⟩" (idLSsrpunitLetrCV) of "Ssrpletr": title is not "x of Ssrpletr" (attribute), "Ssrpletr.x" (specific), or "Ssrpletr//x" "Ssrpletr/x" "Ssrpletr;;x" "Ssrpletr;x" (whole, part, parent, child)
-    5646  attribute: "ScnrLetrC.35_В_⟨V⟩" (idLScnrunitLetrCV) of "Scnrletr": title is not "x of Scnrletr" (attribute), "Scnrletr.x" (specific), or "Scnrletr//x" "Scnrletr/x" "Scnrletr;;x" "Scnrletr;x" (whole, part, parent, child)
-    5560  attribute: "ScnrLetrL.29_V_⟨В⟩" (idLScnrunitLetrLV) of "Scnrletr": title is not "x of Scnrletr" (attribute), "Scnrletr.x" (specific), or "Scnrletr//x" "Scnrletr/x" "Scnrletr;;x" "Scnrletr;x" (whole, part, parent, child)
-    5169  attribute: "ScnrLetrL.01.A_⟨А⟩" (idLScnrunitLetrLA) of "Scnrletr": title is not "x of Scnrletr" (attribute), "Scnrletr.x" (specific), or "Scnrletr//x" "Scnrletr/x" "Scnrletr;;x" "Scnrletr;x" (whole, part, parent, child)
-    5027  attribute: "ShrvLetrL.28_V_⟨В⟩" (idLShrvunitLetrLV) of "Shrvletr": title is not "x of Shrvletr" (attribute), "Shrvletr.x" (specific), or "Shrvletr//x" "Shrvletr/x" "Shrvletr;;x" "Shrvletr;x" (whole, part, parent, child)
-    4650  attribute: "ShrvLetrL.01.A_⟨А⟩" (idLShrvunitLetrLA) of "Shrvletr": title is not "x of Shrvletr" (attribute), "Shrvletr.x" (specific), or "Shrvletr//x" "Shrvletr/x" "Shrvletr;;x" "Shrvletr;x" (whole, part, parent, child)
-    4134  attribute: "SbosLetrC.33_В_⟨V⟩" (idLSbosunitLetrCV) of "Sbosletr": title is not "x of Sbosletr" (attribute), "Sbosletr.x" (specific), or "Sbosletr//x" "Sbosletr/x" "Sbosletr;;x" "Sbosletr;x" (whole, part, parent, child)
-    4062  attribute: "SbosLetrL.28_V_⟨В⟩" (idLSbosunitLetrLV) of "Sbosletr": title is not "x of Sbosletr" (attribute), "Sbosletr.x" (specific), or "Sbosletr//x" "Sbosletr/x" "Sbosletr;;x" "Sbosletr;x" (whole, part, parent, child)
-    3685  attribute: "SbosLetrL.01.A_⟨А⟩" (idLSbosunitLetrLA) of "Sbosletr": title is not "x of Sbosletr" (attribute), "Sbosletr.x" (specific), or "Sbosletr//x" "Sbosletr/x" "Sbosletr;;x" "Sbosletr;x" (whole, part, parent, child)
-    3562  attribute: "relation-BcmsTextlago-to-BcmsSpchlago" (idLBcmsTextrntspch) of "BcmsTextlago": title is not "x of BcmsTextlago" (attribute), "BcmsTextlago.x" (specific), or "BcmsTextlago//x" "BcmsTextlago/x" "BcmsTextlago;;x" "BcmsTextlago;x" (whole, part, parent, child)
-    3536  attribute: "relation-BcmsSpchlago-to-BcmsTextlago" (idLBcmsSpchrttext) of "BcmsSpchlago": title is not "x of BcmsSpchlago" (attribute), "BcmsSpchlago.x" (specific), or "BcmsSpchlago//x" "BcmsSpchlago/x" "BcmsSpchlago;;x" "BcmsSpchlago;x" (whole, part, parent, child)
-    1436  attribute: "BcmsLetrL.V_⟨В⟩" (idLBcmsunitLetrLV) of "Bcmsletr": title is not "x of Bcmsletr" (attribute), "Bcmsletr.x" (specific), or "Bcmsletr//x" "Bcmsletr/x" "Bcmsletr;;x" "Bcmsletr;x" (whole, part, parent, child)
-     682  attribute: "BcmsLetrC.В_⟨V⟩" (idLBcmsunitLetrCV) of "Bcmsletr": title is not "x of Bcmsletr" (attribute), "Bcmsletr.x" (specific), or "Bcmsletr//x" "Bcmsletr/x" "Bcmsletr;;x" "Bcmsletr;x" (whole, part, parent, child)
-     573  attribute: "Bcmsunit.letter of text" (idLBcmsltr) of "Bcmsunit": title ends "of text", not "of Bcmsunit"; no name "McshEngl.Bcmsunit'Bcmsunit.letter"
-     513  attribute: "Bcmsphnm.vowelNo of speech" (idLBcmsphnmVwlN) of "Bcmsphnm": title ends "of speech", not "of Bcmsphnm"; no name "McshEngl.Bcmsphnm'Bcmsphnm.vowelNo"
-     477  attribute: "Bcmsphnm.vowel of speech" (idLBcmsphnmVwl) of "Bcmsphnm": title ends "of speech", not "of Bcmsphnm"; no name "McshEngl.Bcmsphnm'Bcmsphnm.vowel"
-     437  attribute: "Bcmsunit.phoneme of speech" (idLBcmsphnm) of "Bcmsunit": title ends "of speech", not "of Bcmsunit"; no name "McshEngl.Bcmsunit'Bcmsunit.phoneme"
+    7031  attribute: "SsrpLetrL.58_V_⟨В⟩" (idLSsrpunitLetrLV) of "Ssrpletr": title is not "x of Ssrpletr" (attribute), "Ssrpletr.x" (specific), or "Ssrpletr//x" "Ssrpletr/x" "Ssrpletr;;x" "Ssrpletr;x" (whole, part, parent, child)
+    6654  attribute: "SsrpLetrL.31.A_⟨А⟩" (idLSsrpunitLetrLA) of "Ssrpletr": title is not "x of Ssrpletr" (attribute), "Ssrpletr.x" (specific), or "Ssrpletr//x" "Ssrpletr/x" "Ssrpletr;;x" "Ssrpletr;x" (whole, part, parent, child)
+    6234  attribute: "SsrpLetrC.03_В_⟨V⟩" (idLSsrpunitLetrCV) of "Ssrpletr": title is not "x of Ssrpletr" (attribute), "Ssrpletr.x" (specific), or "Ssrpletr//x" "Ssrpletr/x" "Ssrpletr;;x" "Ssrpletr;x" (whole, part, parent, child)
+    5653  attribute: "ScnrLetrC.35_В_⟨V⟩" (idLScnrunitLetrCV) of "Scnrletr": title is not "x of Scnrletr" (attribute), "Scnrletr.x" (specific), or "Scnrletr//x" "Scnrletr/x" "Scnrletr;;x" "Scnrletr;x" (whole, part, parent, child)
+    5567  attribute: "ScnrLetrL.29_V_⟨В⟩" (idLScnrunitLetrLV) of "Scnrletr": title is not "x of Scnrletr" (attribute), "Scnrletr.x" (specific), or "Scnrletr//x" "Scnrletr/x" "Scnrletr;;x" "Scnrletr;x" (whole, part, parent, child)
+    5176  attribute: "ScnrLetrL.01.A_⟨А⟩" (idLScnrunitLetrLA) of "Scnrletr": title is not "x of Scnrletr" (attribute), "Scnrletr.x" (specific), or "Scnrletr//x" "Scnrletr/x" "Scnrletr;;x" "Scnrletr;x" (whole, part, parent, child)
+    5034  attribute: "ShrvLetrL.28_V_⟨В⟩" (idLShrvunitLetrLV) of "Shrvletr": title is not "x of Shrvletr" (attribute), "Shrvletr.x" (specific), or "Shrvletr//x" "Shrvletr/x" "Shrvletr;;x" "Shrvletr;x" (whole, part, parent, child)
+    4657  attribute: "ShrvLetrL.01.A_⟨А⟩" (idLShrvunitLetrLA) of "Shrvletr": title is not "x of Shrvletr" (attribute), "Shrvletr.x" (specific), or "Shrvletr//x" "Shrvletr/x" "Shrvletr;;x" "Shrvletr;x" (whole, part, parent, child)
+    4141  attribute: "SbosLetrC.33_В_⟨V⟩" (idLSbosunitLetrCV) of "Sbosletr": title is not "x of Sbosletr" (attribute), "Sbosletr.x" (specific), or "Sbosletr//x" "Sbosletr/x" "Sbosletr;;x" "Sbosletr;x" (whole, part, parent, child)
+    4069  attribute: "SbosLetrL.28_V_⟨В⟩" (idLSbosunitLetrLV) of "Sbosletr": title is not "x of Sbosletr" (attribute), "Sbosletr.x" (specific), or "Sbosletr//x" "Sbosletr/x" "Sbosletr;;x" "Sbosletr;x" (whole, part, parent, child)
+    3692  attribute: "SbosLetrL.01.A_⟨А⟩" (idLSbosunitLetrLA) of "Sbosletr": title is not "x of Sbosletr" (attribute), "Sbosletr.x" (specific), or "Sbosletr//x" "Sbosletr/x" "Sbosletr;;x" "Sbosletr;x" (whole, part, parent, child)
+    3569  attribute: "relation-BcmsTextlago-to-BcmsSpchlago" (idLBcmsTextrntspch) of "BcmsTextlago": title is not "x of BcmsTextlago" (attribute), "BcmsTextlago.x" (specific), or "BcmsTextlago//x" "BcmsTextlago/x" "BcmsTextlago;;x" "BcmsTextlago;x" (whole, part, parent, child)
+    3543  attribute: "relation-BcmsSpchlago-to-BcmsTextlago" (idLBcmsSpchrttext) of "BcmsSpchlago": title is not "x of BcmsSpchlago" (attribute), "BcmsSpchlago.x" (specific), or "BcmsSpchlago//x" "BcmsSpchlago/x" "BcmsSpchlago;;x" "BcmsSpchlago;x" (whole, part, parent, child)
+    1443  attribute: "BcmsLetrL.V_⟨В⟩" (idLBcmsunitLetrLV) of "Bcmsletr": title is not "x of Bcmsletr" (attribute), "Bcmsletr.x" (specific), or "Bcmsletr//x" "Bcmsletr/x" "Bcmsletr;;x" "Bcmsletr;x" (whole, part, parent, child)
+     689  attribute: "BcmsLetrC.В_⟨V⟩" (idLBcmsunitLetrCV) of "Bcmsletr": title is not "x of Bcmsletr" (attribute), "Bcmsletr.x" (specific), or "Bcmsletr//x" "Bcmsletr/x" "Bcmsletr;;x" "Bcmsletr;x" (whole, part, parent, child)
+     580  attribute: "Bcmsunit.letter of text" (idLBcmsltr) of "Bcmsunit": title ends "of text", not "of Bcmsunit"; no name "McshEngl.Bcmsunit'Bcmsunit.letter"
+     520  attribute: "Bcmsphnm.vowelNo of speech" (idLBcmsphnmVwlN) of "Bcmsphnm": title ends "of speech", not "of Bcmsphnm"; no name "McshEngl.Bcmsphnm'Bcmsphnm.vowelNo"
+     484  attribute: "Bcmsphnm.vowel of speech" (idLBcmsphnmVwl) of "Bcmsphnm": title ends "of speech", not "of Bcmsphnm"; no name "McshEngl.Bcmsphnm'Bcmsphnm.vowel"
+     444  attribute: "Bcmsunit.phoneme of speech" (idLBcmsphnm) of "Bcmsunit": title ends "of speech", not "of Bcmsunit"; no name "McshEngl.Bcmsunit'Bcmsunit.phoneme"
   McshHmn000002.last.html
     5439  attribute: "58_sociality of HumnAdultFemale" (idHmn008att001) of "HumnFemale": title ends "of HumnAdultFemale", not "of HumnFemale"; no name "McshEngl.HumnFemale'sociality"
     4602  attribute: "address-of-speaking to HumnAdultMale" (idHmnatt020Malemosp) of "HumnAdultMale": title is not "x of HumnAdultMale" (attribute), "HumnAdultMale.x" (specific), or "HumnAdultMale//x" "HumnAdultMale/x" "HumnAdultMale;;x" "HumnAdultMale;x" (whole, part, parent, child)
@@ -1440,58 +1530,6 @@
     1769  attribute: "tabs of info-container" (idLHitpfCnrsIsrtoEPinfTabs) of "containerHitpInfo": title ends "of info-container", not "of containerHitpInfo"; no name "McshEngl.containerHitpInfo'tabs"
     1746  attribute: "whole-path-container of info-container" (idLHitpfCnrsIsrtoEPinfPathP) of "containerHitpInfo": title ends "of info-container", not "of containerHitpInfo"; no name "McshEngl.containerHitpInfo'whole_path_container"
      556  attribute: "line-through in Hitp_content_unit" (idLHitpstlTxtLine2) of "Hitp_content_unit": title is not "x of Hitp_content_unit" (attribute), "Hitp_content_unit.x" (specific), or "Hitp_content_unit//x" "Hitp_content_unit/x" "Hitp_content_unit;;x" "Hitp_content_unit;x" (whole, part, parent, child)
-  McshEdu000010.last.html
-    1668  attribute: "sociolinguistics" (idSLang009) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
-    1652  attribute: "linguistic-anthropology" (idSLang018) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
-    1616  attribute: "ethnolinguistics" (idSLang022) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
-    1600  attribute: "ecolinguistics" (idSLang023) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
-    1585  attribute: "anthropological-linguistics" (idSLang020) of "Hmdlsciscience_of_language_and_society": title is not "x of Hmdlsciscience_of_language_and_society" (attribute), "Hmdlsciscience_of_language_and_society.x" (specific), or "Hmdlsciscience_of_language_and_society//x" "Hmdlsciscience_of_language_and_society/x" "Hmdlsciscience_of_language_and_society;;x" "Hmdlsciscience_of_language_and_society;x" (whole, part, parent, child)
-    1550  attribute: "linguistic-typology" (idSLang015) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
-    1532  attribute: "contact-linguistics" (idSLang017) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
-    1516  attribute: "comparative-linguistics" (idSLang016) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
-    1450  attribute: "historical-linguistics" (idSLang004) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
-    1433  attribute: "evolutionary-psychology-of-language" (idSLang024) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
-    1415  attribute: "dialectology" (idSLang026) of "Hmdlsciclassification": title is not "x of Hmdlsciclassification" (attribute), "Hmdlsciclassification.x" (specific), or "Hmdlsciclassification//x" "Hmdlsciclassification/x" "Hmdlsciclassification;;x" "Hmdlsciclassification;x" (whole, part, parent, child)
-    1121  attribute: "rule of etymology" (idSLangnameevlgrule) of "SciEtymology": title ends "of etymology", not "of SciEtymology"; no name "McshEngl.SciEtymology'rule"
-  McshLag000010.last.html
-    6295  attribute: "relation-SngulaguAlfu-to-SngulaguOral" (idL0014Abcrntorl) of "SngulaguAlfu": title is not "x of SngulaguAlfu" (attribute), "SngulaguAlfu.x" (specific), or "SngulaguAlfu//x" "SngulaguAlfu/x" "SngulaguAlfu;;x" "SngulaguAlfu;x" (whole, part, parent, child)
-    6266  attribute: "relation-SngulaguOral-to-SngulaguAlfu" (idL0014Orlrtabc) of "SngulaguOral": title is not "x of SngulaguOral" (attribute), "SngulaguOral.x" (specific), or "SngulaguOral//x" "SngulaguOral/x" "SngulaguOral;;x" "SngulaguOral;x" (whole, part, parent, child)
-    5177  attribute: "form.2-langos of Snguargu" (idL0014ondoprtA2) of "Snguagmbform": title ends "of Snguargu", not "of Snguagmbform"; no name "McshEngl.Snguagmbform'form.2_langos"
-    5161  attribute: "form.1-lango of Snguargu" (idL0014ondoprtA1) of "Snguagmbform": title ends "of Snguargu", not "of Snguagmbform"; no name "McshEngl.Snguagmbform'form.1_lango"
-    1380  attribute: "Snguunit.letter of text" (idL0014ltr) of "Snguunit": title ends "of text", not "of Snguunit"; no name "McshEngl.Snguunit'Snguunit.letter"
-     826  attribute: "Snguphnm.vowelNo of speech" (idL0014phnmVwlN) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.vowelNo"
-     705  attribute: "Snguphnm.vowel of speech" (idL0014phnmVwl) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.vowel"
-     691  attribute: "Snguphnm.diphthong of speech" (idL0014phnmDftg) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.diphthong"
-     677  attribute: "Snguphnm.allophone of speech" (idL0014phnmAlfn) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.allophone"
-     580  attribute: "Snguunit.phoneme of speech" (idL0014phnm) of "Snguunit": title ends "of speech", not "of Snguunit"; no name "McshEngl.Snguunit'Snguunit.phoneme"
-     567  attribute: "SnguunitTermNo" (idL0014untTrmN) of "Snguunit": title is not "x of Snguunit" (attribute), "Snguunit.x" (specific), or "Snguunit//x" "Snguunit/x" "Snguunit;;x" "Snguunit;x" (whole, part, parent, child)
-     530  attribute: "SnguunitTerm" (idL0014untTrm) of "Snguunit": title is not "x of Snguunit" (attribute), "Snguunit.x" (specific), or "Snguunit//x" "Snguunit/x" "Snguunit;;x" "Snguunit;x" (whole, part, parent, child)
-  McshTchInf000003.last.html
-    733  attribute: "doing.cloning-system-disk of techCmpr" (idCmrdongClsd) of "TechCmprdoing": title ends "of techCmpr", not "of TechCmprdoing"; no name "McshEngl.TechCmprdoing'doing.cloning_system_disk"
-    715  attribute: "doing.main-functing of techCmpr" (idCmrdongMnfg) of "TechCmprdoing": title ends "of techCmpr", not "of TechCmprdoing"; no name "McshEngl.TechCmprdoing'doing.main_functing"
-    641  attribute: "software.data of techCmpr" (idCmratt002Data) of "techCmpr_software": title ends "of techCmpr", not "of techCmpr_software"; no name "McshEngl.techCmpr_software'software.data"
-    575  attribute: "hardware.output of techCmpr" (idCmrhdwrOut) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.output"
-    560  attribute: "hardware.input of techCmpr" (idCmrhdwrIn) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.input"
-    490  attribute: "hardware.storage of techCmpr" (idCmrstrg) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.storage"
-    449  attribute: "interal--Cpu-storage.register of techCmpr" (idCmrmmrInlRgr) of "techCmpr_internal_memory": title ends "of techCmpr", not "of techCmpr_internal_memory"; no name "McshEngl.techCmpr_internal_memory'interal_Cpu_storage.register"
-    429  attribute: "interal--Cpu-storage.cache of techCmpr" (idCmrmmrInlCch) of "techCmpr_internal_memory": title ends "of techCmpr", not "of techCmpr_internal_memory"; no name "McshEngl.techCmpr_internal_memory'interal_Cpu_storage.cache"
-    357  attribute: "hardware.memory of techCmpr" (idCmrmmr) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.memory"
-    300  attribute: "processor.microprocessor of techCmpr" (idCmrpcsrMcr) of "techCmpr_processor": title ends "of techCmpr", not "of techCmpr_processor"; no name "McshEngl.techCmpr_processor'processor.microprocessor"
-    268  attribute: "processor.CPU of techCmpr" (idCmrpcsrCpu) of "techCmpr_processor": title ends "of techCmpr", not "of techCmpr_processor"; no name "McshEngl.techCmpr_processor'processor.CPU"
-    248  attribute: "hardware.processor of techCmpr" (idCmrpcsr) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.processor"
-  McshTchInf000006.last.html
-    3313  attribute: "section.block of Srcdlago" (idLSrcdSctnBlk) of "Srcdalgosect": title ends "of Srcdlago", not "of Srcdalgosect"; no name "McshEngl.Srcdalgosect'section.block"
-    3235  attribute: "sentence.definition of Srcdlago" (idLSrcdsntcDef) of "Srcdsent": title ends "of Srcdlago", not "of Srcdsent"; no name "McshEngl.Srcdsent'sentence.definition"
-    2979  attribute: "Srcdsunt.function of Srcdlago" (idLSrcdsuntF) of "Srcdsunt": title ends "of Srcdlago", not "of Srcdsunt"; no name "McshEngl.Srcdsunt'Srcdsunt.function"
-    2800  attribute: "word.keyword of Srcdlago" (idLSrcdwrdRsvd) of "Srcdalgowork": title ends "of Srcdlago", not "of Srcdalgowork"; no name "McshEngl.Srcdalgowork'word.keyword"
-    2695  attribute: "word.identifier of Srcdlago" (idLSrcdwrdIdfr) of "Srcdalgowork": title ends "of Srcdlago", not "of Srcdalgowork"; no name "McshEngl.Srcdalgowork'word.identifier"
-    2576  attribute: "node.namedNo of Srcdalgo" (idLSrcdalgnodeNmdN) of "Srcdnode": title ends "of Srcdalgo", not "of Srcdnode"; no name "McshEngl.Srcdnode'node.namedNo"
-    2562  attribute: "node.named of Srcdalgo" (idLSrcdalgnodeNmd) of "Srcdnode": title ends "of Srcdalgo", not "of Srcdnode"; no name "McshEngl.Srcdnode'node.named"
-     648  attribute: "section.TITLED.NO of Prgmlago" (idLPrgmalgttldN) of "Pgmlalgo_section": title ends "of Prgmlago", not "of Pgmlalgo_section"; no name "McshEngl.Pgmlalgo_section'section.TITLED.NO"
-     635  attribute: "section.TITLED of Prgmlago" (idLPrgmalgttld) of "Pgmlalgo_section": title ends "of Prgmlago", not "of Pgmlalgo_section"; no name "McshEngl.Pgmlalgo_section'section.TITLED"
-     517  attribute: "Pgmgsunt.function of Prgmlago" (idLPrgmalgsuntF) of "Pgmgsunt": title ends "of Prgmlago", not "of Pgmgsunt"; no name "McshEngl.Pgmgsunt'Pgmgsunt.function"
-     146  attribute: "domain of archetype" (idLPrgmarchdmn) of "Pgmlarcho": title ends "of archetype", not "of Pgmlarcho"; no name "McshEngl.Pgmlarcho'domain"
-     118  attribute: "code of archetype" (idLPrgmarchcd) of "Pgmlarcho": title ends "of archetype", not "of Pgmlarcho"; no name "McshEngl.Pgmlarcho'code"
   McshTchInf000015.last.html
     14304  attribute: "relation to crypto-chain--net" (idDcnetcntlzdrtpcn) of "AgntCtrl": title is not "x of AgntCtrl" (attribute), "AgntCtrl.x" (specific), or "AgntCtrl//x" "AgntCtrl/x" "AgntCtrl;;x" "AgntCtrl;x" (whole, part, parent, child)
     13900  attribute: "Algonet'" (idAlgntevog20012010) of "Agntevolg": title is not "x of Agntevolg" (attribute), "Agntevolg.x" (specific), or "Agntevolg//x" "Agntevolg/x" "Agntevolg;;x" "Agntevolg;x" (whole, part, parent, child)
@@ -1505,6 +1543,64 @@
      4722  attribute: "Market-capitalization--of--Aggregate-Agntasset" (idAlgntevuAggmtcp) of "AgntassetAggr": title is not "x of AgntassetAggr" (attribute), "AgntassetAggr.x" (specific), or "AgntassetAggr//x" "AgntassetAggr/x" "AgntassetAggr;;x" "AgntassetAggr;x" (whole, part, parent, child)
      2581  attribute: "appending transaction-chain" (idAlgntchnapdg) of "Agntchain": title is not "x of Agntchain" (attribute), "Agntchain.x" (specific), or "Agntchain//x" "Agntchain/x" "Agntchain;;x" "Agntchain;x" (whole, part, parent, child)
      1931  attribute: "transaction-per-second" (idAlgnttps) of "Agnttx": title is not "x of Agnttx" (attribute), "Agnttx.x" (specific), or "Agnttx//x" "Agnttx/x" "Agnttx;;x" "Agnttx;x" (whole, part, parent, child)
+  McshCor000018.last.html
+    5444  attribute: "FctgCognizing-vs-thinking" (idBrngHmnFct006vstkg) of "FctgCognizing": title is not "x of FctgCognizing" (attribute), "FctgCognizing.x" (specific), or "FctgCognizing//x" "FctgCognizing/x" "FctgCognizing;;x" "FctgCognizing;x" (whole, part, parent, child)
+    5123  attribute: "eidetic-memory" (idBrngHmnFct005_3) of "FctgMemorizing": title is not "x of FctgMemorizing" (attribute), "FctgMemorizing.x" (specific), or "FctgMemorizing//x" "FctgMemorizing/x" "FctgMemorizing;;x" "FctgMemorizing;x" (whole, part, parent, child)
+    5042  attribute: "Google-effect" (idBrngHmnFct005glet) of "FctgMemorizinginfrsc": title is not "x of FctgMemorizinginfrsc" (attribute), "FctgMemorizinginfrsc.x" (specific), or "FctgMemorizinginfrsc//x" "FctgMemorizinginfrsc/x" "FctgMemorizinginfrsc;;x" "FctgMemorizinginfrsc;x" (whole, part, parent, child)
+    4941  attribute: "capacity-of-memory" (idBrngHmnFct005_1) of "FctgMemorizing": title is not "x of FctgMemorizing" (attribute), "FctgMemorizing.x" (specific), or "FctgMemorizing//x" "FctgMemorizing/x" "FctgMemorizing;;x" "FctgMemorizing;x" (whole, part, parent, child)
+    4747  attribute: "FctgEmotingWanting-vs-will" (idBrngHmnFct004001vswl) of "FctgEmotingWanting": title is not "x of FctgEmotingWanting" (attribute), "FctgEmotingWanting.x" (specific), or "FctgEmotingWanting//x" "FctgEmotingWanting/x" "FctgEmotingWanting;;x" "FctgEmotingWanting;x" (whole, part, parent, child)
+    4730  attribute: "FctgEmotingWanting-vs-volition" (idBrngHmnFct004001vsvln) of "FctgEmotingWanting": title is not "x of FctgEmotingWanting" (attribute), "FctgEmotingWanting.x" (specific), or "FctgEmotingWanting//x" "FctgEmotingWanting/x" "FctgEmotingWanting;;x" "FctgEmotingWanting;x" (whole, part, parent, child)
+    3672  attribute: "ActgFearing" (idBrngHmnFct004008Actg) of "FctgEmotingFearing": title is not "x of FctgEmotingFearing" (attribute), "FctgEmotingFearing.x" (specific), or "FctgEmotingFearing//x" "FctgEmotingFearing/x" "FctgEmotingFearing;;x" "FctgEmotingFearing;x" (whole, part, parent, child)
+    3534  attribute: "curiosity.child" (idBrngHmnFct004021Chld) of "curiosity_FctgEmoting": title is not "x of curiosity_FctgEmoting" (attribute), "curiosity_FctgEmoting.x" (specific), or "curiosity_FctgEmoting//x" "curiosity_FctgEmoting/x" "curiosity_FctgEmoting;;x" "curiosity_FctgEmoting;x" (whole, part, parent, child)
+    2356  attribute: "FctgEvalgQuality" (idBrngHmnFct002EvalgQlt) of "FctgEvalg": title is not "x of FctgEvalg" (attribute), "FctgEvalg.x" (specific), or "FctgEvalg//x" "FctgEvalg/x" "FctgEvalg;;x" "FctgEvalg;x" (whole, part, parent, child)
+     120  attribute: "individual-consciousness" (idBrngHmnFctidlcss) of "argtBraining": title is not "x of argtBraining" (attribute), "argtBraining.x" (specific), or "argtBraining//x" "argtBraining/x" "argtBraining;;x" "argtBraining;x" (whole, part, parent, child)
+  McshLag000010.last.html
+    6319  attribute: "relation-SngulaguAlfu-to-SngulaguOral" (idL0014Abcrntorl) of "SngulaguAlfu": title is not "x of SngulaguAlfu" (attribute), "SngulaguAlfu.x" (specific), or "SngulaguAlfu//x" "SngulaguAlfu/x" "SngulaguAlfu;;x" "SngulaguAlfu;x" (whole, part, parent, child)
+    6290  attribute: "relation-SngulaguOral-to-SngulaguAlfu" (idL0014Orlrtabc) of "SngulaguOral": title is not "x of SngulaguOral" (attribute), "SngulaguOral.x" (specific), or "SngulaguOral//x" "SngulaguOral/x" "SngulaguOral;;x" "SngulaguOral;x" (whole, part, parent, child)
+    5190  attribute: "form.2-langos of Snguargu" (idL0014ondoprtA2) of "Snguagmbform": title ends "of Snguargu", not "of Snguagmbform"; no name "McshEngl.Snguagmbform'form.2_langos"
+    5174  attribute: "form.1-lango of Snguargu" (idL0014ondoprtA1) of "Snguagmbform": title ends "of Snguargu", not "of Snguagmbform"; no name "McshEngl.Snguagmbform'form.1_lango"
+    1388  attribute: "Snguunit.letter of text" (idL0014ltr) of "Snguunit": title ends "of text", not "of Snguunit"; no name "McshEngl.Snguunit'Snguunit.letter"
+     834  attribute: "Snguphnm.vowelNo of speech" (idL0014phnmVwlN) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.vowelNo"
+     713  attribute: "Snguphnm.vowel of speech" (idL0014phnmVwl) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.vowel"
+     699  attribute: "Snguphnm.diphthong of speech" (idL0014phnmDftg) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.diphthong"
+     685  attribute: "Snguphnm.allophone of speech" (idL0014phnmAlfn) of "Snguphnm": title ends "of speech", not "of Snguphnm"; no name "McshEngl.Snguphnm'Snguphnm.allophone"
+     588  attribute: "Snguunit.phoneme of speech" (idL0014phnm) of "Snguunit": title ends "of speech", not "of Snguunit"; no name "McshEngl.Snguunit'Snguunit.phoneme"
+     575  attribute: "SnguunitTermNo" (idL0014untTrmN) of "Snguunit": title is not "x of Snguunit" (attribute), "Snguunit.x" (specific), or "Snguunit//x" "Snguunit/x" "Snguunit;;x" "Snguunit;x" (whole, part, parent, child)
+     538  attribute: "SnguunitTerm" (idL0014untTrm) of "Snguunit": title is not "x of Snguunit" (attribute), "Snguunit.x" (specific), or "Snguunit//x" "Snguunit/x" "Snguunit;;x" "Snguunit;x" (whole, part, parent, child)
+  McshTchInf000003.last.html
+    733  attribute: "doing.cloning-system-disk of techCmpr" (idCmrdongClsd) of "TechCmprdoing": title ends "of techCmpr", not "of TechCmprdoing"; no name "McshEngl.TechCmprdoing'doing.cloning_system_disk"
+    715  attribute: "doing.main-functing of techCmpr" (idCmrdongMnfg) of "TechCmprdoing": title ends "of techCmpr", not "of TechCmprdoing"; no name "McshEngl.TechCmprdoing'doing.main_functing"
+    641  attribute: "software.data of techCmpr" (idCmratt002Data) of "techCmpr_software": title ends "of techCmpr", not "of techCmpr_software"; no name "McshEngl.techCmpr_software'software.data"
+    575  attribute: "hardware.output of techCmpr" (idCmrhdwrOut) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.output"
+    560  attribute: "hardware.input of techCmpr" (idCmrhdwrIn) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.input"
+    490  attribute: "hardware.storage of techCmpr" (idCmrstrg) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.storage"
+    449  attribute: "interal--Cpu-storage.register of techCmpr" (idCmrmmrInlRgr) of "techCmpr_internal_memory": title ends "of techCmpr", not "of techCmpr_internal_memory"; no name "McshEngl.techCmpr_internal_memory'interal_Cpu_storage.register"
+    429  attribute: "interal--Cpu-storage.cache of techCmpr" (idCmrmmrInlCch) of "techCmpr_internal_memory": title ends "of techCmpr", not "of techCmpr_internal_memory"; no name "McshEngl.techCmpr_internal_memory'interal_Cpu_storage.cache"
+    357  attribute: "hardware.memory of techCmpr" (idCmrmmr) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.memory"
+    300  attribute: "processor.microprocessor of techCmpr" (idCmrpcsrMcr) of "techCmpr_processor": title ends "of techCmpr", not "of techCmpr_processor"; no name "McshEngl.techCmpr_processor'processor.microprocessor"
+    268  attribute: "processor.CPU of techCmpr" (idCmrpcsrCpu) of "techCmpr_processor": title ends "of techCmpr", not "of techCmpr_processor"; no name "McshEngl.techCmpr_processor'processor.CPU"
+    248  attribute: "hardware.processor of techCmpr" (idCmrpcsr) of "Cmrhardware": title ends "of techCmpr", not "of Cmrhardware"; no name "McshEngl.Cmrhardware'hardware.processor"
+  McshTchInf000005.last.html
+    243  attribute: "static-analysis of Cmrlcodeview" (idLCmproptscas) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'static_analysis"
+    229  attribute: "data-structure of Cmrlcodeview" (idLCmproptsuntDtsr) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'data_structure"
+    216  attribute: "semantic-unit of Cmrlcodeview" (idLCmproptsunt) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'semantic_unit"
+    202  attribute: "unit of Cmrlcodeview" (idLCmproptunit) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'unit"
+    186  attribute: "syntax-tree of Cmrlcodeview" (idLCmproptsxtr) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'syntax_tree"
+    142  attribute: "node of Cmrlcodeview" (idLCmprnode) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'node"
+    123  attribute: "info of Cmrlcodeview" (idLCmproptinfo) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'info"
+  McshTchInf000006.last.html
+    3313  attribute: "section.block of Srcdlago" (idLSrcdSctnBlk) of "Srcdalgosect": title ends "of Srcdlago", not "of Srcdalgosect"; no name "McshEngl.Srcdalgosect'section.block"
+    3235  attribute: "sentence.definition of Srcdlago" (idLSrcdsntcDef) of "Srcdsent": title ends "of Srcdlago", not "of Srcdsent"; no name "McshEngl.Srcdsent'sentence.definition"
+    2979  attribute: "Srcdsunt.function of Srcdlago" (idLSrcdsuntF) of "Srcdsunt": title ends "of Srcdlago", not "of Srcdsunt"; no name "McshEngl.Srcdsunt'Srcdsunt.function"
+    2800  attribute: "word.keyword of Srcdlago" (idLSrcdwrdRsvd) of "Srcdalgowork": title ends "of Srcdlago", not "of Srcdalgowork"; no name "McshEngl.Srcdalgowork'word.keyword"
+    2695  attribute: "word.identifier of Srcdlago" (idLSrcdwrdIdfr) of "Srcdalgowork": title ends "of Srcdlago", not "of Srcdalgowork"; no name "McshEngl.Srcdalgowork'word.identifier"
+    2576  attribute: "node.namedNo of Srcdalgo" (idLSrcdalgnodeNmdN) of "Srcdnode": title ends "of Srcdalgo", not "of Srcdnode"; no name "McshEngl.Srcdnode'node.namedNo"
+    2562  attribute: "node.named of Srcdalgo" (idLSrcdalgnodeNmd) of "Srcdnode": title ends "of Srcdalgo", not "of Srcdnode"; no name "McshEngl.Srcdnode'node.named"
+     648  attribute: "section.TITLED.NO of Prgmlago" (idLPrgmalgttldN) of "Pgmlalgo_section": title ends "of Prgmlago", not "of Pgmlalgo_section"; no name "McshEngl.Pgmlalgo_section'section.TITLED.NO"
+     635  attribute: "section.TITLED of Prgmlago" (idLPrgmalgttld) of "Pgmlalgo_section": title ends "of Prgmlago", not "of Pgmlalgo_section"; no name "McshEngl.Pgmlalgo_section'section.TITLED"
+     517  attribute: "Pgmgsunt.function of Prgmlago" (idLPrgmalgsuntF) of "Pgmgsunt": title ends "of Prgmlago", not "of Pgmgsunt"; no name "McshEngl.Pgmgsunt'Pgmgsunt.function"
+     146  attribute: "domain of archetype" (idLPrgmarchdmn) of "Pgmlarcho": title ends "of archetype", not "of Pgmlarcho"; no name "McshEngl.Pgmlarcho'domain"
+     118  attribute: "code of archetype" (idLPrgmarchcd) of "Pgmlarcho": title ends "of archetype", not "of Pgmlarcho"; no name "McshEngl.Pgmlarcho'code"
   McshTchInf000028.last.html
     2649  attribute: "relation-to--human-entity of account" (idDnlbracntrthe) of "Diemaccount": title ends "of account", not "of Diemaccount"; no name "McshEngl.Diemaccount'relation_to_human_entity"
     2344  attribute: "tests--component of AgntDiem-Core-language" (idDnlbrcortsts) of "AgntDiem_Core_language_component": title ends "of AgntDiem-Core-language", not "of AgntDiem_Core_language_component"; no name "McshEngl.AgntDiem_Core_language_component'tests_component"
@@ -1530,28 +1626,17 @@
     1690  attribute: "right-hemisphere" (idBrnHmnatt009) of "hemisphere": title is not "x of hemisphere" (attribute), "hemisphere.x" (specific), or "hemisphere//x" "hemisphere/x" "hemisphere;;x" "hemisphere;x" (whole, part, parent, child)
     1648  attribute: "left-hemisphere" (idBrnHmnatt008) of "hemisphere": title is not "x of hemisphere" (attribute), "hemisphere.x" (specific), or "hemisphere//x" "hemisphere/x" "hemisphere;;x" "hemisphere;x" (whole, part, parent, child)
      495  attribute: "DongMinding.DongLearning" (idMinddongLrng) of "mind": title is not "x of mind" (attribute), "mind.x" (specific), or "mind//x" "mind/x" "mind;;x" "mind;x" (whole, part, parent, child)
-  McshCor000018.last.html
-    5444  attribute: "FctgCognizing-vs-thinking" (idBrngHmnFct006vstkg) of "FctgCognizing": title is not "x of FctgCognizing" (attribute), "FctgCognizing.x" (specific), or "FctgCognizing//x" "FctgCognizing/x" "FctgCognizing;;x" "FctgCognizing;x" (whole, part, parent, child)
-    5123  attribute: "eidetic-memory" (idBrngHmnFct005_3) of "FctgMemorizing": title is not "x of FctgMemorizing" (attribute), "FctgMemorizing.x" (specific), or "FctgMemorizing//x" "FctgMemorizing/x" "FctgMemorizing;;x" "FctgMemorizing;x" (whole, part, parent, child)
-    5042  attribute: "Google-effect" (idBrngHmnFct005glet) of "FctgMemorizinginfrsc": title is not "x of FctgMemorizinginfrsc" (attribute), "FctgMemorizinginfrsc.x" (specific), or "FctgMemorizinginfrsc//x" "FctgMemorizinginfrsc/x" "FctgMemorizinginfrsc;;x" "FctgMemorizinginfrsc;x" (whole, part, parent, child)
-    4941  attribute: "capacity-of-memory" (idBrngHmnFct005_1) of "FctgMemorizing": title is not "x of FctgMemorizing" (attribute), "FctgMemorizing.x" (specific), or "FctgMemorizing//x" "FctgMemorizing/x" "FctgMemorizing;;x" "FctgMemorizing;x" (whole, part, parent, child)
-    4747  attribute: "FctgEmotingWanting-vs-will" (idBrngHmnFct004001vswl) of "FctgEmotingWanting": title is not "x of FctgEmotingWanting" (attribute), "FctgEmotingWanting.x" (specific), or "FctgEmotingWanting//x" "FctgEmotingWanting/x" "FctgEmotingWanting;;x" "FctgEmotingWanting;x" (whole, part, parent, child)
-    4730  attribute: "FctgEmotingWanting-vs-volition" (idBrngHmnFct004001vsvln) of "FctgEmotingWanting": title is not "x of FctgEmotingWanting" (attribute), "FctgEmotingWanting.x" (specific), or "FctgEmotingWanting//x" "FctgEmotingWanting/x" "FctgEmotingWanting;;x" "FctgEmotingWanting;x" (whole, part, parent, child)
-    3672  attribute: "ActgFearing" (idBrngHmnFct004008Actg) of "FctgEmotingFearing": title is not "x of FctgEmotingFearing" (attribute), "FctgEmotingFearing.x" (specific), or "FctgEmotingFearing//x" "FctgEmotingFearing/x" "FctgEmotingFearing;;x" "FctgEmotingFearing;x" (whole, part, parent, child)
-    3534  attribute: "curiosity.child" (idBrngHmnFct004021Chld) of "curiosity_FctgEmoting": title is not "x of curiosity_FctgEmoting" (attribute), "curiosity_FctgEmoting.x" (specific), or "curiosity_FctgEmoting//x" "curiosity_FctgEmoting/x" "curiosity_FctgEmoting;;x" "curiosity_FctgEmoting;x" (whole, part, parent, child)
-    2356  attribute: "FctgEvalgQuality" (idBrngHmnFct002EvalgQlt) of "FctgEvalg": title is not "x of FctgEvalg" (attribute), "FctgEvalg.x" (specific), or "FctgEvalg//x" "FctgEvalg/x" "FctgEvalg;;x" "FctgEvalg;x" (whole, part, parent, child)
-     120  attribute: "individual-consciousness" (idBrngHmnFctidlcss) of "argtBraining": title is not "x of argtBraining" (attribute), "argtBraining.x" (specific), or "argtBraining//x" "argtBraining/x" "argtBraining;;x" "argtBraining;x" (whole, part, parent, child)
   McshLag000030.last.html
-    8389  attribute: "relation of runic-alphabet of old-Turkic-alphabet" (idLTurkAlfaotabrtra) of "lagoAlfaTurk_old_Turkic_alphabet": title ends "of old-Turkic-alphabet", not "of lagoAlfaTurk_old_Turkic_alphabet"; no name "McshEngl.lagoAlfaTurk_old_Turkic_alphabet'relation_of_runic_alphabet"
-    5877  attribute: "Turkvbsynomind.adverb" (idLTurkverbmbrFlmsAdve) of "Turkvbmb": title is not "x of Turkvbmb" (attribute), "Turkvbmb.x" (specific), or "Turkvbmb//x" "Turkvbmb/x" "Turkvbmb;;x" "Turkvbmb;x" (whole, part, parent, child)
-    5583  attribute: "mVTurkAbil.reported" (idLTurkverbmbrAbilRepo) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
-    5570  attribute: "mVTurkAbil.past.perfect" (idLTurkverbmbrAbilPastPerf) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
-    5557  attribute: "mVTurkAbil.past.continuous" (idLTurkverbmbrAbilPastCont) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
-    5544  attribute: "mVTurkAbil.past.simple" (idLTurkverbmbrAbilPastSimp) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
-    5531  attribute: "mVTurkAbil.present.continuous" (idLTurkverbmbrAbilPresCont) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
-    5518  attribute: "mVTurkAbil.present.simple" (idLTurkverbmbrAbilPresSimp) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
-    4559  attribute: "Turkvbmb.reported__" (idLTurkverbmbrRprt) of "Turkvbmb": no name "McshEngl.Turkvbmb.reported__"
-     258  attribute: "Turkunit.phoneme of speech" (idLTurkphnm) of "Turkunit": title ends "of speech", not "of Turkunit"; no name "McshEngl.Turkunit'Turkunit.phoneme"
+    8398  attribute: "relation of runic-alphabet of old-Turkic-alphabet" (idLTurkAlfaotabrtra) of "lagoAlfaTurk_old_Turkic_alphabet": title ends "of old-Turkic-alphabet", not "of lagoAlfaTurk_old_Turkic_alphabet"; no name "McshEngl.lagoAlfaTurk_old_Turkic_alphabet'relation_of_runic_alphabet"
+    5885  attribute: "Turkvbsynomind.adverb" (idLTurkverbmbrFlmsAdve) of "Turkvbmb": title is not "x of Turkvbmb" (attribute), "Turkvbmb.x" (specific), or "Turkvbmb//x" "Turkvbmb/x" "Turkvbmb;;x" "Turkvbmb;x" (whole, part, parent, child)
+    5591  attribute: "mVTurkAbil.reported" (idLTurkverbmbrAbilRepo) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
+    5578  attribute: "mVTurkAbil.past.perfect" (idLTurkverbmbrAbilPastPerf) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
+    5565  attribute: "mVTurkAbil.past.continuous" (idLTurkverbmbrAbilPastCont) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
+    5552  attribute: "mVTurkAbil.past.simple" (idLTurkverbmbrAbilPastSimp) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
+    5539  attribute: "mVTurkAbil.present.continuous" (idLTurkverbmbrAbilPresCont) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
+    5526  attribute: "mVTurkAbil.present.simple" (idLTurkverbmbrAbilPresSimp) of "ability_mood_Turkvm": title is not "x of ability_mood_Turkvm" (attribute), "ability_mood_Turkvm.x" (specific), or "ability_mood_Turkvm//x" "ability_mood_Turkvm/x" "ability_mood_Turkvm;;x" "ability_mood_Turkvm;x" (whole, part, parent, child)
+    4567  attribute: "Turkvbmb.reported__" (idLTurkverbmbrRprt) of "Turkvbmb": no name "McshEngl.Turkvbmb.reported__"
+     264  attribute: "Turkunit.phoneme of speech" (idLTurkphnm) of "Turkunit": title ends "of speech", not "of Turkunit"; no name "McshEngl.Turkunit'Turkunit.phoneme"
   McshHlth000016.last.html
     830  attribute: "thrpMind.biofeedback" (idThrpHmn008) of "ThrpMind": title is not "x of ThrpMind" (attribute), "ThrpMind.x" (specific), or "ThrpMind//x" "ThrpMind/x" "ThrpMind;;x" "ThrpMind;x" (whole, part, parent, child)
     812  attribute: "thrpMind.body_psychotherapy" (idThrpHmn007) of "ThrpMind": title is not "x of ThrpMind" (attribute), "ThrpMind.x" (specific), or "ThrpMind//x" "ThrpMind/x" "ThrpMind;;x" "ThrpMind;x" (whole, part, parent, child)
@@ -1562,6 +1647,14 @@
     506  attribute: "thrpMind.humanistic" (idThrpHmn011) of "ThrpMind": title is not "x of ThrpMind" (attribute), "ThrpMind.x" (specific), or "ThrpMind//x" "ThrpMind/x" "ThrpMind;;x" "ThrpMind;x" (whole, part, parent, child)
     490  attribute: "thrpMind.individual" (idThrpHmn013) of "ThrpMind": title is not "x of ThrpMind" (attribute), "ThrpMind.x" (specific), or "ThrpMind//x" "ThrpMind/x" "ThrpMind;;x" "ThrpMind;x" (whole, part, parent, child)
     474  attribute: "thrpMind.group" (idThrpHmn012) of "ThrpMind": title is not "x of ThrpMind" (attribute), "ThrpMind.x" (specific), or "ThrpMind//x" "ThrpMind/x" "ThrpMind;;x" "ThrpMind;x" (whole, part, parent, child)
+  McshLag000011.last.html
+    24727  attribute: "form-finder of Englverb" (idLEnglverbfmfd) of "Englverb": no name "McshEngl.Englverb'form_finder"
+     8343  attribute: "syno_members.ity of Engladje" (idLEngladjesnmrsIty) of "Engladjesyno": title ends "of Engladje", not "of Engladjesyno"; no name "McshEngl.Engladjesyno'syno_members.ity"
+     8328  attribute: "syno_members.ness of Engladje" (idLEngladjesnmrsNess) of "Engladjesyno": title ends "of Engladje", not "of Engladjesyno"; no name "McshEngl.Engladjesyno'syno_members.ness"
+     1700  attribute: "Englunit.letter of text" (idLEnglltr) of "Englunit": title ends "of text", not "of Englunit"; no name "McshEngl.Englunit'Englunit.letter"
+     1312  attribute: "Englphnm.vowelNo of speech" (idLEnglphnmVwlN) of "Englphnm": title ends "of speech", not "of Englphnm"; no name "McshEngl.Englphnm'Englphnm.vowelNo"
+      852  attribute: "Englphnm.vowel of speech" (idLEnglphnmVwl) of "Englphnm": title ends "of speech", not "of Englphnm"; no name "McshEngl.Englphnm'Englphnm.vowel"
+      740  attribute: "Englunit.phoneme of speech" (idLEnglphnm) of "Englunit": title ends "of speech", not "of Englunit"; no name "McshEngl.Englunit'Englunit.phoneme"
   McshTchInf000002.last.html
     676  attribute: "of techInfo" (idTInfo19411950) of "TechInfoevolg": title is not "x of TechInfoevolg" (attribute), "TechInfoevolg.x" (specific), or "TechInfoevolg//x" "TechInfoevolg/x" "TechInfoevolg;;x" "TechInfoevolg;x" (whole, part, parent, child)
     659  attribute: "of techInfo" (idTInfo19511960) of "TechInfoevolg": title is not "x of TechInfoevolg" (attribute), "TechInfoevolg.x" (specific), or "TechInfoevolg//x" "TechInfoevolg/x" "TechInfoevolg;;x" "TechInfoevolg;x" (whole, part, parent, child)
@@ -1582,24 +1675,29 @@
     1722  attribute: "Chrntechsc.Configurable.sol" (idChbctpCnfgbl) of "ChrntechscOwned": title is not "x of ChrntechscOwned" (attribute), "ChrntechscOwned.x" (specific), or "ChrntechscOwned//x" "ChrntechscOwned/x" "ChrntechscOwned;;x" "ChrntechscOwned;x" (whole, part, parent, child)
     1550  attribute: "Chrntechsc.TIME.sol" (idChbctpTime) of "ChrntechscChronoBankAsset": title is not "x of ChrntechscChronoBankAsset" (attribute), "ChrntechscChronoBankAsset.x" (specific), or "ChrntechscChronoBankAsset//x" "ChrntechscChronoBankAsset/x" "ChrntechscChronoBankAsset;;x" "ChrntechscChronoBankAsset;x" (whole, part, parent, child)
     1531  attribute: "Chrntechsc.ChronoBankAssetWithFee.sol" (idChbctpAstWfe) of "ChrntechscChronoBankAsset": title is not "x of ChrntechscChronoBankAsset" (attribute), "ChrntechscChronoBankAsset.x" (specific), or "ChrntechscChronoBankAsset//x" "ChrntechscChronoBankAsset/x" "ChrntechscChronoBankAsset;;x" "ChrntechscChronoBankAsset;x" (whole, part, parent, child)
+  McshLag000007.last.html
+    21074  attribute: "Termmebr.syno_member" (idLHnmdnameTrmmbrSnmr) of "Hmdlsmtmmb": title is not "x of Hmdlsmtmmb" (attribute), "Hmdlsmtmmb.x" (specific), or "Hmdlsmtmmb//x" "Hmdlsmtmmb/x" "Hmdlsmtmmb;;x" "Hmdlsmtmmb;x" (whole, part, parent, child)
+    21001  attribute: "17_auxiliary_part of Hmdlterm" (idLHnmdnameTrmprtAux) of "Hmdlsmtermword": title ends "of Hmdlterm", not "of Hmdlsmtermword"; no name "McshEngl.Hmdlsmtermword'auxiliary_part"
+    20950  attribute: "16_form_part of Hmdlterm" (idLHnmdnameTrmprtAuxN) of "Hmdlsmtermword": title ends "of Hmdlterm", not "of Hmdlsmtermword"; no name "McshEngl.Hmdlsmtermword'form_part"
+    20408  attribute: "Hmdltrmdecunt.word" (idLHnmdnameTrmwrd) of "Hmdltrmdecunt": no name "McshEngl.Hmdltrmdecunt.word"
   McshLag000039.last.html
-    1986  attribute: "relation-Ide0Textlago-to-Ide0Spchlago" (idLIde0Textrntspch) of "Ide0Textlago": title is not "x of Ide0Textlago" (attribute), "Ide0Textlago.x" (specific), or "Ide0Textlago//x" "Ide0Textlago/x" "Ide0Textlago;;x" "Ide0Textlago;x" (whole, part, parent, child)
-    1960  attribute: "relation-Ide0Spchlago-to-Ide0Textlago" (idLIde0Spchrttext) of "Ide0Spchlago": title is not "x of Ide0Spchlago" (attribute), "Ide0Spchlago.x" (specific), or "Ide0Spchlago//x" "Ide0Spchlago/x" "Ide0Spchlago;;x" "Ide0Spchlago;x" (whole, part, parent, child)
-    1707  attribute: "PtiePhnm.consonant" (idLIdepphnmCons) of "Ptiephnm": title is not "x of Ptiephnm" (attribute), "Ptiephnm.x" (specific), or "Ptiephnm//x" "Ptiephnm/x" "Ptiephnm;;x" "Ptiephnm;x" (whole, part, parent, child)
-    1639  attribute: "PtiePhnm.vowel" (idLIdepphnmVowl) of "Ptiephnm": title is not "x of Ptiephnm" (attribute), "Ptiephnm.x" (specific), or "Ptiephnm//x" "Ptiephnm/x" "Ptiephnm;;x" "Ptiephnm;x" (whole, part, parent, child)
-     567  attribute: "Ide0unit.letter of text" (idLIde0ltr) of "Ide0unit": title ends "of text", not "of Ide0unit"; no name "McshEngl.Ide0unit'Ide0unit.letter"
-     548  attribute: "Ide0phnm.vowelNo of speech" (idLIde0phnmVwlN) of "Ide0phnm": title ends "of speech", not "of Ide0phnm"; no name "McshEngl.Ide0phnm'Ide0phnm.vowelNo"
-     529  attribute: "Ide0phnm.vowel of speech" (idLIde0phnmVwl) of "Ide0phnm": title ends "of speech", not "of Ide0phnm"; no name "McshEngl.Ide0phnm'Ide0phnm.vowel"
-     489  attribute: "Ide0unit.phoneme of speech" (idLIde0phnm) of "Ide0unit": title ends "of speech", not "of Ide0unit"; no name "McshEngl.Ide0unit'Ide0unit.phoneme"
+    1993  attribute: "relation-Ide0Textlago-to-Ide0Spchlago" (idLIde0Textrntspch) of "Ide0Textlago": title is not "x of Ide0Textlago" (attribute), "Ide0Textlago.x" (specific), or "Ide0Textlago//x" "Ide0Textlago/x" "Ide0Textlago;;x" "Ide0Textlago;x" (whole, part, parent, child)
+    1967  attribute: "relation-Ide0Spchlago-to-Ide0Textlago" (idLIde0Spchrttext) of "Ide0Spchlago": title is not "x of Ide0Spchlago" (attribute), "Ide0Spchlago.x" (specific), or "Ide0Spchlago//x" "Ide0Spchlago/x" "Ide0Spchlago;;x" "Ide0Spchlago;x" (whole, part, parent, child)
+    1714  attribute: "PtiePhnm.consonant" (idLIdepphnmCons) of "Ptiephnm": title is not "x of Ptiephnm" (attribute), "Ptiephnm.x" (specific), or "Ptiephnm//x" "Ptiephnm/x" "Ptiephnm;;x" "Ptiephnm;x" (whole, part, parent, child)
+    1646  attribute: "PtiePhnm.vowel" (idLIdepphnmVowl) of "Ptiephnm": title is not "x of Ptiephnm" (attribute), "Ptiephnm.x" (specific), or "Ptiephnm//x" "Ptiephnm/x" "Ptiephnm;;x" "Ptiephnm;x" (whole, part, parent, child)
+     574  attribute: "Ide0unit.letter of text" (idLIde0ltr) of "Ide0unit": title ends "of text", not "of Ide0unit"; no name "McshEngl.Ide0unit'Ide0unit.letter"
+     555  attribute: "Ide0phnm.vowelNo of speech" (idLIde0phnmVwlN) of "Ide0phnm": title ends "of speech", not "of Ide0phnm"; no name "McshEngl.Ide0phnm'Ide0phnm.vowelNo"
+     536  attribute: "Ide0phnm.vowel of speech" (idLIde0phnmVwl) of "Ide0phnm": title ends "of speech", not "of Ide0phnm"; no name "McshEngl.Ide0phnm'Ide0phnm.vowel"
+     496  attribute: "Ide0unit.phoneme of speech" (idLIde0phnm) of "Ide0unit": title ends "of speech", not "of Ide0unit"; no name "McshEngl.Ide0unit'Ide0unit.phoneme"
   McshLag000043.last.html
-    3949  attribute: "relation-KoraTextlago-to-KoraSpchlago" (idLKoraTextrntspch) of "KoraTextlago": title is not "x of KoraTextlago" (attribute), "KoraTextlago.x" (specific), or "KoraTextlago//x" "KoraTextlago/x" "KoraTextlago;;x" "KoraTextlago;x" (whole, part, parent, child)
-    3921  attribute: "relation-KoraSpchlago-to-KoraTextlago" (idLKoraSpchrttext) of "KoraSpchlago": title is not "x of KoraSpchlago" (attribute), "KoraSpchlago.x" (specific), or "KoraSpchlago//x" "KoraSpchlago/x" "KoraSpchlago;;x" "KoraSpchlago;x" (whole, part, parent, child)
-    1750  attribute: "KoraConsChar.ㅎ-h-[h] -[t̚/ or ∅" (idLKoracharHgctH) of "KoraConsChar": no name "McshEngl.KoraConsChar.ㅎ_h_[h]__[t̚/_or_∅"
-    1714  attribute: "KoraConsChar.ㅅ-s-[s] -[t̚]" (idLKoracharHgctS) of "KoraConsChar": no name "McshEngl.KoraConsChar.ㅅ_s_[s]__[t̚]"
-     604  attribute: "Koraunit.char of text" (idLKorachar) of "Koraunit": title ends "of text", not "of Koraunit"; no name "McshEngl.Koraunit'Koraunit.char"
-     585  attribute: "Koraphnm.vowelNo of speech" (idLKoraphnmVwlN) of "Koraphnm": title ends "of speech", not "of Koraphnm"; no name "McshEngl.Koraphnm'Koraphnm.vowelNo"
-     507  attribute: "Koraphnm.vowel of speech" (idLKoraphnmVwl) of "Koraphnm": title ends "of speech", not "of Koraphnm"; no name "McshEngl.Koraphnm'Koraphnm.vowel"
-     465  attribute: "Koraunit.phoneme of speech" (idLKoraphnm) of "Koraunit": title ends "of speech", not "of Koraunit"; no name "McshEngl.Koraunit'Koraunit.phoneme"
+    3956  attribute: "relation-KoraTextlago-to-KoraSpchlago" (idLKoraTextrntspch) of "KoraTextlago": title is not "x of KoraTextlago" (attribute), "KoraTextlago.x" (specific), or "KoraTextlago//x" "KoraTextlago/x" "KoraTextlago;;x" "KoraTextlago;x" (whole, part, parent, child)
+    3928  attribute: "relation-KoraSpchlago-to-KoraTextlago" (idLKoraSpchrttext) of "KoraSpchlago": title is not "x of KoraSpchlago" (attribute), "KoraSpchlago.x" (specific), or "KoraSpchlago//x" "KoraSpchlago/x" "KoraSpchlago;;x" "KoraSpchlago;x" (whole, part, parent, child)
+    1757  attribute: "KoraConsChar.ㅎ-h-[h] -[t̚/ or ∅" (idLKoracharHgctH) of "KoraConsChar": no name "McshEngl.KoraConsChar.ㅎ_h_[h]__[t̚/_or_∅"
+    1721  attribute: "KoraConsChar.ㅅ-s-[s] -[t̚]" (idLKoracharHgctS) of "KoraConsChar": no name "McshEngl.KoraConsChar.ㅅ_s_[s]__[t̚]"
+     611  attribute: "Koraunit.char of text" (idLKorachar) of "Koraunit": title ends "of text", not "of Koraunit"; no name "McshEngl.Koraunit'Koraunit.char"
+     592  attribute: "Koraphnm.vowelNo of speech" (idLKoraphnmVwlN) of "Koraphnm": title ends "of speech", not "of Koraphnm"; no name "McshEngl.Koraphnm'Koraphnm.vowelNo"
+     514  attribute: "Koraphnm.vowel of speech" (idLKoraphnmVwl) of "Koraphnm": title ends "of speech", not "of Koraphnm"; no name "McshEngl.Koraphnm'Koraphnm.vowel"
+     472  attribute: "Koraunit.phoneme of speech" (idLKoraphnm) of "Koraunit": title ends "of speech", not "of Koraunit"; no name "McshEngl.Koraunit'Koraunit.phoneme"
   McshStnlaw000003.last.html
     2877  attribute: "Eulaw.written_" (idLawEus005) of file-concept "Eulaw": no name "McshEngl.Eulaw.written_"
     1888  attribute: "EulawTfeu'_establishing_the_European_Economic_Community" (idLawEus001Fdg1958Eec) of "EulawTfeu": title is not "x of EulawTfeu" (attribute), "EulawTfeu.x" (specific), or "EulawTfeu//x" "EulawTfeu/x" "EulawTfeu;;x" "EulawTfeu;x" (whole, part, parent, child)
@@ -1609,6 +1707,14 @@
     1612  attribute: "EulawTreaty._of_Nice" (idLawEus0012003) of "EulawTreaty": no name "McshEngl.EulawTreaty._of_Nice"
     1556  attribute: "EulawTreaty._of_Lisbon" (idLawEus0012009) of "EulawTreaty": no name "McshEngl.EulawTreaty._of_Lisbon"
      759  attribute: "Celex-number of Eurolex" (idLawEuzzatt002cxnr) of "LawEusinfrsc": title ends "of Eurolex", not "of LawEusinfrsc"; no name "McshEngl.LawEusinfrsc'Celex_number"
+  McshTchInf000025.last.html
+    851  attribute: "IQ.MINTING_REWARD" (idEvrpastIqtMtrw) of "Erpdiq": title is not "x of Erpdiq" (attribute), "Erpdiq.x" (specific), or "Erpdiq//x" "Erpdiq/x" "Erpdiq;;x" "Erpdiq;x" (whole, part, parent, child)
+    839  attribute: "IQ.AGGREGATE" (idEvrpastIqtAgg) of "Erpdiq": title is not "x of Erpdiq" (attribute), "Erpdiq.x" (specific), or "Erpdiq//x" "Erpdiq/x" "Erpdiq;;x" "Erpdiq;x" (whole, part, parent, child)
+    824  attribute: "exchange-ogn of IQ-token" (idEvrpastIqtognX) of "Erpdiq": title ends "of IQ-token", not "of Erpdiq"; no name "McshEngl.Erpdiq'exchange_ogn"
+    687  attribute: "uic.EDITING_PAGE" (idEvrpuicEtpg) of "Everipedia_uic": title is not "x of Everipedia_uic" (attribute), "Everipedia_uic.x" (specific), or "Everipedia_uic//x" "Everipedia_uic/x" "Everipedia_uic;;x" "Everipedia_uic;x" (whole, part, parent, child)
+    536  attribute: "uic.ARTICLE_PAGE" (idEvrpuicAlpg) of "Everipedia_uic": title is not "x of Everipedia_uic" (attribute), "Everipedia_uic.x" (specific), or "Everipedia_uic//x" "Everipedia_uic/x" "Everipedia_uic;;x" "Everipedia_uic;x" (whole, part, parent, child)
+    508  attribute: "Error: assertion failure with message: Voting period is over" (idErpdpgmermgAfwm) of "Everipedia_error_message": title is not "x of Everipedia_error_message" (attribute), "Everipedia_error_message.x" (specific), or "Everipedia_error_message//x" "Everipedia_error_message/x" "Everipedia_error_message;;x" "Everipedia_error_message;x" (whole, part, parent, child)
+    495  attribute: "Error: proposal not found. Please try submitting again" (idErpdpgmermgPnf) of "Everipedia_error_message": title is not "x of Everipedia_error_message" (attribute), "Everipedia_error_message.x" (specific), or "Everipedia_error_message//x" "Everipedia_error_message/x" "Everipedia_error_message;;x" "Everipedia_error_message;x" (whole, part, parent, child)
   McshTchInf000032.last.html
     1145  attribute: "collaborating Gitrepo" (idGitrepclbrg) of file-concept "Gitrepo": title is not "x of Gitrepo" (attribute), "Gitrepo.x" (specific), or "Gitrepo//x" "Gitrepo/x" "Gitrepo;;x" "Gitrepo;x" (whole, part, parent, child)
     1131  attribute: "navigating Gitrepo" (idGitrepnavg) of file-concept "Gitrepo": title is not "x of Gitrepo" (attribute), "Gitrepo.x" (specific), or "Gitrepo//x" "Gitrepo/x" "Gitrepo;;x" "Gitrepo;x" (whole, part, parent, child)
@@ -1619,37 +1725,29 @@
      154  attribute: "updating Git" (idGitupdtg) of "Git": title is not "x of Git" (attribute), "Git.x" (specific), or "Git//x" "Git/x" "Git;;x" "Git;x" (whole, part, parent, child)
      134  attribute: "installing Git" (idGitInstallation) of "Git": title is not "x of Git" (attribute), "Git.x" (specific), or "Git//x" "Git/x" "Git;;x" "Git;x" (whole, part, parent, child)
   McshLag000009.last.html
-    4429  attribute: "doing.speaking of Spchlago" (idL0017prcn) of "Spchdoing": title ends "of Spchlago", not "of Spchdoing"; no name "McshEngl.Spchdoing'doing.speaking"
-    4409  attribute: "doing.listening of Spchlago" (idL0017lstg) of "Spchdoing": title ends "of Spchlago", not "of Spchdoing"; no name "McshEngl.Spchdoing'doing.listening"
-    4195  attribute: "19_decoding_unit of SpchviewSpeech" (idL0017dunt) of "speech": title ends "of SpchviewSpeech", not "of speech"; no name "McshEngl.speech'decoding_unit"
-    4075  attribute: "unit.termNo of SpchviewSpeech" (idL0017untTrmN) of "Spchunit": title ends "of SpchviewSpeech", not "of Spchunit"; no name "McshEngl.Spchunit'unit.termNo"
-     999  attribute: "nasal_09_∅ of HmdlphnmVowl" (idL0017phnmVwlnsl) of "HmdlphnmVowl": no name "McshEngl.HmdlphnmVowl'nasal_09_∅"
-     800  attribute: "phoneSpch.IPA of SpchviewSpeech" (idL0017phnmPhnIpa) of "phoneSpch": title ends "of SpchviewSpeech", not "of phoneSpch"; no name "McshEngl.phoneSpch'phoneSpch.IPA"
-     256  attribute: "unit.term- of SpchviewSpeech" (idL0017phnm) of "Spchunit": title ends "of SpchviewSpeech", not "of Spchunit"; no name "McshEngl.Spchunit'unit.term_"
-  McshLag000011.last.html
-    24701  attribute: "form-finder of Englverb" (idLEnglverbfmfd) of "Englverb": no name "McshEngl.Englverb'form_finder"
-     8330  attribute: "syno_members.ity of Engladje" (idLEngladjesnmrsIty) of "Engladjesyno": title ends "of Engladje", not "of Engladjesyno"; no name "McshEngl.Engladjesyno'syno_members.ity"
-     8315  attribute: "syno_members.ness of Engladje" (idLEngladjesnmrsNess) of "Engladjesyno": title ends "of Engladje", not "of Engladjesyno"; no name "McshEngl.Engladjesyno'syno_members.ness"
-     1693  attribute: "Englunit.letter of text" (idLEnglltr) of "Englunit": title ends "of text", not "of Englunit"; no name "McshEngl.Englunit'Englunit.letter"
-     1305  attribute: "Englphnm.vowelNo of speech" (idLEnglphnmVwlN) of "Englphnm": title ends "of speech", not "of Englphnm"; no name "McshEngl.Englphnm'Englphnm.vowelNo"
-      845  attribute: "Englphnm.vowel of speech" (idLEnglphnmVwl) of "Englphnm": title ends "of speech", not "of Englphnm"; no name "McshEngl.Englphnm'Englphnm.vowel"
-      733  attribute: "Englunit.phoneme of speech" (idLEnglphnm) of "Englunit": title ends "of speech", not "of Englunit"; no name "McshEngl.Englunit'Englunit.phoneme"
+    4431  attribute: "doing.speaking of Spchlago" (idL0017prcn) of "Spchdoing": title ends "of Spchlago", not "of Spchdoing"; no name "McshEngl.Spchdoing'doing.speaking"
+    4411  attribute: "doing.listening of Spchlago" (idL0017lstg) of "Spchdoing": title ends "of Spchlago", not "of Spchdoing"; no name "McshEngl.Spchdoing'doing.listening"
+    4196  attribute: "19_decoding_unit of SpchviewSpeech" (idL0017dunt) of "Spchlgview": title ends "of SpchviewSpeech", not "of Spchlgview"; no name "McshEngl.Spchlgview'decoding_unit"
+    4076  attribute: "unit.termNo of SpchviewSpeech" (idL0017untTrmN) of "Spchunit": title ends "of SpchviewSpeech", not "of Spchunit"; no name "McshEngl.Spchunit'unit.termNo"
+    1000  attribute: "nasal_09_∅ of HmdlphnmVowl" (idL0017phnmVwlnsl) of "HmdlphnmVowl": no name "McshEngl.HmdlphnmVowl'nasal_09_∅"
+     801  attribute: "phoneSpch.IPA of SpchviewSpeech" (idL0017phnmPhnIpa) of "phoneSpch": title ends "of SpchviewSpeech", not "of phoneSpch"; no name "McshEngl.phoneSpch'phoneSpch.IPA"
+     257  attribute: "unit.term- of SpchviewSpeech" (idL0017phnm) of "Spchunit": title ends "of SpchviewSpeech", not "of Spchunit"; no name "McshEngl.Spchunit'unit.term_"
   McshLag000027.last.html
-    7718  attribute: "ΚΩΜΩΔΙΑ of Ella_rsrc" (idLEllarscKmd) of "Ella_rsrc_drama": title ends "of Ella_rsrc", not "of Ella_rsrc_drama"; no name "McshEngl.Ella_rsrc_drama'ΚΩΜΩΔΙΑ"
-    7697  attribute: "ΣΑΤΥΡΙΚΟ-ΔΡΑΜΑ of Ella_rsrc" (idLEllarscStr) of "Ella_rsrc_drama": title ends "of Ella_rsrc", not "of Ella_rsrc_drama"; no name "McshEngl.Ella_rsrc_drama'ΣΑΤΥΡΙΚΟ_ΔΡΑΜΑ"
-    7662  attribute: "ΤΡΑΓΩΔΙΑ of Ella_rsrc" (idLEllarscTrgd) of "Ella_rsrc_drama": title ends "of Ella_rsrc", not "of Ella_rsrc_drama"; no name "McshEngl.Ella_rsrc_drama'ΤΡΑΓΩΔΙΑ"
-    7578  attribute: "ΕΠΙΓΡΑΜΜΑ of Ella_rsrc" (idLEllarscEpym) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΕΠΙΓΡΑΜΜΑ"
-    7536  attribute: "ΜΕΛΙΚΗ-ΠΟΙΗΣΗ of Ella_rsrc" (idLEllarscMlkp) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΜΕΛΙΚΗ_ΠΟΙΗΣΗ"
-    7504  attribute: "ΕΛΕΓΕΙΑ of Ella_rsrc" (idLEllarscElya) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΕΛΕΓΕΙΑ"
-    7479  attribute: "ΙΑΜΒΟΣ of Ella_rsrc" (idLEllarscIamv) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΙΑΜΒΟΣ"
+    7720  attribute: "ΚΩΜΩΔΙΑ of Ella_rsrc" (idLEllarscKmd) of "Ella_rsrc_drama": title ends "of Ella_rsrc", not "of Ella_rsrc_drama"; no name "McshEngl.Ella_rsrc_drama'ΚΩΜΩΔΙΑ"
+    7699  attribute: "ΣΑΤΥΡΙΚΟ-ΔΡΑΜΑ of Ella_rsrc" (idLEllarscStr) of "Ella_rsrc_drama": title ends "of Ella_rsrc", not "of Ella_rsrc_drama"; no name "McshEngl.Ella_rsrc_drama'ΣΑΤΥΡΙΚΟ_ΔΡΑΜΑ"
+    7664  attribute: "ΤΡΑΓΩΔΙΑ of Ella_rsrc" (idLEllarscTrgd) of "Ella_rsrc_drama": title ends "of Ella_rsrc", not "of Ella_rsrc_drama"; no name "McshEngl.Ella_rsrc_drama'ΤΡΑΓΩΔΙΑ"
+    7580  attribute: "ΕΠΙΓΡΑΜΜΑ of Ella_rsrc" (idLEllarscEpym) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΕΠΙΓΡΑΜΜΑ"
+    7538  attribute: "ΜΕΛΙΚΗ-ΠΟΙΗΣΗ of Ella_rsrc" (idLEllarscMlkp) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΜΕΛΙΚΗ_ΠΟΙΗΣΗ"
+    7506  attribute: "ΕΛΕΓΕΙΑ of Ella_rsrc" (idLEllarscElya) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΕΛΕΓΕΙΑ"
+    7481  attribute: "ΙΑΜΒΟΣ of Ella_rsrc" (idLEllarscIamv) of "Ella_rsrc_lyric_poetry": title ends "of Ella_rsrc", not "of Ella_rsrc_lyric_poetry"; no name "McshEngl.Ella_rsrc_lyric_poetry'ΙΑΜΒΟΣ"
   McshLag000036.last.html
-    3264  attribute: "relation-ArabTextlago-to-ArabSpchlago" (idLArabTextrntspch) of "ArabTextlago": title is not "x of ArabTextlago" (attribute), "ArabTextlago.x" (specific), or "ArabTextlago//x" "ArabTextlago/x" "ArabTextlago;;x" "ArabTextlago;x" (whole, part, parent, child)
-    3238  attribute: "relation-ArabSpchlago-to-ArabTextlago" (idLArabSpchrttext) of "ArabSpchlago": title is not "x of ArabSpchlago" (attribute), "ArabSpchlago.x" (specific), or "ArabSpchlago//x" "ArabSpchlago/x" "ArabSpchlago;;x" "ArabSpchlago;x" (whole, part, parent, child)
-    1626  attribute: "Arabunit.punctuation of text" (idLArabpktn) of "Arabunit": title ends "of text", not "of Arabunit"; no name "McshEngl.Arabunit'Arabunit.punctuation"
-     755  attribute: "Arabunit.letter of text" (idLArabltr) of "Arabunit": title ends "of text", not "of Arabunit"; no name "McshEngl.Arabunit'Arabunit.letter"
-     656  attribute: "Arabphnm.vowelNo of speech" (idLArabphnmVwlN) of "Arabphnm": title ends "of speech", not "of Arabphnm"; no name "McshEngl.Arabphnm'Arabphnm.vowelNo"
-     515  attribute: "Arabphnm.vowel of speech" (idLArabphnmVwl) of "Arabphnm": title ends "of speech", not "of Arabphnm"; no name "McshEngl.Arabphnm'Arabphnm.vowel"
-     475  attribute: "Arabunit.phoneme of speech" (idLArabphnm) of "Arabunit": title ends "of speech", not "of Arabunit"; no name "McshEngl.Arabunit'Arabunit.phoneme"
+    3271  attribute: "relation-ArabTextlago-to-ArabSpchlago" (idLArabTextrntspch) of "ArabTextlago": title is not "x of ArabTextlago" (attribute), "ArabTextlago.x" (specific), or "ArabTextlago//x" "ArabTextlago/x" "ArabTextlago;;x" "ArabTextlago;x" (whole, part, parent, child)
+    3245  attribute: "relation-ArabSpchlago-to-ArabTextlago" (idLArabSpchrttext) of "ArabSpchlago": title is not "x of ArabSpchlago" (attribute), "ArabSpchlago.x" (specific), or "ArabSpchlago//x" "ArabSpchlago/x" "ArabSpchlago;;x" "ArabSpchlago;x" (whole, part, parent, child)
+    1633  attribute: "Arabunit.punctuation of text" (idLArabpktn) of "Arabunit": title ends "of text", not "of Arabunit"; no name "McshEngl.Arabunit'Arabunit.punctuation"
+     762  attribute: "Arabunit.letter of text" (idLArabltr) of "Arabunit": title ends "of text", not "of Arabunit"; no name "McshEngl.Arabunit'Arabunit.letter"
+     663  attribute: "Arabphnm.vowelNo of speech" (idLArabphnmVwlN) of "Arabphnm": title ends "of speech", not "of Arabphnm"; no name "McshEngl.Arabphnm'Arabphnm.vowelNo"
+     522  attribute: "Arabphnm.vowel of speech" (idLArabphnmVwl) of "Arabphnm": title ends "of speech", not "of Arabphnm"; no name "McshEngl.Arabphnm'Arabphnm.vowel"
+     482  attribute: "Arabunit.phoneme of speech" (idLArabphnm) of "Arabunit": title ends "of speech", not "of Arabunit"; no name "McshEngl.Arabunit'Arabunit.phoneme"
   McshStn000042.last.html
     5400  attribute: "Building-Your-Own-AI-Chatbot:-From-Basics-to-Implementation IIOE" (idSctrEduDgtliioebyoac) of "IIOE": title is not "x of IIOE" (attribute), "IIOE.x" (specific), or "IIOE//x" "IIOE/x" "IIOE;;x" "IIOE;x" (whole, part, parent, child)
     4907  attribute: "2025-White-Paper" (idSctrEduChna25sewp) of "ChnaSmed": title is not "x of ChnaSmed" (attribute), "ChnaSmed.x" (specific), or "ChnaSmed//x" "ChnaSmed/x" "ChnaSmed;;x" "ChnaSmed;x" (whole, part, parent, child)
@@ -1658,72 +1756,56 @@
     4590  attribute: "ChnaESchoolbook.CNKI" (idSctrEduChnaSkbkDgtlCnki) of "ChnaESchoolBook": title is not "x of ChnaESchoolBook" (attribute), "ChnaESchoolBook.x" (specific), or "ChnaESchoolBook//x" "ChnaESchoolBook/x" "ChnaESchoolBook;;x" "ChnaESchoolBook;x" (whole, part, parent, child)
     4575  attribute: "ChnaESchoolbook.XuetangX" (idSctrEduChnaSkbkDgtlXtx) of "ChnaESchoolBook": title is not "x of ChnaESchoolBook" (attribute), "ChnaESchoolBook.x" (specific), or "ChnaESchoolBook//x" "ChnaESchoolBook/x" "ChnaESchoolBook;;x" "ChnaESchoolBook;x" (whole, part, parent, child)
     3860  attribute: "Jiang-Xueqin-Creative-China" (idSctrEduChnaJxcc) of "Chnaeducinfrsc": title is not "x of Chnaeducinfrsc" (attribute), "Chnaeducinfrsc.x" (specific), or "Chnaeducinfrsc//x" "Chnaeducinfrsc/x" "Chnaeducinfrsc;;x" "Chnaeducinfrsc;x" (whole, part, parent, child)
-  McshTchInf000005.last.html
-    243  attribute: "static-analysis of Cmrlcodeview" (idLCmproptscas) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'static_analysis"
-    229  attribute: "data-structure of Cmrlcodeview" (idLCmproptsuntDtsr) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'data_structure"
-    216  attribute: "semantic-unit of Cmrlcodeview" (idLCmproptsunt) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'semantic_unit"
-    202  attribute: "unit of Cmrlcodeview" (idLCmproptunit) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'unit"
-    186  attribute: "syntax-tree of Cmrlcodeview" (idLCmproptsxtr) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'syntax_tree"
-    142  attribute: "node of Cmrlcodeview" (idLCmprnode) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'node"
-    123  attribute: "info of Cmrlcodeview" (idLCmproptinfo) of "Cmrlcode": title ends "of Cmrlcodeview", not "of Cmrlcode"; no name "McshEngl.Cmrlcode'info"
   McshTchInf000013.last.html
-    1491  attribute: "auto-updating Jselapp" (idLJselpgmatudg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
-    1475  attribute: "packaging Jselapp" (idLJselpgmpkgg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
-    1459  attribute: "debugging Jselapp" (idLJselpgmdbgg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
-    1444  attribute: "testing Jselapp" (idLJselpgmtstg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
-    1426  attribute: "using Jselapp" (idLJselpgmusg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
-    1414  attribute: "installing Jselapp" (idLJselpgmistg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
+    1492  attribute: "auto-updating Jselapp" (idLJselpgmatudg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
+    1476  attribute: "packaging Jselapp" (idLJselpgmpkgg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
+    1460  attribute: "debugging Jselapp" (idLJselpgmdbgg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
+    1445  attribute: "testing Jselapp" (idLJselpgmtstg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
+    1427  attribute: "using Jselapp" (idLJselpgmusg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
+    1415  attribute: "installing Jselapp" (idLJselpgmistg) of "Jselapp": title is not "x of Jselapp" (attribute), "Jselapp.x" (specific), or "Jselapp//x" "Jselapp/x" "Jselapp;;x" "Jselapp;x" (whole, part, parent, child)
     1258  attribute: "algo.PROGRAM" (idLJselpgm) of file-concept "Jsellago": title is not "x of Jsellago" (attribute), "Jsellago.x" (specific), or "Jsellago//x" "Jsellago/x" "Jsellago;;x" "Jsellago;x" (whole, part, parent, child)
-  McshTchInf000025.last.html
-    851  attribute: "IQ.MINTING_REWARD" (idEvrpastIqtMtrw) of "Erpdiq": title is not "x of Erpdiq" (attribute), "Erpdiq.x" (specific), or "Erpdiq//x" "Erpdiq/x" "Erpdiq;;x" "Erpdiq;x" (whole, part, parent, child)
-    839  attribute: "IQ.AGGREGATE" (idEvrpastIqtAgg) of "Erpdiq": title is not "x of Erpdiq" (attribute), "Erpdiq.x" (specific), or "Erpdiq//x" "Erpdiq/x" "Erpdiq;;x" "Erpdiq;x" (whole, part, parent, child)
-    824  attribute: "exchange-ogn of IQ-token" (idEvrpastIqtognX) of "Erpdiq": title ends "of IQ-token", not "of Erpdiq"; no name "McshEngl.Erpdiq'exchange_ogn"
-    687  attribute: "uic.EDITING_PAGE" (idEvrpuicEtpg) of "Everipedia_uic": title is not "x of Everipedia_uic" (attribute), "Everipedia_uic.x" (specific), or "Everipedia_uic//x" "Everipedia_uic/x" "Everipedia_uic;;x" "Everipedia_uic;x" (whole, part, parent, child)
-    536  attribute: "uic.ARTICLE_PAGE" (idEvrpuicAlpg) of "Everipedia_uic": title is not "x of Everipedia_uic" (attribute), "Everipedia_uic.x" (specific), or "Everipedia_uic//x" "Everipedia_uic/x" "Everipedia_uic;;x" "Everipedia_uic;x" (whole, part, parent, child)
-    508  attribute: "Error: assertion failure with message: Voting period is over" (idErpdpgmermgAfwm) of "Everipedia_error_message": title is not "x of Everipedia_error_message" (attribute), "Everipedia_error_message.x" (specific), or "Everipedia_error_message//x" "Everipedia_error_message/x" "Everipedia_error_message;;x" "Everipedia_error_message;x" (whole, part, parent, child)
-    495  attribute: "Error: proposal not found. Please try submitting again" (idErpdpgmermgPnf) of "Everipedia_error_message": title is not "x of Everipedia_error_message" (attribute), "Everipedia_error_message.x" (specific), or "Everipedia_error_message//x" "Everipedia_error_message/x" "Everipedia_error_message;;x" "Everipedia_error_message;x" (whole, part, parent, child)
   McshLag000035.last.html
-    2800  attribute: "relation-SpanTextlago-to-SpanSpchlago" (idLSpanTextrntspch) of "SpanTextlago": title is not "x of SpanTextlago" (attribute), "SpanTextlago.x" (specific), or "SpanTextlago//x" "SpanTextlago/x" "SpanTextlago;;x" "SpanTextlago;x" (whole, part, parent, child)
-    2774  attribute: "relation-SpanSpchlago-to-SpanTextlago" (idLSpanSpchrttext) of "SpanSpchlago": title is not "x of SpanSpchlago" (attribute), "SpanSpchlago.x" (specific), or "SpanSpchlago//x" "SpanSpchlago/x" "SpanSpchlago;;x" "SpanSpchlago;x" (whole, part, parent, child)
-     724  attribute: "Spanunit.letter of text" (idLSpanltr) of "Spanunit": title ends "of text", not "of Spanunit"; no name "McshEngl.Spanunit'Spanunit.letter"
-     575  attribute: "Spanphnm.vowelNo of speech" (idLSpanphnmVwlN) of "Spanphnm": title ends "of speech", not "of Spanphnm"; no name "McshEngl.Spanphnm'Spanphnm.vowelNo"
-     518  attribute: "Spanphnm.vowel of speech" (idLSpanphnmVwl) of "Spanphnm": title ends "of speech", not "of Spanphnm"; no name "McshEngl.Spanphnm'Spanphnm.vowel"
-     478  attribute: "Spanunit.phoneme of speech" (idLSpanphnm) of "Spanunit": title ends "of speech", not "of Spanunit"; no name "McshEngl.Spanunit'Spanunit.phoneme"
+    2807  attribute: "relation-SpanTextlago-to-SpanSpchlago" (idLSpanTextrntspch) of "SpanTextlago": title is not "x of SpanTextlago" (attribute), "SpanTextlago.x" (specific), or "SpanTextlago//x" "SpanTextlago/x" "SpanTextlago;;x" "SpanTextlago;x" (whole, part, parent, child)
+    2781  attribute: "relation-SpanSpchlago-to-SpanTextlago" (idLSpanSpchrttext) of "SpanSpchlago": title is not "x of SpanSpchlago" (attribute), "SpanSpchlago.x" (specific), or "SpanSpchlago//x" "SpanSpchlago/x" "SpanSpchlago;;x" "SpanSpchlago;x" (whole, part, parent, child)
+     731  attribute: "Spanunit.letter of text" (idLSpanltr) of "Spanunit": title ends "of text", not "of Spanunit"; no name "McshEngl.Spanunit'Spanunit.letter"
+     582  attribute: "Spanphnm.vowelNo of speech" (idLSpanphnmVwlN) of "Spanphnm": title ends "of speech", not "of Spanphnm"; no name "McshEngl.Spanphnm'Spanphnm.vowelNo"
+     525  attribute: "Spanphnm.vowel of speech" (idLSpanphnmVwl) of "Spanphnm": title ends "of speech", not "of Spanphnm"; no name "McshEngl.Spanphnm'Spanphnm.vowel"
+     485  attribute: "Spanunit.phoneme of speech" (idLSpanphnm) of "Spanunit": title ends "of speech", not "of Spanunit"; no name "McshEngl.Spanunit'Spanunit.phoneme"
   McshLag000037.last.html
-    2444  attribute: "relation-HiurTextlago-to-HiurSpchlago" (idLHiurTextrntspch) of "HiurTextlago": title is not "x of HiurTextlago" (attribute), "HiurTextlago.x" (specific), or "HiurTextlago//x" "HiurTextlago/x" "HiurTextlago;;x" "HiurTextlago;x" (whole, part, parent, child)
-    2418  attribute: "relation-HiurSpchlago-to-HiurTextlago" (idLHiurSpchrttext) of "HiurSpchlago": title is not "x of HiurSpchlago" (attribute), "HiurSpchlago.x" (specific), or "HiurSpchlago//x" "HiurSpchlago/x" "HiurSpchlago;;x" "HiurSpchlago;x" (whole, part, parent, child)
-    1397  attribute: "Hiurunit.letter of text" (idLHiurltr) of "Hiurunit": title ends "of text", not "of Hiurunit"; no name "McshEngl.Hiurunit'Hiurunit.letter"
-     818  attribute: "Hiurphnm.vowelNo of speech" (idLHiurphnmVwlN) of "Hiurphnm": title ends "of speech", not "of Hiurphnm"; no name "McshEngl.Hiurphnm'Hiurphnm.vowelNo"
-     570  attribute: "Hiurphnm.vowel of speech" (idLHiurphnmVwl) of "Hiurphnm": title ends "of speech", not "of Hiurphnm"; no name "McshEngl.Hiurphnm'Hiurphnm.vowel"
-     459  attribute: "Hiurunit.phoneme of speech" (idLHiurphnm) of "Hiurunit": title ends "of speech", not "of Hiurunit"; no name "McshEngl.Hiurunit'Hiurunit.phoneme"
+    2451  attribute: "relation-HiurTextlago-to-HiurSpchlago" (idLHiurTextrntspch) of "HiurTextlago": title is not "x of HiurTextlago" (attribute), "HiurTextlago.x" (specific), or "HiurTextlago//x" "HiurTextlago/x" "HiurTextlago;;x" "HiurTextlago;x" (whole, part, parent, child)
+    2425  attribute: "relation-HiurSpchlago-to-HiurTextlago" (idLHiurSpchrttext) of "HiurSpchlago": title is not "x of HiurSpchlago" (attribute), "HiurSpchlago.x" (specific), or "HiurSpchlago//x" "HiurSpchlago/x" "HiurSpchlago;;x" "HiurSpchlago;x" (whole, part, parent, child)
+    1404  attribute: "Hiurunit.letter of text" (idLHiurltr) of "Hiurunit": title ends "of text", not "of Hiurunit"; no name "McshEngl.Hiurunit'Hiurunit.letter"
+     825  attribute: "Hiurphnm.vowelNo of speech" (idLHiurphnmVwlN) of "Hiurphnm": title ends "of speech", not "of Hiurphnm"; no name "McshEngl.Hiurphnm'Hiurphnm.vowelNo"
+     577  attribute: "Hiurphnm.vowel of speech" (idLHiurphnmVwl) of "Hiurphnm": title ends "of speech", not "of Hiurphnm"; no name "McshEngl.Hiurphnm'Hiurphnm.vowel"
+     466  attribute: "Hiurunit.phoneme of speech" (idLHiurphnm) of "Hiurunit": title ends "of speech", not "of Hiurunit"; no name "McshEngl.Hiurunit'Hiurunit.phoneme"
   McshLag000038.last.html
-    2161  attribute: "relation-Slv0Textlago-to-Slv0Spchlago" (idLSlv0Textrntspch) of "Slv0Textlago": title is not "x of Slv0Textlago" (attribute), "Slv0Textlago.x" (specific), or "Slv0Textlago//x" "Slv0Textlago/x" "Slv0Textlago;;x" "Slv0Textlago;x" (whole, part, parent, child)
-    2135  attribute: "relation-Slv0Spchlago-to-Slv0Textlago" (idLSlv0Spchrttext) of "Slv0Spchlago": title is not "x of Slv0Spchlago" (attribute), "Slv0Spchlago.x" (specific), or "Slv0Spchlago//x" "Slv0Spchlago/x" "Slv0Spchlago;;x" "Slv0Spchlago;x" (whole, part, parent, child)
-     700  attribute: "Slv0unit.letter of text" (idLSlv0ltr) of "Slv0unit": title ends "of text", not "of Slv0unit"; no name "McshEngl.Slv0unit'Slv0unit.letter"
-     615  attribute: "Slv0phnm.vowelNo of speech" (idLSlv0phnmVwlN) of "Slv0phnm": title ends "of speech", not "of Slv0phnm"; no name "McshEngl.Slv0phnm'Slv0phnm.vowelNo"
-     533  attribute: "Slv0phnm.vowel of speech" (idLSlv0phnmVwl) of "Slv0phnm": title ends "of speech", not "of Slv0phnm"; no name "McshEngl.Slv0phnm'Slv0phnm.vowel"
-     493  attribute: "Slv0unit.phoneme of speech" (idLSlv0phnm) of "Slv0unit": title ends "of speech", not "of Slv0unit"; no name "McshEngl.Slv0unit'Slv0unit.phoneme"
+    2168  attribute: "relation-Slv0Textlago-to-Slv0Spchlago" (idLSlv0Textrntspch) of "Slv0Textlago": title is not "x of Slv0Textlago" (attribute), "Slv0Textlago.x" (specific), or "Slv0Textlago//x" "Slv0Textlago/x" "Slv0Textlago;;x" "Slv0Textlago;x" (whole, part, parent, child)
+    2142  attribute: "relation-Slv0Spchlago-to-Slv0Textlago" (idLSlv0Spchrttext) of "Slv0Spchlago": title is not "x of Slv0Spchlago" (attribute), "Slv0Spchlago.x" (specific), or "Slv0Spchlago//x" "Slv0Spchlago/x" "Slv0Spchlago;;x" "Slv0Spchlago;x" (whole, part, parent, child)
+     707  attribute: "Slv0unit.letter of text" (idLSlv0ltr) of "Slv0unit": title ends "of text", not "of Slv0unit"; no name "McshEngl.Slv0unit'Slv0unit.letter"
+     622  attribute: "Slv0phnm.vowelNo of speech" (idLSlv0phnmVwlN) of "Slv0phnm": title ends "of speech", not "of Slv0phnm"; no name "McshEngl.Slv0phnm'Slv0phnm.vowelNo"
+     540  attribute: "Slv0phnm.vowel of speech" (idLSlv0phnmVwl) of "Slv0phnm": title ends "of speech", not "of Slv0phnm"; no name "McshEngl.Slv0phnm'Slv0phnm.vowel"
+     500  attribute: "Slv0unit.phoneme of speech" (idLSlv0phnm) of "Slv0unit": title ends "of speech", not "of Slv0unit"; no name "McshEngl.Slv0unit'Slv0unit.phoneme"
   McshLag000040.last.html
-    1973  attribute: "relation-Afa0Textlago-to-Afa0Spchlago" (idLAfa0Textrntspch) of "Afa0Textlago": title is not "x of Afa0Textlago" (attribute), "Afa0Textlago.x" (specific), or "Afa0Textlago//x" "Afa0Textlago/x" "Afa0Textlago;;x" "Afa0Textlago;x" (whole, part, parent, child)
-    1947  attribute: "relation-Afa0Spchlago-to-Afa0Textlago" (idLAfa0Spchrttext) of "Afa0Spchlago": title is not "x of Afa0Spchlago" (attribute), "Afa0Spchlago.x" (specific), or "Afa0Spchlago//x" "Afa0Spchlago/x" "Afa0Spchlago;;x" "Afa0Spchlago;x" (whole, part, parent, child)
-     746  attribute: "Afa0unit.letter of text" (idLAfa0ltr) of "Afa0unit": title ends "of text", not "of Afa0unit"; no name "McshEngl.Afa0unit'Afa0unit.letter"
-     633  attribute: "Afa0phnm.vowelNo of speech" (idLAfa0phnmVwlN) of "Afa0phnm": title ends "of speech", not "of Afa0phnm"; no name "McshEngl.Afa0phnm'Afa0phnm.vowelNo"
-     545  attribute: "Afa0phnm.vowel of speech" (idLAfa0phnmVwl) of "Afa0phnm": title ends "of speech", not "of Afa0phnm"; no name "McshEngl.Afa0phnm'Afa0phnm.vowel"
-     505  attribute: "Afa0unit.phoneme of speech" (idLAfa0phnm) of "Afa0unit": title ends "of speech", not "of Afa0unit"; no name "McshEngl.Afa0unit'Afa0unit.phoneme"
+    1980  attribute: "relation-Afa0Textlago-to-Afa0Spchlago" (idLAfa0Textrntspch) of "Afa0Textlago": title is not "x of Afa0Textlago" (attribute), "Afa0Textlago.x" (specific), or "Afa0Textlago//x" "Afa0Textlago/x" "Afa0Textlago;;x" "Afa0Textlago;x" (whole, part, parent, child)
+    1954  attribute: "relation-Afa0Spchlago-to-Afa0Textlago" (idLAfa0Spchrttext) of "Afa0Spchlago": title is not "x of Afa0Spchlago" (attribute), "Afa0Spchlago.x" (specific), or "Afa0Spchlago//x" "Afa0Spchlago/x" "Afa0Spchlago;;x" "Afa0Spchlago;x" (whole, part, parent, child)
+     753  attribute: "Afa0unit.letter of text" (idLAfa0ltr) of "Afa0unit": title ends "of text", not "of Afa0unit"; no name "McshEngl.Afa0unit'Afa0unit.letter"
+     640  attribute: "Afa0phnm.vowelNo of speech" (idLAfa0phnmVwlN) of "Afa0phnm": title ends "of speech", not "of Afa0phnm"; no name "McshEngl.Afa0phnm'Afa0phnm.vowelNo"
+     552  attribute: "Afa0phnm.vowel of speech" (idLAfa0phnmVwl) of "Afa0phnm": title ends "of speech", not "of Afa0phnm"; no name "McshEngl.Afa0phnm'Afa0phnm.vowel"
+     512  attribute: "Afa0unit.phoneme of speech" (idLAfa0phnm) of "Afa0unit": title ends "of speech", not "of Afa0unit"; no name "McshEngl.Afa0unit'Afa0unit.phoneme"
   McshLag000041.last.html
-    2014  attribute: "relation-Tur0Textlago-to-Tur0Spchlago" (idLTur0Textrntspch) of "Tur0Textlago": title is not "x of Tur0Textlago" (attribute), "Tur0Textlago.x" (specific), or "Tur0Textlago//x" "Tur0Textlago/x" "Tur0Textlago;;x" "Tur0Textlago;x" (whole, part, parent, child)
-    1988  attribute: "relation-Tur0Spchlago-to-Tur0Textlago" (idLTur0Spchrttext) of "Tur0Spchlago": title is not "x of Tur0Spchlago" (attribute), "Tur0Spchlago.x" (specific), or "Tur0Spchlago//x" "Tur0Spchlago/x" "Tur0Spchlago;;x" "Tur0Spchlago;x" (whole, part, parent, child)
-     659  attribute: "Tur0unit.letter of text" (idLTur0ltr) of "Tur0unit": title ends "of text", not "of Tur0unit"; no name "McshEngl.Tur0unit'Tur0unit.letter"
-     596  attribute: "Tur0phnm.vowelNo of speech" (idLTur0phnmVwlN) of "Tur0phnm": title ends "of speech", not "of Tur0phnm"; no name "McshEngl.Tur0phnm'Tur0phnm.vowelNo"
-     535  attribute: "Tur0phnm.vowel of speech" (idLTur0phnmVwl) of "Tur0phnm": title ends "of speech", not "of Tur0phnm"; no name "McshEngl.Tur0phnm'Tur0phnm.vowel"
-     495  attribute: "Tur0unit.phoneme of speech" (idLTur0phnm) of "Tur0unit": title ends "of speech", not "of Tur0unit"; no name "McshEngl.Tur0unit'Tur0unit.phoneme"
+    2021  attribute: "relation-Tur0Textlago-to-Tur0Spchlago" (idLTur0Textrntspch) of "Tur0Textlago": title is not "x of Tur0Textlago" (attribute), "Tur0Textlago.x" (specific), or "Tur0Textlago//x" "Tur0Textlago/x" "Tur0Textlago;;x" "Tur0Textlago;x" (whole, part, parent, child)
+    1995  attribute: "relation-Tur0Spchlago-to-Tur0Textlago" (idLTur0Spchrttext) of "Tur0Spchlago": title is not "x of Tur0Spchlago" (attribute), "Tur0Spchlago.x" (specific), or "Tur0Spchlago//x" "Tur0Spchlago/x" "Tur0Spchlago;;x" "Tur0Spchlago;x" (whole, part, parent, child)
+     666  attribute: "Tur0unit.letter of text" (idLTur0ltr) of "Tur0unit": title ends "of text", not "of Tur0unit"; no name "McshEngl.Tur0unit'Tur0unit.letter"
+     603  attribute: "Tur0phnm.vowelNo of speech" (idLTur0phnmVwlN) of "Tur0phnm": title ends "of speech", not "of Tur0phnm"; no name "McshEngl.Tur0phnm'Tur0phnm.vowelNo"
+     542  attribute: "Tur0phnm.vowel of speech" (idLTur0phnmVwl) of "Tur0phnm": title ends "of speech", not "of Tur0phnm"; no name "McshEngl.Tur0phnm'Tur0phnm.vowel"
+     502  attribute: "Tur0unit.phoneme of speech" (idLTur0phnm) of "Tur0unit": title ends "of speech", not "of Tur0unit"; no name "McshEngl.Tur0unit'Tur0unit.phoneme"
   McshLag000042.last.html
-    1828  attribute: "relation-Asa0Textlago-to-Asa0Spchlago" (idLAsa0Textrntspch) of "Asa0Textlago": title is not "x of Asa0Textlago" (attribute), "Asa0Textlago.x" (specific), or "Asa0Textlago//x" "Asa0Textlago/x" "Asa0Textlago;;x" "Asa0Textlago;x" (whole, part, parent, child)
-    1802  attribute: "relation-Asa0Spchlago-to-Asa0Textlago" (idLAsa0Spchrttext) of "Asa0Spchlago": title is not "x of Asa0Spchlago" (attribute), "Asa0Spchlago.x" (specific), or "Asa0Spchlago//x" "Asa0Spchlago/x" "Asa0Spchlago;;x" "Asa0Spchlago;x" (whole, part, parent, child)
-     664  attribute: "Asa0unit.letter of text" (idLAsa0ltr) of "Asa0unit": title ends "of text", not "of Asa0unit"; no name "McshEngl.Asa0unit'Asa0unit.letter"
-     574  attribute: "Asa0phnm.vowelNo of speech" (idLAsa0phnmVwlN) of "Asa0phnm": title ends "of speech", not "of Asa0phnm"; no name "McshEngl.Asa0phnm'Asa0phnm.vowelNo"
-     508  attribute: "Asa0phnm.vowel of speech" (idLAsa0phnmVwl) of "Asa0phnm": title ends "of speech", not "of Asa0phnm"; no name "McshEngl.Asa0phnm'Asa0phnm.vowel"
-     468  attribute: "Asa0unit.phoneme of speech" (idLAsa0phnm) of "Asa0unit": title ends "of speech", not "of Asa0unit"; no name "McshEngl.Asa0unit'Asa0unit.phoneme"
+    1835  attribute: "relation-Asa0Textlago-to-Asa0Spchlago" (idLAsa0Textrntspch) of "Asa0Textlago": title is not "x of Asa0Textlago" (attribute), "Asa0Textlago.x" (specific), or "Asa0Textlago//x" "Asa0Textlago/x" "Asa0Textlago;;x" "Asa0Textlago;x" (whole, part, parent, child)
+    1809  attribute: "relation-Asa0Spchlago-to-Asa0Textlago" (idLAsa0Spchrttext) of "Asa0Spchlago": title is not "x of Asa0Spchlago" (attribute), "Asa0Spchlago.x" (specific), or "Asa0Spchlago//x" "Asa0Spchlago/x" "Asa0Spchlago;;x" "Asa0Spchlago;x" (whole, part, parent, child)
+     671  attribute: "Asa0unit.letter of text" (idLAsa0ltr) of "Asa0unit": title ends "of text", not "of Asa0unit"; no name "McshEngl.Asa0unit'Asa0unit.letter"
+     581  attribute: "Asa0phnm.vowelNo of speech" (idLAsa0phnmVwlN) of "Asa0phnm": title ends "of speech", not "of Asa0phnm"; no name "McshEngl.Asa0phnm'Asa0phnm.vowelNo"
+     515  attribute: "Asa0phnm.vowel of speech" (idLAsa0phnmVwl) of "Asa0phnm": title ends "of speech", not "of Asa0phnm"; no name "McshEngl.Asa0phnm'Asa0phnm.vowel"
+     475  attribute: "Asa0unit.phoneme of speech" (idLAsa0phnm) of "Asa0unit": title ends "of speech", not "of Asa0unit"; no name "McshEngl.Asa0unit'Asa0unit.phoneme"
   McshStn000015.last.html
     5799  attribute: "OgznPrdg.Fortune_Global" (idOznPdn049) of file-concept "OgznPrdg": no name "McshEngl.OgznPrdg.Fortune_Global"
     1196  attribute: "R&D of OgznPrdg" (idOznPdnatt037) of "OgznPrdgdoing": title ends "of OgznPrdg", not "of OgznPrdgdoing"; no name "McshEngl.OgznPrdgdoing'R&D"
@@ -1756,6 +1838,10 @@
       664  attribute: "lagoHmnm.ISO.639_3_0011_" (idLHnmd0011) of file-concept "Isolago": title is not "x of Isolago" (attribute), "Isolago.x" (specific), or "Isolago//x" "Isolago/x" "Isolago;;x" "Isolago;x" (whole, part, parent, child)
       648  attribute: "lagoHmnm.ISO.639_2" (idLHnmd0010) of file-concept "Isolago": title is not "x of Isolago" (attribute), "Isolago.x" (specific), or "Isolago//x" "Isolago/x" "Isolago;;x" "Isolago;x" (whole, part, parent, child)
        74  attribute: "lagoHmnm.ISO.639_1" (idLHnmd0009) of file-concept "Isolago": title is not "x of Isolago" (attribute), "Isolago.x" (specific), or "Isolago//x" "Isolago/x" "Isolago;;x" "Isolago;x" (whole, part, parent, child)
+  McshStn000030.last.html
+    705  attribute: "tax-office|ΔΟΥ of IAPR|Ααδε" (idSocGrcaaadedoy) of "IAPR": title ends "of IAPR|Ααδε", not "of IAPR"; no name "McshEngl.IAPR'tax_office|ΔΟΥ"
+    596  attribute: "μαθήματα στην Εαψι" (idSocGrcagovgrnadamtmt) of "Nada": title is not "x of Nada" (attribute), "Nada.x" (specific), or "Nada//x" "Nada/x" "Nada;;x" "Nada;x" (whole, part, parent, child)
+    579  attribute: "ψηφιακός-πολίτης στην Εαψι" (idSocGrcagovgrnadadgcn) of "Nada": title is not "x of Nada" (attribute), "Nada.x" (specific), or "Nada//x" "Nada/x" "Nada;;x" "Nada;x" (whole, part, parent, child)
   McshStn000031.last.html
     13632  attribute: "before- of SoctChna" (idSocChnaBf1949) of "SoctChnaevolg": title ends "of SoctChna", not "of SoctChnaevolg"; no name "McshEngl.SoctChnaevolg'before_"
     13308  attribute: "of SoctChna" (idSocChna1949prst) of "SoctChnaevolg": title is not "x of SoctChnaevolg" (attribute), "SoctChnaevolg.x" (specific), or "SoctChnaevolg//x" "SoctChnaevolg/x" "SoctChnaevolg;;x" "SoctChnaevolg;x" (whole, part, parent, child)
@@ -1768,10 +1854,10 @@
      270  attribute: "side-effect.therapeutic of medication" (idMedHmnatt006) of "medication_side_effect": title ends "of medication", not "of medication_side_effect"; no name "McshEngl.medication_side_effect'side_effect.therapeutic"
      253  attribute: "side-effect.adverse of medication" (idMedHmnatt005) of "medication_side_effect": title ends "of medication", not "of medication_side_effect"; no name "McshEngl.medication_side_effect'side_effect.adverse"
   McshLag000033.last.html
-    3873  attribute: "relation-DeutTextlago-to-DeutSpchlago" (idLDeutTextrntspch) of "DeutTextlago": title is not "x of DeutTextlago" (attribute), "DeutTextlago.x" (specific), or "DeutTextlago//x" "DeutTextlago/x" "DeutTextlago;;x" "DeutTextlago;x" (whole, part, parent, child)
-    3847  attribute: "relation-DeutSpchlago-to-DeutTextlago" (idLDeutSpchrttext) of "DeutSpchlago": title is not "x of DeutSpchlago" (attribute), "DeutSpchlago.x" (specific), or "DeutSpchlago//x" "DeutSpchlago/x" "DeutSpchlago;;x" "DeutSpchlago;x" (whole, part, parent, child)
-    1547  attribute: "Deutunit.letter of text" (idLDeutltr) of "Deutunit": title ends "of text", not "of Deutunit"; no name "McshEngl.Deutunit'Deutunit.letter"
-     462  attribute: "Deutunit.phoneme of speech" (idLDeutphnm) of "Deutunit": title ends "of speech", not "of Deutunit"; no name "McshEngl.Deutunit'Deutunit.phoneme"
+    3880  attribute: "relation-DeutTextlago-to-DeutSpchlago" (idLDeutTextrntspch) of "DeutTextlago": title is not "x of DeutTextlago" (attribute), "DeutTextlago.x" (specific), or "DeutTextlago//x" "DeutTextlago/x" "DeutTextlago;;x" "DeutTextlago;x" (whole, part, parent, child)
+    3854  attribute: "relation-DeutSpchlago-to-DeutTextlago" (idLDeutSpchrttext) of "DeutSpchlago": title is not "x of DeutSpchlago" (attribute), "DeutSpchlago.x" (specific), or "DeutSpchlago//x" "DeutSpchlago/x" "DeutSpchlago;;x" "DeutSpchlago;x" (whole, part, parent, child)
+    1554  attribute: "Deutunit.letter of text" (idLDeutltr) of "Deutunit": title ends "of text", not "of Deutunit"; no name "McshEngl.Deutunit'Deutunit.letter"
+     469  attribute: "Deutunit.phoneme of speech" (idLDeutphnm) of "Deutunit": title ends "of speech", not "of Deutunit"; no name "McshEngl.Deutunit'Deutunit.phoneme"
   McshOgm000007.last.html
     1450  attribute: "signal of endocrine-signaling" (idCellOgmatt040006sgnl) of "signalingOgsmEndocrine": title ends "of endocrine-signaling", not "of signalingOgsmEndocrine"; no name "McshEngl.signalingOgsmEndocrine'signal"
     1418  attribute: "signal of paracrine-signaling" (idCellOgmatt040005sgnl) of "signalingOgsmParacrine": title ends "of paracrine-signaling", not "of signalingOgsmParacrine"; no name "McshEngl.signalingOgsmParacrine'signal"
@@ -1811,10 +1897,6 @@
     1076  attribute: "to-bag-the-leftovers in OgznRestaurant" (idOznSvcRtrttbgl) of "OgznRestaurant": title is not "x of OgznRestaurant" (attribute), "OgznRestaurant.x" (specific), or "OgznRestaurant//x" "OgznRestaurant/x" "OgznRestaurant;;x" "OgznRestaurant;x" (whole, part, parent, child)
     1058  attribute: "to-pay-the-bill in OgznRestaurant" (idOznSvcRtrttpyb) of "OgznRestaurant": title is not "x of OgznRestaurant" (attribute), "OgznRestaurant.x" (specific), or "OgznRestaurant//x" "OgznRestaurant/x" "OgznRestaurant;;x" "OgznRestaurant;x" (whole, part, parent, child)
     1040  attribute: "to-order in OgznRestaurant" (idOznSvcRtrttodr) of "OgznRestaurant": title is not "x of OgznRestaurant" (attribute), "OgznRestaurant.x" (specific), or "OgznRestaurant//x" "OgznRestaurant/x" "OgznRestaurant;;x" "OgznRestaurant;x" (whole, part, parent, child)
-  McshStn000030.last.html
-    705  attribute: "tax-office|ΔΟΥ of IAPR|Ααδε" (idSocGrcaaadedoy) of "IAPR": title ends "of IAPR|Ααδε", not "of IAPR"; no name "McshEngl.IAPR'tax_office|ΔΟΥ"
-    596  attribute: "μαθήματα στην Εαψι" (idSocGrcagovgrnadamtmt) of "Nada": title is not "x of Nada" (attribute), "Nada.x" (specific), or "Nada//x" "Nada/x" "Nada;;x" "Nada;x" (whole, part, parent, child)
-    579  attribute: "ψηφιακός-πολίτης στην Εαψι" (idSocGrcagovgrnadadgcn) of "Nada": title is not "x of Nada" (attribute), "Nada.x" (specific), or "Nada//x" "Nada/x" "Nada;;x" "Nada;x" (whole, part, parent, child)
   McshStnlaw000006.last.html
     462  attribute: "Council-of-State of lawGrca" (idLawGrccost) of "lawGrca_supreme_court": title ends "of lawGrca", not "of lawGrca_supreme_court"; no name "McshEngl.lawGrca_supreme_court'Council_of_State"
     436  attribute: "Court-of-Auditors of lawGrca" (idLawGrccoar) of "lawGrca_supreme_court": title ends "of lawGrca", not "of lawGrca_supreme_court"; no name "McshEngl.lawGrca_supreme_court'Court_of_Auditors"
@@ -1827,9 +1909,13 @@
     163  attribute: "20_Dagchain of Iota-net" (idIotachn) of file-concept "AgntIota": title ends "of Iota-net", not "of AgntIota"; no name "McshEngl.AgntIota'Dagchain"
     148  attribute: "data-marketplace of Iota-net" (idIotadtmpFNT) of file-concept "AgntIota": title ends "of Iota-net", not "of AgntIota"
     131  attribute: "IOTA-cryptocurrency of Iota-net" (idIotaIOTAF) of file-concept "AgntIota": title ends "of Iota-net", not "of AgntIota"
+  McshCor000011.last.html
+    300  attribute: "03_node_relation of Systnode" (idSysndrn) of "Systnode": no name "McshEngl.Systnode'node_relation"
   McshHlth000008.last.html
     1195  attribute: "humanHlth.worker" (idHlthHmnatt006) of "Hlthhuman": title is not "x of Hlthhuman" (attribute), "Hlthhuman.x" (specific), or "Hlthhuman//x" "Hlthhuman/x" "Hlthhuman;;x" "Hlthhuman;x" (whole, part, parent, child)
     1140  attribute: "humanHlth.patient" (idHlthHmnatt001Ptnt) of "Hlthhuman": title is not "x of Hlthhuman" (attribute), "Hlthhuman.x" (specific), or "Hlthhuman//x" "Hlthhuman/x" "Hlthhuman;;x" "Hlthhuman;x" (whole, part, parent, child)
+  McshLag000003.last.html
+    3404  attribute: "Mindwv.unconscious" (idWldv013) of "Mindwv": no name "McshEngl.Mindwv.unconscious"
   McshNtr000012.last.html
     446  attribute: "splitting Chmbond" (idFrc011att002) of "Chmbond": title is not "x of Chmbond" (attribute), "Chmbond.x" (specific), or "Chmbond//x" "Chmbond/x" "Chmbond;;x" "Chmbond;x" (whole, part, parent, child)
     434  attribute: "creating Chmbond" (idFrc011att001) of "Chmbond": title is not "x of Chmbond" (attribute), "Chmbond.x" (specific), or "Chmbond//x" "Chmbond/x" "Chmbond;;x" "Chmbond;x" (whole, part, parent, child)
@@ -1844,10 +1930,8 @@
     383  attribute: "societyHmnN.terrestrial" (idSoctOgsm003) of file-concept "societyOgsm": title is not "x of societyOgsm" (attribute), "societyOgsm.x" (specific), or "societyOgsm//x" "societyOgsm/x" "societyOgsm;;x" "societyOgsm;x" (whole, part, parent, child)
   Mcsh000000.last.html
     357  attribute: "parts-division.directory of Mws" (idMwspdvnDir) of "Mwssrtr": title ends "of Mws", not "of Mwssrtr"; no name "McshEngl.Mwssrtr'parts_division.directory"
-  McshCor000011.last.html
-    300  attribute: "03_node_relation of Systnode" (idSysndrn) of "Systnode": no name "McshEngl.Systnode'node_relation"
   McshCor000015.last.html
-    147  attribute: "heading5 of McshExml" (idMcshExmlatt005) of "McshExml_heading4": title ends "of McshExml", not "of McshExml_heading4"; no name "McshEngl.McshExml_heading4'heading5"
+    146  attribute: "heading5 of McshExml" (idMcshExmlatt005) of "McshExml_heading4": title ends "of McshExml", not "of McshExml_heading4"; no name "McshEngl.McshExml_heading4'heading5"
   McshCor000020.last.html
     368  attribute: "DongProving.practiceNo" (idRfrtgPrvgThry) of file-concept "DongReferenting": title is not "x of DongReferenting" (attribute), "DongReferenting.x" (specific), or "DongReferenting//x" "DongReferenting/x" "DongReferenting;;x" "DongReferenting;x" (whole, part, parent, child)
   McshCor000023.last.html
@@ -1860,16 +1944,16 @@
     565  attribute: "The one hundred most influential works in cognitive science from the 20th century" (idSMind001irsc100) of "SciCognitiveinfrsc": title is not "x of SciCognitiveinfrsc" (attribute), "SciCognitiveinfrsc.x" (specific), or "SciCognitiveinfrsc//x" "SciCognitiveinfrsc/x" "SciCognitiveinfrsc;;x" "SciCognitiveinfrsc;x" (whole, part, parent, child)
   McshHlth000010.last.html
     595  attribute: "info-resource of DissPlntOQDS" (idDssPlnt001irsc) of "DissPlntOlive_quick_decline_syndrome_OQDS": title ends "of DissPlntOQDS", not "of DissPlntOlive_quick_decline_syndrome_OQDS"; no name "McshEngl.DissPlntOlive_quick_decline_syndrome_OQDS'info_resource"
-  McshLag000003.last.html
-    3380  attribute: "Mindwv.unconscious" (idWldv013) of "Mindwv": no name "McshEngl.Mindwv.unconscious"
   McshLag000013.last.html
     851  attribute: "cinema" (idInfrscCinm) of "movie": title is not "x of movie" (attribute), "movie.x" (specific), or "movie//x" "movie/x" "movie;;x" "movie;x" (whole, part, parent, child)
   McshLag000020.last.html
-    13046  attribute: "katharevousa- of Greek-family" (idLEllt) of "Ellnevolg": title ends "of Greek-family", not "of Ellnevolg"; no name "McshEngl.Ellnevolg'katharevousa_"
+    13051  attribute: "katharevousa- of Greek-family" (idLEllt) of "Ellnevolg": title ends "of Greek-family", not "of Ellnevolg"; no name "McshEngl.Ellnevolg'katharevousa_"
   McshLag000021.last.html
     17677  attribute: "Zhonsylb.gou" (idLZhonsylb104) of "Zhonsylb": no name "McshEngl.Zhonsylb.gou"
   McshLag000022.last.html
     52488  attribute: "Λεξικό_αρχαίας_ελληνικής_γλώσσας.Α_Β_Γ_ΓΥΜΝΑΣΙΟΥ.ΟΕΔΒ." (idWrdrEllarscLaavgg) of "WordSetEllainfrsc": title is not "x of WordSetEllainfrsc" (attribute), "WordSetEllainfrsc.x" (specific), or "WordSetEllainfrsc//x" "WordSetEllainfrsc/x" "WordSetEllainfrsc;;x" "WordSetEllainfrsc;x" (whole, part, parent, child)
+  McshLag000031.last.html
+    98  attribute: "word of Gstrlago" (idLSignwrd) of "Gstrlgview": title ends "of Gstrlago", not "of Gstrlgview"; no name "McshEngl.Gstrlgview'word"
   McshNtr000005.last.html
     573  attribute: "DongSnowing" (idSysMols004WtrSnowdng) of "snow": title is not "x of snow" (attribute), "snow.x" (specific), or "snow//x" "snow/x" "snow;;x" "snow;x" (whole, part, parent, child)
   McshNtr000010.last.html
@@ -1893,7 +1977,7 @@
   McshStn000028.last.html
     245  attribute: "unbanking-people" (idOznFin001ubkg) of "OgznBank": title is not "x of OgznBank" (attribute), "OgznBank.x" (specific), or "OgznBank//x" "OgznBank/x" "OgznBank;;x" "OgznBank;x" (whole, part, parent, child)
   McshStn000039.last.html
-    1807  attribute: "basic-expression of SqipLogv" (idLSqipsntcbcex) of "Sqipsent": title ends "of SqipLogv", not "of Sqipsent"; no name "McshEngl.Sqipsent'basic_expression"
+    1809  attribute: "basic-expression of SqipLogv" (idLSqipsntcbcex) of "Sqipsent": title ends "of SqipLogv", not "of Sqipsent"; no name "McshEngl.Sqipsent'basic_expression"
   McshTch000002.last.html
     216  attribute: "sociology-of-technology" (idTchsclg) of file-concept "tech": title is not "x of tech" (attribute), "tech.x" (specific), or "tech//x" "tech/x" "tech;;x" "tech;x" (whole, part, parent, child)
   McshTchInf000027.last.html
@@ -1904,4 +1988,44 @@
     828  attribute: "prgmOs.Android" (idCpgm008) of file-concept "Cmprprgm": title is not "x of Cmprprgm" (attribute), "Cmprprgm.x" (specific), or "Cmprprgm//x" "Cmprprgm/x" "Cmprprgm;;x" "Cmprprgm;x" (whole, part, parent, child)
   McshUcdU0000.last.html
     3886  attribute: "next-block of Ucbk.0..127" (idU0000nxt) of file-concept "Ucbk000000_000127": title ends "of Ucbk.0..127", not "of Ucbk000000_000127"; no name "McshEngl.Ucbk000000_000127'next_block"
+
+=== MvrwFmmn11_line (11 issues in 7 files) — file:lines, the-biggest line first
+  McshCor000010:33
+  McshTchInf000015:11353
+  McshCor000018:1616
+  McshTchInf000005:419;237;224;211
+  McshLag000007:17609
+  McshStn000030:568;507
+  McshLag000003:3176
+
+=== MvrwFmmn11_line --line — every issue, its line and its message
+  McshCor000010.last.html
+    33  line: the-Fmmn "quanto" is NOT on the-first name-line (now: "ActgMeasuring'13_abstract_measure!⇒quanto"): the-first name-line is "ActgMeasuring'04_abstract_measure!⇒quanto", the-second "quanto!=ActgMeasuring'04_abstract_measure"
+  McshTchInf000015.last.html
+    11353  line: the-Fmmn "AgntsrvcArbitration" is NOT on the-first name-line (now: "AgntsrvcTchInf.arbitration!⇒AgntsrvcArbitration"): the-first name-line is "AgntsrvcTchInf.arbitration_001!⇒AgntsrvcArbitration", the-second "AgntsrvcArbitration!=AgntsrvcTchInf.arbitration_001"
+  McshCor000018.last.html
+    1616  line: the-Fmmn "FctgDeciding_relation_to_sleeping" is NOT on the-first name-line (now: "FctgDeciding_relation_to_sleeping!=FctgDeciding'relation_sleeping"): the-first name-line is "FctgDeciding'relation_sleeping!⇒FctgDeciding_relation_to_sleeping", the-second "FctgDeciding_relation_to_sleeping!=FctgDeciding'relation_sleeping"
+  McshTchInf000005.last.html
+    419  line: the-Fmmn "Cmrlstaticanalysis" is NOT on the-first name-line (now: "Cmrlcodeview'static_analysis!⇒Cmrlstaticanalysis"): the-first name-line is "Cmrlcode'static_analysis!⇒Cmrlstaticanalysis", the-second "Cmrlstaticanalysis!=Cmrlcode'static_analysis"
+    237  line: the-Fmmn "Cmrldtsr" is NOT on the-first name-line (now: "Cmrlcodeview'data_structure!⇒Cmrldtsr"): the-first name-line is "Cmrlcode'data_structure!⇒Cmrldtsr", the-second "Cmrldtsr!=Cmrlcode'data_structure"
+    224  line: the-Fmmn "Cmrlsunit" is NOT on the-first name-line (now: "Cmrlcodeview'semantic_unit!⇒Cmrlsunit"): the-first name-line is "Cmrlcode'semantic_unit!⇒Cmrlsunit", the-second "Cmrlsunit!=Cmrlcode'semantic_unit"
+    211  line: the-Fmmn "Cmrlunit" is NOT on the-first name-line (now: "Cmrlcodeview'unit!⇒Cmrlunit"): the-first name-line is "Cmrlcode'unit!⇒Cmrlunit", the-second "Cmrlunit!=Cmrlcode'unit"
+  McshLag000007.last.html
+    17609  line: the-Fmmn "Hmdlnameunit" is NOT on the-first name-line (now: "Hmdlunit.name!⇒Hmdlnameunit"): the-first name-line is "Hmdlnameunit"
+  McshStn000030.last.html
+    568  line: the-Fmmn "Nada" is NOT on the-first name-line (now: "Nada!=national-academy-of-digital-abilites@govgr"): the-first name-line is "national-academy-of-digital-abilites@govgr!⇒Nada", the-second "Nada!=national-academy-of-digital-abilites@govgr"
+    507  line: the-Fmmn "govgr" is NOT on the-first name-line (now: "https://www.gov.gr!⇒govgr"): the-first name-line is "https://www.gov.gr!=Ιελκ!⇒govgr", the-second "govgr!=https://www.gov.gr!=Ιελκ"
+  McshLag000003.last.html
+    3176  line: the-Fmmn "Soctworldview" is NOT on the-first name-line (now: "Brainwv.society!⇒Soctworldview"): the-first name-line is "worldview.society!⇒Soctworldview", the-second "Soctworldview!=worldview.society"
+
+=== MvrwName01_formal (3 issues in 2 files) — file:lines, the-biggest line first
+  McshTchInf000009:2756;2755
+  McshLag000007:18317
+
+=== MvrwName01_formal --line — every issue, its line and its message
+  McshTchInf000009.last.html
+    2756  formal: name "McshEngl.Mhvmmenu.edit/insert/concept/01-attribute" has hyphen: use "_" (Mhvmmenu.edit/insert/concept/01_attribute)
+    2755  formal: name "McshEngl.Mhvmmenu.01-attribute//concept//insert//edit" has hyphen: use "_" (Mhvmmenu.01_attribute//concept//insert//edit)
+  McshLag000007.last.html
+    18317  formal: name "McshEngl.logonode.Hmdl-⇒Hmdlword" has hyphen: use "_" (logonode.Hmdl_⇒Hmdlword)
 

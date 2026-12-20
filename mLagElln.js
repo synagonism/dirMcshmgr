@@ -32,6 +32,7 @@ import * as omMcsh from './mMcsh2.js'
 const
   // contains the-versions of mLagElln.js
   aVersion = [
+    'mLagElln.js.0-4-4.2026-12-20: FIX fFindNounmbrElln - the-method-line marker is "× Ellnnoun" (the-page renamed Elln_noun → Ellnnoun); the-old "× Elln_noun" matched nothing, so the-<table> search started past the-table and EVERY method reported "no table in method"',
     'mLagElln.js.0-4-3.2026-07-31: Elln_noun',
     'mLagElln.js.0-4-2.2026-07-21: Elln_noun',
     'mLagElln.js.0-4-1.2025-10-08: import mMcsh2.js',
@@ -427,9 +428,9 @@ async function fFindNounmbrElln (sWordIn, sMethodIn, bSinizisiIn) {
   //we found method
   //description can have extra lines (eg × Mcsh-creation), find lines by content
   let nLn = n+1
-  while (nLn < aMcs.length && aMcs[nLn].indexOf('× Elln_noun') === -1
+  while (nLn < aMcs.length && aMcs[nLn].indexOf('× Ellnnoun') === -1
     && aMcs[nLn].indexOf('</div>') === -1) nLn++
-  sLn = aMcs[nLn] //<br>× Elln_nounMnG2Xi
+  sLn = aMcs[nLn] //<br>× EllnnounMnG2Xi
   aCase.push(sLn.substring(sLn.indexOf('×')+2))
   aMethod.push(sLn.substring(sLn.indexOf('×')+2))
   while (nLn < aMcs.length && aMcs[nLn].indexOf('<table') === -1

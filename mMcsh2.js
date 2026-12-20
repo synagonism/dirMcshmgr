@@ -58,6 +58,7 @@
 const
   // contains the-versions of mMcsh2.js
   aVersion = [
+    'mMcsh2.js.27-47-0.2026-12-20: FIX - fFindNamidxfile / fSearchName no longer THROW ("endsWith of undefined") when no Namidx-file matches the-lag/first-char (eg a-wrong lag-token like lagoElln, or a-char outside every range with no rest-file): they yield no results instead',
     'mMcsh2.js.27-46-0.2026-12-17: FIX - the-site-menu / worldview-apps fetch injects the-body ONLY on an-ok reply (was: any reply but 404); a-host that returns 403-Forbidden for a-missing file no longer injects its 403 body, which had surfaced as an "Error 403 - Forbidden" entry in the-TOC',
     'mMcsh2.js.27-45-1.2026-12-17: a-join generic in the-chain of another generic counts, if the-other LOST attributes of it (Mapgmodelsyst = Mapgmodel + system: Mapgmodel\'03_archetype keeps out system\'03_part)',
     'mMcsh2.js.27-44-1.2026-12-13: X\'attribute, X\'attributeInherited, X\'attributeOwn, X\'attributeChain count NUMBERS, not entries: several generic-attributes at one number count once (Mindcnpt\'03 = preconcept\'03_stimulus + Brainconcept\'03_archetype: 22 join = 21 inherited, 1 own)',
@@ -4262,6 +4263,9 @@ async function fFindNamidxfile(sNameIn, sLagIn, aaNamidxIdxIn) {
     aNamidxfile_IdxOut = [sNamidxOut, '']
   }
 
+  // no Namidx-file matched this lag/first-char (eg a-wrong lag-token, or a-char outside every
+  //   range and no rest-file): yield "no file" so the-caller gives no results, not a-crash
+  if (!sNamidxOut) return ['', '']
   if (!sNamidxOut.endsWith('_0')) {
     aNamidxfile_IdxOut = [sNamidxOut, sIndex]
     //console.log(aNamidxfile_IdxOut)
@@ -4286,6 +4290,7 @@ async function fSearchName(sNameIn, sLagIn) {
     n
 
   aFile = await fFindNamidxfile(sNameIn, sLagIn, aaNamidxfileRoot)
+  if (!aFile || !aFile[0]) return aaOut // no Namidx-file for this lag/char: no matches
   const oResp = await fetch(fFindNamidxfileFull(aFile[0]))
   const aJson = await oResp.json()
   for (n = 1; n < aJson.length; n++) {
