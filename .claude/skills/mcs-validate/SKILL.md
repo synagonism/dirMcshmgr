@@ -88,7 +88,15 @@ node dirValid/reportMcsh.mjs C:/dirNodews/dirMcsh --code Hvre07,Hvrw08 [--file M
 - `--line` adds the detail per issue; use it when you are about to fix a file.
 - For a full multi-rule HTML report use
   `node dirValid/validatorMcsh.js C:/dirNodews/dirMcsh [dirCor/X.last.html]`
-  → `dirValid/validator-report.html`. Do not pass `--ai` unless the user asks:
+  → `dirValid/validator-report.html`.
+  - `--list dirManager/validate.txt`: the files and dirs of a list; `--code X,Y`: only these rules.
+  - `--id idX` (with a file) = validate-concept: the issues of its section, plus the concepts its
+    link-headings point to, 2 levels: attributes (`23_manager of Mcswv (link)`) and parts
+    (`earth//sympan (link)`), not `(LAST_INHERITED)`, specifics (`X.y`) or whole files. The log lists
+    them as `+ part: File#id (lines a-b)` (`fFindConceptPart` in `conceptRange.js`).
+  - With one file, a list or `--id`, MvrwGstr01..04 still read every Mcsh file (a generic chain
+    crosses files), so a run takes ~9 s; without these rules it takes under 1 s.
+  Do not pass `--ai` unless the user asks:
   it calls the DeepSeek API and costs money.
 
 Summarize to the user by code and by worst files before touching anything —
@@ -98,10 +106,9 @@ the counts are often thousands, and the user decides the scope.
 
 Several findings have a tested, scripted fixer. They are **dry-run by default**:
 run without `--fix`, show the user what would change, then rerun with `--fix`
-only after they agree. createMcsh `--fix` writes a backup under
-`dirValid/createMcsh-backup/<timestamp>` and its report to `dirValid/createMcsh.txt`
-(also on a dry run). **dupMcsh `--fix` makes no backup** — it deletes lines in
-place, so check `git -C C:/dirNodews/dirMcsh status` is clean first (then git is
+only after they agree. createMcsh writes its report to `dirValid/createMcsh.txt`
+(also on a dry run). **createMcsh and dupMcsh `--fix` make no backup** — they change
+the files in place, so check `git -C C:/dirNodews/dirMcsh status` is clean first (then git is
 the backup) or copy the affected files before running it.
 
 | Finding | Fixer |
@@ -118,10 +125,14 @@ the backup) or copy the affected files before running it.
 | MvrwId13_suffix_srtr (structure id not ending in srtr) | `node dirValid/createMcsh.mjs <dir> --srtr` (re-points links in every `.last.html`) |
 | MvrwFmmn10_attribute (attribute `x of M` / specific `M.x` title + formal name), the clear cases | `node dirValid/createMcsh.mjs <dir> --attribute --file McshDir000000` (or `--code MvrwFmmn10_attribute`); a title "of" another concept, or `M'x` vs `M.x` names, is a SKIP for you |
 | MvrwName01_formal (formal name or formal title with a space or hyphen) | `node dirValid/createMcsh.mjs <dir> --code MvrwName01_formal --file McshDir000000` (or `--dir dirCor`, `--all`); a name that is an Fmmn (a `!⇒` target) is a SKIP: use `--mainname` |
-| ALL of the above that apply, for ONE file | `node dirValid/createMcsh.mjs <dir> --auto --file McshDir000000` (`--namecomma`, `--dupname`, `--nest`, `--headgap`, `--missing`, `--mainname`, `--srtr`, `--attribute`, then the `--code` fixes of MvrwId01..12, Hvre05/06, MvrwFmmn01..07, MvrwName01, MvrwSect04, MvrwMisc01, MvrwFmmn11, in order; = the visual's validate-file → fix) |
+| MvrwGstr01_gnsp_then_spgn (S gets G in its generic-tree::) | `node dirValid/createMcsh.mjs <dir> --code MvrwGstr01 --file McshDir000000`; not in `--auto`: removing S from G's specific-tree:: is the other choice |
+| MvrwGstr02_spgn_then_gnsp (G gets S in its specific-tree::, in any file) | `node dirValid/createMcsh.mjs <dir> --code MvrwGstr02 --file McshDir000000` |
+| ALL of the above that apply, for ONE file | `node dirValid/createMcsh.mjs <dir> --auto --file McshDir000000` (`--namecomma`, `--dupname`, `--nest`, `--headgap`, `--missing`, `--mainname`, `--srtr`, `--attribute`, then the `--code` fixes of MvrwId01..12, Hvre05/06, MvrwFmmn01..07, MvrwName01, MvrwSect04, MvrwMisc01, MvrwGstr02, MvrwGstr03, MvrwFmmn11, in order; = the visual's validate-file → fix) |
 
 Every createMcsh mode takes `--file McshDir000000`: its fixes start in that file only
-(`--mainname`, `--srtr` still re-point the other files).
+(`--mainname`, `--srtr` still re-point the other files). With `--id idX` too (= validate-concept → fix)
+it writes only inside that concept, not in its followed parts, except: MvrwGstr01/02 write in the
+other concept's tree, in any file; MvrwGstr03 (inheritMcsh) fixes the whole `--file`, not only the concept.
 
 The fixers SKIP what is not obvious and say why (e.g. "the-file has an-unclosed
 or stray <section> (Hvre07)", "a-duplicated id", "is <h1>, not <h2>"). Those

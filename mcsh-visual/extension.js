@@ -1831,7 +1831,7 @@ async function fRunValidCurrent(fStatusIn) {
  * DOING: validate-concept: it asks the-concept (the-one of the-cursor (text editor: its para-concept, else its section) | of the-URL bar prefilled,
  *   dirLag/McshLag000005.last.html#idX; any other as validate-file, with its #id), then as
  *   validate-file, ONLY for that concept (its section | paragraph):
- *   a) report: validatorMcsh --id,
+ *   a) report: validatorMcsh --id, with its parts described elsewhere (link-headings, 2 levels); the-fix leaves them,
  *   b) fix: createMcsh --auto --id (the-unambiguous fixes inside it), then inheritEdit --op reorder
  *      (its numbers without gaps or duplicates, the-specifics follow), then report.
  *   No #id, or #idOverview: the-same as validate-file.

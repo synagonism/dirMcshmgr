@@ -14,7 +14,8 @@
  *   node validator.js <dirMcsh-path> --file McsXxx000001.last.html --code MvreName01_duplicate_line[,Hvrw07]
  *                                             # the-report keeps ONLY these rules
  *   node validator.js <dirMcsh-path> --file McsXxx000001.last.html --id idX
- *                                             # ONLY concept idX: its section | paragraph (conceptRange.js)
+ *                                             # ONLY concept idX: its section | paragraph, and the-concepts its
+ *                                             #   link-headings point to, 2 levels (conceptRange.js)
  */
 
 import { fReadFileHitp, fReadFileAllHitp, fReadFileHitpIdOnly, fReadFileAllHitpIdOnly,
@@ -25,7 +26,7 @@ import { fRunChecksMcsh, fCodeFull, aCodeMcsh } from './structuralMcsh.js';
 import { fRunChecksAi } from './ai-checks.js';
 import { fReporter } from './reporter.js';
 import { fReadListValidate } from './listValidate.js';
-import { fFindConceptRange } from './conceptRange.js';
+import { fFindConceptRange, fFindConceptPart } from './conceptRange.js';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -34,6 +35,7 @@ const sDirScript = path.dirname(fileURLToPath(import.meta.url));
 
 const
   aVersion = [
+    'validatorMcsh.js.0-15-0.2026-12-22: --id: the-concepts of its link-headings too (parts of parts, 2 levels, NOT LAST_INHERITED, fFindConceptPart)',
     'validatorMcsh.js.0-14-0.2026-12-15: the-worldview root (the-dir of Mcsh000000.last.html, up from sNameDir) for MvrwGstr01..04: VS Code gives the-file\'s dir (dirCor)',
     'validatorMcsh.js.0-13-0.2026-12-15: one file | a-list: MvrwGstr01/02/04 run on every Mcsh file (a-generic-chain crosses files), the-issues of the-scope kept',
     'validatorMcsh.js.0-12-0.2026-11-17: --id: the-log counts (terminal and report) only the-concept\'s issues',
@@ -94,9 +96,12 @@ const aCodeGstrWide = ['MvrwGstr01_gnsp_then_spgn', 'MvrwGstr02_spgn_then_gnsp',
 
 // with --id: the-lines and ids of the-concept, null = the-whole file (no --id, idOverview, an-unknown id)
 let oRangeConcept = null;
+// the-ranges to report: the-concept's, then those of the-concepts its link-headings point to
+const aoRangeKeep = [];   // { sNameFile, oRange }
 const fInConcept = oIssue => oRangeConcept === null ||
-  (oIssue.nLine != null ? oIssue.nLine >= oRangeConcept.nLineFrom && oIssue.nLine <= oRangeConcept.nLineTo
-    : oRangeConcept.oSetId.has(oIssue.sIdConcept));
+  aoRangeKeep.some(({ sNameFile, oRange }) => sNameFile === oIssue.sNameFile &&
+    (oIssue.nLine != null ? oIssue.nLine >= oRange.nLineFrom && oIssue.nLine <= oRange.nLineTo
+      : oRange.oSetId.has(oIssue.sIdConcept)));
 
 // with --code: only the-issues of these rules; with --id: only those of the-concept;
 //   the-kept ones counted per rule for the-log
@@ -183,6 +188,29 @@ async function fMain() {
       if (oRangeConcept !== null) { bEcho = false; nLogHeld = sLog.length; }
     }
     aoFileHitp = [fReadOne(sPathFile)];
+    if (oRangeConcept !== null) {
+      aoRangeKeep.push({ sNameFile: path.basename(sPathFile), oRange: oRangeConcept });
+      // the-parts described elsewhere: the-concepts of the-link-headings, 2 levels; their files are read too
+      const sRelFile = path.relative(sNameDirRoot, path.resolve(sPathFile)).split(path.sep).join('/');
+      const oMapRaw = new Map();
+      const fReadRaw = sRel => {
+        if (!oMapRaw.has(sRel)) {
+          const sPath = path.join(sNameDirRoot, sRel);
+          oMapRaw.set(sRel, fs.existsSync(sPath) && fs.statSync(sPath).isFile() ? fs.readFileSync(sPath, 'utf8') : null);
+        }
+        return oMapRaw.get(sRel);
+      };
+      const oSetRel = new Set([sRelFile]);
+      for (const oPart of fFindConceptPart(sRelFile, sIdConcept, fReadRaw)) {
+        const sFilePart = path.basename(oPart.sRel);
+        console.log(`   ${'  '.repeat(oPart.nDepth - 1)}+ part: ${sFilePart.replace(/\.last\.html$/, '')}#${oPart.sId} (lines ${oPart.oRange.nLineFrom}-${oPart.oRange.nLineTo})`);
+        aoRangeKeep.push({ sNameFile: sFilePart, oRange: oPart.oRange });
+        if (!oSetRel.has(oPart.sRel)) {
+          oSetRel.add(oPart.sRel);
+          aoFileHitp.push(fReadOne(path.join(sNameDirRoot, oPart.sRel)));
+        }
+      }
+    }
   } else {
     console.log(`📂 Scanning: ${sNameDir}`);
     if (aCode.length) console.log(`🔎 Rule: ${aCode.join(', ')}`);
