@@ -1,23 +1,19 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  1 files written · MvrwGstr03_inherited_attr 11 · MvrwFmmn11_line 1 · 7 skipped
+  0 files written · MvrwGstr03_inherited_attr 11 · 2 skipped
   written, no backup: see git diff
 
-=== SKIP (7) — skipped, with why: fix by hand
-  McshLag000007:2611  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:2616  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:16691  #idDngatt001Drnstr in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:16761  #idDngatt001With in dirCor/McshCor000004.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:34658  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
-  McshLag000007:34675  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
-  McshLag000007:1062  "Hmdlsmsntx:generic" has generic McshCor000011#idSyssrtr, but McshCor000011#idSyssrtr has no specific-tree::: its generic is not a-generic-tree:: name (X:generic) or not found: add it by hand
+=== SKIP (2) — skipped, with why: fix by hand
+  McshLag000007:34933  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+  McshLag000007:34950  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
 
-=== OUTSIDE (4) — 
-  McshLag000007  2 edit(s) outside #idLHnmdipt2 NOT written
-  McshLag000007  1 edit(s) outside #idLHnmdipt2 NOT written
-  McshLag000007  1 edit(s) outside #idLHnmdipt2 NOT written
-  McshLag000007  1 edit(s) outside #idLHnmdipt2 NOT written
+=== OUTSIDE (5) — 
+  McshLag000007  4 edit(s) outside #idLHnmdnode NOT written
+  McshLag000007  2 edit(s) outside #idLHnmdnode NOT written
+  McshLag000007  2 edit(s) outside #idLHnmdnode NOT written
+  McshLag000007  1 edit(s) outside #idLHnmdnode NOT written
+  McshLag000007  1 edit(s) outside #idLHnmdnode NOT written
 
 === NOISSUE (21) — the-rule has no issue in the-file
   McshLag000007  MvrwId01_char: nothing to fix
@@ -54,6 +50,3 @@
   INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   written: see dirValid/inheritMcsh.txt
-
-=== MAIN (1) — 
-  McshLag000007:17053  semu_root: first "Hmdlsmencuntsys.semu_root!⇒semu_root", second "semu_root!=Hmdlsmencuntsys.semu_root"

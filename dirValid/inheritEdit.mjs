@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-14-1.2026-12-22: specialize of the-last inherited attribute: the-new section takes the-place and the-marker (LAST_INHERITED) of its link-stub, NOT both (info\'19_environment)',
     'inheritEdit.mjs.0-14-0.2026-12-09: renumber --to 00: an-own attribute goes out of the-numbering, into the-MISC-ATTRIBUTE of its concept (created after the-last numbered), "word-hyphens of F", its names F\'word; the-same for its copies in the-specifics; the-own numbers after it close up, in the-specifics too',
     'inheritEdit.mjs.0-13-2.2026-12-08: fFollow: an-attribute inherited when the-follow starts is NOT shifted as own in a-pass in between (two generics with the-same number for a-moment: FctgEmotingWanting 11_human → 13_, now → 09_); an-attribute the-follow moved follows its WRONGNUM again',
     'inheritEdit.mjs.0-13-1.2026-12-08: specialize of an-inherited 01_attribute: id Xattr, and the-attribute markers in its description:: (X\'attributeInherited … X;child), as edit/insert/concept/01_attribute',
@@ -859,7 +860,9 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   if (oOwn) return { bOk: false, sWhy: `${oC.sFmmn} writes it already: "${oOwn.sTitle}"` };
   const { oGen, oGenAttr } = oSpace;
   const sNum = sNumIn || oSpace.sNum, sWord = oGenAttr.sAttrWord.trim();
-  const sTitle = `${sNum}_${sWord} of ${oC.sFmmn}`;
+  // the-marker link-stub of this attribute, "NN_x (LAST_INHERITED) of C (link)": the-new section takes its place and its marker
+  const oStub = oC.aoChild.find(oA => oA.bLastInhStub && oA.sNum === sNum && fFormal((oA.sAttrWord ?? '').trim()) === fFormal(sWord));
+  const sTitle = `${sNum}_${sWord}${oStub ? ' (LAST_INHERITED)' : ''} of ${oC.sFmmn}`;
   if (!bWriteIn) return { bOk: true, sConcept: oC.sFmmn, aChange: [`"${oGenAttr.sTitle}" → "${sTitle}" written into ${oC.sFmmn} (${oC.sNameShort})`] };
   const oFile = oW.ooFile[oC.sNameShort];
   const sText = oFile.sText;
@@ -894,14 +897,23 @@ function fSpecialize(oW, oNodeIn, sKeyGenIn, bWriteIn, sNumIn = '') {
   const aoNum = oC.aoChild.filter(fNumbered);
   const oBefore = aoNum.find(oA => fNumKey(oA.sNum) > fNumKey(sNum));
   const oAfter = aoNum.filter(oA => fNumKey(oA.sNum) < fNumKey(sNum)).pop();
-  const nAt = oBefore ? fFindBlock(sText, oBefore).nFrom
+  let nAt = oBefore ? fFindBlock(sText, oBefore).nFrom
     : oAfter ? fFindBlock(sText, oAfter).nTo
     : oC.aoChild.length ? fFindBlock(sText, oC.aoChild[0]).nFrom
     : sText.lastIndexOf('\n', oC.nEnd - '</section>'.length) + 1;
+  // the-text without the-marker stub
+  let sTextAt = sText;
+  if (oStub) {
+    const { nFrom, nTo } = fFindBlock(sText, oStub);
+    sTextAt = sText.slice(0, nFrom) + sText.slice(nTo);
+    if (nAt >= nTo) nAt -= nTo - nFrom;
+    else if (nAt > nFrom) nAt = nFrom;
+  }
   // a-blank line before a-next section; none before the-concept's </section>
-  const sBlockAt = /^\s*<section\b/.test(sText.slice(nAt, nAt + 40)) ? sBlock : sBlock.replace(/\n\n$/, '\n');
-  moFs.writeFileSync(oFile.sPath, sText.slice(0, nAt) + sBlockAt + sText.slice(nAt));
-  return { bOk: true, aLine: [`WRITE   ${oC.sNameShort} #${sId} "${sTitle}" (from ${oGen.sFmmn}'${oGenAttr.sNum}_${sWord})`], sId, sPath: oFile.sPath };
+  const sBlockAt = /^\s*<section\b/.test(sTextAt.slice(nAt, nAt + 40)) ? sBlock : sBlock.replace(/\n\n$/, '\n');
+  moFs.writeFileSync(oFile.sPath, sTextAt.slice(0, nAt) + sBlockAt + sTextAt.slice(nAt));
+  return { bOk: true, aLine: [`WRITE   ${oC.sNameShort} #${sId} "${sTitle}" (from ${oGen.sFmmn}'${oGenAttr.sNum}_${sWord})`,
+    ...(oStub ? [`DELETE  ${oC.sNameShort} #${oStub.sId} "${oStub.sTitle}" (its marker stub)`] : [])], sId, sPath: oFile.sPath };
 }
 
 // ── specialize-join ──────────────────────────────────────────────────────────
