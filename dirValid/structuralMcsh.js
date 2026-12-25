@@ -91,6 +91,7 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-95-1.2026-12-25: fFindAttrDirect: a-section that contains the-concept is NOT its id-attribute (Mcsmpgrln.decoding_relation idMcsatt010 in idMcsatt010Map)',
     'structuralMcsh.js.0-95-0.2026-12-15: aCodeMcsh has MvreId01_prefix_idX (reportMcsh lists it, validatorMcsh one-file runs it)',
     'structuralMcsh.js.0-94-0.2026-12-15: MvrwFmmn11_line reads D of "M!=D" whole, NOT cut at a-"!" inside it (Mcsnotn.(!=)_translation)',
     'structuralMcsh.js.0-93-0.2026-12-15: MvrwFmmn10_attribute finds a-name with "!" in it (Mcsnotn.!@Id)',
@@ -915,6 +916,8 @@ function fFindAttrDirect(oIndexIn, oCnptIn) {
       if (!/[A-Za-z]/.test(sId[sIdBase.length] ?? '')) continue;
       // sorted: a-shorter attribute id comes before the-ids that extend it
       if (aIdFound.some(sIdShort => sId.startsWith(sIdShort))) continue;
+      // a-whole of the-concept is NOT its attribute (idMcsatt010Map contains idMcsatt010)
+      if (fIsInside(oIndexIn.oMapIdWhole, sIdBase, sId)) continue;
       // inside the-concept, or a-level-1 section of a-deeper concept: a-sibling can-have an-id that extends it
       // (src-number.SIGNED idSrcnmbSgn, src-number.UNSIGNED idSrcnmbSgnNo;
       //  level-1 DongProving.direct idRfrtgPrvgDrct, DongProving.directNo idRfrtgPrvgDrctN)

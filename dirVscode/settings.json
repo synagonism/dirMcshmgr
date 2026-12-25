@@ -1,4 +1,9 @@
 {
+    "cSpell.enabled": true,
+    "cSpell.useCustomDecorations": true,
+    "cSpell.textDecoration": "underline transparent",
+    "cSpell.showInRuler": false,
+    "cSpell.suggestionMenuType": "quickPick",
     "editor.tabSize": 2,
     "editor.minimap.enabled": false,
     "editor.wordSeparators": "#'`~!@%^&*()=+[{]}\\|;:\",<>/?.-⇒",
@@ -85,11 +90,11 @@
     "workbench.browser.openLocalhostLinks": true,
     "google-translate.firstLanguage": "en",
     "workbench.colorCustomizations": {
-    "tab.activeBackground": "#2d2d30",
-    "tab.activeForeground": "#ffffff",
-    "tab.activeBorderTop": "#00aaff",
-    "tab.inactiveBackground": "#181818",
-    "tab.inactiveForeground": "#777777"
+        "tab.activeBackground": "#2d2d30",
+        "tab.activeForeground": "#ffffff",
+        "tab.activeBorderTop": "#00aaff",
+        "tab.inactiveBackground": "#181818",
+        "tab.inactiveForeground": "#777777"
     },
     "cSpell.enabledNotifications": {
         "Lines too Long": false

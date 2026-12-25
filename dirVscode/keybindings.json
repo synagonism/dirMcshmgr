@@ -1070,6 +1070,13 @@
   }
 },
 
+// p s 1 :: Spell word
+{
+  "key": "ctrl+alt+p s 1",
+  "command": "cSpell.suggestSpellingCorrections",
+  "when": "editorTextFocus"
+},
+
 // p s a :: hitP Syntax Argument-other
 {
   "key": "ctrl+alt+p s a",

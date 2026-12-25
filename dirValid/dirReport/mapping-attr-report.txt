@@ -1,0 +1,450 @@
+mapping-attr-report {2026-12-24}
+decoding|encoding attributes under one mapping attribute: old number → new number.
+APPLIED to the pages {2026-12-24}. Line numbers are of the pages before the change.
+
+=== rule used
+  mapping_unit, mapping_unit_system, mapping_relation, mapping_method, mapper, mapping, mapping_evaluation; then medium
+  one direction only: NN_mapping_x alone
+  both directions, one is a link or has no text: the section with text stays, the other is merged into it
+  both directions with text: NN_mapping_x (new) + NNa_decoding_x + NNb_encoding_x
+  the names X'decoding_x, X'encoding_x without number stay
+
+=== please check
+  a/b was needed only for the relation, in 3 concepts: Mcs, Hmdlsmview, Hmdlsmcnpt
+  Hmdlsmview: 21_encoding_unit (Hmdl-semu-concept) becomes 09_mapping_unit; the 09_decoding_unit link is merged into it
+  20_logo_relation of Hmdlsmargu and of Zhonsmargu becomes 11b_
+  so that these 3 inherit 11a, 11b, two generics also need new 11a_decoding_relation, 11b_encoding_relation
+    sections: Mapgsystarchomodel and Mindcnpt (the test had them; the lists below do not show them)
+  mapping-unit (Mapgunit), mapping-unit-system (Mapgunitsyst) added in McshCor000005, without number
+
+=== result of the sub-number test (copy of the pages)
+  inherited: yes, a specific gets 11a, 11b from its generic
+  generic moved from 11 to 12: 11, 11a, 11b of Mcs and Hmdlsmview became 12, 12a, 12b, in titles and names
+  wrong letter (11c for 11a): found
+  condition 1: X'decoding_relation, X'encoding_relation go to 11a, 11b, not to 11_mapping_relation;
+    otherwise the program takes 11a, 11b as 11
+  condition 2: 11a, 11b of a generic need a generic-tree:: with the 11_ attribute
+  condition 3: 5 sections that have only the old relation name also need X'mapping_relation:
+    RltnMapping.encoding_relation, Hmdlconj'12_semu_view_relation, semuview_relation of Hnlogomapgrltn,
+    encoding-relation and decoding-relation-(interpretation) of Frmllago
+  condition 4: renumber concept by concept; a run on all pages also moves other numbers (Mapgmodel 04_ → 11_)
+  Biobraininfo'15_medium must be changed by hand to 16_
+  after all steps: wrong numbers 4 and own numbers 21, as many as today; order errors 0 after the reorder run
+  left as today: 10d, 10f, 10g of Alfalgview (4 sub-number findings)
+
+=== Mcs (McshCor000002)
+  McshCor000002:2086      21_encoding_unit → 09_mapping_unit   merged into it
+  McshCor000002:1699      09_decoding_unit → 09_mapping_unit
+  McshCor000002:2099      22_encoding_unit_system (link) → 10_mapping_unit_system   keeps this section
+  McshCor000002:1712      10_decoding_unit_system → 10_mapping_unit_system   merged into it
+  (new)                   → 11_mapping_relation   NEW section, generic of a and b
+  McshCor000002:1725      11_decoding_relation → 11a_decoding_relation
+  McshCor000002:2112      23_encoding_relation → 11b_encoding_relation
+  McshCor000002:2126      24_encoding_method → 12_mapping_method   merged into it
+  McshCor000002:1739      12_decoding_method → 12_mapping_method
+  McshCor000002:2139      25_encoder → 13_mapper   merged into it
+  McshCor000002:1752      13_decoder → 13_mapper
+  McshCor000002:2152      26_encoding → 14_mapping   merged into it
+  McshCor000002:1765      14_decoding → 14_mapping
+  McshCor000002:2165      27_encoding_evaluation → 15_mapping_evaluation   merged into it
+  McshCor000002:1795      16_decoding_evaluation → 15_mapping_evaluation
+  McshCor000002:1778      15_medium → 16_medium
+  McshCor000002:2178      28_language → 21_language
+  McshCor000002:2198      29_name → 22_name
+  McshCor000002:3351      31_thinking (LAST_INHERITED) (link) → 24_thinking (LAST_INHERITED)
+  McshCor000002:3356      32_title → 25_title
+  McshCor000002:3434      33_text → 26_text
+  McshCor000002:3505      34_manager → 27_manager
+  McshCor000002:5147      35_cognizing (link) → 28_cognizing
+  McshCor000002:5152      36_notation (LAST_OWN) → 29_notation (LAST_OWN)
+
+=== Mapgmodel (McshCor000012)
+  McshCor000012:518       04_decoding_relation (link) → 04_mapping_relation
+  McshCor000012:523       05_decoding_method (link) → 05_mapping_method
+  McshCor000012:528       06_decoder (link) → 06_mapper
+  McshCor000012:533       07_decoding (implementation) (link) → 07_mapping
+  McshCor000012:543       09_decoding_evaluation (link) → 08_mapping_evaluation
+  McshCor000012:538       08_medium (link) → 09_medium
+
+=== Mapgarcho (McshCor000012)
+  McshCor000012:137       04_encoding_relation (link) → 04_mapping_relation
+  McshCor000012:142       05_encoding_method (link) → 05_mapping_method
+  McshCor000012:147       06_encoder (link) → 06_mapper
+  McshCor000012:152       07_encoding (link) → 07_mapping
+  McshCor000012:157       08_encoding_evaluation (LAST_OWN) → 08_mapping_evaluation
+
+=== Mapgsystarcho (McshCor000012)
+  McshCor000012:355       09_encoding_unit (OWN) → 09_mapping_unit
+  McshCor000012:369       10_encoding_unit_system (LAST_OWN) → 10_mapping_unit_system
+  McshCor000012:384       11_encoding_relation → 11_mapping_relation
+  McshCor000012:397       12_encoding_method → 12_mapping_method
+  McshCor000012:410       13_encoder → 13_mapper
+  McshCor000012:423       14_encoding → 14_mapping
+  McshCor000012:437       15_encoding_evaluation → 15_mapping_evaluation
+
+=== modelSci (McshCor000012)
+  McshCor000012:985       09_decoding_evaluation → 08_mapping_evaluation
+
+=== Mapgmodelsyst (McshCor000012)
+  McshCor000012:1395      09_decoding_unit (OWN) → 09_mapping_unit
+  McshCor000012:1409      10_decoding_unit_system (LAST_OWN) → 10_mapping_unit_system
+  McshCor000012:1423      11_decoding_relation → 11_mapping_relation
+  McshCor000012:1437      12_decoding_method → 12_mapping_method
+  McshCor000012:1451      13_decoder → 13_mapper
+  McshCor000012:1465      14_decoding → 14_mapping
+  McshCor000012:1492      16_decoding_evaluation → 15_mapping_evaluation
+  McshCor000012:1478      15_medium → 16_medium
+
+=== modelCmpr (McshCor000012)
+  McshCor000012:1616      05_decoding_method → 05_mapping_method
+  McshCor000012:1668      09_decoding_evaluation → 08_mapping_evaluation
+
+=== Mapgarchomodel (McshCor000012)
+  McshCor000012:2552      12_encoding_relation → 04_mapping_relation   merged into it
+  McshCor000012:2448      04_decoding_relation → 04_mapping_relation
+  McshCor000012:2565      13_encoding_method → 05_mapping_method   merged into it
+  McshCor000012:2461      05_decoding_method → 05_mapping_method
+  McshCor000012:2578      14_encoder → 06_mapper   merged into it
+  McshCor000012:2474      06_decoder → 06_mapper
+  McshCor000012:2591      15_encoding → 07_mapping   merged into it
+  McshCor000012:2487      07_decoding → 07_mapping
+  McshCor000012:2604      16_encoding_evaluation → 08_mapping_evaluation   merged into it
+  McshCor000012:2513      09_decoding_evaluation → 08_mapping_evaluation
+  McshCor000012:2500      08_medium → 09_medium
+
+=== Mapgsystarchomodel (McshCor000012)
+  McshCor000012:2936      21_encoding_unit → 09_mapping_unit   merged into it
+  McshCor000012:2780      09_decoding_unit → 09_mapping_unit
+  McshCor000012:2949      22_encoding_unit_system → 10_mapping_unit_system   merged into it
+  McshCor000012:2793      10_decoding_unit_system → 10_mapping_unit_system
+  McshCor000012:2962      23_encoding_relation → 11_mapping_relation   merged into it
+  McshCor000012:2806      11_decoding_relation → 11_mapping_relation
+  McshCor000012:2975      24_encoding_method → 12_mapping_method   merged into it
+  McshCor000012:2819      12_decoding_method → 12_mapping_method
+  McshCor000012:2988      25_encoder → 13_mapper   merged into it
+  McshCor000012:2832      13_decoder → 13_mapper
+  McshCor000012:3001      26_encoding → 14_mapping   merged into it
+  McshCor000012:2845      14_decoding → 14_mapping
+  McshCor000012:3014      27_encoding_evaluation → 15_mapping_evaluation   merged into it
+  McshCor000012:2871      16_decoding_evaluation → 15_mapping_evaluation
+  McshCor000012:2858      15_medium → 16_medium
+
+=== science (McshEdu000002)
+  McshEdu000002:278       09_decoding_unit → 09_mapping_unit
+  McshEdu000002:291       10_decoding_unit_system → 10_mapping_unit_system
+  McshEdu000002:327       12_decoding_method → 12_mapping_method
+  McshEdu000002:340       13_decoder → 13_mapper
+  McshEdu000002:353       14_decoding → 14_mapping
+  McshEdu000002:379       16_decoding_evaluation → 15_mapping_evaluation
+  McshEdu000002:366       15_medium → 16_medium
+
+=== SciOpen (McshEdu000002)
+  McshEdu000002:1566      16_decoding_evaluation → 15_mapping_evaluation
+
+=== Biobraininfo (McshLag000002)
+  McshLag000002:95        13_decoder (brain-entity) (link) → 13_mapper
+
+=== info (McshLag000003)
+  McshLag000003:183       09_decoding_unit → 09_mapping_unit
+  McshLag000003:196       10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000003:209       11_decoding_relation → 11_mapping_relation
+  McshLag000003:382       12_decoding_method → 12_mapping_method
+  McshLag000003:395       13_decoder → 13_mapper
+  McshLag000003:408       14_decoding → 14_mapping
+  McshLag000003:434       16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000003:421       15_medium → 16_medium
+
+=== BrninfInsd (McshLag000003)
+  McshLag000003:866       09_decoding_unit → 09_mapping_unit
+  McshLag000003:879       10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000003:892       11_decoding_relation → 11_mapping_relation
+  McshLag000003:905       12_decoding_method → 12_mapping_method
+  McshLag000003:918       13_decoder → 13_mapper
+  McshLag000003:931       14_decoding → 14_mapping
+  McshLag000003:957       16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000003:944       15_medium → 16_medium
+
+=== sensation (McshLag000003)
+  McshLag000003:1182      09_decoding_unit → 09_mapping_unit
+  McshLag000003:1195      10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000003:1208      11_decoding_relation → 11_mapping_relation
+  McshLag000003:1221      12_decoding_method → 12_mapping_method
+  McshLag000003:1234      13_decoder → 13_mapper
+  McshLag000003:1247      14_decoding → 14_mapping
+  McshLag000003:1273      16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000003:1260      15_medium → 16_medium
+
+=== Mindcnpt (McshLag000003)
+  McshLag000003:1866      18_encoding_unit → 09_mapping_unit   merged into it
+  McshLag000003:1696      09_decoding_unit (link) → 09_mapping_unit
+  McshLag000003:1879      19_encoding_unit_system → 10_mapping_unit_system   merged into it
+  McshLag000003:1701      10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000003:1892      20_encoding_relation → 11_mapping_relation   merged into it
+  McshLag000003:1714      11_decoding_relation → 11_mapping_relation
+  McshLag000003:1905      21_encoding_method → 12_mapping_method   merged into it
+  McshLag000003:1727      12_decoding_method → 12_mapping_method
+  McshLag000003:1918      22_encoder → 13_mapper   merged into it
+  McshLag000003:1740      13_decoder → 13_mapper
+  McshLag000003:1931      23_encoding → 14_mapping   merged into it
+  McshLag000003:1753      14_decoding → 14_mapping
+  McshLag000003:1944      24_encoding_evaluation → 15_mapping_evaluation   merged into it
+  McshLag000003:1848      16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000003:1766      15_medium → 16_medium
+  McshLag000003:1957      25_user → 18_user
+  McshLag000003:1970      26_science → 19_science
+  McshLag000003:1983      27_environment → 20_environment
+  McshLag000003:1996      28_language (OWN) (link) → 21_language (OWN)
+  McshLag000003:2002      29_mind_name (OWN) (link) → 22_mind_name (OWN)
+  McshLag000003:2007      30_sensing (LAST_INHERITED) → 23_sensing (LAST_INHERITED)
+  McshLag000003:2020      31_thinking (LAST_OWN) (link) → 24_thinking (LAST_OWN)
+
+=== mind_view (McshLag000003)
+  McshLag000003:2322      09_decoding_unit (link) → 09_mapping_unit
+  McshLag000003:2327      10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000003:2340      11_decoding_relation → 11_mapping_relation
+  McshLag000003:2353      12_decoding_method → 12_mapping_method
+  McshLag000003:2366      13_decoder → 13_mapper
+  McshLag000003:2379      14_decoding → 14_mapping
+  McshLag000003:2397      16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000003:2392      15_medium (link) → 16_medium
+
+=== Brainconcept (McshLag000003)
+  McshLag000003:2869      09_decoding_unit (name) (link) → 09_mapping_unit
+  McshLag000003:2874      10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000003:2887      11_decoding_relation → 11_mapping_relation
+  McshLag000003:2900      12_decoding_method → 12_mapping_method
+  McshLag000003:2913      13_decoder → 13_mapper
+  McshLag000003:2926      14_decoding → 14_mapping
+  McshLag000003:2952      16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000003:2939      15_medium → 16_medium
+
+=== Brainwv (McshLag000003)
+  McshLag000003:3156      09_decoding_unit (concept) → 09_mapping_unit
+  McshLag000003:3185      10_decoding_unit_system (view) → 10_mapping_unit_system
+  McshLag000003:3201      13_decoder (human) → 13_mapper
+
+=== Mindwv (McshLag000003)
+  McshLag000003:3547      35_encoding_relation (LAST_INHERITED) (link) → 35_mapping_relation
+
+=== Hmdlmdview (McshLag000007)
+  McshLag000007:531       21_encoding_unit (link) → 09_mapping_unit   merged into it
+  McshLag000007:391       09_decoding_unit (link) → 09_mapping_unit
+  McshLag000007:536       22_encoding_unit_system → 10_mapping_unit_system   merged into it
+  McshLag000007:396       10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000007:548       23_encoding_relation → 11_mapping_relation   keeps this section
+  McshLag000007:409       11_decoding_relation → 11_mapping_relation   merged into it
+  McshLag000007:561       24_encoding_method → 12_mapping_method   keeps this section
+  McshLag000007:422       12_decoding_method → 12_mapping_method   merged into it
+  McshLag000007:574       25_encoder → 13_mapper   merged into it
+  McshLag000007:435       13_decoder → 13_mapper
+  McshLag000007:587       26_encoding → 14_mapping   merged into it
+  McshLag000007:448       14_decoding → 14_mapping
+  McshLag000007:600       27_encoding_evaluation → 15_mapping_evaluation   merged into it
+  McshLag000007:474       16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000007:461       15_medium → 16_medium
+  McshLag000007:613       28_language → 21_language
+  McshLag000007:626       29_name → 22_name
+  McshLag000007:639       32_title → 25_title
+  McshLag000007:652       33_text → 26_text
+  McshLag000007:665       34_manager → 27_manager
+  McshLag000007:678       35_cognizing → 28_cognizing
+  McshLag000007:691       36_notation (LAST_INHERITED) → 29_notation (LAST_INHERITED)
+
+=== Hmdlsmview (McshLag000007)
+  McshLag000007:1244      21_encoding_unit (Hmdl-semu-concept) → 09_mapping_unit   keeps this section
+  McshLag000007:1105      09_decoding_unit (link) → 09_mapping_unit   merged into it
+  McshLag000007:16370     22_encoding_unit_system → 10_mapping_unit_system   keeps this section
+  McshLag000007:1110      10_decoding_unit_system (link) → 10_mapping_unit_system   merged into it
+  (new)                   → 11_mapping_relation   NEW section, generic of a and b
+  McshLag000007:1115      11_decoding_relation → 11a_decoding_relation
+  McshLag000007:17156     23_encoding_relation → 11b_encoding_relation
+  McshLag000007:17173     24_encoding_method → 12_mapping_method   merged into it
+  McshLag000007:1132      12_decoding_method → 12_mapping_method
+  McshLag000007:17186     25_encoder → 13_mapper   merged into it
+  McshLag000007:1145      13_decoder → 13_mapper
+  McshLag000007:17199     26_encoding → 14_mapping   merged into it
+  McshLag000007:1158      14_decoding → 14_mapping
+  McshLag000007:17212     27_encoding_evaluation (LAST_INHERITED) → 15_mapping_evaluation   merged into it
+  McshLag000007:1187      16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000007:1174      15_medium → 16_medium
+
+=== Hmdlsmcnpt (McshLag000007)
+  McshLag000007:1661      18_encoding_unit → 09_mapping_unit   merged into it
+  McshLag000007:1545      09_decoding_unit → 09_mapping_unit
+  McshLag000007:1674      19_encoding_unit_system → 10_mapping_unit_system   merged into it
+  McshLag000007:1558      10_decoding_unit_system → 10_mapping_unit_system
+  (new)                   → 11_mapping_relation   NEW section, generic of a and b
+  McshLag000007:1571      11_decoding_relation → 11a_decoding_relation
+  McshLag000007:1687      20_encoding_relation → 11b_encoding_relation
+  McshLag000007:1703      21_encoding_method → 12_mapping_method   merged into it
+  McshLag000007:1591      12_decoding_method → 12_mapping_method
+  McshLag000007:1716      22_encoder → 13_mapper   merged into it
+  McshLag000007:1604      13_decoder → 13_mapper
+  McshLag000007:1729      23_encoding → 14_mapping   keeps this section
+  McshLag000007:1617      14_decoding → 14_mapping   merged into it
+  McshLag000007:1959      24_encoding_evaluation → 15_mapping_evaluation   merged into it
+  McshLag000007:1643      16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000007:1630      15_medium → 16_medium
+  McshLag000007:1972      25_user → 18_user
+  McshLag000007:1985      26_science → 19_science
+  McshLag000007:1998      27_environment → 20_environment
+  McshLag000007:2011      28_language → 21_language
+  McshLag000007:2024      29_name → 22_name
+  McshLag000007:2038      30_cognizing → 23_cognizing
+  McshLag000007:2053      31_relation (LAST_INHERITED) → 24_relation (LAST_INHERITED)
+  McshLag000007:2066      32_member (LAST_OWN) → 25_member (LAST_OWN)
+
+=== Hmdlsmverb (McshLag000007)
+  McshLag000007:15520     37_decoding_evaluation (LAST_INHERITED) (link) → 37_mapping_evaluation
+
+=== Hmdllgview (McshLag000007)
+  McshLag000007:19612     09_decoding_unit (name) → 09_mapping_unit
+  McshLag000007:29370     10_decoding_unit_system → 10_mapping_unit_system
+  McshLag000007:33129     11_decoding_relation → 11_mapping_relation
+  McshLag000007:33198     12_decoding_method (grammar) (link) → 12_mapping_method
+  McshLag000007:33203     13_decoder (link) → 13_mapper
+  McshLag000007:33208     14_decoding (link) → 14_mapping
+  McshLag000007:33218     16_decoding_evaluation → 15_mapping_evaluation
+  McshLag000007:33213     15_medium (link) → 16_medium
+
+=== Hmdlname (McshLag000007)
+  McshLag000007:19928     10_decoding_unit → 10_mapping_unit
+  McshLag000007:19941     11_decoding_unit_system → 11_mapping_unit_system
+  McshLag000007:19954     12_decoding_relation → 12_mapping_relation
+  McshLag000007:19967     13_decoding_method → 13_mapping_method
+  McshLag000007:19980     14_decoder → 14_mapper
+  McshLag000007:19993     15_decoding → 15_mapping
+  McshLag000007:20019     17_decoding_evaluation → 16_mapping_evaluation
+  McshLag000007:20006     16_medium → 17_medium
+
+=== Hmdlterm (McshLag000007)
+  McshLag000007:27167     10_decoding_unit → 10_mapping_unit
+  McshLag000007:27226     11_decoding_unit_system → 11_mapping_unit_system
+  McshLag000007:27239     12_decoding_relation → 12_mapping_relation
+  McshLag000007:27252     13_decoding_method → 13_mapping_method
+  McshLag000007:27265     14_decoder → 14_mapper
+  McshLag000007:27278     15_decoding → 15_mapping
+  McshLag000007:27304     17_decoding_evaluation → 16_mapping_evaluation
+  McshLag000007:27291     16_medium → 17_medium
+
+=== Alfalgview (McshLag000008)
+  McshLag000008:189       09_decoding_unit (text-name) → 09_mapping_unit
+
+=== SpchviewSpeech (McshLag000009)
+  McshLag000009:4279      19_decoding_unit (speech-name) → 19_mapping_unit
+
+=== Sngulagu (McshLag000010)
+  McshLag000010:6087      07_decoder → 07_mapper
+  McshLag000010:6198      30_decoding (LAST_INHERITED) (link) → 30_mapping
+
+=== Sngusmview (McshLag000010)
+  McshLag000010:403       27_encoding_evaluation (LAST_INHERITED) (link) → 27_mapping_evaluation
+
+=== Espolago (McshLag000012)
+  McshLag000012:5258      07_decoder → 07_mapper
+  McshLag000012:5350      30_decoding (LAST_INHERITED) (link) → 30_mapping
+
+=== Esposmview (McshLag000012)
+  McshLag000012:379       36_encoding_evaluation (LAST_INHERITED) (link) → 36_mapping_evaluation
+
+=== Zhonsmview (McshLag000018)
+  McshLag000018:594       36_encoding_evaluation (LAST_INHERITED) (link) → 36_mapping_evaluation
+
+=== Zhonsmverb (McshLag000018)
+  McshLag000018:558       28_decoding_evaluation (LAST_INHERITED) (link) → 28_mapping_evaluation
+
+=== Bioinfo (McshNtr000011)
+  McshNtr000011:214       09_decoding_unit → 09_mapping_unit
+  McshNtr000011:227       10_decoding_unit_system → 10_mapping_unit_system
+  McshNtr000011:240       11_decoding_relation → 11_mapping_relation
+  McshNtr000011:253       12_decoding_method → 12_mapping_method
+  McshNtr000011:266       13_decoder → 13_mapper
+  McshNtr000011:279       14_decoding → 14_mapping
+  McshNtr000011:307       16_decoding_evaluation → 15_mapping_evaluation
+  McshNtr000011:292       15_medium → 16_medium
+
+=== society (McshStn000009)
+  McshStn000009:506       12_decoding_evaluation → 12_mapping_evaluation
+
+=== SoctCptl (McshStn000009)
+  McshStn000009:9027      12_decoding_evaluation → 12_mapping_evaluation
+
+=== SoctChna (McshStn000031)
+  McshStn000031:105       12_decoding_evaluation → 12_mapping_evaluation
+
+=== Jsgnlago (McshTchInf000010)
+  McshTchInf000010:7505   32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== Jsbrlago (McshTchInf000011)
+  McshTchInf000011:5037   32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== Jsndlago (McshTchInf000012)
+  McshTchInf000012:9446   32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== NpmpkgJake (McshTchInf000012)
+  McshTchInf000012:8369   32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== npm (McshTchInf000012)
+  McshTchInf000012:10329  32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== Jsellago (McshTchInf000013)
+  McshTchInf000013:1655   32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== Jselapp (McshTchInf000013)
+  McshTchInf000013:1411   31_decoding_evaluation (LAST_INHERITED) (link) → 31_mapping_evaluation
+
+=== Cppzlago (McshTchInf000031)
+  McshTchInf000031:2866   30_decoding_evaluation (LAST_INHERITED) (link) → 30_mapping_evaluation
+
+=== techAI (McshTchInf000036)
+  McshTchInf000036:83     16_decoding_evaluation → 15_mapping_evaluation
+  McshTchInf000036:606    37_decoding_unit_system (LAST_INHERITED) (link) → 37_mapping_unit_system
+
+=== techNn (McshTchInf000036)
+  McshTchInf000036:6305   16_decoding_evaluation → 15_mapping_evaluation
+
+=== llmTransformer (McshTchInf000038)
+  McshTchInf000038:1470   04_decoding_evaluation → 04_mapping_evaluation
+
+=== Atomedtr (McshTchPrgm000003)
+  McshTchPrgm000003:82    32_decoding_evaluation (LAST_INHERITED) (link) → 32_mapping_evaluation
+
+=== other attributes whose number follows (33)
+  McshCor000002:396       39_complement_of_att (LAST_OWN) of McsattDivision → 37_
+  McshCor000002:1444      39_generic_chain (LAST_OWN) of McsattGeneric → 37_
+  McshCor000002:2220      36_name_notation of Mcsname → 29_
+  McshCor000002:2748      39_derived_name of Mcsname → 37_
+  McshCor000002:2787      40_original_name of Mcsname → 38_
+  McshCor000002:2802      41_WHOLE (LAST_OWN) of Mcsname → 39_
+  McshCor000002:2974      42_Attrbase (LAST_OWN) of Mcsmmn → 40_
+  McshCor000002:3171      36_notation of McsnameMain (link) → 29_
+  McshCor000002:5807      34_manager of McsPaper (link) → 27_
+  McshCor000002:5845      34_manager of Fv_Mcs (link) → 27_
+  McshCor000002:5855      37_Fv_Hitp_Mcs (LAST_OWN) of Fv_Mcs (link) → 30_
+  McshCor000002:5892      34_manager of McsAAj (link) → 27_
+  McshCor000002:5901      37_DTD (LAST_OWN) of McsAAj → 30_
+  McshCor000002:6065      34_manager of McsSfi (link) → 27_
+  McshCor000002:6074      37_Sfi (LAST_OWN) of McsSfi → 30_
+  McshCor000002:6129      34_manager of McsCrxToc (link) → 27_
+  McshCor000002:6155      34_manager of McsWiki (link) → 27_
+  McshLag000002:100       15_medium of Biobraininfo → 16_
+  McshLag000003:2449      28_language of mind_view (link) → 21_
+  McshLag000003:2454      29_mind_name of mind_view (link) → 22_
+  McshLag000007:2500      20_logo_relation of Hmdlsmargu → 11b_
+  McshLag000007:2515      32_member (LAST_INHERITED) of Hmdlsmargu → 25_
+  McshLag000007:2724      33_senso_mind_relation (LAST_OWN) of Hmdlsmargu → 26_
+  McshLag000007:15797     33_argument of Hmdlsmconj → 26_
+  McshLag000007:15812     34_senso_mind_relation (LAST_OWN) of Hmdlsmconj → 27_
+  McshLag000010:346       21_semu_concept of Sngusmview → 09_
+  McshLag000011:284       32_member of Englsmargu → 25_
+  McshLag000012:141       21_semu_concept of Esposmview → 09_
+  McshLag000018:265       21_semu_concept of Zhonsmview → 09_
+  McshLag000018:331       20_logo_relation of Zhonsmargu → 11b_
+  McshLag000018:344       32_member of Zhonsmargu → 25_
+  McshLag000018:456       34_semu_attribute (LAST_OWN) of Zhonsmargu → 27_
+  McshTchInf000009:1229   32_title of McshPara → 25_
+
+=== links to a merged section, to point to the section that stays (3)
+  McshCor000002:2099  #idMdl036att006
+  McshLag000003:3547  #idInfHmnBrn001Mcptatt001S
+  McshLag000010:403  #idLHnmdipt2eval

@@ -1,41 +1,62 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  createMcsh --auto --file McshCor000002 dry-run: ../dirMcsh
+  createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  0 files to write · MvrwGstr03_inherited_attr 7 · 0 skipped
-  nothing written: add --fix to write
+  1 files written · headgap 1 · MvrwName01_formal 1 · MvrwGstr03_inherited_attr 11 · 5 skipped
+  written, no backup: see git diff
 
-=== NOISSUE (25) — the-rule has no issue in the-file
-  McshCor000002  MvrwId01_char: nothing to fix
-  McshCor000002  MvrwId02_suffix_dong: nothing to fix
-  McshCor000002  MvrwId04_suffix_eval: nothing to fix
-  McshCor000002  MvrwId05_suffix_evog: nothing to fix
-  McshCor000002  MvrwId06_suffix_irsc: nothing to fix
-  McshCor000002  MvrwId07_suffix_pntr: nothing to fix
-  McshCor000002  MvrwId08_suffix_chtr: nothing to fix
-  McshCor000002  MvrwId09_suffix_wltr: nothing to fix
-  McshCor000002  MvrwId10_suffix_prtr: nothing to fix
-  McshCor000002  MvrwId11_suffix_gntr: nothing to fix
-  McshCor000002  MvrwId12_suffix_sptr: nothing to fix
-  McshCor000002  Hvre05: nothing to fix
-  McshCor000002  MvrwFmmn01_Attrbase: nothing to fix
-  McshCor000002  MvrwFmmn02_evolg: nothing to fix
-  McshCor000002  MvrwFmmn03_eval: nothing to fix
-  McshCor000002  MvrwFmmn04_doing: nothing to fix
-  McshCor000002  MvrwFmmn05_infrsc: nothing to fix
-  McshCor000002  MvrwFmmn06_srtr: nothing to fix
-  McshCor000002  MvrwFmmn07_Attrbase_line: nothing to fix
-  McshCor000002  MvrwName01_formal: nothing to fix
-  McshCor000002  MvrwSect04_name_empty: nothing to fix
-  McshCor000002  MvrwMisc01_date: nothing to fix
-  McshCor000002  MvrwGstr02_spgn_then_gnsp: nothing to fix
-  McshCor000002  MvrwGstr03_inherited_attr: nothing to fix
-  McshCor000002  MvrwFmmn11_line: nothing to fix
+=== SKIP (5) — skipped, with why: fix by hand
+  McshLag000007:18978  #idLHnmdsylbacnt "stress_accent": not "X'y", "X.y" or "x of X" with X a-name of Hmdlwordprsd: by hand
+  McshLag000007:19009  #idLHnmdsylbptch "pitch_accent": not "X'y", "X.y" or "x of X" with X a-name of Hmdlwordprsd: by hand
+  McshLag000007:19048  #idLHnmdwrdacntTonl "tonal-accent": not "X'y", "X.y" or "x of X" with X a-name of Hmdlwordprsd: by hand
+  McshLag000007:34990  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+  McshLag000007:35007  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
 
-=== INHERIT (7) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
+=== OUTSIDE (4) — 
+  McshLag000007  4 edit(s) outside #idLHnmdwrd NOT written
+  McshLag000007  2 edit(s) outside #idLHnmdwrd NOT written
+  McshLag000007  3 edit(s) outside #idLHnmdwrd NOT written
+  McshLag000007  1 edit(s) outside #idLHnmdwrd NOT written
+
+=== HEADING (1) — a-heading moved up (Hvrw07 gap)
+  McshLag000007:19048  #idLHnmdwrdacntTonlH7 h7 -> h6
+
+=== NOISSUE (20) — the-rule has no issue in the-file
+  McshLag000007  MvrwId01_char: nothing to fix
+  McshLag000007  MvrwId02_suffix_dong: nothing to fix
+  McshLag000007  MvrwId04_suffix_eval: nothing to fix
+  McshLag000007  MvrwId05_suffix_evog: nothing to fix
+  McshLag000007  MvrwId06_suffix_irsc: nothing to fix
+  McshLag000007  MvrwId07_suffix_pntr: nothing to fix
+  McshLag000007  MvrwId08_suffix_chtr: nothing to fix
+  McshLag000007  MvrwId09_suffix_wltr: nothing to fix
+  McshLag000007  MvrwId10_suffix_prtr: nothing to fix
+  McshLag000007  MvrwId11_suffix_gntr: nothing to fix
+  McshLag000007  MvrwId12_suffix_sptr: nothing to fix
+  McshLag000007  Hvre05: nothing to fix
+  McshLag000007  MvrwFmmn02_evolg: nothing to fix
+  McshLag000007  MvrwFmmn03_eval: nothing to fix
+  McshLag000007  MvrwFmmn04_doing: nothing to fix
+  McshLag000007  MvrwFmmn05_infrsc: nothing to fix
+  McshLag000007  MvrwFmmn06_srtr: nothing to fix
+  McshLag000007  MvrwFmmn07_Attrbase_line: nothing to fix
+  McshLag000007  MvrwSect04_name_empty: nothing to fix
+  McshLag000007  MvrwMisc01_date: nothing to fix
+
+=== FORMAL (1) — MvrwName01_formal: a-formal-name | formal title with a-space | hyphen got "_"; an-old spelling or a-doubled line deleted
+  McshLag000007:18827  name "McshEngl.logonode.Hmdl-⇒Hmdlword" → "logonode.Hmdl_⇒Hmdlword"
+
+=== INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
+  titles changed: 11
+  name:: paragraphs changed: 13
+  NN_last names changed: 18
+  (LAST_INHERITED) (LAST_OWN) markers changed: 6
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
   INH-OWNNONUM      0  an-own attribute without number: it gets the-next NN after the-chain (--fix writes it)
   INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
-  dry-run, with --fix it writes: see dirValid/inheritMcsh.txt
+  written: see dirValid/inheritMcsh.txt
+
+=== NOFIX (1) — no automatic fix for this rule: it needs you
+  McshLag000007  MvrwGstr03_inherited_attr (1): left by hand: own numbering, NN taken, a-title that is NOT a-name, no name::
