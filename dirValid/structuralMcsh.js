@@ -67,6 +67,12 @@
  *  MvrwFmmn11_line the-Fmmn is on the-FIRST line of name::, "M," alone, or
  *             "D!⇒M," first and "M!=D," second (D the-descriptive-name)
  *
+ *  MvreImmn01_char the-informal--main-mind-name line is "McshEngl.I!Immn!⇒M," and I has
+ *             only words joined with "-" (no ' . : ; / _, no space)
+ *  MvrwImmn02_line a-concept has at most ONE Immn line, it points to its own Fmmn M, and it is the-3rd
+ *             name-line (after "M!=D" or "M!@McshXxx") or the-1st ("I!Immn!⇒M," + "M!=I,")
+ *  MvrwImmn03_unique an-Immn I is in ONE concept of the-worldview
+ *
  *  MvrwName01_formal a-formal-name (X'Y, X.Y, X:Y, X;Y, X;;Y, X/Y, X//Y) of a-name:: or a-formal title
  *             has no space and no hyphen; fix: (X'a-b → X'a_b); dirUcd is not checked
  *
@@ -91,6 +97,7 @@ import moFs from 'fs';
 
 const
   aVersion = [
+    'structuralMcsh.js.0-96-0.2026-12-27: MvreImmn01_char, MvrwImmn02_line, MvrwImmn03_unique (informal--main-mind-name "I!Immn!⇒M"); MvrwFmmn07_Attrbase_line accepts the-Immn line before it',
     'structuralMcsh.js.0-95-1.2026-12-25: fFindAttrDirect: a-section that contains the-concept is NOT its id-attribute (Mcsmpgrln.decoding_relation idMcsatt010 in idMcsatt010Map)',
     'structuralMcsh.js.0-95-0.2026-12-15: aCodeMcsh has MvreId01_prefix_idX (reportMcsh lists it, validatorMcsh one-file runs it)',
     'structuralMcsh.js.0-94-0.2026-12-15: MvrwFmmn11_line reads D of "M!=D" whole, NOT cut at a-"!" inside it (Mcsnotn.(!=)_translation)',
@@ -218,6 +225,7 @@ function fIssue(sLevel, sCode, sNameFile, oSectOrNull, sMessage, nLine = null) {
 const aCodeMcsh = [
   'MvreFile01_overview',
   'MvreFmmn01_char',
+  'MvreImmn01_char',
   'MvreId01_prefix_idX',
   'MvreName01_duplicate_line',
   'MvreName02_comma',
@@ -248,6 +256,8 @@ const aCodeMcsh = [
   'MvrwFmmn09_human',
   'MvrwFmmn10_attribute',
   'MvrwFmmn11_line',
+  'MvrwImmn02_line',
+  'MvrwImmn03_unique',
   'MvrwMisc01_date',
   'MvrwName01_formal',
   'MvrwSect01_description_miss',
@@ -1281,7 +1291,9 @@ function fCheckFmmnAttrbase(aoCnptFile) {
         const aMsg = [];
         if (!/^<br>\*\s*McshEngl\.[^!,\s]+!Attrbase(!⇒[^!,\s]+)?,/.test(o.sLine))
           aMsg.push('is not "McshEngl.B!Attrbase," or "McshEngl.B!Attrbase!⇒M,"');
-        if (nIndex === 0 || !rBefore.test(aoLineName[nIndex - 1].sLine))
+        // an-Immn line "I!Immn!⇒M" between them moves the-Attrbase one line down
+        const nBefore = nIndex > 0 && /!Immn!⇒/.test(aoLineName[nIndex - 1].sLine) ? nIndex - 1 : nIndex;
+        if (nBefore === 0 || !rBefore.test(aoLineName[nBefore - 1].sLine))
           aMsg.push(`is not right after "M!${bFile ? '@McshXxx' : '=I'}" (3rd name-line, or 4th of a-file-concept)`);
         if (aMsg.length) aoIssue.push(fIssue('WARN', 'MvrwFmmn07_Attrbase_line', oCnptFile.sNameFile, oCnpt,
           `attrbase_line: "${fStripTags(o.sLine).replace(/^\*\s*/, '')}" ${aMsg.join('; ')}`, nLine));
@@ -1602,6 +1614,107 @@ function fCheckFmmnLine(aoCnptFile) {
   return aoIssue;
 }
 
+/**
+ * OUTPUT: the-name:: lines of a-concept "<br>* McshXxxx.body," as [{sLine, sBody, nLine}],
+ *   sBody without the-final comma, nLine the-file-line (null when unknown); [] without name::.
+ */
+function fNameLinesImmn(oCnptFile, oCnpt) {
+  const oParaName = oCnpt.sType === 'CnptFile'
+    ? (oCnptFile.aoTitlePara ?? []).find(oPara => oPara.sNameTitle === 'name')
+    : fFindParaAll(oCnpt, 'name')[0];
+  if (!oParaName) return [];
+  const nLinePara = oCnptFile.oMapIdLine.get(oParaName.sNameId) ?? null;
+  return String(oParaName.sPara ?? '').split('\n')
+    .map((sLine, nOffset) => ({ sLine: sLine.trim(), nOffset }))
+    .filter(o => /^<br>\*\s*Mcsh[A-Z][a-z]+\./.test(o.sLine))
+    .map(o => ({ sLine: o.sLine,
+      sBody: (/^<br>\*\s*Mcsh[A-Z][a-z]+\.([^,]*),/.exec(o.sLine) ?? [])[1]?.trim() ?? '',
+      nLine: nLinePara != null ? nLinePara + o.nOffset : null }));
+}
+// the-Immn line: "McshEngl.I!Immn!⇒M," → [I, M]; null when not well-written
+const rImmnLine = /^<br>\*\s*McshEngl\.([^!,\s]+)!Immn!⇒([^!,\s]+),/;
+// the-Immn I: words (letters, digits) joined with "-", NO formal separators ' . : ; / _ and NO space
+const rImmnChar = /^[\p{L}\p{N}]+(-+[\p{L}\p{N}]+)*$/u;
+
+// 🔴 [MvreImmn01_char] Immn_char: the-informal--main-mind-name line is "McshEngl.I!Immn!⇒M,"
+//   and I has ONLY words joined with "-": no ' . : ; / _ and no space.
+function fCheckImmnChar(aoCnptFile) {
+  const aoIssue = [];
+  for (const oCnptFile of aoCnptFile) {
+    if (oCnptFile.sError) continue;
+    for (const oCnpt of [fFindCnptOfFile(oCnptFile), ...fFindCnpt(oCnptFile)]) {
+      if (!oCnpt) continue;
+      for (const o of fNameLinesImmn(oCnptFile, oCnpt)) {
+        if (!o.sLine.includes('!Immn')) continue;
+        const aM = rImmnLine.exec(o.sLine);
+        let sMsg = '';
+        if (!aM) sMsg = 'is not "McshEngl.I!Immn!⇒M,"';
+        else if (!rImmnChar.test(aM[1])) sMsg = `"${aM[1]}" has a-formal separator (' . : ; / _) or a-space; join its words with "-"`;
+        if (sMsg) aoIssue.push(fIssue('ERROR', 'MvreImmn01_char', oCnptFile.sNameFile, oCnpt,
+          `Immn_char: "${fStripTags(o.sLine).replace(/^\*\s*/, '')}" ${sMsg}`, o.nLine));
+      }
+    }
+  }
+  return aoIssue;
+}
+
+// 🔶 [MvrwImmn02_line] Immn_line: a-concept with Fmmn M has at most ONE "McshEngl.I!Immn!⇒M," line,
+//   it points to the-concept's own Fmmn M, and it is
+//   a) the-3rd name-line, right after "M!=D" (or after "M!@McshXxx" of a-file-concept), or
+//   b) the-1st name-line, when the-descriptive-name D is the-Immn: "I!Immn!⇒M," + "M!=I,".
+function fCheckImmnLine(aoCnptFile) {
+  const aoIssue = [];
+  for (const oCnptFile of aoCnptFile) {
+    if (oCnptFile.sError) continue;
+    for (const oCnpt of [fFindCnptOfFile(oCnptFile), ...fFindCnpt(oCnptFile)]) {
+      if (!oCnpt) continue;
+      const aoLine = fNameLinesImmn(oCnptFile, oCnpt);
+      const anImmn = aoLine.map((o, n) => rImmnLine.test(o.sLine) ? n : -1).filter(n => n >= 0);
+      if (!anImmn.length) continue;
+      const sFmmn = oCnpt.sNameMainMindFrml ?? '';
+      const fWarn = (o, sMsg) => aoIssue.push(fIssue('WARN', 'MvrwImmn02_line', oCnptFile.sNameFile, oCnpt,
+        `Immn_line: "${fStripTags(o.sLine).replace(/^\*\s*/, '')}" ${sMsg}`, o.nLine));
+      anImmn.slice(1).forEach(n => fWarn(aoLine[n], 'is a-second Immn line; a-concept has ONE'));
+      const nImmn = anImmn[0], oImmn = aoLine[nImmn];
+      const [, sImmn, sTarget] = rImmnLine.exec(oImmn.sLine);
+      if (!sFmmn) { fWarn(oImmn, 'is in a-concept without Fmmn'); continue; }
+      if (sTarget !== sFmmn) { fWarn(oImmn, `points to "${sTarget}", not to the-Fmmn "${sFmmn}" of the-concept`); continue; }
+      const bFirst = nImmn === 0 && aoLine[1]?.sBody === `${sFmmn}!=${sImmn}`;
+      const sPrev = aoLine[nImmn - 1]?.sBody ?? '';
+      const bAfter = nImmn > 0 && (sPrev.startsWith(`${sFmmn}!=`) || sPrev.startsWith(`${sFmmn}!@Mcsh`));
+      if (!bFirst && !bAfter) fWarn(oImmn,
+        `is not right after "${sFmmn}!=D" (3rd name-line), nor the-1st line followed by "${sFmmn}!=${sImmn}"`);
+    }
+  }
+  return aoIssue;
+}
+
+// 🔶 [MvrwImmn03_unique] Immn_unique: an-informal--main-mind-name I is unique in the-worldview,
+//   ONE concept has "McshEngl.I!Immn!⇒M,"; it reads all aoCnptFile.
+function fCheckImmnUnique(aoCnptFile) {
+  const aoIssue = [];
+  const oMapImmn = new Map();   // I → [{oCnptFile, oCnpt, nLine, sTarget}]
+  for (const oCnptFile of aoCnptFile) {
+    if (oCnptFile.sError) continue;
+    for (const oCnpt of [fFindCnptOfFile(oCnptFile), ...fFindCnpt(oCnptFile)]) {
+      if (!oCnpt) continue;
+      for (const o of fNameLinesImmn(oCnptFile, oCnpt)) {
+        const aM = rImmnLine.exec(o.sLine);
+        if (!aM) continue;
+        if (!oMapImmn.has(aM[1])) oMapImmn.set(aM[1], []);
+        oMapImmn.get(aM[1]).push({ oCnptFile, oCnpt, nLine: o.nLine, sTarget: aM[2] });
+      }
+    }
+  }
+  for (const [sImmn, ao] of oMapImmn) {
+    if (ao.length < 2) continue;
+    const sWhere = ao.map(o => `${o.oCnptFile.sNameFile.replace(/\.last\.html$/, '')}:${o.nLine ?? '?'} (${o.sTarget})`).join(', ');
+    for (const o of ao) aoIssue.push(fIssue('WARN', 'MvrwImmn03_unique', o.oCnptFile.sNameFile, o.oCnpt,
+      `Immn_unique: the-Immn "${sImmn}" is in ${ao.length} concepts: ${sWhere}`, o.nLine));
+  }
+  return aoIssue;
+}
+
 // 🔶 [MvrwGstr03_inherited_attr] inherited_attr: the-inheritance of numbered attributes (inheritMcsh.mjs):
 //   - an-inherited attribute is numbered: it takes the-NN_ of the-chain-attribute it refines;
 //   - an-own attribute is numbered AFTER the-last number of the-inherited-attr-chain;
@@ -1712,6 +1825,7 @@ function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
     { aCode: ['MvreName01_duplicate_line'], sLabel: '   MvreName01_duplicate_line    Duplicate names (every McsLago)... ', fCheck: () => fCheckDuplicateName(aoCnptFile) },
     { aCode: ['MvreName02_comma'], sLabel: '   MvreName02_comma    Name-line comma... ', fCheck: () => fCheckNameComma(aoCnptFile) },
     { aCode: ['MvreFmmn01_char'], sLabel: '   MvreFmmn01_char Fmmn Fmmn_char... ', fCheck: () => fCheckFmmnHyphen(aoCnptFile) },
+    { aCode: ['MvreImmn01_char'], sLabel: '   MvreImmn01_char Immn Immn_char... ', fCheck: () => fCheckImmnChar(aoCnptFile) },
     { aCode: ['MvrwSect01_description_miss', 'MvrwSect02_description_empty'], sLabel: '   MvrwSect01_description_miss/MvrwSect02_description_empty Section descriptions... ', fCheck: () => fCheckDescription(aoCnptFile) },
     { aCode: ['MvrwSect03_name_miss', 'MvrwSect04_name_empty'], sLabel: '   MvrwSect03_name_miss/MvrwSect04_name_empty Section names... ', fCheck: () => fCheckName(aoCnptFile) },
     { aCode: ['MvrwMisc01_date'], sLabel: '   MvrwMisc01_date    Dates... ', fCheck: () => fCheckDate(aoCnptFile) },
@@ -1743,6 +1857,8 @@ function fRunChecksMcsh(aoCnptFile, sPathDir, bQuietIn = false, aCodeIn = []) {
     { aCode: ['MvrwFmmn09_human'], sLabel: '   MvrwFmmn09_human Fmmn human_fmmn... ', fCheck: () => fCheckFmmnHuman(aoCnptFile) },
     { aCode: ['MvrwFmmn10_attribute'], sLabel: '   MvrwFmmn10_attribute Fmmn attribute... ', fCheck: () => fCheckAttribute(aoCnptFile) },
     { aCode: ['MvrwFmmn11_line'], sLabel: '   MvrwFmmn11_line Fmmn line... ', fCheck: () => fCheckFmmnLine(aoCnptFile) },
+    { aCode: ['MvrwImmn02_line'], sLabel: '   MvrwImmn02_line Immn Immn_line... ', fCheck: () => fCheckImmnLine(aoCnptFile) },
+    { aCode: ['MvrwImmn03_unique'], sLabel: '   MvrwImmn03_unique Immn Immn_unique... ', fCheck: () => fCheckImmnUnique(aoCnptFile) },
     { aCode: ['MvrwName01_formal'], sLabel: '   MvrwName01_formal Names formal... ', fCheck: () => fCheckFormal(aoCnptFile) },
   ];
   for (const oCheck of aoCheck) {
