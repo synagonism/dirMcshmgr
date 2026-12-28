@@ -33,6 +33,7 @@ import { fFindFile_all, fReadFile, fCheck, fFixableNum, fApplyFix, fApplyOrder, 
 
 const
   aVersion = [
+    'inheritEdit.mjs.0-15-0.2026-12-28: h7,h8,h9-titles are read and written as the-h1..h6 (as inheritMcsh.mjs 0-41-0); before, a-copy or a-new attribute stopped at h6',
     'inheritEdit.mjs.0-14-1.2026-12-22: specialize of the-last inherited attribute: the-new section takes the-place and the-marker (LAST_INHERITED) of its link-stub, NOT both (info\'19_environment)',
     'inheritEdit.mjs.0-14-0.2026-12-09: renumber --to 00: an-own attribute goes out of the-numbering, into the-MISC-ATTRIBUTE of its concept (created after the-last numbered), "word-hyphens of F", its names F\'word; the-same for its copies in the-specifics; the-own numbers after it close up, in the-specifics too',
     'inheritEdit.mjs.0-13-2.2026-12-08: fFollow: an-attribute inherited when the-follow starts is NOT shifted as own in a-pass in between (two generics with the-same number for a-moment: FctgEmotingWanting 11_human → 13_, now → 09_); an-attribute the-follow moved follows its WRONGNUM again',
@@ -331,7 +332,7 @@ function fToMiscFile(oFile, aoAttrIn) {
     const { nFrom, nTo } = fFindBlock(sText, oA);
     let sB = sText.slice(nFrom, nTo).replace(/\n\s*\n$/, '\n');
     // one level deeper
-    if (/<h6\b/.test(sB)) { aLine.push(`SKIP    ${fLabelNode(oA)}: a heading would be deeper than h6`); continue; }
+    if (/<h9\b/.test(sB)) { aLine.push(`SKIP    ${fLabelNode(oA)}: a heading would be deeper than h9`); continue; }
     sB = sB.replace(/<(\/?)h(\d)\b/g, (s, sSl, sN) => `<${sSl}h${Number(sN) + 1}`)
       .replace(/(id="[^"]*H)(\d)(")/g, (s, s1, sN, s3) => s1 + (Number(sN) + 1) + s3);
     // the-title
@@ -596,8 +597,8 @@ function fFindStem(oNodeIn) {
  */
 function fFindAttrLevel(sTextIn, oCnptIn) {
   const oChild = oCnptIn.aoChild.find(oA => oA.bAttr && !oA.bTree) ?? oCnptIn.aoChild[0];
-  const fLevel = oN => Number((sTextIn.slice(oN.nStart).match(/<h([1-6])\b/) ?? [])[1] ?? 1);
-  return oChild ? fLevel(oChild) : Math.min(6, fLevel(oCnptIn) + 1);
+  const fLevel = oN => Number((sTextIn.slice(oN.nStart).match(/<h([1-9])\b/) ?? [])[1] ?? 1);
+  return oChild ? fLevel(oChild) : Math.min(9, fLevel(oCnptIn) + 1);
 }
 
 /** OUTPUT: the-text of the-copy of oAttrIn for G, and its section id. */
@@ -622,13 +623,13 @@ function fBuildCopy(oW, oAttrIn, oGenIn, sNumIn) {
     sBlock = sBlock.replace(/href="#([^"]+)"/g, (sAll, sId) => [...oMapId.values()].includes(sId) ? sAll : `href="${sRel}#${sId}"`);
   }
   // the-heading levels: the-attribute is at the-level of G's attributes
-  const nLevelA = Number((sBlock.match(/<h([1-6])\b/) ?? [])[1] ?? 2);
+  const nLevelA = Number((sBlock.match(/<h([1-9])\b/) ?? [])[1] ?? 2);
   const nShift = fFindAttrLevel(oFileG.sText, oGenIn) - nLevelA;
-  sBlock = sBlock.replace(/<(\/?)h([1-6])\b/g, (sAll, sSlash, sN) => `<${sSlash}h${Math.min(6, Math.max(1, Number(sN) + nShift))}`)
-    .replace(/(id="[^"]*H)([1-6])"/g, (sAll, sPre, sN) => `${sPre}${Math.min(6, Math.max(1, Number(sN) + nShift))}"`);
+  sBlock = sBlock.replace(/<(\/?)h([1-9])\b/g, (sAll, sSlash, sN) => `<${sSlash}h${Math.min(9, Math.max(1, Number(sN) + nShift))}`)
+    .replace(/(id="[^"]*H)([1-9])"/g, (sAll, sPre, sN) => `${sPre}${Math.min(9, Math.max(1, Number(sN) + nShift))}"`);
   // the-title "NN_x of G"; its names: G'NN_x, G'x (the-names of S's attribute stay with it)
   const sWord = oAttrIn.sAttrWord.trim();
-  sBlock = sBlock.replace(/(<h[1-6]\b[^>]*>)[^\n]*/, `$1${sNumIn}_${sWord} of ${oGenIn.sFmmn}`);
+  sBlock = sBlock.replace(/(<h[1-9]\b[^>]*>)[^\n]*/, `$1${sNumIn}_${sWord} of ${oGenIn.sFmmn}`);
   const sGm = fFormal(oGenIn.sFmmn), sWm = fFormal(sWord);
   sBlock = sBlock.replace(/(<p\b[^>]*>name::\n)((?:[ \t]*<br>[^\n]*\n)*)/, (sAll, sHead, sLines) => {
     const sIndent = (sLines.match(/^([ \t]*)<br>/) ?? ['', '    '])[1];
@@ -1031,7 +1032,7 @@ function fRename(sRootIn, oW, oNodeIn, sWordIn, bWriteIn, sScopeIn) {
       const nSub = sSect.indexOf('<section', 1);
       let sOwn = nSub > 0 ? sSect.slice(0, nSub) : sSect;
       // the-title: the-word after its NN_
-      if (fSame(oN)) sOwn = sOwn.replace(new RegExp(`(<h[1-6]\\b[^>]*>(?:\\d{2,3}[a-z]?_)?)${fEsc(sWordOld)}`, 'i'), `$1${fWordTitle(oN)}`);
+      if (fSame(oN)) sOwn = sOwn.replace(new RegExp(`(<h[1-9]\\b[^>]*>(?:\\d{2,3}[a-z]?_)?)${fEsc(sWordOld)}`, 'i'), `$1${fWordTitle(oN)}`);
       // the-names: X'NN_old, X'old (and as targets !⇒, !=)
       sOwn = sOwn.replace(/<p\b[^>]*>name::[\s\S]*?<\/p>/, sPara => {
         let sP = sPara.replace(new RegExp(`'(\\d{2,3}[a-z]?_)?${sOldF}(?=[,!\\s<])`, 'gi'), `'$1${sNewF}`);

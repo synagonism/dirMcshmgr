@@ -131,7 +131,7 @@ the backup) or copy the affected files before running it.
 
 Every createMcsh mode takes `--file McshDir000000`: its fixes start in that file only
 (`--mainname`, `--srtr` still re-point the other files). With `--id idX` too (= validate-concept → fix)
-it writes only inside that concept, not in its followed parts, except: MvrwGstr01/02 write in the
+it writes only inside that concept, not in its followed parts, except: `--dupname` deletes repeated name-lines in the followed parts too; MvrwGstr01/02 write in the
 other concept's tree, in any file; MvrwGstr03 (inheritMcsh) fixes the whole `--file`, not only the concept.
 
 The fixers SKIP what is not obvious and say why (e.g. "the-file has an-unclosed

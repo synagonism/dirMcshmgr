@@ -1,25 +1,29 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   createMcsh --auto --file McshLag000007 --fix: C:\dirNodews\dirMcsh
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  1 files written · attribute 1 · MvrwGstr03_inherited_attr 11 · MvrwFmmn11_line 9 · 7 skipped
+  1 files written · dupname 5 · MvrwGstr03_inherited_attr 11 · 7 skipped
   written, no backup: see git diff
 
 === SKIP (7) — skipped, with why: fix by hand
-  McshLag000007:6499  #idLHnmdsmsvrbMbr081 "Hmdlsmvbmb.081_real_prst_ins_actN_prf_irgN_afmN_sin_3": not "X'y", "X.y" or "x of X" with X a-name of HmdlsvmIndi: by hand
-  McshLag000007:15875  #idLHnmdsmscnjVrbOjt1 "Hmdlsmvbconj.object_direct": not "X'y", "X.y" or "x of X" with X a-name of HmdlsmvbconjTarget: by hand
-  McshLag000007:15890  #idLHnmdsmscnjVrbOjt2 "Hmdlsmvbconj.object_indirect": not "X'y", "X.y" or "x of X" with X a-name of HmdlsmvbconjTarget: by hand
-  McshLag000007:2567  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:2572  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
-  McshLag000007:35222  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
-  McshLag000007:35239  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+  McshLag000007:6529  #idLHnmdsmverbMbr081 "Hmdlsmvbmb.081_real_prst_ins_actN_prf_irgN_afmN_sin_3": not "X'y", "X.y" or "x of X" with X a-name of HmdlsvmIndi: by hand
+  McshLag000007:15922  #idLHnmdsmconjVrbOjt1 "Hmdlsmvbconj.object_direct": not "X'y", "X.y" or "x of X" with X a-name of HmdlsmvbconjTarget: by hand
+  McshLag000007:15937  #idLHnmdsmconjVrbOjt2 "Hmdlsmvbconj.object_indirect": not "X'y", "X.y" or "x of X" with X a-name of HmdlsmvbconjTarget: by hand
+  McshLag000007:2596  #idEntSmsDfntOne in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:2601  #idEntSmsDfntOneN in dirCor/McshCor000003.last.html: 0 ids differ only in case, fix by hand
+  McshLag000007:35259  "European_Day_of_Languages_26_September" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
+  McshLag000007:35276  "International_Mother_Language_Day_21_February" does not begin with the-concept's Fmmn "Hnmdlago" + a-word: give the-Fmmn by hand
 
 === OUTSIDE (3) — 
-  McshLag000007  7 edit(s) outside #idLHnmdsmscpt NOT written
+  McshEdu000010  10 edit(s) outside #idLHnmdsmscpt NOT written
   McshLag000007  3 edit(s) outside #idLHnmdsmscpt NOT written
   McshLag000007  1 edit(s) outside #idLHnmdsmscpt NOT written
 
-=== ATTR (1) — MvrwFmmn10_attribute: an-attribute | specific title set to "x of M" | "M.x" and its formal name M'x | M.x added
-  McshLag000007:2634  #idLHnmdsmarguMbrAtomN  "Hmdlsmargu.generic"  + McshEngl.Hmdlsmargu.generic
+=== DUPNAME (5) — a-name-line written twice in ONE para: the-line without date | info deleted (MvreName01_duplicate_line)
+  McshLag000007:28472  McshEngl.compound-term!⇒termPhrasal
+  McshLag000007:28476  McshEngl.periphrastic-term!⇒termPhrasal
+  McshLag000007:28477  McshEngl.phrasal-term!⇒termPhrasal
+  McshLag000007:28474  McshEngl.term.compound!⇒termPhrasal
+  McshLag000007:28709  McshEngl.content-word
 
 === NOISSUE (22) — the-rule has no issue in the-file
   McshLag000007  MvrwId01_char: nothing to fix
@@ -46,10 +50,10 @@
   McshLag000007  MvrwGstr03_inherited_attr: nothing to fix
 
 === INHERIT (11) — MvrwGstr03_inherited_attr: inheritMcsh.mjs ran ONCE (with --fix: --fix --fix-num --fix-order --fix-name), its summary
-  titles changed: 5
-  name:: paragraphs changed: 5
-  NN_last names changed: 48
-  (LAST_INHERITED) (LAST_OWN) markers changed: 3
+  titles changed: 0
+  name:: paragraphs changed: 0
+  NN_last names changed: 0
+  (LAST_INHERITED) (LAST_OWN) markers changed: 0
   INH-NONUM         0  matches a-numbered generic-attribute, has no NN_ (--fix adds it, if NN free)
   INH-WRONGNUM      0  its NN_ differs from the-generic-attribute (own numbering? by hand)
   INH-OWNNUM        0  an-own numbered attribute NOT right after the-last number of the-inherited-attr-chain
@@ -57,14 +61,3 @@
   INH-LAST          0  a-concept with a-Fmmn and numbers without (or with old) names Fmmn'NN_last_inherited (its chain) and Fmmn'NN_last_own (its own) (--fix-last, --fix)
   INH-ORDER         0  the-attributes of a-specific are not in the-NN order of its generic
   written: see dirValid/inheritMcsh.txt
-
-=== MAIN (9) — 
-  McshLag000007:2648  HmdlsmmbarguAtmcNo: first "Hmdlsmmbargu'group!⇒HmdlsmmbarguAtmcNo", second "HmdlsmmbarguAtmcNo!=Hmdlsmmbargu'group"
-  McshLag000007:15857  HmdlsmvbconjSubj: first "HmdlsmvbconjSubj"
-  McshLag000007:15939  HmdlsmvbconjOutput: first "HmdlsmvbconjOutput"
-  McshLag000007:15958  HmdlsmvbconjAgent: first "HmdlsmvbconjAgent"
-  McshLag000007:15977  HmdlsmvbconjManner: first "HmdlsmvbconjManner"
-  McshLag000007:16038  HmdlsmvbconjDirection: first "HmdlsmvbconjDirection"
-  McshLag000007:16073  HmdlsmvbconjWith: first "HmdlsmvbconjWith"
-  McshLag000007:15891  HmdlsmvbconjObj1: first "HmdlsmvbconjObj1"
-  McshLag000007:15906  HmdlsmvbconjObj2: first "HmdlsmvbconjObj2"

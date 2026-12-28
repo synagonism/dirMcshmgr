@@ -115,13 +115,14 @@ import { fReadFileMcsh, fStripTags, rNameLine } from './parserMcsh.js'
 import { fRunChecksMcsh, fFormalMvrwName01, fCodeFull } from './structuralMcsh.js'
 import { rHeadArticle, fRunChecksHitp } from './structuralHitp.js'
 import { fReadListValidate } from './listValidate.js'
-import { fFindConceptRange } from './conceptRange.js'
+import { fFindConceptRange, fFindConceptPart } from './conceptRange.js'
 import { execFileSync } from 'child_process'
 import { fFindInheritAttr } from './inheritMcsh.mjs'
 
 const
   // contains the-versions of createMcsh.mjs
   aVersion = [
+    'createMcsh.mjs.0-56-0.2026-12-28: --id: --dupname fixes the-parts described elsewhere too (fFindConceptPart, as validatorMcsh --id reports them)',
     'createMcsh.mjs.0-55-1.2026-12-17: MvrwGstr02 fix: an-empty last "===" group of the-specific-tree:: gets the-item, NO second "===" (Mindsemucnpt)',
     'createMcsh.mjs.0-55-0.2026-12-17: MvrwGstr02 fix: a-generic-tree:: in a-GENERIC-SPECIFIC-TREE section lists the-section\'s whole (the-file-concept: #idOverview) in G\'s specific-tree:: (Mcs → Mindcnpt)',
     'createMcsh.mjs.0-54-0.2026-12-16: --id (validate-concept fix): a-MvrwGstr01/02 issue inside the-concept is fixed in the-other concept\'s tree, in any file',
@@ -2404,13 +2405,14 @@ async function fMain() {
   /**
    * DOING: it counts the-notes of a-file, checks its new text and writes it.
    */
-  function fWriteFile(sPathFileIn, sRawIn, sNameShortIn, oPlanIn, bConceptOtherIn = false) {
+  function fWriteFile(sPathFileIn, sRawIn, sNameShortIn, oPlanIn, bConceptOtherIn = false, aoRangePartIn = []) {
     // --id: only the-edits inside the-concept, in its file; the-range from THIS text (an-earlier step moved lines);
-    //   bConceptOtherIn: the-edits are the-fix of an-issue OF the-concept in another concept's tree (MvrwGstr01/02)
+    //   bConceptOtherIn: the-edits are the-fix of an-issue OF the-concept in another concept's tree (MvrwGstr01/02);
+    //   aoRangePartIn: the-ranges in this file of the-concept's parts described elsewhere, written too (--dupname)
     if (sIdConcept && !bConceptOtherIn) {
       const oRange = sNameShortIn === sNameFileOnly ? fFindConceptRange(sRawIn, sIdConcept) : undefined;
       if (oRange !== null) {
-        const fIn = nLineIn => oRange !== undefined && nLineIn >= oRange.nLineFrom && nLineIn <= oRange.nLineTo;
+        const fIn = nLineIn => [...(oRange ? [oRange] : []), ...aoRangePartIn].some(oR => nLineIn >= oR.nLineFrom && nLineIn <= oR.nLineTo);
         const aoKeep = oPlanIn.aoEdit.filter(oEdit => fIn(oEdit.nAt + 1) && fIn(oEdit.nAt + Math.max(oEdit.nDel, 1)));
         // a-note "KIND  File:line  …" of this file outside the-concept is dropped; a-note without a-line stays
         const aoNoteKeep = oPlanIn.aoNote.filter(sNote => {
@@ -2436,6 +2438,26 @@ async function fMain() {
     }
     oSetPathWritten.add(sPathFileIn);
     if (bFix) moFs.writeFileSync(sPathFileIn, oPlanIn.sRawNew);
+  }
+
+  /**
+   * DOING: with --id, it finds the-parts of the-concept described elsewhere, as validatorMcsh --id reports them.
+   * OUTPUT: Map the-absolute path of a-file → [the-ranges of the-parts in it]; empty without --id.
+   */
+  function fFindRangePart() {
+    const oMapRange = new Map();
+    const sPathOfConcept = sIdConcept ? fFindFileAll(sNameDir).find(sPath => fShort(sPath) === sNameFileOnly) : undefined;
+    if (!sPathOfConcept) return oMapRange;
+    const fReadRaw = sRelIn => {
+      const sPath = moPath.join(sNameDir, sRelIn);
+      return moFs.existsSync(sPath) && moFs.statSync(sPath).isFile() ? moFs.readFileSync(sPath, 'utf8') : null;
+    };
+    const sRel = moPath.relative(sNameDir, sPathOfConcept).split(moPath.sep).join('/');
+    for (const oPart of fFindConceptPart(sRel, sIdConcept, fReadRaw)) {
+      const sPath = moPath.resolve(sNameDir, oPart.sRel);
+      oMapRange.set(sPath, [...(oMapRange.get(sPath) ?? []), oPart.oRange]);
+    }
+    return oMapRange;
   }
 
   // one mode, or the-steps of --auto in order: each step reads the-files again,
@@ -2926,10 +2948,12 @@ async function fMain() {
       }
       sCount = `${oCount.ATTR ?? 0} attribute titles|names fixed · ${oCount.SKIP ?? 0} by hand`;
     } else if (sMode === 'dupname') {
+      const oMapRangePart = fFindRangePart();
       for (const sPathFile of fFindFileAll(sNameDir)) {
-        if (!moPath.basename(sPathFile).startsWith('Mcsh') || fSkipFile(sPathFile)) continue;
+        const aoRangePart = oMapRangePart.get(moPath.resolve(sPathFile)) ?? [];
+        if (!moPath.basename(sPathFile).startsWith('Mcsh') || (fSkipFile(sPathFile) && !aoRangePart.length)) continue;
         const sRaw = moFs.readFileSync(sPathFile, 'utf8');
-        fWriteFile(sPathFile, sRaw, fShort(sPathFile), fPlanDupName(sRaw, fShort(sPathFile)));
+        fWriteFile(sPathFile, sRaw, fShort(sPathFile), fPlanDupName(sRaw, fShort(sPathFile)), false, aoRangePart);
       }
       sCount = `${oCount.DUPNAME ?? 0} duplicate name-lines deleted`;
     } else if (sMode === 'namecomma') {

@@ -51,6 +51,7 @@ import { fSplit_sections, fFindSect_overview, fStripTags, fExtractId, fExtractCo
 const
   // contains the-versions of inheritMcsh.mjs
   aVersion = [
+    'inheritMcsh.mjs.0-41-0.2026-12-28: h7,h8,h9-titles are read as the-h1..h6 (03_member_finding of memberorHmnm); before, their sections had NO title, so NO attributes',
     'inheritMcsh.mjs.0-40-0.2026-12-23: INH-LASTINH: a-link-stub (LAST_INHERITED) stays in a-concept WITHOUT numbered attributes, if it names and links the-last inherited one (28_relation_to_Conj of Arabadve); an-old one is renewed where it is',
     'inheritMcsh.mjs.0-39-0.2026-12-17: a-join generic in the-chain of another generic of the-join counts, if the-other LOST attributes of it (Mapgmodelsyst = Mapgmodel + system: Mapgmodel\'03_archetype keeps out system\'03_part): Mapgmodelsyst is a-join again, its numbers kept',
     'inheritMcsh.mjs.0-38-3.2026-12-17: a-name X\'word of an-attribute, X the-Fmmn of a-concept NOT its whole or in the-chain of its whole (Hmdlname\'archetype at Hmdlsmview\'21_encoding_unit), is NOT an-attr-key (21 was matched to 03_archetype)',
@@ -124,7 +125,7 @@ const
   // a-name X'NN_last, X'NN_last_inherited, X'NN_last_own: NOT an-attribute-name
   rNameLast = /'\d{2,3}[a-z]?_last(?:_inherited|_own)?$/,
   // a-heading of a-section, first in its own html
-  rHeading = /<h([1-6])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/,
+  rHeading = /<h([1-9])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/,
   // a-paragraph with its id
   rPara = /<p\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/p>/g,
   // an-English-name-line
@@ -1253,7 +1254,7 @@ function fApplyFix(aoFileIn, aoIssueIn) {
     let sText = oFile.sText;
     for (const oIssue of aoIssueFile) {
       const sIdHead = oIssue.oAttr.sIdHead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const rHead = new RegExp(`(<h[1-6]\\b[^>]*\\bid="${sIdHead}"[^>]*>)(\\d{2,3}[a-z]?_)?`);
+      const rHead = new RegExp(`(<h[1-9]\\b[^>]*\\bid="${sIdHead}"[^>]*>)(\\d{2,3}[a-z]?_)?`);
       const sTextNew = sText.replace(rHead, `$1${oIssue.sNumNew}_`);
       if (sTextNew !== sText) { sText = sTextNew; nChanged++; oIssue.bApplied = true; }
     }
@@ -1277,7 +1278,7 @@ function fApplyHyphen(aoFileIn, aoIssueIn) {
     let sText = oFile.sText;
     for (const oIssue of aoIssueFile) {
       const sIdHead = oIssue.oAttr.sIdHead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const rHead = new RegExp(`(<h[1-6]\\b[^>]*\\bid="${sIdHead}"[^>]*>\\s*\\d{2,3}[a-z]?_)([^<(]*?)(?=\\s+\\(|\\s+of\\s)`);
+      const rHead = new RegExp(`(<h[1-9]\\b[^>]*\\bid="${sIdHead}"[^>]*>\\s*\\d{2,3}[a-z]?_)([^<(]*?)(?=\\s+\\(|\\s+of\\s)`);
       const sTextNew = sText.replace(rHead, (s0, sPre, sWord) => sPre + sWord.replace(/-/g, '_'));
       if (sTextNew !== sText) { sText = sTextNew; nChanged++; oIssue.bApplied = true; }
     }
@@ -1342,7 +1343,7 @@ function fApplyLastInh(aoFileIn, aoIssueIn) {
     }
     // 2. the-titles, by their id
     for (const [sIdHead, sMark, bAdd] of aTitleEdit) {
-      const rHead = new RegExp(`(<h([1-6])\\b[^>]*\\bid="${fEscId(sIdHead)}"[^>]*>)([\\s\\S]*?)(</h\\2>)`);
+      const rHead = new RegExp(`(<h([1-9])\\b[^>]*\\bid="${fEscId(sIdHead)}"[^>]*>)([\\s\\S]*?)(</h\\2>)`);
       const rStrip = sMark === 'LAST_OWN' ? /\s\(LAST_OWN\)/g : sMark === 'OWN' ? /\s\(OWN\)/g : /\s\((?:last_inherited|LAST_INHERITED)\)/g;
       sText = sText.replace(rHead, (s0, sOpen, sL, sInner, sClose) => {
         let sIn = sInner.replace(rStrip, '');
