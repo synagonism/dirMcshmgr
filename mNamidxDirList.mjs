@@ -25,12 +25,12 @@
  * SOFTWARE.
  *
  * DOING: indexes the-CHANGED .last.html files of the-directories (non-recursive)
- *   listed in dirManager/namidxDir.txt and uploads changed-files.
+ *   listed in a-list-file (default dirManager/namidxDir.txt) and uploads changed-files.
  *   CHANGED: its sha256 differs from dirManager/oHash.json, which we update after a-successful upload.
- * INPUT: dirManager/namidxDir.txt, one directory per line, eg 'dirCor/'
+ * INPUT: the-list-file, one directory per line, eg 'dirCor/'
  *   lines starting with '//' are comments, text after ';' is comment
  * OUTPUT:
- * RUN from worldview: node ../dirMcshmgr/mNamidxDirList.mjs
+ * RUN from worldview: node ../dirMcshmgr/mNamidxDirList.mjs [dirManager/namidxDirAll.txt]
  *
  */
 
@@ -42,13 +42,15 @@ import {fChangedFile, fWriteHash} from './mUtil.mjs'
 const
   // contains the-versions of mNamidxDirList.mjs
   aVersion = [
+    'mNamidxDirList.mjs.0-4-0.2026-12-29: optional list-file argument',
     'mNamidxDirList.mjs.0-3-0.2026-11-29: only changed files (dirManager/oHash.json)',
     'mNamidxDirList.mjs.0-2-0.2026-11-03: ssh-key, no password prompt',
     'mNamidxDirList.mjs.0-1-0.2026-10-27: creation'
   ]
 
 let
-  aLine = moFs.readFileSync('dirManager/namidxDir.txt').toString().split('\n'),
+  sFileList = process.argv[2] || 'dirManager/namidxDir.txt',
+  aLine = moFs.readFileSync(sFileList).toString().split('\n'),
   aDir = [],
   aFilename = []
 
@@ -79,7 +81,7 @@ for (let n = 0; n < aDir.length; n++) {
 }
 
 if (aFilename.length === 0) {
-  console.log('NO Mcsh|Hitp-files in dirManager/namidxDir.txt, exit')
+  console.log('NO Mcsh|Hitp-files in ' + sFileList + ', exit')
   process.exit()
 }
 

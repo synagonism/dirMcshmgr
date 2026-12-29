@@ -127,6 +127,24 @@
       },
       "problemMatcher": []
     },
+    // Index names of DIR-ALL (dirManager/namidxDirAll.txt) and upload
+    {
+      "label": "Index names of DIR-ALL and upload",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "../dirMcshmgr/mNamidxDirList.mjs",
+        "dirManager/namidxDirAll.txt"
+      ],
+      "options": {
+        "cwd": "${command:mcshv.currentWorldview}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
     // Sftp ONLY files in <worldview>/dirManager/sftp.json
     {
       "label": "Sftp ONLY sftp.json",
